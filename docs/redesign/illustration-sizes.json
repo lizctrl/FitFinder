@@ -1,0 +1,482 @@
+[
+  {
+    "source": "abduccion-cadera-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1543492,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 2166
+      },
+      {
+        "width": 480,
+        "bytes": 9684
+      },
+      {
+        "width": 960,
+        "bytes": 26864
+      },
+      {
+        "width": 1536,
+        "bytes": 62922
+      }
+    ]
+  },
+  {
+    "source": "aperturas-mancuernas-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1611092,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 2792
+      },
+      {
+        "width": 480,
+        "bytes": 12454
+      },
+      {
+        "width": 960,
+        "bytes": 34048
+      },
+      {
+        "width": 1536,
+        "bytes": 78180
+      }
+    ]
+  },
+  {
+    "source": "curl-biceps-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1587052,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 2200
+      },
+      {
+        "width": 480,
+        "bytes": 10178
+      },
+      {
+        "width": 960,
+        "bytes": 28398
+      },
+      {
+        "width": 1536,
+        "bytes": 68696
+      }
+    ]
+  },
+  {
+    "source": "dead-bug-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1287823,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 1452
+      },
+      {
+        "width": 480,
+        "bytes": 6336
+      },
+      {
+        "width": 960,
+        "bytes": 17352
+      },
+      {
+        "width": 1536,
+        "bytes": 40658
+      }
+    ]
+  },
+  {
+    "source": "dominadas-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1630212,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 2716
+      },
+      {
+        "width": 480,
+        "bytes": 11534
+      },
+      {
+        "width": 960,
+        "bytes": 30722
+      },
+      {
+        "width": 1536,
+        "bytes": 78080
+      }
+    ]
+  },
+  {
+    "source": "elevacion-talones-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1590282,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 2394
+      },
+      {
+        "width": 480,
+        "bytes": 10254
+      },
+      {
+        "width": 960,
+        "bytes": 27688
+      },
+      {
+        "width": 1536,
+        "bytes": 69964
+      }
+    ]
+  },
+  {
+    "source": "elevaciones-laterales-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1524581,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 2140
+      },
+      {
+        "width": 480,
+        "bytes": 9524
+      },
+      {
+        "width": 960,
+        "bytes": 26926
+      },
+      {
+        "width": 1536,
+        "bytes": 64404
+      }
+    ]
+  },
+  {
+    "source": "extension-triceps-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1368700,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 1586
+      },
+      {
+        "width": 480,
+        "bytes": 6908
+      },
+      {
+        "width": 960,
+        "bytes": 17946
+      },
+      {
+        "width": 1536,
+        "bytes": 43796
+      }
+    ]
+  },
+  {
+    "source": "flexiones-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1455905,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 1796
+      },
+      {
+        "width": 480,
+        "bytes": 8792
+      },
+      {
+        "width": 960,
+        "bytes": 26280
+      },
+      {
+        "width": 1536,
+        "bytes": 63772
+      }
+    ]
+  },
+  {
+    "source": "hip-thrust-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1674216,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 2520
+      },
+      {
+        "width": 480,
+        "bytes": 11258
+      },
+      {
+        "width": 960,
+        "bytes": 33200
+      },
+      {
+        "width": 1536,
+        "bytes": 87876
+      }
+    ]
+  },
+  {
+    "source": "jalon-pecho-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1780579,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 2924
+      },
+      {
+        "width": 480,
+        "bytes": 13004
+      },
+      {
+        "width": 960,
+        "bytes": 36306
+      },
+      {
+        "width": 1536,
+        "bytes": 96728
+      }
+    ]
+  },
+  {
+    "source": "peso-muerto-rumano-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1568721,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 2220
+      },
+      {
+        "width": 480,
+        "bytes": 10054
+      },
+      {
+        "width": 960,
+        "bytes": 29854
+      },
+      {
+        "width": 1536,
+        "bytes": 70136
+      }
+    ]
+  },
+  {
+    "source": "plancha-lateral-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1349335,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 1514
+      },
+      {
+        "width": 480,
+        "bytes": 6632
+      },
+      {
+        "width": 960,
+        "bytes": 18804
+      },
+      {
+        "width": 1536,
+        "bytes": 44988
+      }
+    ]
+  },
+  {
+    "source": "plancha-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1253017,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 1346
+      },
+      {
+        "width": 480,
+        "bytes": 5682
+      },
+      {
+        "width": 960,
+        "bytes": 15610
+      },
+      {
+        "width": 1536,
+        "bytes": 36836
+      }
+    ]
+  },
+  {
+    "source": "press-banca-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1732664,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 3184
+      },
+      {
+        "width": 480,
+        "bytes": 14112
+      },
+      {
+        "width": 960,
+        "bytes": 37312
+      },
+      {
+        "width": 1536,
+        "bytes": 91068
+      }
+    ]
+  },
+  {
+    "source": "press-hombros-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1473510,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 2060
+      },
+      {
+        "width": 480,
+        "bytes": 9226
+      },
+      {
+        "width": 960,
+        "bytes": 24840
+      },
+      {
+        "width": 1536,
+        "bytes": 61298
+      }
+    ]
+  },
+  {
+    "source": "puente-gluteos-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1346499,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 1568
+      },
+      {
+        "width": 480,
+        "bytes": 6912
+      },
+      {
+        "width": 960,
+        "bytes": 19392
+      },
+      {
+        "width": 1536,
+        "bytes": 46590
+      }
+    ]
+  },
+  {
+    "source": "remo-mancuerna-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1782607,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 3318
+      },
+      {
+        "width": 480,
+        "bytes": 13750
+      },
+      {
+        "width": 960,
+        "bytes": 36722
+      },
+      {
+        "width": 1536,
+        "bytes": 95366
+      }
+    ]
+  },
+  {
+    "source": "sentadilla-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1555648,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 2160
+      },
+      {
+        "width": 480,
+        "bytes": 10106
+      },
+      {
+        "width": 960,
+        "bytes": 29796
+      },
+      {
+        "width": 1536,
+        "bytes": 71130
+      }
+    ]
+  },
+  {
+    "source": "zancadas-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 1473207,
+    "variants": [
+      {
+        "width": 160,
+        "bytes": 1924
+      },
+      {
+        "width": 480,
+        "bytes": 8990
+      },
+      {
+        "width": 960,
+        "bytes": 24886
+      },
+      {
+        "width": 1536,
+        "bytes": 59068
+      }
+    ]
+  }
+]

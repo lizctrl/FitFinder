@@ -40,7 +40,7 @@ Abre la URL que indique Vite. Si utilizas nvm, ejecuta `nvm use` antes de instal
 | --- | --- |
 | `npm run dev:ai` | Pasarela local opcional, desactivada sin variables de proveedor |
 | `npm run dev` | Servidor de desarrollo con recarga automática |
-| `npm test` | 58 pruebas de catálogo, filtros, estado, persistencia y respaldos |
+| `npm test` | 60 pruebas de catálogo, filtros, estado, persistencia y respaldos |
 | `npm run build` | Comprobación de TypeScript y compilación en `dist/` |
 | `npm run preview` | Vista local de la última compilación de producción |
 
@@ -76,6 +76,8 @@ Paleta de grafito `#0C0E12`, superficies `#161A20` y lima `#BDFB45`, centralizad
 
 La interfaz incorpora etiquetas, foco visible, controles con nombres accesibles, estados anunciados y respeto a `prefers-reduced-motion`. El buscador ofrece Ctrl+K o Comando+K y la pestaña identifica la vista activa. El diálogo nativo bloquea la interacción con el fondo, se cierra con Escape y devuelve el foco al disparador. Se han revisado tamaños móviles y escritorio, pero **no se ha realizado una auditoría WCAG completa ni con lector de pantalla**.
 
+Las ilustraciones tienen variantes WebP responsive para reducir las descargas; los PNG originales se conservan para el PDF y como alternativa de formato. Consulta la [etapa de optimización de recursos](docs/redesign/RECURSOS.md), todavía local.
+
 ## Persistencia y límites
 
 Los favoritos y rutinas pertenecen al navegador y al origen: no se sincronizan entre dispositivos, pestañas o dominios. Un respaldo JSON permite trasladarlos manualmente. La importación conserva los datos existentes y omite rutinas idénticas; admite hasta 1 MB y 100 rutinas por archivo.
@@ -86,7 +88,7 @@ Si localStorage falla, la sesión continúa en memoria y muestra un aviso. En un
 
 ## Pruebas y despliegue
 
-Los 58 casos automatizados comprueban catálogo, filtros, persistencia simulada, datos dañados, límites, orden, copias, recuperación y respaldos. Las pruebas no alteran el almacenamiento real del navegador. Las comprobaciones de UI se documentan por etapa; no forman parte de una suite E2E automatizada del repositorio.
+Los 60 casos automatizados comprueban catálogo, filtros, persistencia simulada, datos dañados, límites, orden, copias, recuperación y respaldos. Las pruebas no alteran el almacenamiento real del navegador. Las comprobaciones de UI se documentan por etapa; no forman parte de una suite E2E automatizada del repositorio.
 
 GitHub Actions tiene configurados `npm ci`, `npm test` y `npm run build` en Node 22. Su ejecución remota no está verificada en esta entrega. Vercel está configurado para instalar, probar y compilar, con salida `dist`. El modo local no necesita variables de entorno. La pasarela opcional requiere la configuración descrita en docs/IA-CONFIGURACION.md.
 

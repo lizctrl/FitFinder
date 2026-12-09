@@ -1,3 +1,4 @@
+import { illustrationSource } from './responsive-illustration';
 import { difficulties, equipmentOptions, muscleGroups, type Exercise } from '../types/exercise';
 
 function options(items: readonly string[]): string {
@@ -18,7 +19,7 @@ export function filtersMarkup(exercises: readonly Exercise[] = []): string {
     <button type="button" class="category active" data-group="" aria-label="Todos" aria-pressed="true"><span class="category-all"><i data-lucide="layout-grid" aria-hidden="true"></i></span><span>Todos</span></button>
     ${muscleGroups.map(group => {
       const illustration = exercises.find(exercise => exercise.muscleGroup === group);
-      return `<button type="button" class="category" data-group="${group}" aria-label="${group}" aria-pressed="false">${illustration ? `<img class="category-illustration" src="${illustration.image}" alt="" width="70" height="46" loading="lazy" />` : ''}<span>${group}</span></button>`;
+      return `<button type="button" class="category" data-group="${group}" aria-label="${group}" aria-pressed="false">${illustration ? `<picture class="responsive-illustration">${illustrationSource(illustration.image, '70px')}<img class="category-illustration" src="${illustration.image}" alt="" width="70" height="46" loading="lazy" /></picture>` : ''}<span>${group}</span></button>`;
     }).join('')}
   </div>`;
 }

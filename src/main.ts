@@ -1,3 +1,4 @@
+import { illustrationSource } from './components/responsive-illustration';
 import { createMuscleMap } from './components/muscle-map';
 import { createTrainingHub } from './components/training-hub';
 import { createTraining } from './state/training';
@@ -42,7 +43,7 @@ app.innerHTML = `
       <p>Conoce tu cuerpo. Descubre ejercicios.<br>Construye un entrenamiento que sientas tuyo.</p>
       <div class="hero-actions"><a href="#catalog" class="primary-button">Explorar ejercicios <i data-lucide="arrow-right" aria-hidden="true"></i></a><a href="#assistant" class="hero-link"><i data-lucide="sparkles" aria-hidden="true"></i> Prepara tu rutina</a></div>
       <div class="hero-footnote"><span>20</span><p>movimientos<br>ilustrados</p><span class="hero-footnote-divider"></span><span>07</span><p>grupos<br>musculares</p></div></div>
-      <figure class="hero-visual"><div class="hero-image-top"><span>LA FUERZA EMPIEZA AQUÍ</span><span class="hero-index">01 — 20</span></div><img src="/images/anatomia/sentadilla-v1.png" alt="Sentadilla en posición de pie y de descenso, con músculos de piernas destacados." width="1536" height="1024" fetchpriority="high" /><figcaption class="hero-image-caption"><span><small>CONOCE EL MOVIMIENTO</small><strong>Sentadilla</strong></span><button type="button" class="hero-exercise-open" aria-label="Ver ejercicio destacado: Sentadilla">Ver ejercicio <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></figcaption></figure>
+      <figure class="hero-visual"><div class="hero-image-top"><span>LA FUERZA EMPIEZA AQUÍ</span><span class="hero-index">01 — 20</span></div><picture class="responsive-illustration">${illustrationSource('/images/anatomia/sentadilla-v1.png', '(max-width: 900px) 100vw, 50vw')}<img src="/images/anatomia/sentadilla-v1.png" alt="Sentadilla en posición de pie y de descenso, con músculos de piernas destacados." width="1536" height="1024" fetchpriority="high" /></picture><figcaption class="hero-image-caption"><span><small>CONOCE EL MOVIMIENTO</small><strong>Sentadilla</strong></span><button type="button" class="hero-exercise-open" aria-label="Ver ejercicio destacado: Sentadilla">Ver ejercicio <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></figcaption></figure>
     </section>
     <p id="save-warning" class="save-warning" role="status" aria-live="polite" hidden></p>
     <p id="favorite-feedback" class="sr-only" role="status" aria-live="polite"></p>

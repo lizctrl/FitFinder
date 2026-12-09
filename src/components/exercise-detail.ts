@@ -1,3 +1,4 @@
+import { responsiveIllustration } from './responsive-illustration';
 import { createAddToRoutine } from './add-to-routine';
 import type { RoutinesStore } from '../state/routines';
 import { updateFavoriteButton } from './favorite-button';
@@ -18,7 +19,7 @@ export function createExerciseDetail(container: HTMLElement, favorites: {
   dialog.innerHTML = `
     <div class="detail-topbar"><span class="eyebrow">CONOCE EL MOVIMIENTO</span><button type="button" class="detail-close" aria-label="Cerrar detalle del ejercicio" autofocus><span aria-hidden="true">×</span></button></div>
     <div class="detail-content">
-      <figure class="detail-figure"><img width="520" height="310" alt="" /><figcaption>Ilustración del grupo muscular · No representa la técnica del ejercicio.</figcaption></figure>
+      <figure class="detail-figure"><picture class="responsive-illustration"><img width="520" height="310" alt="" /></picture><figcaption>Ilustración del grupo muscular · No representa la técnica del ejercicio.</figcaption></figure>
       <div class="detail-heading"><span class="eyebrow" id="detail-group"></span><h2 id="detail-title"></h2><p id="detail-description"></p></div>
       <dl class="detail-facts"><div><dt>Grupo muscular</dt><dd id="detail-muscle"></dd></div><div><dt>Dificultad</dt><dd id="detail-difficulty"></dd></div><div><dt>Equipamiento</dt><dd id="detail-equipment"></dd></div></dl>
       <div class="detail-quick-actions"><button type="button" class="detail-quick-add primary-button">Añadir a mi rutina <span aria-hidden="true">＋</span></button><button type="button" class="detail-favorite secondary-button"></button></div><p class="detail-save-status" role="status" aria-live="polite"></p>
@@ -104,7 +105,7 @@ export function createExerciseDetail(container: HTMLElement, favorites: {
       text('#detail-difficulty', exercise.difficulty);
       text('#detail-equipment', exercise.equipment);
       const image = dialog.querySelector<HTMLImageElement>('img')!;
-      image.src = exercise.image;
+      responsiveIllustration(image, exercise.image, '(max-width: 600px) 100vw, 540px');
       image.alt = exercise.illustration?.alt ?? '';
       image.decoding = 'async';
       const anatomical = exercise.illustration?.kind === 'anatomical';

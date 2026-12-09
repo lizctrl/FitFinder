@@ -1,3 +1,4 @@
+import { responsiveIllustration } from './responsive-illustration';
 import { estimateMinutes } from '../assistant/workout-agents';
 import { createRoutineExercisePalette } from './routine-exercise-palette';
 import { createRoutinePdfExport } from './routine-pdf-export';
@@ -152,10 +153,9 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
           position.setAttribute('aria-label', `Posición ${index + 1} de ${items.length}`);
           const thumbnail = document.createElement('img');
           thumbnail.className = 'routine-exercise-thumbnail';
-          thumbnail.src = exercise.image;
           thumbnail.alt = '';
           thumbnail.width = 60; thumbnail.height = 48; thumbnail.loading = 'lazy';
-          identity.append(position, thumbnail, title);
+          identity.append(position, responsiveIllustration(thumbnail, exercise.image, '60px'), title);
           const order = document.createElement('div'); order.className = 'routine-order-controls';
           order.setAttribute('role', 'group'); order.setAttribute('aria-label', `Orden de ${exercise.name}`);
           const orderLabel = document.createElement('span'); orderLabel.textContent = 'Orden'; orderLabel.className = 'order-label'; order.append(orderLabel);

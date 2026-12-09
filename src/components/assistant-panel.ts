@@ -1,3 +1,4 @@
+import { responsiveIllustration } from './responsive-illustration';
 import { findExercises } from '../assistant/orchestrator';
 import { muscleGroups, equipmentOptions, difficulties, type Exercise } from '../types/exercise';
 import { weekdays } from '../types/routine';
@@ -111,7 +112,6 @@ export function createAssistantPanel(container: HTMLElement, exercises: Exercise
       check.value = exercise.id;
       const image = document.createElement('img');
       image.className = 'assistant-result-image';
-      image.src = exercise.image;
       image.alt = '';
       image.width = 64;
       image.height = 64;
@@ -124,7 +124,7 @@ export function createAssistantPanel(container: HTMLElement, exercises: Exercise
       const reason = document.createElement('small');
       reason.textContent = match.reason;
       text.append(reason);
-      label.append(check, image, text);
+      label.append(check, responsiveIllustration(image, exercise.image, '64px'), text);
       return label;
     }));
     refresh();

@@ -806,3 +806,6 @@ footer { min-height: 80px; color: var(--color-secondary); font-size: 11px; }
 @media(max-width:900px) {
   :where(button,a,input,select,textarea,summary,.muscle-region) { scroll-margin-block: 100px; }
 }
+
+/* Picture wrappers retain the existing image layout and accessible alternatives. */
+.responsive-illustration { display: contents; }

@@ -1,3 +1,4 @@
+import { responsiveIllustration } from './responsive-illustration';
 import { filterExercises } from '../filter-exercises';
 import type { Exercise } from '../types/exercise';
 
@@ -48,7 +49,6 @@ export function createRoutineExercisePalette(exercises: Exercise[], board: HTMLE
       button.draggable = true;
       button.dataset.exercise = exercise.id;
       const thumbnail = document.createElement('img');
-      thumbnail.src = exercise.image;
       thumbnail.alt = '';
       thumbnail.loading = 'lazy';
       thumbnail.draggable = false;
@@ -61,7 +61,7 @@ export function createRoutineExercisePalette(exercises: Exercise[], board: HTMLE
       grip.textContent = '⠿';
       grip.className = 'routine-palette-grip';
       grip.setAttribute('aria-hidden', 'true');
-      button.append(thumbnail, label, grip);
+      button.append(responsiveIllustration(thumbnail, exercise.image, '64px'), label, grip);
       button.addEventListener('click', () => {
         selected = selected === exercise ? undefined : exercise;
         updateSelection();

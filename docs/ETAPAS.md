@@ -63,3 +63,7 @@ Imagen de vista previa, Open Graph, URL canónica, robots y sitemap. Compilació
 ## 14. Verificación de metadatos públicos — completada
 
 Commit `62724c0` sincronizado con la referencia local de origin/main. Verificados en el navegador del sitio publicado: URL canónica, título e imagen Open Graph, robots.txt, sitemap e imagen JPEG de 1200 × 630. Sin cambios en datos del usuario. La tarjeta de cada plataforma social sigue sin verificarse. Registro en `docs/ETAPA-14.md`.
+
+## Optimización de recursos — implementada localmente
+
+Después del mapa muscular y de cerrar el alcance de accesibilidad, se generaron 80 variantes WebP de las veinte ilustraciones. La colección de máxima resolución pasa de 30,59 MB a 1,33 MB; los originales se conservan para PDF y fallback. Integración en todas las superficies visuales, 60 pruebas y compilación verificadas. Evidencia, límites y regeneración en [RECURSOS.md](redesign/RECURSOS.md). Publicación y mediciones reales de rendimiento pendientes.

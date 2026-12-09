@@ -204,11 +204,42 @@ Al terminar se desactivó Increase Contrast y se comprobó el interruptor apagad
 - Completar registro de sesiones, propuestas editables e importación con errores en la versión actualizada del iPhone.
 - Android físico y temas de contraste de Windows siguen sin acceso en esta sesión.
 
+## Publicación de las correcciones
+
+El 9 de diciembre de 2026 se publicó el commit 963abe79eeb4e23a7b9dfd1604754d79be86ade6 mediante GitHub Desktop, después de que el push por CLI recibiera HTTP 403. Vercel confirmó Production Ready para ese commit y el despliegue JDZvJ2unRfRLtwTsbmnJpqmw34Zd. En https://fit-finder-coral.vercel.app/ se comprobó la presencia de .muscle-map y de los recursos index-YroE37YS.js e index-Cj7RzXsN.css, coincidentes con la compilación local que pasó 58 pruebas.
+
+Al reconectar Duplicación del iPhone, el sistema solicitó desbloquear físicamente el dispositivo y después dejarlo bloqueado. La usuaria completó ambos pasos y se pudo repetir el recorrido físico siguiente sobre la versión publicada.
+
+### Mapa muscular en el iPhone actualizado
+
+Se recargó Safari en fit-finder-coral.vercel.app y se comprobó la aparición de Explora desde el mapa muscular. Al abrirlo, la silueta frontal y sus dos botones de orientación quedaron visibles.
+
+1. Se pulsó una región de Pecho directamente en el SVG. Las dos regiones se iluminaron y la categoría Pecho quedó seleccionada.
+2. Se cambió a Vista posterior, conservando Pecho seleccionado.
+3. Se pulsó una región de Glúteos en el SVG posterior. Se iluminaron ambas regiones y se añadió Glúteos a las categorías seleccionadas.
+4. Las casillas Pecho y Glúteos se mostraron marcadas. Se marcó Espalda mediante su casilla y la silueta posterior resaltó también la región de espalda.
+5. El estado mostró «Grupos seleccionados. Pecho, Glúteos, Espalda» y el catálogo indicó nueve ejercicios disponibles.
+6. Limpiar filtros retiró las marcas y llevó el foco a la búsqueda. Al cerrar el desplegable se confirmó Todos seleccionado y veinte ejercicios disponibles.
+
+### Repetición del campo que provocaba autozoom
+
+Se abrió Sentadilla desde Ver ejercicio y se pulsó Añadir a mi rutina. El formulario inferior y el selector nativo siguieron accesibles. Después de cerrar el selector se enfocó Nombre de la nueva rutina y se escribió «Prueba de zoom».
+
+En esta repetición no se observó el aumento automático de escala anterior: el ancho del formulario y el texto circundante permanecieron estables y la cabecera completa, incluido Cerrar, permaneció visible. Se cerró el diálogo desde su botón mientras el nombre estaba enfocado; el foco regresó a Ver ejercicio y el catálogo conservó su escala, sin recorte lateral residual. No se pulsó Agregar a mi rutina: el texto no se guardó y no se crearon rutinas ni sesiones durante esta repetición.
+
+Estos resultados corresponden al iPhone físico controlado mediante Duplicación del iPhone, en Safari y con el ajuste ya desplegado. No se activó VoiceOver, no se cambiaron las preferencias de contraste ni el zoom manual del teléfono en este recorrido. No sustituyen las pruebas pendientes con gestos de pinza, teclado virtual completo, Android o temas de contraste de Windows.
+
+## Teclado virtual, rotación y pinza: continuación guiada
+
+Se inspeccionaron los controles de Duplicación del iPhone. El menú Visualización ofrece Inicio, Selector de apps, Spotlight y tamaños de la ventana; no se encontró un control de rotación. La interfaz de automatización disponible tampoco expone un gesto multitáctil de pinza. Se propuso una comprobación directa en el teléfono para distinguir el teclado virtual de la entrada desde la Mac.
+
+La usuaria pidió omitir la prueba del teclado virtual. Queda registrada como no realizada por decisión de la usuaria, sin atribuirle un resultado satisfactorio. La usuaria pidió posteriormente omitir también rotación y zoom con pinza. Las tres pruebas quedan omitidas por su decisión y no se consideran aprobadas. No se utilizó VoiceOver.
+
 ## Alcance pendiente
 
 Esta entrega completa una revisión técnica y manual de teclado, marcado, árbol accesible, contraste y adaptación del mapa. No constituye una certificación global WCAG 2.2 AA.
 
-Se completó el recorrido descrito con Aumentar contraste real de macOS. Se realizó el recorrido parcial en iPhone físico descrito arriba. Siguen pendientes su repetición con la versión local actualizada, los escenarios móviles no recorridos, Android físico y un tema de contraste real de Windows. El recorrido cubre los flujos locales enumerados arriba, sin pretender cubrir exhaustivamente todas las combinaciones de datos, validaciones o proveedores remotos. No se ejecutó axe de forma independiente; se utilizó Lighthouse sin incorporar nuevas dependencias al proyecto. VoiceOver permanece excluido por indicación de la usuaria.
+Se completó el recorrido descrito con Aumentar contraste real de macOS. Se realizó el recorrido parcial en iPhone físico descrito arriba. El mapa y el ajuste del autozoom se repitieron satisfactoriamente con la versión publicada. Siguen pendientes los escenarios móviles no recorridos, Android físico y un tema de contraste real de Windows. El recorrido cubre los flujos locales enumerados arriba, sin pretender cubrir exhaustivamente todas las combinaciones de datos, validaciones o proveedores remotos. No se ejecutó axe de forma independiente; se utilizó Lighthouse sin incorporar nuevas dependencias al proyecto. VoiceOver permanece excluido por indicación de la usuaria.
 
 El dibujo es un mapa esquemático por grupos. Una colección con precisión anatómica clínica requiere revisión profesional y recursos adecuados antes de presentar el mapa con ese alcance.
 
