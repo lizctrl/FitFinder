@@ -317,3 +317,13 @@
 .ff-progress-card { scroll-margin-top: 90px; }
 .ff-progress-bar[data-series="previous"] [data-bar] { background: var(--progress-cyan); }
 @media (forced-colors: active) { .ff-progress-bar[data-series="previous"] [data-bar] { background: Canvas; border: 2px dashed CanvasText; } }
+
+/* Previous performed values belong to the logging form, never the saved plan. */
+.hub-record-reference { grid-column: 1 / -1; width: 100%; min-width: 0; padding: 1rem; border: 1px solid var(--border); border-radius: 12px; background: rgba(0,0,0,.14); }
+.hub-record-reference p { margin: 0 0 .7rem; overflow-wrap: anywhere; }
+.hub-record-reference p:last-child { margin: .65rem 0 0; }
+.hub-record-reference details { margin-bottom: .8rem; }
+.hub-record-reference summary { cursor: pointer; font-weight: 600; }
+.hub-record-reference li { margin: .55rem 0; overflow-wrap: anywhere; }
+.hub-reference-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+@media (forced-colors: active) { .hub-record-reference { border-color: CanvasText; } }

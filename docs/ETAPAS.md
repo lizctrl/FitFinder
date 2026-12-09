@@ -96,6 +96,11 @@ Filtro por ejercicio, tabla de fechas y prescripciones completas, diez registros
 
 Edición de series, repeticiones y carga por ejercicio, cancelación y deshacer la última corrección durante la visita. Conserva el resto de la sesión y valida antes de persistir. Detalles en [CORRECCION-REGISTROS.md](CORRECCION-REGISTROS.md). Publicado 0b2bf72; CI #17 aprobado y versión lista en Vercel.
 
-## FitFinder Progress — implementado localmente
+## FitFinder Progress — publicado y verificado
 
-Centro visual integrado en Mi espacio, con períodos compartidos, carga por ejercicio, volumen semanal, comparación anterior, distribución muscular, calendario completo por ventanas, marcas, frecuencia y constancia. Solo usa sesiones realizadas; recalcula tras corregir y deshacer. Benchmark de seis aplicaciones documentado, diseño grafito/lima y gráficos ligeros con controles y tablas accesibles. 79 pruebas, 38 recorridos E2E, seis cargas, compilación y presupuestos verificados. Capturas reales y límites en [FITFINDER-PROGRESS.md](FITFINDER-PROGRESS.md). Publicación pendiente.
+Centro visual integrado en Mi espacio, con períodos compartidos, carga por ejercicio, volumen semanal, comparación anterior, distribución muscular, calendario completo por ventanas, marcas, frecuencia y constancia. Solo usa sesiones realizadas; recalcula tras corregir y deshacer. Benchmark de seis aplicaciones documentado, diseño grafito/lima y gráficos ligeros con controles y tablas accesibles. 79 pruebas, 38 recorridos E2E, seis cargas, compilación y presupuestos verificados. Capturas reales y límites en [FITFINDER-PROGRESS.md](FITFINDER-PROGRESS.md). Publicado `b7b857e`; CI #18 aprobado y Vercel Ready/Current verificado en el dominio principal.
+
+
+## Registro con contexto — implementado localmente
+
+En el formulario existente de Mi espacio, cada ejercicio muestra su último registro anterior a la fecha elegida y permite consultar hasta tres sesiones, copiar sus valores y deshacer la copia. No marca ejercicios ni guarda automáticamente; las rutinas permanecen intactas. La referencia se actualiza tras corregir/deshacer registros sin sobrescribir borradores. 83 pruebas de lógica, 44 recorridos E2E, seis cargas, compilación y presupuestos aprobados. [Detalles y capturas](REGISTRO-CONTEXTO.md). Publicación pendiente.

@@ -3,6 +3,7 @@ import { difficulties, equipmentOptions, muscleGroups, type Exercise } from '../
 import { weekdays, routineDateLabel, type RoutineItem } from '../types/routine';
 import { weeklySchedule } from '../assistant/training-schedule';
 import { createExerciseHistory } from './exercise-history';
+import { createRecordReference } from './record-reference';
 import type { TrainingStore } from '../state/training';
 import { localDate } from '../state/training';
 import type { RoutinesStore } from '../state/routines';
@@ -252,23 +253,28 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     log.querySelector('.hub-log-plan')!.textContent = choice?.scheduledDate
       ? `Planificada para el ${routineDateLabel(choice.scheduledDate)}. Revisa la fecha real y registra solo lo que hayas realizado.` : '';
   }
+  let recordReferences: ReturnType<typeof createRecordReference>[] = [];
   function renderLog(): void {
+    recordReferences = [];
     const choice = sessionChoices.find(choice => choice.key === workoutSelect.value);
     updateLogPlan();
     const target = log.querySelector('.hub-log-items')!;
     target.replaceChildren(...(choice?.items ?? []).map(item => {
       const row = document.createElement('div'); row.className = 'hub-draft-row'; row.dataset.exerciseId = item.exerciseId;
+      row.setAttribute('role', 'group'); row.setAttribute('aria-label', catalogue.find(value => value.id === item.exerciseId)!.name);
       const checkLabel = document.createElement('label'); checkLabel.className = 'hub-check';
       const check = document.createElement('input'); check.type = 'checkbox'; check.name = 'completed'; check.checked = false;
       checkLabel.append(check, document.createTextNode(catalogue.find(value => value.id === item.exerciseId)!.name)); row.append(checkLabel);
       for (const [key, title, value, max] of [['sets', 'Series realizadas', item.sets, 50], ['reps', 'Repeticiones realizadas', item.reps, 100], ['loadKg', 'Carga en kg', 0, 1000]] as const) {
         const label = document.createElement('label'); label.textContent = title;
-        const input = document.createElement('input'); input.type = 'number'; input.name = key; input.value = String(value); input.min = key === 'loadKg' ? '0' : '1'; input.max = String(max); input.step = key === 'loadKg' ? '0.5' : '1'; input.required = true;
+        const input = document.createElement('input'); input.type = 'number'; input.name = key; input.value = String(value); input.min = key === 'loadKg' ? '0' : '1'; input.max = String(max); input.step = key === 'loadKg' ? 'any' : '1'; input.required = true;
         label.append(input); row.append(label);
       }
+      recordReferences.push(createRecordReference(row, item.exerciseId, catalogue.find(value => value.id === item.exerciseId)!.name, () => training.data.sessions, () => date.value, catalogue.map(exercise => exercise.id)));
       return row;
     }));
   }
+  date.addEventListener('change', () => recordReferences.forEach(reference => { reference.invalidate(); reference.refresh(); }));
   workoutSelect.addEventListener('change', renderLog);
   log.addEventListener('submit', event => {
     event.preventDefault();
@@ -333,6 +339,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       row.textContent = `${day} · ${routineDateLabel(date)} · ${groups.length ? groups.map(group => `${group.routineName} / ${group.name}${group.scheduledDate ? '' : ' (sin fecha, plan semanal)'}`).join(' · ') : 'Sin sesión planificada'}`; return row;
     }));
     history.render(training.data.sessions);
+    recordReferences.forEach(reference => reference.refresh());
     const previous = workoutSelect.value;
     sessionChoices = routines.list.filter(routine => !routine.isTemplate).flatMap(routine => [
       ...(routine.items.length ? [{ key: JSON.stringify([routine.id]), name: routine.name, items: routine.items }] : []),
@@ -343,7 +350,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     date.max = todayDate;
     updateLogPlan();
     log.querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled = !sessionChoices.length;
-    if (!workoutSelect.value) log.querySelector('.hub-log-items')!.replaceChildren();
+    if (!workoutSelect.value) { log.querySelector('.hub-log-items')!.replaceChildren(); recordReferences = []; }
     if (training.warning) feedback.textContent = training.warning;
   }
   return { refresh };

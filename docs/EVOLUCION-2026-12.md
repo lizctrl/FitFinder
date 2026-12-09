@@ -196,3 +196,8 @@ Las capturas muestran datos de prueba creados en un origen local separado del en
 | Pendiente comercial | Validar demanda Free/Pro, entitlements de servidor, sincronización y soporte. No se activaron pagos ni restricciones. |
 
 Consulta [la configuración de la pasarela](IA-CONFIGURACION.md) antes de habilitar un proveedor. El motor básico utiliza únicamente el navegador y la biblioteca local.
+
+
+### Publicación de Progress y continuidad del registro — 9 de diciembre de 2026
+
+Progress publicado en `b7b857e`, CI #18 aprobado (2 min 22 s) y Vercel Ready/Current en el dominio principal. La etapa local siguiente, [registro con contexto](REGISTRO-CONTEXTO.md), reutiliza hasta tres sesiones anteriores por ejercicio y permite copiar/deshacer valores antes de confirmar el registro real. No prescribe aumentos de carga ni modifica planes. La progresión personalizada automática mantiene sus requisitos independientes de revisión profesional.

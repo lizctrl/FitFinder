@@ -1,6 +1,6 @@
 # FitFinder Progress — Progreso y Analítica Visual
 
-Estado: desarrollado y validado localmente. No publicado. La etapa anterior, corrección de registros con cancelación y deshacer, está publicada en `0b2bf72`: [GitHub Actions #17](https://github.com/lizctrl/FitFinder/actions/runs/48404283443) aprobado (job validate: 2 min 2 s) y Vercel Production Ready para el mismo commit. Se comprobó Mi espacio público sin cargar sesiones de prueba allí.
+Estado: publicado y verificado el 9 de diciembre de 2026 en `b7b857e`. [GitHub Actions #18](https://github.com/lizctrl/FitFinder/actions/runs/48423232673) aprobado (validate: 2 min 22 s). [Vercel](https://vercel.com/virtual-buddy/fit-finder/J9NdBfjD7Yo9pGGuwgN2N8dvt8qb) Ready y Current en producción, dominio principal comprobado. El despliegue quedó inicialmente Staged y se promovió explícitamente al dominio autorizado. Se verificaron Mi espacio, Progress vacío y los filtros 7/30 días sin importar datos en producción. CI conserva una advertencia de deprecación del runtime de las acciones v4; no impidió la validación. La etapa anterior, corrección de registros con cancelación y deshacer, está publicada en `0b2bf72`: [GitHub Actions #17](https://github.com/lizctrl/FitFinder/actions/runs/48404283443) aprobado (job validate: 2 min 2 s) y Vercel Production Ready para el mismo commit. Se comprobó Mi espacio público sin cargar sesiones de prueba allí.
 
 ## Revisión del estado y alcance
 
@@ -80,7 +80,7 @@ Revisión final del 9 de diciembre de 2026: **79/79 pruebas de lógica y recurso
 
 La carga inicial observada fue de 481.358 bytes locales sin compresión HTTP en escritorio y 920.446 bytes en móvil emulado, ambas por debajo del límite de 1.000.000. Progress y PDF no se solicitaron en el recorrido inicial del catálogo. Estas mediciones son de laboratorio con fuentes externas bloqueadas, no una predicción de una conexión real.
 
-El [resumen verificable en JSON](progress/validation-summary.json) conserva las seis muestras, el entorno y los tamaños finales. La etapa queda preparada en Git local; su push, CI remoto y despliegue de Progress permanecen pendientes de autorización. La validación remota citada al inicio corresponde a la etapa anterior.
+El [resumen verificable en JSON](progress/validation-summary.json) conserva las seis muestras, el entorno y los tamaños finales. Este JSON conserva la fotografía de validación local anterior a la publicación; la evidencia de publicación de Progress figura al inicio de este documento.
 
 ## Capturas reales
 
@@ -114,4 +114,4 @@ Se coordinaron investigación visual/UX, diseño/accesibilidad y analítica/prue
 
 No hay calorías, sensores, fuerza estimada, 1RM, recuperación muscular, objetivos inventados, recomendación automática de carga ni sincronización entre dispositivos. La métrica de récords se limita a carga positiva introducida; los ejercicios a cero kg siguen visibles en actividad, series, repeticiones e historial. Los filtros son estado de la vista y vuelven a 30 días al recargar; las sesiones continúan persistidas mediante el mecanismo existente.
 
-Pendientes: publicar esta etapa cuando se autorice, mediciones de campo en dispositivos reales dentro del alcance acordado y auditoría manual de accesibilidad adicional sin VoiceOver. La revisión profesional del catálogo y las funciones de cuentas/IA pública conservan su roadmap independiente.
+Pendientes: mediciones de campo en dispositivos reales dentro del alcance acordado y auditoría manual de accesibilidad adicional sin VoiceOver. La revisión profesional del catálogo y las funciones de cuentas/IA pública conservan su roadmap independiente.
