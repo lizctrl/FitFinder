@@ -7,7 +7,7 @@ import { weekdays, type Routine, type RoutineGroup, type RoutineResult } from '.
 
 export function createRoutinesView(container: HTMLElement, store: RoutinesStore, exercises: Exercise[], onChange: () => void, onOpen: (exercise: Exercise, trigger: HTMLButtonElement) => void) {
   container.innerHTML = `
-    <div class="section-heading"><div><span class="eyebrow muted">UN PLAN QUE SE ADAPTA A TI</span><h2 id="routines-title" tabindex="-1">Tu plan. Tus reglas<span>.</span></h2><p class="section-subtitle">Organiza tus meses, crea grupos por día y haz espacio para tu progreso.</p></div><span class="routine-kicker">TU ESPACIO PARA ENTRENAR</span></div>
+    <div class="section-heading"><div><span class="eyebrow muted">UN PLAN QUE SE ADAPTA A TI</span><h1 id="routines-title" tabindex="-1">Tu plan. Tus reglas<span>.</span></h1><p class="section-subtitle">Organiza tus meses, crea grupos por día y haz espacio para tu progreso.</p></div><span class="routine-kicker">TU ESPACIO PARA ENTRENAR</span></div>
     <form class="routine-create"><div><label for="routine-name">Crea tu próxima rutina</label><input id="routine-name" name="name" required maxlength="60" placeholder="Ej. Fuerza de cuerpo completo" /></div><button class="primary-button" type="submit">Crear rutina <span aria-hidden="true">↗</span></button></form>
     <p class="routine-status" role="status" aria-live="polite"></p><p class="routine-warning save-warning" role="status" hidden></p>
     <div class="routine-undo" hidden><div><p class="routine-undo-message" role="status" aria-live="polite"></p><p class="routine-undo-hint">Puedes recuperar la última rutina eliminada mientras esta página siga abierta.</p></div><button type="button" class="secondary-button" id="routine-undo-button">Deshacer eliminación</button></div>
@@ -101,7 +101,7 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
     }
     for (const routine of routines) {
       const card = document.createElement('article'); card.className = 'routine-card'; card.dataset.routineId = routine.id; card.setAttribute('aria-label', routine.name);
-      const heading = document.createElement('h3'); heading.textContent = routine.name; heading.tabIndex = -1;
+      const heading = document.createElement('h2'); heading.textContent = routine.name; heading.tabIndex = -1;
       const groups = routine.groups ?? [];
       const setMeta = (current: Routine) => {
         const items = [...current.items, ...(current.groups ?? []).flatMap(group => group.items)];
@@ -230,7 +230,7 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
       const ungrouped = document.createElement(groups.length ? 'details' : 'section');
       ungrouped.className = 'routine-ungrouped';
       if (groups.length) ungrouped.toggleAttribute('open', routine.items.length > 0);
-      const ungroupedTitle = document.createElement(groups.length ? 'summary' : 'h4');
+      const ungroupedTitle = document.createElement(groups.length ? 'summary' : 'h3');
       ungroupedTitle.className = 'routine-group-title';
       ungroupedTitle.textContent = groups.length ? 'Ejercicios sin grupo' : 'Ejercicios de la rutina';
       const ungroupedDestination = groups.length ? `ejercicios sin grupo de ${routine.name}` : routine.name;
@@ -241,7 +241,7 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
         const section = document.createElement('section');
         section.className = 'routine-group';
         section.dataset.groupId = group.id;
-        const heading = document.createElement('h4');
+        const heading = document.createElement('h3');
         heading.className = 'routine-group-title';
         heading.tabIndex = -1;
         heading.textContent = `${group.day} · ${group.name}`;
@@ -323,7 +323,7 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
     if (focusId) {
       const card = [...list.querySelectorAll<HTMLElement>('[data-routine-id]')].find(card => card.dataset.routineId === focusId);
       const group = [...(card?.querySelectorAll<HTMLElement>('[data-group-id]') ?? [])].find(section => section.dataset.groupId === focusGroupId);
-      (group?.querySelector('h4') ?? card?.querySelector('h3'))?.focus();
+      (group?.querySelector('h3') ?? card?.querySelector('.routine-card-header h2'))?.focus();
     }
   }
   container.querySelector('.routine-create')!.addEventListener('submit', event => {

@@ -4,9 +4,9 @@ import { createBackup, parseBackup, newBackupRoutines, MAX_BACKUP_BYTES, type Ba
 
 export function createBackupPanel(container: HTMLElement, favorites: FavoritesStore, routines: RoutinesStore, validIds: string[], onChange: () => void) {
   container.innerHTML = `<details class="backup-panel"><summary><span>Tu progreso, contigo</span><span class="backup-summary-action">Copias de seguridad <span aria-hidden="true">＋</span></span></summary>
-    <div class="backup-content"><p>Descarga tus favoritos y rutinas para llevarlos a otro navegador o recuperarlos después.</p><p class="backup-hint">La copia incluye los cambios guardados. Las series o nombres que aún estás editando no se incluyen. Formato JSON: hasta 1 MB y 100 rutinas.</p>
-    <div class="backup-actions"><button type="button" class="secondary-button" id="backup-export">Descargar respaldo ↓</button><label class="backup-file-label" for="backup-file">Seleccionar respaldo<input id="backup-file" type="file" accept=".json,application/json" /></label></div>
-    <p class="backup-status" role="status" aria-live="polite"></p>
+    <div class="backup-content"><p>Descarga tus favoritos y rutinas para llevarlos a otro navegador o recuperarlos después.</p><p class="backup-hint" id="backup-hint">La copia incluye los cambios guardados. Las series o nombres que aún estás editando no se incluyen. Formato JSON: hasta 1 MB y 100 rutinas.</p>
+    <div class="backup-actions"><button type="button" class="secondary-button" id="backup-export">Descargar respaldo ↓</button><label class="backup-file-label" for="backup-file">Seleccionar respaldo<input id="backup-file" aria-describedby="backup-hint backup-status" type="file" accept=".json,application/json" /></label></div>
+    <p class="backup-status" id="backup-status" role="status" aria-live="polite"></p>
     <section class="backup-preview" aria-labelledby="backup-preview-title" hidden><h3 id="backup-preview-title" tabindex="-1">Revisa tu respaldo</h3><p class="backup-counts"></p><p>Se añadirán los favoritos que falten y las rutinas diferentes. Tus datos actuales se conservarán; las rutinas idénticas se omitirán.</p><ul class="backup-routine-names"></ul><div class="backup-actions"><button type="button" id="backup-confirm" class="primary-button">Añadir respaldo</button><button type="button" id="backup-cancel" class="secondary-button">Cancelar</button></div></section></div></details>`;
   const fileInput = container.querySelector<HTMLInputElement>('#backup-file')!;
   const preview = container.querySelector<HTMLElement>('.backup-preview')!;
@@ -27,20 +27,20 @@ export function createBackupPanel(container: HTMLElement, favorites: FavoritesSt
   fileInput.addEventListener('change', async () => {
     const token = ++selection;
     const file = fileInput.files?.[0];
-    pending = null; preview.hidden = true; status.textContent = '';
+    pending = null; preview.hidden = true; status.textContent = ''; fileInput.removeAttribute('aria-invalid');
     if (!file) return;
-    if (file.size > MAX_BACKUP_BYTES) { status.textContent = 'Selecciona un archivo de hasta 1 MB.'; fileInput.value = ''; return; }
+    if (file.size > MAX_BACKUP_BYTES) { fileInput.setAttribute('aria-invalid', 'true'); status.textContent = 'Selecciona un archivo de hasta 1 MB.'; fileInput.value = ''; return; }
     status.textContent = 'Leyendo respaldo…';
     try {
       const text = await file.text();
       if (token !== selection) return;
       const result = parseBackup(text, validIds);
-      if (!result.ok) { status.textContent = result.message; fileInput.value = ''; return; }
+      if (!result.ok) { fileInput.setAttribute('aria-invalid', 'true'); status.textContent = result.message; fileInput.value = ''; return; }
       pending = result.data; counts(pending); preview.hidden = false; status.textContent = 'Archivo válido. Revisa el resumen antes de añadirlo.';
       container.querySelector<HTMLHeadingElement>('#backup-preview-title')!.focus();
     } catch {
       if (token !== selection) return;
-      status.textContent = 'No pudimos leer ese archivo. Vuelve a seleccionarlo.'; fileInput.value = '';
+      fileInput.setAttribute('aria-invalid', 'true'); status.textContent = 'No pudimos leer ese archivo. Vuelve a seleccionarlo.'; fileInput.value = '';
     }
   });
   container.querySelector('#backup-cancel')!.addEventListener('click', () => { ++selection; clear(); status.textContent = 'Importación cancelada. Tus datos no cambiaron.'; fileInput.focus(); });

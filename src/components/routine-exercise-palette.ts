@@ -6,7 +6,7 @@ export function createRoutineExercisePalette(exercises: Exercise[], board: HTMLE
   panel.className = 'routine-palette';
   panel.setAttribute('aria-labelledby', 'routine-palette-title');
   panel.innerHTML = `
-    <h3 id="routine-palette-title">Ejercicios disponibles</h3>
+    <h2 id="routine-palette-title">Ejercicios disponibles</h2>
     <p>Arrastra un ejercicio a su destino o selecciónalo y pulsa Añadir.</p>
     <label for="routine-exercise-search" class="sr-only">Buscar ejercicio para la rutina</label>
     <input id="routine-exercise-search" type="search" placeholder="Buscar ejercicio…" />

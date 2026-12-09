@@ -1,0 +1,209 @@
+{
+  "pages": [
+    {
+      "page": "explore",
+      "brokenReferences": 0,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Encuentratu movimiento."
+        },
+        {
+          "level": 2,
+          "text": "Elige dónde empezar."
+        },
+        {
+          "level": 3,
+          "text": "Un cuerpo.Muchas formas de moverte."
+        },
+        {
+          "level": 3,
+          "text": "Sentadilla"
+        },
+        {
+          "level": 3,
+          "text": "Peso muerto rumano"
+        },
+        {
+          "level": 3,
+          "text": "Zancadas"
+        },
+        {
+          "level": 3,
+          "text": "Elevación de talones"
+        },
+        {
+          "level": 3,
+          "text": "Puente de glúteos"
+        },
+        {
+          "level": 3,
+          "text": "Hip thrust"
+        },
+        {
+          "level": 3,
+          "text": "Abducción de cadera"
+        },
+        {
+          "level": 3,
+          "text": "Flexiones"
+        },
+        {
+          "level": 3,
+          "text": "Press de banca"
+        },
+        {
+          "level": 3,
+          "text": "Aperturas con mancuernas"
+        },
+        {
+          "level": 3,
+          "text": "Remo con mancuerna"
+        },
+        {
+          "level": 3,
+          "text": "Dominadas"
+        },
+        {
+          "level": 3,
+          "text": "Jalón al pecho"
+        },
+        {
+          "level": 3,
+          "text": "Curl de bíceps"
+        },
+        {
+          "level": 3,
+          "text": "Extensión de tríceps"
+        },
+        {
+          "level": 3,
+          "text": "Press de hombros"
+        },
+        {
+          "level": 3,
+          "text": "Elevaciones laterales"
+        },
+        {
+          "level": 3,
+          "text": "Plancha"
+        },
+        {
+          "level": 3,
+          "text": "Dead bug"
+        },
+        {
+          "level": 3,
+          "text": "Plancha lateral"
+        }
+      ],
+      "unnamedControls": 0
+    },
+    {
+      "page": "favorites",
+      "brokenReferences": 0,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Los que van contigo."
+        },
+        {
+          "level": 2,
+          "text": "Un cuerpo.Muchas formas de moverte."
+        },
+        {
+          "level": 2,
+          "text": "Tu selección empieza aquí"
+        }
+      ],
+      "unnamedControls": 0
+    },
+    {
+      "page": "assistant",
+      "brokenReferences": 0,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Encuentra tu enfoque."
+        }
+      ],
+      "unnamedControls": 0
+    },
+    {
+      "page": "routines",
+      "brokenReferences": 0,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Tu plan. Tus reglas."
+        },
+        {
+          "level": 2,
+          "text": "Ejercicios disponibles"
+        },
+        {
+          "level": 3,
+          "text": "Tu próximo entrenamiento empieza aquí"
+        }
+      ],
+      "unnamedControls": 0
+    },
+    {
+      "page": "home",
+      "brokenReferences": 0,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Cada sesión cuenta."
+        },
+        {
+          "level": 2,
+          "text": "Tu siguiente paso"
+        },
+        {
+          "level": 2,
+          "text": "Tu progreso registrado"
+        }
+      ],
+      "unnamedControls": 0
+    }
+  ],
+  "mapWidths": [
+    {
+      "width": 360,
+      "clientWidth": 345,
+      "scrollWidth": 345,
+      "visibleRegions": 5
+    },
+    {
+      "width": 390,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "visibleRegions": 5
+    },
+    {
+      "width": 430,
+      "clientWidth": 415,
+      "scrollWidth": 415,
+      "visibleRegions": 5
+    },
+    {
+      "width": 768,
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "visibleRegions": 5
+    },
+    {
+      "width": 1024,
+      "clientWidth": 1009,
+      "scrollWidth": 1009,
+      "visibleRegions": 5
+    },
+    {
+      "width": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "visibleRegions": 5
+    }
+  ]
+}

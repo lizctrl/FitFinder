@@ -13,7 +13,7 @@ export function createAssistantPanel(container: HTMLElement, exercises: Exercise
       <details class="assistant-refine"><summary>Ajustar equipo, grupo muscular y dificultad</summary><div class="assistant-filters"></div></details><button class="primary-button" type="submit">Encontrar ejercicios <span aria-hidden="true">↗</span></button></form>
     <p class="assistant-status" role="status" aria-live="polite"></p>
     <form class="assistant-plan" hidden><fieldset><legend>02 / ELIGE TUS MOVIMIENTOS</legend><div class="assistant-results"></div><p class="assistant-selection-status" role="status" aria-live="polite">Marca los ejercicios que quieras añadir.</p></fieldset>
-      <h3 class="assistant-plan-heading">03 / ORGANIZA TU SELECCIÓN</h3><div class="assistant-destination"><label>Rutina<select name="routine" required></select></label>
+      <h2 class="assistant-plan-heading">03 / ORGANIZA TU SELECCIÓN</h2><div class="assistant-destination"><label>Rutina<select name="routine" required></select></label>
       <label>Día<select name="day" required></select></label><label>Nombre del grupo<input name="name" maxlength="60" required placeholder="Ej. Glúteos" /></label></div>
       <p>Se creará un grupo con los ejercicios marcados, inicialmente con 3 series de 12 repeticiones. Puedes editarlas en Rutinas.</p>
       <button class="secondary-button" type="submit">Confirmar y crear grupo</button></form>
@@ -146,6 +146,8 @@ export function createAssistantPanel(container: HTMLElement, exercises: Exercise
     matchedIds.clear();
     onChange();
     status.textContent = store.warning || 'Grupo creado. Puedes revisar y ajustar tus ejercicios en Rutinas.';
+    status.tabIndex = -1;
+    status.focus();
   });
   return { refresh };
 }

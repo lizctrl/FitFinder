@@ -1,3 +1,4 @@
+import { createMuscleMap } from './components/muscle-map';
 import { createTrainingHub } from './components/training-hub';
 import { createTraining } from './state/training';
 import { createAssistantPanel } from './components/assistant-panel';
@@ -20,7 +21,7 @@ const icons = { Dumbbell, ArrowUpRight, Search, LayoutGrid, Focus, SlidersHorizo
 const app = document.querySelector<HTMLDivElement>('#app');
 if (!app) throw new Error('No se encontró el contenedor de FitFinder.');
 app.innerHTML = `
-  <a class="skip-link" href="#catalog">Saltar a los ejercicios</a>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
   <header class="site-header"><div class="header-inner">
     <a href="#catalog" class="brand" aria-label="FitFinder, inicio"><span class="brand-symbol"><i data-lucide="dumbbell" aria-hidden="true"></i></span>Fit<span>Finder</span><span class="brand-dot">.</span></a>
     <p class="sidebar-caption">TU ESPACIO DE MOVIMIENTO</p>
@@ -34,31 +35,39 @@ app.innerHTML = `
     <div class="sidebar-bottom"><span class="sidebar-mark">F<span>F</span></span><p>Tu ritmo.<br><strong>Tu progreso.</strong></p><a href="#backups"><i data-lucide="settings-2" aria-hidden="true"></i> Datos y respaldo</a></div>
   </div></header>
   <div class="workspace-header"><div class="workspace-path"><span>FITFINDER</span><span aria-hidden="true">/</span><strong id="workspace-location">Explorar</strong></div><div class="workspace-actions"><span class="local-status"><span></span>Tu entrenamiento, a tu ritmo</span><a href="#home" class="workspace-profile" aria-label="Abrir mi espacio"><i data-lucide="house" aria-hidden="true"></i></a></div></div>
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section class="hero hero-editorial" aria-labelledby="hero-title">
       <div class="hero-copy"><span class="eyebrow"><span></span> HECHO PARA TU FORMA DE ENTRENAR</span>
       <h1 id="hero-title">Encuentra<br>tu <em>movimiento.</em></h1>
       <p>Conoce tu cuerpo. Descubre ejercicios.<br>Construye un entrenamiento que sientas tuyo.</p>
       <div class="hero-actions"><a href="#catalog" class="primary-button">Explorar ejercicios <i data-lucide="arrow-right" aria-hidden="true"></i></a><a href="#assistant" class="hero-link"><i data-lucide="sparkles" aria-hidden="true"></i> Prepara tu rutina</a></div>
       <div class="hero-footnote"><span>20</span><p>movimientos<br>ilustrados</p><span class="hero-footnote-divider"></span><span>07</span><p>grupos<br>musculares</p></div></div>
-      <figure class="hero-visual"><div class="hero-image-top"><span>LA FUERZA EMPIEZA AQUÍ</span><span class="hero-index">01 — 20</span></div><img src="/images/anatomia/sentadilla-v1.png" alt="Sentadilla en posición de pie y de descenso, con músculos de piernas destacados." width="1536" height="1024" fetchpriority="high" /><figcaption class="hero-image-caption"><span><small>CONOCE EL MOVIMIENTO</small><strong>Sentadilla</strong></span><button type="button" class="hero-exercise-open" aria-label="Ver detalle del movimiento destacado Sentadilla">Ver ejercicio <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></figcaption></figure>
+      <figure class="hero-visual"><div class="hero-image-top"><span>LA FUERZA EMPIEZA AQUÍ</span><span class="hero-index">01 — 20</span></div><img src="/images/anatomia/sentadilla-v1.png" alt="Sentadilla en posición de pie y de descenso, con músculos de piernas destacados." width="1536" height="1024" fetchpriority="high" /><figcaption class="hero-image-caption"><span><small>CONOCE EL MOVIMIENTO</small><strong>Sentadilla</strong></span><button type="button" class="hero-exercise-open" aria-label="Ver ejercicio destacado: Sentadilla">Ver ejercicio <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></figcaption></figure>
     </section>
     <p id="save-warning" class="save-warning" role="status" aria-live="polite" hidden></p>
     <p id="favorite-feedback" class="sr-only" role="status" aria-live="polite"></p>
     <section id="home" aria-labelledby="hub-title" hidden></section>
-    <section id="assistant" aria-labelledby="assistant-page-title" hidden><div class="section-heading"><div><span class="eyebrow muted">UN POCO DE CONTEXTO. UN PLAN MÁS TUYO.</span><h2 id="assistant-page-title" tabindex="-1">Encuentra tu enfoque<span>.</span></h2><p class="section-subtitle">Cuéntanos qué quieres trabajar y elige los movimientos que van contigo.</p></div></div><div id="assistant-content"></div></section>
-    <section id="catalog" class="catalog" aria-labelledby="catalog-title">
+    <section id="assistant" aria-labelledby="assistant-page-title" hidden><div class="section-heading"><div><span class="eyebrow muted">UN POCO DE CONTEXTO. UN PLAN MÁS TUYO.</span><h1 id="assistant-page-title" tabindex="-1">Encuentra tu enfoque<span>.</span></h1><p class="section-subtitle">Cuéntanos qué quieres trabajar y elige los movimientos que van contigo.</p></div></div><div id="assistant-content"></div></section>
+    <section id="catalog" tabindex="-1" class="catalog" aria-labelledby="catalog-title">
       <div class="section-heading explore-intro"><div><span class="eyebrow muted">TU BIBLIOTECA DE MOVIMIENTO</span><h2 id="catalog-title">Elige dónde empezar<span>.</span></h2><p class="section-subtitle" id="catalog-subtitle">Explora por grupo muscular o encuentra tu próximo ejercicio.</p></div><span class="catalog-total"><span>LA TÉCNICA EMPIEZA POR CONOCERLA</span><i data-lucide="move-up-right" aria-hidden="true"></i></span></div>
       ${filtersMarkup(exercises)}
+      <div id="muscle-map-container"></div>
       <div class="results-bar"><p id="result-count" role="status" aria-live="polite" aria-atomic="true"></p><button id="reset" type="button" class="reset-button" hidden><i data-lucide="rotate-ccw" aria-hidden="true"></i> Limpiar filtros</button><div class="catalog-controls"><span class="results-note" id="active-filter-count">Catálogo completo</span><div class="view-toggle" role="group" aria-label="Presentación de ejercicios"><button type="button" data-layout="grid" aria-label="Vista en cuadrícula" aria-pressed="true"><i data-lucide="layout-grid" aria-hidden="true"></i></button><button type="button" data-layout="list" aria-label="Vista en lista" aria-pressed="false"><i data-lucide="list" aria-hidden="true"></i></button></div></div></div>
       <div id="exercise-grid" class="exercise-grid"></div>
-      <div id="empty-state" class="empty-state" hidden><i data-lucide="search" aria-hidden="true"></i><h3>No encontramos ese movimiento</h3><p>Prueba otro nombre o cambia los filtros para seguir explorando.</p><button id="empty-reset" class="primary-button" type="button">Ver todos los ejercicios</button></div>
+      <div id="empty-state" class="empty-state" hidden><i data-lucide="search" aria-hidden="true"></i><h3 id="empty-state-title">No encontramos ese movimiento</h3><p>Prueba otro nombre o cambia los filtros para seguir explorando.</p><button id="empty-reset" class="primary-button" type="button">Ver todos los ejercicios</button></div>
     </section>
     <section id="routines" class="routines-section" aria-labelledby="routines-title" hidden></section>
     <section id="backups" aria-label="Copias de seguridad"></section>
     <aside class="bottom-note"><span class="note-icon"><i data-lucide="leaf" aria-hidden="true"></i></span><div><strong>El mejor entrenamiento empieza con un movimiento.</strong><p>Explora a tu ritmo y encuentra lo que funciona para ti.</p></div><span class="note-number">01 / EXPLORA</span></aside>
   </main>
   <footer><span class="footer-brand">FitFinder<span>.</span></span><span>Muévete con intención.</span><span>Catálogo local · Explora y aprende</span></footer>`;
+
+document.querySelector<HTMLAnchorElement>('.skip-link')!.addEventListener('click', event => {
+  event.preventDefault();
+  const content = document.querySelector<HTMLElement>('#main-content')!;
+  content.focus({ preventScroll: true });
+  content.scrollIntoView({ block: 'start' });
+});
 
 const favorites = createFavorites(exercises.map(exercise => exercise.id));
 const routines = createRoutines(exercises.map(exercise => exercise.id));
@@ -102,6 +111,8 @@ const empty = document.querySelector<HTMLDivElement>('#empty-state')!;
 const count = document.querySelector<HTMLParagraphElement>('#result-count')!;
 const categories = document.querySelectorAll<HTMLButtonElement>('[data-group]');
 const selectedMuscles = new Set<MuscleGroup>();
+const muscleMap = createMuscleMap(exercises, toggleMuscle);
+document.querySelector('#muscle-map-container')!.append(muscleMap.panel);
 createBackupPanel(document.querySelector<HTMLElement>('#backups')!, favorites, routines, exercises.map(exercise => exercise.id), render);
 
 const hub = createTrainingHub(document.querySelector<HTMLElement>('#home')!, exercises, training, routines, () => favorites.size, render);
@@ -110,6 +121,7 @@ const assistant = createAssistantPanel(document.querySelector<HTMLElement>('#ass
 
 function render(): void {
   assistant.refresh();
+  muscleMap.sync(selectedMuscles);
   const inHome = currentView === 'home';
   if (inHome) hub.refresh();
   document.querySelector<HTMLElement>('#home')!.hidden = !inHome;
@@ -138,15 +150,19 @@ function render(): void {
   document.querySelector('#catalog-subtitle')!.textContent = currentView === 'favorites' ? 'Tu selección de movimientos, siempre a mano.' : 'Explora por grupo muscular o encuentra tu próximo ejercicio.';
   document.querySelector('#workspace-location')!.textContent = ({ exercises: 'Explorar', routines: 'Mis rutinas', assistant: 'Asistente', favorites: 'Favoritos', home: 'Mi espacio' } as Record<string, string>)[currentView];
   document.querySelector('#catalog-title')!.setAttribute('tabindex', '-1');
+
   document.querySelectorAll<HTMLAnchorElement>('[data-view]').forEach(link => {
     const active = link.dataset.view === currentView;
     link.classList.toggle('current', active);
     if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
   });
   const noFavorites = currentView === 'favorites' && favorites.size === 0;
-  empty.querySelector('h3')!.textContent = noFavorites ? 'Tu selección empieza aquí' : 'No encontramos ese movimiento';
+  empty.querySelector('#empty-state-title')!.textContent = noFavorites ? 'Tu selección empieza aquí' : 'No encontramos ese movimiento';
   empty.querySelector('p')!.textContent = noFavorites ? 'Guarda los ejercicios que te gusten con el corazón y vuelve a encontrarlos aquí.' : 'Prueba otro nombre o cambia los filtros para seguir explorando.';
   empty.querySelector('button')!.textContent = noFavorites ? 'Explorar ejercicios' : 'Limpiar filtros';
+  setHeadingLevel(document.querySelector<HTMLHeadingElement>('#catalog-title')!, currentView === 'favorites' ? 1 : 2);
+  document.querySelectorAll<HTMLHeadingElement>('#catalog h3, #catalog h2:not(#catalog-title)').forEach(heading => setHeadingLevel(heading, currentView === 'favorites' ? 2 : 3));
+  muscle.options[0].textContent = selectedMuscles.size > 1 ? `${selectedMuscles.size} grupos seleccionados` : 'Todos los músculos';
   showWarning();
   count.textContent = `${results.length} ${results.length === 1 ? 'ejercicio disponible' : 'ejercicios disponibles'}`;
   empty.hidden = results.length > 0;
@@ -160,6 +176,14 @@ function render(): void {
     button.setAttribute('aria-pressed', String(active));
   });
   createIcons({ icons });
+}
+function setHeadingLevel(heading: HTMLHeadingElement, level: 1 | 2 | 3): void {
+  const tag = 'h' + level;
+  if (heading.tagName.toLowerCase() === tag) return;
+  const replacement = document.createElement(tag);
+  for (const attribute of heading.attributes) replacement.setAttribute(attribute.name, attribute.value);
+  replacement.append(...heading.childNodes);
+  heading.replaceWith(replacement);
 }
 function showWarning(): void {
   const warning = document.querySelector<HTMLParagraphElement>('#save-warning')!;
@@ -217,14 +241,14 @@ muscle.addEventListener('change', () => {
   render();
 });
 [difficulty, equipment].forEach(select => select.addEventListener('change', render));
-categories.forEach(button => button.addEventListener('click', () => {
-  const group = button.dataset.group as MuscleGroup | '';
+function toggleMuscle(group: MuscleGroup | ''): void {
   if (!group) selectedMuscles.clear();
   else if (selectedMuscles.has(group)) selectedMuscles.delete(group);
   else selectedMuscles.add(group);
   muscle.value = selectedMuscles.size === 1 ? [...selectedMuscles][0] : '';
   render();
-}));
+}
+categories.forEach(button => button.addEventListener('click', () => toggleMuscle(button.dataset.group as MuscleGroup | '')));
 reset.addEventListener('click', clearFilters);
 document.querySelector('#empty-reset')!.addEventListener('click', () => {
   if (currentView === 'favorites' && favorites.size === 0) {
