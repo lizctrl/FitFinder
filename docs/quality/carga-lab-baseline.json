@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-09",
+  "environment": "macOS local preview; no CPU/network throttling; Google Fonts blocked",
+  "samples": [
+    {
+      "browser": "159.0.8154.6",
+      "node": "v25.8.1",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "dpr": 1
+      },
+      "lcpMs": 164,
+      "cls": 0,
+      "domContentLoadedMs": 44.099999994039536,
+      "sampledAtMs": 661.2000000029802,
+      "decodedResourceBytes": 449049,
+      "resourceCount": 30
+    },
+    {
+      "browser": "159.0.8154.6",
+      "node": "v25.8.1",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "dpr": 1
+      },
+      "lcpMs": 108,
+      "cls": 0,
+      "domContentLoadedMs": 22.700000002980232,
+      "sampledAtMs": 609.9000000059605,
+      "decodedResourceBytes": 449049,
+      "resourceCount": 30
+    },
+    {
+      "browser": "159.0.8154.6",
+      "node": "v25.8.1",
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "dpr": 1
+      },
+      "lcpMs": 112,
+      "cls": 0,
+      "domContentLoadedMs": 25.100000008940697,
+      "sampledAtMs": 612.4000000059605,
+      "decodedResourceBytes": 449049,
+      "resourceCount": 30
+    },
+    {
+      "browser": "159.0.8154.6",
+      "node": "v25.8.1",
+      "viewport": {
+        "width": 390,
+        "height": 664,
+        "dpr": 3
+      },
+      "lcpMs": 92,
+      "cls": 0,
+      "domContentLoadedMs": 21.5,
+      "sampledAtMs": 602.4000000059605,
+      "decodedResourceBytes": 888137,
+      "resourceCount": 30
+    },
+    {
+      "browser": "159.0.8154.6",
+      "node": "v25.8.1",
+      "viewport": {
+        "width": 390,
+        "height": 664,
+        "dpr": 3
+      },
+      "lcpMs": 92,
+      "cls": 0,
+      "domContentLoadedMs": 21.900000005960464,
+      "sampledAtMs": 596.5,
+      "decodedResourceBytes": 888137,
+      "resourceCount": 30
+    },
+    {
+      "browser": "159.0.8154.6",
+      "node": "v25.8.1",
+      "viewport": {
+        "width": 390,
+        "height": 664,
+        "dpr": 3
+      },
+      "lcpMs": 92,
+      "cls": 0,
+      "domContentLoadedMs": 23.700000002980232,
+      "sampledAtMs": 604.8000000119209,
+      "decodedResourceBytes": 888137,
+      "resourceCount": 30
+    }
+  ]
+}

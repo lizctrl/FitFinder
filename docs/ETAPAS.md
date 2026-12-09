@@ -72,6 +72,10 @@ Después del mapa muscular y de cerrar el alcance de accesibilidad, se generaron
 
 Ocho flujos en Chromium y WebKit móvil emulado: 16 ejecuciones aprobadas, además de 60 pruebas existentes y compilación. Los contextos y el origen de pruebas están aislados de los datos personales. Workflow publicado con artefactos de diagnóstico; ejecución remota #10 aprobada para el commit 29341ac. Detalles en [E2E.md](quality/E2E.md). No se realizaron las pruebas físicas de teclado virtual, rotación ni pinza omitidas por la usuaria.
 
-## Presupuestos de recursos — validados localmente
+## Presupuestos de recursos — publicados
 
-Control del JS y CSS iniciales, chunks dinámicos y colección WebP, con límites que hacen fallar la validación si se exceden. Incluye dependencias estáticas del manifiesto de Vite y prueba de rechazos. Las 61 pruebas, compilación y presupuesto pasan; esta etapa aún no se ha publicado. No equivale a medir Core Web Vitals ni al iPhone físico. Detalles en [RENDIMIENTO.md](quality/RENDIMIENTO.md).
+Control del JS y CSS iniciales, chunks dinámicos y colección WebP, con límites que hacen fallar la validación si se exceden. Incluye dependencias estáticas del manifiesto de Vite y prueba de rechazos. Las 61 pruebas, compilación y presupuesto pasan localmente. Publicado el commit 1bc1e4d y verificado su despliegue listo en Vercel; Ejecutor fijado en Ubuntu 24.04 mediante b275ae6 después de una descarga lenta en Ubuntu 26.04; CI #12 aprobado en 1 minuto y 54 segundos y b275ae6 listo en Vercel. Ejecución #11 reemplazada y cancelada. No equivale a medir Core Web Vitals ni al iPhone físico. Detalles en [RENDIMIENTO.md](quality/RENDIMIENTO.md).
+
+## Carga en navegador — validada localmente
+
+Seis cargas aisladas en Chromium, tres en escritorio y tres en móvil emulado. Registra LCP, CLS inicial y recursos; comprueba WebP, ausencia de PNG y PDF al inicio y límite de 1 MB de recursos locales observados. Las seis cargas y la compilación pasan. Workflow e informe preparados, publicación pendiente. Condiciones y límites en [CARGA-LAB.md](quality/CARGA-LAB.md).

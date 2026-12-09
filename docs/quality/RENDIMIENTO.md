@@ -16,4 +16,4 @@ La prueba del control comprueba un caso válido, una dependencia estática demas
 
 Esta medición es reproducible sobre archivos locales. Gzip representa una estimación comparable y no garantiza la compresión del servidor. No mide latencia, fluidez, memoria, LCP, INP o CLS y no sustituye mediciones de campo ni pruebas en el iPhone físico. Las pruebas físicas omitidas permanecen omitidas y no se usa VoiceOver.
 
-Estado: implementado y validado localmente; publicación de esta etapa pendiente.
+Estado: publicado en el commit `1bc1e4d`; despliegue de producción listo en Vercel, verificado el 9 de diciembre de 2026. La primera ejecución (#11) se demoró descargando dependencias en Ubuntu 26.04. Se fijó Ubuntu 24.04 en el commit `b275ae6`; la [validación de GitHub Actions #12](https://github.com/lizctrl/FitFinder/actions/runs/48396753132) pasó, con el job validate completado en 1 minuto y 54 segundos. Se canceló la ejecución #11 reemplazada. Vercel confirmó también b275ae6 listo en producción. La siguiente etapa añade [medición de carga en navegador](CARGA-LAB.md), validada localmente y aún sin publicar.
