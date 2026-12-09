@@ -30,7 +30,7 @@ El puerto 5192 debe estar libre. No se reutiliza un servidor existente para evit
 
 El workflow Validate FitFinder instala Node 22, ejecuta npm ci, las 60 pruebas de lógica/recursos, instala Chromium y WebKit y lanza test:e2e, que también verifica la compilación. Si falla, conserva el informe y las trazas durante siete días como artefacto del workflow.
 
-La configuración nueva todavía no se ha subido a GitHub; su ejecución remota queda pendiente de publicar esta etapa. La validación local completó 16 de 16 ejecuciones en 16,1 segundos, sin reintentos, junto con las 60 pruebas existentes y la compilación. Se usaron Playwright 1.65.2, Chromium 159 y WebKit 27.2 en macOS con Node 25.8.1; la configuración remota declara Node 22. La primera tentativa solo falló por faltar los binarios de prueba; tras instalarlos no aparecieron fallos de los flujos.
+La configuración se publicó en el commit `29341ac`. GitHub Actions completó correctamente la [ejecución #10](https://github.com/lizctrl/FitFinder/actions/runs/48394878873), con el job validate aprobado en 1 minuto y 16 segundos el 9 de diciembre de 2026. La validación local completó 16 de 16 ejecuciones en 16,1 segundos, sin reintentos, junto con las 60 pruebas existentes y la compilación. Se usaron Playwright 1.65.2, Chromium 159 y WebKit 27.2 en macOS con Node 25.8.1; la configuración remota declara Node 22. La primera tentativa solo falló por faltar los binarios de prueba; tras instalarlos no aparecieron fallos de los flujos.
 
 ## Alcance
 

@@ -19,6 +19,7 @@ jobs:
       - run: npm test
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:e2e
+      - run: npm run check:resources
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

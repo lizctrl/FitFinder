@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs",
     "dev:ai": "node --env-file-if-exists=.env server/dev.mjs",
-    "test:e2e": "npm run build && playwright test"
+    "test:e2e": "npm run build && playwright test",
+    "check:resources": "node scripts/check-resource-budget.mjs"
   },
   "dependencies": {
     "jspdf": "^4.2.1",

@@ -68,6 +68,10 @@ Commit `62724c0` sincronizado con la referencia local de origin/main. Verificado
 
 Después del mapa muscular y de cerrar el alcance de accesibilidad, se generaron 80 variantes WebP de las veinte ilustraciones. La colección de máxima resolución pasa de 30,59 MB a 1,33 MB; los originales se conservan para PDF y fallback. Integración en todas las superficies visuales, 60 pruebas y compilación verificadas. Evidencia, límites y regeneración en [RECURSOS.md](redesign/RECURSOS.md). Publicación verificada en Vercel mediante el commit c9d5294; mediciones reales de rendimiento pendientes.
 
-## Flujos E2E — implementados y validados localmente
+## Flujos E2E — publicados y verificados en CI
 
-Ocho flujos en Chromium y WebKit móvil emulado: 16 ejecuciones aprobadas, además de 60 pruebas existentes y compilación. Los contextos y el origen de pruebas están aislados de los datos personales. Se preparó el workflow con artefactos de diagnóstico; su subida y ejecución remota quedan pendientes. Detalles en [E2E.md](quality/E2E.md). No se realizaron las pruebas físicas de teclado virtual, rotación ni pinza omitidas por la usuaria.
+Ocho flujos en Chromium y WebKit móvil emulado: 16 ejecuciones aprobadas, además de 60 pruebas existentes y compilación. Los contextos y el origen de pruebas están aislados de los datos personales. Workflow publicado con artefactos de diagnóstico; ejecución remota #10 aprobada para el commit 29341ac. Detalles en [E2E.md](quality/E2E.md). No se realizaron las pruebas físicas de teclado virtual, rotación ni pinza omitidas por la usuaria.
+
+## Presupuestos de recursos — validados localmente
+
+Control del JS y CSS iniciales, chunks dinámicos y colección WebP, con límites que hacen fallar la validación si se exceden. Incluye dependencias estáticas del manifiesto de Vite y prueba de rechazos. Las 61 pruebas, compilación y presupuesto pasan; esta etapa aún no se ha publicado. No equivale a medir Core Web Vitals ni al iPhone físico. Detalles en [RENDIMIENTO.md](quality/RENDIMIENTO.md).
