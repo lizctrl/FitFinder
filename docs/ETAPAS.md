@@ -88,6 +88,10 @@ Fechas opcionales por grupo, agenda por mes con acceso al grupo, reprogramación
 
 El panel de hoy y la semana actual respetan las fechas de cada grupo; los planes sin fecha se identifican como semanales. El selector de entrenamiento muestra la fecha planificada sin cambiar la fecha real del registro. Pruebas de semanas, cambios de año, años bisiestos e integración en ambos navegadores. Detalles en [PLANIFICACION-SEMANAL.md](PLANIFICACION-SEMANAL.md). Publicado b94493f, CI #15 aprobado y despliegue listo y comprobado en Vercel.
 
-## Historial por ejercicio — implementado localmente
+## Historial por ejercicio — publicado y verificado
 
-Filtro por ejercicio, tabla de fechas y prescripciones completas, diez registros por página y acceso a registros anteriores. Compatible con sesiones guardadas e importadas, sin cambiar almacenamiento. Se validaron 68 pruebas, 22 recorridos E2E, seis cargas de laboratorio, compilación y presupuestos. Detalles y límites en [HISTORIAL-EJERCICIOS.md](HISTORIAL-EJERCICIOS.md). Publicación pendiente.
+Filtro por ejercicio, tabla de fechas y prescripciones completas, diez registros por página y acceso a registros anteriores. Compatible con sesiones guardadas e importadas, sin cambiar almacenamiento. Se validaron 68 pruebas, 22 recorridos E2E, seis cargas de laboratorio, compilación y presupuestos. Detalles y límites en [HISTORIAL-EJERCICIOS.md](HISTORIAL-EJERCICIOS.md). Publicado 4f4c4e8, CI #16 aprobado y versión lista en Vercel.
+
+## Corrección de registros — implementada localmente
+
+Edición de series, repeticiones y carga por ejercicio, cancelación y deshacer la última corrección durante la visita. Conserva el resto de la sesión y valida antes de persistir. Detalles en [CORRECCION-REGISTROS.md](CORRECCION-REGISTROS.md). Publicación pendiente.

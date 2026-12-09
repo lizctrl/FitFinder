@@ -137,3 +137,32 @@ test('el adaptador híbrido acepta propuestas válidas del proveedor', async () 
   const result = await env.hybrid.generateWorkout('abdomen', env.exercises, preferences(), { enabled: true, token: 'test' });
   assert.equal(result.proposal.source, 'provider');
 });
+
+test('corregir un registro valida valores, conserva la sesión y persiste sin duplicar', () => {
+  const env = setup(); const store = env.create();
+  const first = session(); first.items.push({ exerciseId: 'ex-19', sets: 2, reps: 8, loadKg: 0 });
+  const second = session(); second.date = '2026-01-02';
+  store.logWorkout(first); store.logWorkout(second);
+  assert.equal(store.updateRecord(first.id, 'ex-18', 5, 20, 1.25), true);
+  const reloaded = env.create().data.sessions;
+  assert.equal(reloaded.length, 2);
+  assert.equal(reloaded[0].items[0].sets, 5);
+  assert.equal(reloaded[0].items[0].loadKg, 1.25);
+  assert.equal(reloaded[0].items[1].sets, 2);
+  assert.equal(reloaded[0].date, first.date);
+  assert.equal(reloaded[0].minutes, first.minutes);
+  assert.equal(reloaded[1].items[0].sets, 3);
+  const saved = JSON.stringify(store.data);
+  for (const values of [[0,12,0], [51,12,0], [3,101,0], [3,0,0], [3,12,-1], [3,12,1001], [3,12,NaN], [1.5,12,0]]) assert.equal(store.updateRecord(first.id, 'ex-18', ...values), false);
+  assert.equal(store.updateRecord('missing', 'ex-18', 3, 12, 0), false);
+  assert.equal(store.updateRecord(first.id, 'ex-01', 3, 12, 0), false);
+  assert.equal(JSON.stringify(store.data), saved);
+});
+
+test('corrección con almacenamiento bloqueado conserva el cambio en memoria y avisa', () => {
+  const store = setup(true).create(); const entry = session();
+  store.logWorkout(entry);
+  assert.equal(store.updateRecord(entry.id, 'ex-18', 4, 10, 0), true);
+  assert.equal(store.data.sessions[0].items[0].sets, 4);
+  assert.ok(store.warning);
+});

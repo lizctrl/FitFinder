@@ -65,6 +65,19 @@ export function createTraining(allowedIds: readonly string[]) {
       persist();
       return true;
     },
+    updateRecord(sessionId: string, exerciseId: string, sets: number, reps: number, loadKg: number): boolean {
+      if (unreadable) return false;
+      const index = data.sessions.findIndex(session => session.id === sessionId);
+      const session = data.sessions[index];
+      if (!session || !session.items.some(item => item.exerciseId === exerciseId)) return false;
+      const updated = copySession(session);
+      const item = updated.items.find(item => item.exerciseId === exerciseId)!;
+      Object.assign(item, { sets, reps, loadKg });
+      if (!validSession(updated, allowed)) return false;
+      data.sessions[index] = updated;
+      persist();
+      return true;
+    },
     forget(): boolean {
       try { window.localStorage.removeItem(TRAINING_KEY); }
       catch { warning = 'No se pudieron borrar los datos guardados.'; return false; }

@@ -51,7 +51,11 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       <details><summary>Borrar perfil y sesiones</summary><p>Esta acción borra el perfil y el registro de sesiones de este navegador.</p>
       <button type="button" class="secondary-button hub-delete">Confirmar borrado de perfil y sesiones</button></details></details>`;
   const feedback = container.querySelector<HTMLElement>('.hub-feedback')!;
-  const history = createExerciseHistory(container.querySelector<HTMLElement>('.hub-progress')!, catalogue);
+  const history = createExerciseHistory(container.querySelector<HTMLElement>('.hub-progress')!, catalogue, record => {
+    const ok = training.updateRecord(record.sessionId, record.exerciseId, record.sets, record.reps, record.loadKg);
+    if (ok) { refresh(); onChange(); }
+    return { ok, message: training.warning || (ok ? 'Registro corregido.' : 'No pudimos corregir el registro. Revisa sus valores.'), persisted: ok && !training.warning };
+  });
   const profile = container.querySelector<HTMLFormElement>('.hub-profile')!;
   const generate = container.querySelector<HTMLFormElement>('.hub-generate')!;
   const proposalForm = container.querySelector<HTMLFormElement>('.hub-proposal')!;

@@ -233,4 +233,7 @@ body{background:radial-gradient(ellipse at 85% 0,rgba(126,156,77,.1),transparent
 .hub-history-scroll th, .hub-history-scroll td { padding: 12px; border-top: 1px solid var(--color-line); overflow-wrap: anywhere; max-width: 260px; }
 .hub-history-scroll thead { background: var(--color-field); }
 .hub-history-scroll tbody th { font-weight: 500; }
-.hub-history-pages { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.hub-history-pages, .hub-history-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.hub-history-editor { margin-top: 20px; padding: 16px; border: 1px solid var(--color-control-line); border-radius: 10px; }
+.hub-history-editor h3 { overflow-wrap: anywhere; font-size: 16px; }
+.hub-history-correction-status:focus { outline: 2px solid var(--color-accent); outline-offset: 3px; }

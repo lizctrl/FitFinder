@@ -20,4 +20,4 @@ Se comprobaron orden, aislamiento de los datos originales, filtrado, registros v
 
 Validación final: 68 pruebas de lógica y recursos, 22 recorridos E2E, seis cargas de laboratorio, compilación y presupuestos de recursos aprobados.
 
-Estado: implementado localmente; publicación pendiente.
+Estado: publicado en el commit `4f4c4e8`. La [validación remota #16](https://github.com/lizctrl/FitFinder/actions/runs/48402579060) pasó en 1 minuto y 41 segundos; Vercel confirmó la versión lista y se comprobó el estado vacío del historial en producción sin crear sesiones de prueba allí. La corrección de registros se añade en una etapa local posterior.

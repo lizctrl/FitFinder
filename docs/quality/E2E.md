@@ -4,7 +4,7 @@ La etapa añade pruebas de integración de interfaz sobre la compilación de pro
 
 ## Cobertura
 
-Los mismos once casos se ejecutan en Chromium de escritorio y en WebKit con emulación de iPhone 13:
+Los mismos doce casos se ejecutan en Chromium de escritorio y en WebKit con emulación de iPhone 13:
 
 1. Mapa frontal/posterior, Enter y Espacio, casillas equivalentes, selección múltiple y limpiar filtros.
 2. Modal, foco inicial y circular con Tab, retorno al disparador y recursos WebP sin solicitar PNG en ese recorrido.
@@ -16,7 +16,8 @@ Los mismos once casos se ejecutan en Chromium de escritorio y en WebKit con emul
 8. Registro de sesión inválido y válido, mensaje local enfocado y persistencia.
 9. Agenda mensual: fechas, nombre obligatorio, recarga, foco al abrir, reprogramación, navegación, validación recuperable, retirada de fecha, PDF y ancho móvil (publicada en 588a056).
 10. Mi espacio y fechas reales: hoy, semana actual, grupos sin fecha, exclusión de otras semanas, fecha planificada y conservación de la fecha real (publicado en b94493f).
-11. Historial por ejercicio: importación de sesiones, filtrado, paginación, foco en límites, valores y recarga (ampliación local).
+11. Historial por ejercicio: importación de sesiones, filtrado, paginación, foco en límites, valores y recarga (publicado en 4f4c4e8).
+12. Corrección por ejercicio: cancelar, validar, guardar, deshacer, recargar, conservar otros ejercicios y foco local (ampliación local).
 
 La prueba del PDF comprueba descarga y formato, sin sustituir una revisión visual de sus páginas. Los casos no hacen llamadas al proveedor generativo. Se bloquean las fuentes externas para que su disponibilidad no condicione el recorrido.
 
@@ -44,3 +45,5 @@ La ampliación local de agenda añade un caso por navegador (18 ejecuciones en t
 La conexión local de Mi espacio con la agenda eleva la suite a diez casos por navegador (20 ejecuciones) y las pruebas de lógica/recursos a 66.
 
 La ampliación local de historial eleva la suite a once casos por navegador (22 ejecuciones) y las pruebas de lógica/recursos a 68.
+
+La ampliación local de corrección eleva la suite a doce casos por navegador (24 ejecuciones) y las pruebas de lógica/recursos a 70.
