@@ -1,0 +1,139 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import { randomUUID } from 'node:crypto';
+import ts from 'typescript';
+
+function setup(blocked = false, fetchImpl = () => { throw Error('unexpected network'); }) {
+  const storage = new Map();
+  const cache = new Map();
+  function load(url) {
+    if (cache.has(url.href)) return cache.get(url.href);
+    const exports = {};
+    cache.set(url.href, exports);
+    const code = ts.transpileModule(fs.readFileSync(url, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+    vm.runInNewContext(code, { exports, require: path => load(new URL(path + '.ts', url)), structuredClone, fetch: fetchImpl, AbortSignal, crypto: { randomUUID }, window: { localStorage: {
+      getItem: key => storage.get(key) ?? null,
+      setItem: (key, value) => { if (blocked) throw Error('quota'); storage.set(key, value); },
+      removeItem: key => storage.delete(key),
+    } } });
+    return exports;
+  }
+  const { exercises } = load(new URL('../src/data/exercises.ts', import.meta.url));
+  const state = load(new URL('../src/state/training.ts', import.meta.url));
+  const routines = load(new URL('../src/state/routines.ts', import.meta.url)).createRoutines(exercises.map(exercise => exercise.id));
+  const agents = load(new URL('../src/assistant/workout-agents.ts', import.meta.url));
+  return { state, agents, routines, exercises, hybrid: load(new URL('../src/assistant/hybrid.ts', import.meta.url)), create: () => state.createTraining(exercises.map(exercise => exercise.id)) };
+}
+const preferences = () => ({ goal: 'Constancia', level: 'Principiante', days: ['Lunes', 'Miércoles'], minutes: 20, equipment: ['Peso corporal'], focus: 'Core', precaution: false });
+const session = () => ({ id: randomUUID(), date: '2026-01-01', name: 'Core', minutes: 20, items: [{ exerciseId: 'ex-18', sets: 3, reps: 12, loadKg: 0 }] });
+
+test('perfil optativo y sesiones persisten, validan, se exportan y se importan sin duplicar', () => {
+  const env = setup();
+  const store = env.create();
+  assert.equal(store.data.preferences, null);
+  assert.equal(store.savePreferences(preferences()), true);
+  assert.equal(store.savePreferences({ ...preferences(), days: ['Imposible'] }), false);
+  const entry = session();
+  assert.equal(store.logWorkout(entry), true);
+  assert.equal(store.logWorkout(entry), false);
+  const exported = store.data;
+  exported.preferences.minutes = 100;
+  assert.equal(store.data.preferences.minutes, 20);
+  assert.equal(env.create().data.sessions.length, 1);
+  assert.equal(store.importData(store.data), true);
+  assert.equal(store.data.sessions.length, 1);
+  assert.equal(store.forget(), true);
+  assert.equal(env.create().data.sessions.length, 0);
+  assert.equal(store.importData(exported), true);
+  assert.equal(store.data.sessions.length, 1);
+});
+test('sesiones rechazan fechas futuras, datos desconocidos y cargas inválidas', () => {
+  const store = setup().create();
+  for (const entry of [
+    { ...session(), date: '2999-01-01' },
+    { ...session(), date: '2026-02-30' },
+    { ...session(), items: [{ exerciseId: 'unknown', sets: 3, reps: 12, loadKg: 0 }] },
+    { ...session(), items: [{ exerciseId: 'ex-18', sets: 3, reps: 12, loadKg: -1 }] },
+    { ...session(), items: [] },
+  ]) assert.equal(store.logWorkout(entry), false);
+  assert.equal(store.data.sessions.length, 0);
+});
+test('fallo de persistencia conserva sesión y avisa', () => {
+  const store = setup(true).create();
+  assert.equal(store.savePreferences(preferences()), true);
+  assert.ok(store.warning);
+  assert.equal(store.logWorkout(session()), true);
+  assert.equal(store.data.sessions.length, 1);
+});
+test('búsqueda conceptual y alternativas respetan equipo y nivel', () => {
+  const { agents, exercises } = setup();
+  const matches = agents.semanticSearch('abdomen sin equipo', exercises, preferences());
+  assert.ok(matches.length);
+  assert.ok(matches.every(exercise => exercise.muscleGroup === 'Core' && exercise.equipment === 'Peso corporal'));
+  const alternatives = agents.findAlternatives('ex-18', exercises, preferences());
+  assert.ok(alternatives.every(exercise => exercise.id !== 'ex-18' && exercise.muscleGroup === 'Core'));
+});
+test('plan usa IDs reales, respeta tiempo y guarda todo con una operación validada', () => {
+  const { agents, exercises, routines } = setup();
+  const proposal = agents.createWorkout('abdomen', exercises, preferences());
+  assert.equal(agents.validateProposal(proposal, exercises.map(exercise => exercise.id)), true);
+  assert.ok(agents.estimateMinutes(proposal.items) <= 20);
+  const groups = agents.createTrainingPlan(proposal, ['Miércoles', 'Lunes']);
+  assert.equal(groups[0].day, 'Lunes');
+  const result = routines.saveWorkout('Enero', groups);
+  assert.equal(result.ok, true);
+  assert.equal(routines.list[0].groups.length, 2);
+  assert.equal(routines.list[0].groups[0].items[0].restSeconds, 60);
+  assert.equal(routines.saveWorkout('Error', [{ ...groups[0], items: [{ exerciseId: 'unknown', sets: 3, reps: 12 }] }]).ok, false);
+  assert.equal(routines.list.length, 1);
+});
+test('descansos y sustitución se mantienen sin mutar la copia original', () => {
+  const { routines } = setup();
+  const id = routines.create('Sesión').routineId;
+  routines.add(id, 'ex-18', 3, 12);
+  assert.equal(routines.update(id, 'ex-18', 4, 10, undefined, 90).ok, true);
+  const copy = routines.duplicate(id).routineId;
+  assert.equal(routines.replaceExercise(copy, 'ex-18', 'ex-19').ok, true);
+  assert.equal(routines.list[0].items[0].exerciseId, 'ex-18');
+  assert.equal(routines.list[1].items[0].restSeconds, 90);
+});
+test('propuestas inventadas se rechazan y progreso vacío no inventa mejoras', () => {
+  const { agents, exercises } = setup();
+  assert.equal(agents.validateProposal({ name: 'Falso', source: 'provider', items: [{ exerciseId: 'fake', sets: 3, reps: 12, restSeconds: 60 }] }, exercises.map(exercise => exercise.id)), false);
+  assert.equal(agents.analyzeProgress([]).comparisons.length, 0);
+  assert.ok(agents.reviewRecovery(['Domingo', 'Lunes'], false).length);
+  const first = session();
+  const last = { ...session(), date: '2026-01-04', items: [{ exerciseId: 'ex-18', sets: 3, reps: 15, loadKg: 0 }] };
+  assert.equal(agents.analyzeProgress([first, last]).comparisons[0].last.reps, 15);
+});
+
+
+test('orquestación híbrida recupera el modo local ante respuesta inválida y bloquea solicitudes de lesión', async () => {
+  const env = setup(false, async () => new Response(JSON.stringify({ name: 'Inventado', source: 'provider', items: [{ exerciseId: 'fake', sets: 3, reps: 12, restSeconds: 60 }] })));
+  const result = await env.hybrid.generateWorkout('abdomen', env.exercises, preferences(), { enabled: true, token: 'test' });
+  assert.equal(result.proposal.source, 'local');
+  assert.ok(result.proposal.items.length);
+  const blocked = await env.hybrid.generateWorkout('dolor de rodilla', env.exercises, preferences(), { enabled: false, token: '' });
+  assert.equal(blocked.proposal.items.length, 0);
+});
+
+test('plantillas crean copias reutilizables y conservan su contenido', () => {
+  const { routines } = setup();
+  const original = routines.create('Core').routineId;
+  routines.add(original, 'ex-18', 3, 12);
+  const template = routines.saveTemplate(original).routineId;
+  assert.equal(routines.list.find(routine => routine.id === template).isTemplate, true);
+  const reused = routines.duplicate(template).routineId;
+  assert.equal(routines.list.find(routine => routine.id === reused).isTemplate, undefined);
+  routines.update(reused, 'ex-18', 5, 10);
+  assert.equal(routines.list.find(routine => routine.id === template).items[0].sets, 3);
+});
+
+test('el adaptador híbrido acepta propuestas válidas del proveedor', async () => {
+  const proposal = { name: 'Core', source: 'provider', items: [{ exerciseId: 'ex-18', sets: 3, reps: 12, restSeconds: 60 }] };
+  const env = setup(false, async () => new Response(JSON.stringify(proposal)));
+  const result = await env.hybrid.generateWorkout('abdomen', env.exercises, preferences(), { enabled: true, token: 'test' });
+  assert.equal(result.proposal.source, 'provider');
+});

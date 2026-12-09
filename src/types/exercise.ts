@@ -21,4 +21,5 @@ export interface ExerciseFilters {
   muscleGroup: MuscleGroup | '';
   difficulty: Difficulty | '';
   equipment: Equipment | '';
+  muscleGroups?: readonly MuscleGroup[];
 }

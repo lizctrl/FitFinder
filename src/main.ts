@@ -1,4 +1,7 @@
-import { createIcons, Dumbbell, ArrowUpRight, Search, LayoutGrid, Focus, SlidersHorizontal, RotateCcw, MoveUpRight, Leaf, Heart } from 'lucide';
+import { createTrainingHub } from './components/training-hub';
+import { createTraining } from './state/training';
+import { createAssistantPanel } from './components/assistant-panel';
+import { createIcons, Dumbbell, ArrowUpRight, Search, LayoutGrid, Focus, SlidersHorizontal, RotateCcw, MoveUpRight, Leaf, Heart, House, Layers, Sparkles, ArrowRight, List, Settings2 } from 'lucide';
 import { isSearchShortcut } from './keyboard';
 import { createBackupPanel } from './components/backup-panel';
 import { createRoutines } from './state/routines';
@@ -9,33 +12,45 @@ import { createExerciseDetail } from './components/exercise-detail';
 import { exerciseCard } from './components/exercise-card';
 import { filtersMarkup } from './components/filters';
 import { filterExercises } from './filter-exercises';
-import type { ExerciseFilters } from './types/exercise';
+import type { ExerciseFilters, MuscleGroup } from './types/exercise';
 import './styles/main.css';
+import './styles/premium.css';
 
-const icons = { Dumbbell, ArrowUpRight, Search, LayoutGrid, Focus, SlidersHorizontal, RotateCcw, MoveUpRight, Leaf, Heart };
+const icons = { Dumbbell, ArrowUpRight, Search, LayoutGrid, Focus, SlidersHorizontal, RotateCcw, MoveUpRight, Leaf, Heart, House, Layers, Sparkles, ArrowRight, List, Settings2 };
 const app = document.querySelector<HTMLDivElement>('#app');
 if (!app) throw new Error('No se encontró el contenedor de FitFinder.');
 app.innerHTML = `
   <a class="skip-link" href="#catalog">Saltar a los ejercicios</a>
   <header class="site-header"><div class="header-inner">
-    <a href="./" class="brand" aria-label="FitFinder, inicio"><span class="brand-symbol"><i data-lucide="dumbbell" aria-hidden="true"></i></span>Fit<span>Finder</span><span class="brand-dot">.</span></a>
-    <nav aria-label="Navegación principal"><a class="nav-link current" href="#catalog" data-view="exercises" aria-current="page">Ejercicios</a><a class="nav-link" href="#favorites" data-view="favorites">Favoritos <span id="favorite-count" class="favorite-count">0</span></a><a class="nav-link" href="#routines" data-view="routines">Rutinas</a></nav>
-    <span class="header-note"><span></span> Tu ritmo. Tu progreso.</span>
+    <a href="#catalog" class="brand" aria-label="FitFinder, inicio"><span class="brand-symbol"><i data-lucide="dumbbell" aria-hidden="true"></i></span>Fit<span>Finder</span><span class="brand-dot">.</span></a>
+    <p class="sidebar-caption">TU ESPACIO DE MOVIMIENTO</p>
+    <nav aria-label="Navegación principal">
+      <a class="nav-link current" href="#catalog" data-view="exercises" aria-current="page"><i data-lucide="search" aria-hidden="true"></i><span>Explorar</span></a>
+      <a class="nav-link" href="#routines" data-view="routines"><i data-lucide="layers" aria-hidden="true"></i><span>Mis rutinas</span></a>
+      <a class="nav-link" href="#assistant" data-view="assistant"><i data-lucide="sparkles" aria-hidden="true"></i><span>Asistente</span></a>
+      <a class="nav-link" href="#favorites" data-view="favorites"><i data-lucide="heart" aria-hidden="true"></i><span>Favoritos</span><span id="favorite-count" class="favorite-count">0</span></a>
+      <a class="nav-link" href="#home" data-view="home"><i data-lucide="house" aria-hidden="true"></i><span>Mi espacio</span></a>
+    </nav>
+    <div class="sidebar-bottom"><span class="sidebar-mark">F<span>F</span></span><p>Tu ritmo.<br><strong>Tu progreso.</strong></p><a href="#backups"><i data-lucide="settings-2" aria-hidden="true"></i> Datos y respaldo</a></div>
   </div></header>
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy"><span class="eyebrow"><span></span> CADA MOVIMIENTO CUENTA</span>
-      <h1 id="hero-title">Encuentra el ejercicio<br>perfecto <em>para ti.</em></h1>
-      <p>Más posibilidades, mejores movimientos. Explora ejercicios<br class="desktop-break"> y encuentra los que se adaptan a tu forma de entrenar.</p>
-      <a href="#catalog" class="hero-link">Descubre tu próximo movimiento <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
-      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="art-caption">ENCUENTRA TU EQUILIBRIO</span><div class="weight"><span class="weight-bar"></span><span class="plate plate-one"></span><span class="plate plate-two"></span><span class="plate plate-three"></span><span class="plate plate-four"></span></div><span class="art-badge"><i data-lucide="leaf"></i> Hecho para moverte</span><span class="art-plus">+</span></div>
+  <div class="workspace-header"><div class="workspace-path"><span>FITFINDER</span><span aria-hidden="true">/</span><strong id="workspace-location">Explorar</strong></div><div class="workspace-actions"><span class="local-status"><span></span>Tu entrenamiento, a tu ritmo</span><a href="#home" class="workspace-profile" aria-label="Abrir mi espacio"><i data-lucide="house" aria-hidden="true"></i></a></div></div>
+  <main id="main-content">
+    <section class="hero hero-editorial" aria-labelledby="hero-title">
+      <div class="hero-copy"><span class="eyebrow"><span></span> HECHO PARA TU FORMA DE ENTRENAR</span>
+      <h1 id="hero-title">Encuentra<br>tu <em>movimiento.</em></h1>
+      <p>Conoce tu cuerpo. Descubre ejercicios.<br>Construye un entrenamiento que sientas tuyo.</p>
+      <div class="hero-actions"><a href="#catalog" class="primary-button">Explorar ejercicios <i data-lucide="arrow-right" aria-hidden="true"></i></a><a href="#assistant" class="hero-link"><i data-lucide="sparkles" aria-hidden="true"></i> Prepara tu rutina</a></div>
+      <div class="hero-footnote"><span>20</span><p>movimientos<br>ilustrados</p><span class="hero-footnote-divider"></span><span>07</span><p>grupos<br>musculares</p></div></div>
+      <figure class="hero-visual"><div class="hero-image-top"><span>LA FUERZA EMPIEZA AQUÍ</span><span class="hero-index">01 — 20</span></div><img src="/images/anatomia/sentadilla-v1.png" alt="Sentadilla en posición de pie y de descenso, con músculos de piernas destacados." width="1536" height="1024" fetchpriority="high" /><figcaption class="hero-image-caption"><span><small>CONOCE EL MOVIMIENTO</small><strong>Sentadilla</strong></span><button type="button" class="hero-exercise-open" aria-label="Ver detalle del movimiento destacado Sentadilla">Ver ejercicio <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></figcaption></figure>
     </section>
     <p id="save-warning" class="save-warning" role="status" aria-live="polite" hidden></p>
     <p id="favorite-feedback" class="sr-only" role="status" aria-live="polite"></p>
+    <section id="home" aria-labelledby="hub-title" hidden></section>
+    <section id="assistant" aria-labelledby="assistant-page-title" hidden><div class="section-heading"><div><span class="eyebrow muted">UN POCO DE CONTEXTO. UN PLAN MÁS TUYO.</span><h2 id="assistant-page-title" tabindex="-1">Encuentra tu enfoque<span>.</span></h2><p class="section-subtitle">Cuéntanos qué quieres trabajar y elige los movimientos que van contigo.</p></div></div><div id="assistant-content"></div></section>
     <section id="catalog" class="catalog" aria-labelledby="catalog-title">
-      <div class="section-heading"><div><span class="eyebrow muted">TU PRÓXIMO PASO EMPIEZA AQUÍ</span><h2 id="catalog-title">Explora los ejercicios<span>.</span></h2></div><span class="catalog-total">20 movimientos, muchas posibilidades <i data-lucide="move-up-right" aria-hidden="true"></i></span></div>
-      ${filtersMarkup()}
-      <div class="results-bar"><p id="result-count" role="status" aria-live="polite" aria-atomic="true"></p><button id="reset" type="button" class="reset-button" hidden><i data-lucide="rotate-ccw" aria-hidden="true"></i> Limpiar filtros</button><span class="results-note"><i data-lucide="sliders-horizontal" aria-hidden="true"></i> A tu medida</span></div>
+      <div class="section-heading explore-intro"><div><span class="eyebrow muted">TU BIBLIOTECA DE MOVIMIENTO</span><h2 id="catalog-title">Elige dónde empezar<span>.</span></h2><p class="section-subtitle" id="catalog-subtitle">Explora por grupo muscular o encuentra tu próximo ejercicio.</p></div><span class="catalog-total"><span>LA TÉCNICA EMPIEZA POR CONOCERLA</span><i data-lucide="move-up-right" aria-hidden="true"></i></span></div>
+      ${filtersMarkup(exercises)}
+      <div class="results-bar"><p id="result-count" role="status" aria-live="polite" aria-atomic="true"></p><button id="reset" type="button" class="reset-button" hidden><i data-lucide="rotate-ccw" aria-hidden="true"></i> Limpiar filtros</button><div class="catalog-controls"><span class="results-note" id="active-filter-count">Catálogo completo</span><div class="view-toggle" role="group" aria-label="Presentación de ejercicios"><button type="button" data-layout="grid" aria-label="Vista en cuadrícula" aria-pressed="true"><i data-lucide="layout-grid" aria-hidden="true"></i></button><button type="button" data-layout="list" aria-label="Vista en lista" aria-pressed="false"><i data-lucide="list" aria-hidden="true"></i></button></div></div></div>
       <div id="exercise-grid" class="exercise-grid"></div>
       <div id="empty-state" class="empty-state" hidden><i data-lucide="search" aria-hidden="true"></i><h3>No encontramos ese movimiento</h3><p>Prueba otro nombre o cambia los filtros para seguir explorando.</p><button id="empty-reset" class="primary-button" type="button">Ver todos los ejercicios</button></div>
     </section>
@@ -47,7 +62,8 @@ app.innerHTML = `
 
 const favorites = createFavorites(exercises.map(exercise => exercise.id));
 const routines = createRoutines(exercises.map(exercise => exercise.id));
-const viewFromHash = (): string => location.hash === '#routines' ? 'routines' : location.hash === '#favorites' ? 'favorites' : 'exercises';
+const training = createTraining(exercises.map(exercise => exercise.id));
+const viewFromHash = (): string => location.hash === '#assistant' ? 'assistant' : location.hash === '#backups' ? 'home' : location.hash === '#home' ? 'home' : location.hash === '#routines' ? 'routines' : location.hash === '#favorites' ? 'favorites' : 'exercises';
 let currentView = viewFromHash();
 let detailChanged = false;
 const detail = createExerciseDetail(app, {
@@ -56,19 +72,23 @@ const detail = createExerciseDetail(app, {
   warning: () => favorites.warning,
   onClose: (id, opener) => {
     if (detailChanged) { render(); detailChanged = false; }
+    if (opener?.classList.contains('hero-exercise-open') && !document.querySelector<HTMLElement>('.hero')!.hidden) return opener;
     if (currentView === 'routines') {
       routineView.render();
       const replacement = [...document.querySelectorAll<HTMLButtonElement>('[data-routine-exercise-id]')].find(button => button.dataset.routineExerciseId === opener?.dataset.routineExerciseId);
       if (!replacement) document.querySelector<HTMLHeadingElement>('#routines-title')!.focus({ preventScroll: true });
       return replacement ?? null;
     }
-    const replacement = grid.querySelector<HTMLButtonElement>(`[data-detail-id="${id}"]`);
+    const selector = opener?.dataset.addExerciseId ? `[data-add-exercise-id="${id}"]` : `[data-detail-id="${id}"]`;
+    const replacement = grid.querySelector<HTMLButtonElement>(selector);
     if (!replacement) document.querySelector<HTMLHeadingElement>('#catalog-title')!.focus({ preventScroll: true });
     return replacement;
   },
 }, routines, () => {
   showWarning();
 });
+const highlightedExercise = document.querySelector<HTMLButtonElement>('.hero-exercise-open')!;
+highlightedExercise.addEventListener('click', () => detail.open(exercises[0], highlightedExercise));
 const routineSection = document.querySelector<HTMLElement>('#routines')!;
 const routineView = createRoutinesView(routineSection, routines, exercises, showWarning, detail.open);
 
@@ -81,12 +101,26 @@ const grid = document.querySelector<HTMLDivElement>('#exercise-grid')!;
 const empty = document.querySelector<HTMLDivElement>('#empty-state')!;
 const count = document.querySelector<HTMLParagraphElement>('#result-count')!;
 const categories = document.querySelectorAll<HTMLButtonElement>('[data-group]');
+const selectedMuscles = new Set<MuscleGroup>();
 createBackupPanel(document.querySelector<HTMLElement>('#backups')!, favorites, routines, exercises.map(exercise => exercise.id), render);
 
+const hub = createTrainingHub(document.querySelector<HTMLElement>('#home')!, exercises, training, routines, () => favorites.size, render);
+
+const assistant = createAssistantPanel(document.querySelector<HTMLElement>('#assistant-content')!, exercises, routines, render);
+
 function render(): void {
+  assistant.refresh();
+  const inHome = currentView === 'home';
+  if (inHome) hub.refresh();
+  document.querySelector<HTMLElement>('#home')!.hidden = !inHome;
+  document.querySelector<HTMLElement>('.hero')!.hidden = currentView !== 'exercises';
+  const inAssistant = currentView === 'assistant';
+  document.querySelector<HTMLElement>('#assistant')!.hidden = !inAssistant;
+  if (inAssistant) document.querySelector<HTMLDetailsElement>('.assistant-panel')!.open = true;
+  document.querySelector<HTMLElement>('#backups')!.hidden = !inHome && currentView !== 'routines';
   const inRoutines = currentView === 'routines';
-  document.title = `${inRoutines ? 'Rutinas' : currentView === 'favorites' ? 'Favoritos' : 'Ejercicios'} · FitFinder`;
-  document.querySelector<HTMLElement>('#catalog')!.hidden = inRoutines;
+  document.title = `${inAssistant ? 'Asistente' : inHome ? 'Mi espacio' : inRoutines ? 'Rutinas' : currentView === 'favorites' ? 'Favoritos' : 'Ejercicios'} · FitFinder`;
+  document.querySelector<HTMLElement>('#catalog')!.hidden = inRoutines || inHome || inAssistant;
   routineSection.hidden = !inRoutines;
   if (inRoutines) routineView.render();
   const filters: ExerciseFilters = {
@@ -94,12 +128,15 @@ function render(): void {
     muscleGroup: muscle.value as ExerciseFilters['muscleGroup'],
     difficulty: difficulty.value as ExerciseFilters['difficulty'],
     equipment: equipment.value as ExerciseFilters['equipment'],
+    muscleGroups: [...selectedMuscles],
   };
   const source = currentView === 'favorites' ? exercises.filter(exercise => favorites.has(exercise.id)) : exercises;
   const results = filterExercises(source, filters);
   grid.replaceChildren(...results.map(exercise => exerciseCard(exercise, exercises.indexOf(exercise), detail.open, favorites.has(exercise.id), () => toggleFavorite(exercise))));
   document.querySelector('#favorite-count')!.textContent = String(favorites.size);
-  document.querySelector('#catalog-title')!.textContent = currentView === 'favorites' ? 'Tus ejercicios favoritos.' : 'Explora los ejercicios.';
+  document.querySelector('#catalog-title')!.textContent = currentView === 'favorites' ? 'Los que van contigo.' : 'Elige dónde empezar.';
+  document.querySelector('#catalog-subtitle')!.textContent = currentView === 'favorites' ? 'Tu selección de movimientos, siempre a mano.' : 'Explora por grupo muscular o encuentra tu próximo ejercicio.';
+  document.querySelector('#workspace-location')!.textContent = ({ exercises: 'Explorar', routines: 'Mis rutinas', assistant: 'Asistente', favorites: 'Favoritos', home: 'Mi espacio' } as Record<string, string>)[currentView];
   document.querySelector('#catalog-title')!.setAttribute('tabindex', '-1');
   document.querySelectorAll<HTMLAnchorElement>('[data-view]').forEach(link => {
     const active = link.dataset.view === currentView;
@@ -113,9 +150,12 @@ function render(): void {
   showWarning();
   count.textContent = `${results.length} ${results.length === 1 ? 'ejercicio disponible' : 'ejercicios disponibles'}`;
   empty.hidden = results.length > 0;
-  reset.hidden = !Object.values(filters).some(Boolean);
+  const activeFilters = [filters.query, selectedMuscles.size > 0, filters.difficulty, filters.equipment].filter(Boolean).length;
+  reset.hidden = !activeFilters;
+  document.querySelector('#active-filter-count')!.textContent = activeFilters ? `${activeFilters} ${activeFilters === 1 ? 'filtro activo' : 'filtros activos'}` : 'Catálogo completo';
+  document.querySelector('#filter-toggle-label')!.textContent = activeFilters ? `Filtros · ${activeFilters}` : 'Filtros';
   categories.forEach(button => {
-    const active = button.dataset.group === muscle.value;
+    const active = button.dataset.group ? selectedMuscles.has(button.dataset.group as MuscleGroup) : selectedMuscles.size === 0;
     button.classList.toggle('active', active);
     button.setAttribute('aria-pressed', String(active));
   });
@@ -148,30 +188,53 @@ function syncView(): void {
   detail.close();
   currentView = viewFromHash();
   render();
-  document.querySelector(currentView === 'routines' ? '#routines' : '#catalog')!.scrollIntoView({ block: 'start' });
-  document.querySelector<HTMLHeadingElement>(currentView === 'routines' ? '#routines-title' : '#catalog-title')!.focus({ preventScroll: true });
+  if (location.hash === '#assistant') {
+    document.querySelector<HTMLDetailsElement>('.assistant-panel')!.open = true;
+    document.querySelector<HTMLElement>('#assistant')!.scrollIntoView({ block: 'start' });
+    document.querySelector<HTMLInputElement>('.assistant-search input')!.focus({ preventScroll: true });
+    return;
+  }
+  if (location.hash === '#backups') { document.querySelector<HTMLDetailsElement>('.backup-panel')!.open = true; document.querySelector('#backups')!.scrollIntoView({ block: 'start' }); return; }
+  document.querySelector(currentView === 'home' ? '#home' : currentView === 'routines' ? '#routines' : '#catalog')!.scrollIntoView({ block: 'start' });
+  document.querySelector<HTMLHeadingElement>(currentView === 'home' ? '#hub-title' : currentView === 'routines' ? '#routines-title' : '#catalog-title')!.focus({ preventScroll: true });
 }
 window.addEventListener('hashchange', syncView);
 function clearFilters(): void {
+  selectedMuscles.clear();
   search.value = muscle.value = difficulty.value = equipment.value = '';
   render();
   search.focus();
 }
+document.querySelectorAll<HTMLButtonElement>('[data-layout]').forEach(button => button.addEventListener('click', () => {
+  const inList = button.dataset.layout === 'list';
+  grid.classList.toggle('is-list', inList);
+  document.querySelectorAll<HTMLButtonElement>('[data-layout]').forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+}));
 search.addEventListener('input', render);
-[muscle, difficulty, equipment].forEach(select => select.addEventListener('change', render));
+muscle.addEventListener('change', () => {
+  selectedMuscles.clear();
+  if (muscle.value) selectedMuscles.add(muscle.value as MuscleGroup);
+  render();
+});
+[difficulty, equipment].forEach(select => select.addEventListener('change', render));
 categories.forEach(button => button.addEventListener('click', () => {
-  muscle.value = button.dataset.group ?? '';
+  const group = button.dataset.group as MuscleGroup | '';
+  if (!group) selectedMuscles.clear();
+  else if (selectedMuscles.has(group)) selectedMuscles.delete(group);
+  else selectedMuscles.add(group);
+  muscle.value = selectedMuscles.size === 1 ? [...selectedMuscles][0] : '';
   render();
 }));
 reset.addEventListener('click', clearFilters);
 document.querySelector('#empty-reset')!.addEventListener('click', () => {
   if (currentView === 'favorites' && favorites.size === 0) {
+    selectedMuscles.clear();
     search.value = muscle.value = difficulty.value = equipment.value = '';
     location.hash = 'catalog';
   } else clearFilters();
 });
 document.addEventListener('keydown', event => {
-  if (currentView !== 'routines' && !detail.isOpen && isSearchShortcut(event) && !(event.target instanceof HTMLInputElement) && !(event.target instanceof HTMLSelectElement) && !(event.target instanceof HTMLTextAreaElement)) {
+  if (['exercises', 'favorites'].includes(currentView) && !detail.isOpen && isSearchShortcut(event) && !(event.target instanceof HTMLInputElement) && !(event.target instanceof HTMLSelectElement) && !(event.target instanceof HTMLTextAreaElement)) {
     event.preventDefault();
     search.focus();
   }

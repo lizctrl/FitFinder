@@ -2,7 +2,7 @@
 
 **[Ver FitFinder publicado](https://fit-finder-coral.vercel.app/)**
 
-Descubre ejercicios y construye rutinas a tu medida. Aplicación de portafolio desarrollada con **TypeScript y Vite**, sin framework de UI, backend ni autenticación.
+Descubre ejercicios y construye rutinas a tu medida. Aplicación de portafolio desarrollada con **TypeScript y Vite**, sin framework de UI, con almacenamiento local y pasarela de IA opcional en servidor. Las cuentas y la sincronización permanecen pendientes.
 
 ![Catálogo FitFinder en negro y verde lima](docs/etapa-6-legibilidad.png)
 
@@ -15,6 +15,15 @@ Descubre ejercicios y construye rutinas a tu medida. Aplicación de portafolio d
 - Confirmación al eliminar y recuperación de la última rutina eliminada durante la sesión.
 - Exportación e importación de respaldos JSON, con validación, resumen y confirmación aditiva.
 - Estados vacíos, validación de formularios y avisos si el navegador no puede guardar datos.
+
+## Evolución del producto
+
+La vista **Mi espacio** reúne perfil opcional, agenda semanal, propuestas editables, plantillas y sesiones realizadas con progreso registrado. Los entrenamientos incluyen pausas y duración estimada. La búsqueda conceptual y el generador local funcionan sin proveedor.
+
+Para usar IA generativa, configura una pasarela compatible con Chat Completions siguiendo la [guía de configuración](docs/IA-CONFIGURACION.md). Las claves pertenecen al servidor. El proveedor permanece desactivado hasta completar su configuración y autorización.
+
+
+El asistente local permite buscar ejercicios con términos como “glúteos sin equipo”, revisar las coincidencias y crear un grupo en una rutina con confirmación. El historial de búsquedas es optativo y se guarda únicamente en el navegador. Su motor utiliza reglas del catálogo. Consulta el [diagnóstico, arquitectura y roadmap](docs/EVOLUCION-2026-12.md) para conocer el alcance implementado y los requisitos pendientes de IA generativa.
 
 ## Ejecutar localmente
 
@@ -29,8 +38,9 @@ Abre la URL que indique Vite. Si utilizas nvm, ejecuta `nvm use` antes de instal
 
 | Comando | Resultado |
 | --- | --- |
+| `npm run dev:ai` | Pasarela local opcional, desactivada sin variables de proveedor |
 | `npm run dev` | Servidor de desarrollo con recarga automática |
-| `npm test` | 32 pruebas de catálogo, filtros, estado, persistencia y respaldos |
+| `npm test` | 54 pruebas de catálogo, filtros, estado, persistencia y respaldos |
 | `npm run build` | Comprobación de TypeScript y compilación en `dist/` |
 | `npm run preview` | Vista local de la última compilación de producción |
 
@@ -70,9 +80,9 @@ Si localStorage falla, la sesión continúa en memoria y muestra un aviso. En un
 
 ## Pruebas y despliegue
 
-Los 32 casos automatizados comprueban catálogo, filtros, persistencia simulada, datos dañados, límites, orden, copias, recuperación y respaldos. Las pruebas no alteran el almacenamiento real del navegador. Las comprobaciones de UI se documentan por etapa; no forman parte de una suite E2E automatizada del repositorio.
+Los 54 casos automatizados comprueban catálogo, filtros, persistencia simulada, datos dañados, límites, orden, copias, recuperación y respaldos. Las pruebas no alteran el almacenamiento real del navegador. Las comprobaciones de UI se documentan por etapa; no forman parte de una suite E2E automatizada del repositorio.
 
-GitHub Actions tiene configurados `npm ci`, `npm test` y `npm run build` en Node 22. Su ejecución remota no está verificada en esta entrega. Vercel está configurado para instalar, probar y compilar, con salida `dist`. No necesita variables de entorno.
+GitHub Actions tiene configurados `npm ci`, `npm test` y `npm run build` en Node 22. Su ejecución remota no está verificada en esta entrega. Vercel está configurado para instalar, probar y compilar, con salida `dist`. El modo local no necesita variables de entorno. La pasarela opcional requiere la configuración descrita en docs/IA-CONFIGURACION.md.
 
 **Publicado en Vercel:** [fit-finder-coral.vercel.app](https://fit-finder-coral.vercel.app/). Se verificaron catálogo, búsqueda, detalle, favoritos, creación de rutinas y persistencia tras recargar. Consulta la [guía de publicación](docs/PUBLICACION.md).
 

@@ -1,5 +1,5 @@
 import type { Routine } from '../types/routine';
-import { validSets, validReps } from '../state/routines';
+import { copyRoutine, readRoutineGroups, readRoutineItems } from '../state/routines';
 
 export const MAX_BACKUP_BYTES = 1024 * 1024;
 export interface Backup {
@@ -27,23 +27,28 @@ export function parseBackup(text: string, validIds: readonly string[]): BackupRe
   const seen = new Set<string>();
   for (const value of data.routines) {
     if (!record(value) || typeof value.id !== 'string' || !value.id || value.id.length > 100 || seen.has(value.id) || typeof value.name !== 'string' || !value.name.trim() || value.name.trim().length > 60 || !Array.isArray(value.items) || value.items.length > allowed.size) return fail('Hay una rutina con nombre, identificador o ejercicios no válidos.');
-    const items: Routine['items'] = [];
-    const exerciseIds = new Set<string>();
-    for (const item of value.items) {
-      if (!record(item) || typeof item.exerciseId !== 'string' || !allowed.has(item.exerciseId) || exerciseIds.has(item.exerciseId) || typeof item.sets !== 'number' || !validSets(item.sets) || typeof item.reps !== 'number' || !validReps(item.reps)) return fail('Una rutina contiene ejercicios desconocidos, duplicados o series/repeticiones no válidas.');
-      exerciseIds.add(item.exerciseId);
-      items.push({ exerciseId: item.exerciseId, sets: item.sets, reps: item.reps });
-    }
+    let invalid = false;
+    const onInvalid = () => { invalid = true; };
+    const items = readRoutineItems(value.items, allowed, onInvalid);
+    const groups = readRoutineGroups(value.groups, allowed, onInvalid);
+    if (invalid) return fail('Una rutina contiene grupos, ejercicios o series/repeticiones no válidas.');
     seen.add(value.id);
-    routines.push({ id: value.id, name: value.name.trim(), items });
+    if (value.isTemplate !== undefined && value.isTemplate !== true) return fail('La marca de plantilla no es válida.');
+    routines.push({ id: value.id, name: value.name.trim(), items, ...(groups && { groups }), ...(value.isTemplate === true && { isTemplate: true as const }) });
   }
   return { ok: true, data: { app: 'fitfinder', version: 1, exportedAt: data.exportedAt, favorites: [...data.favorites] as string[], routines } };
 }
 export function createBackup(favorites: readonly string[], routines: readonly Routine[]): Backup {
-  return { app: 'fitfinder', version: 1, exportedAt: new Date().toISOString(), favorites: [...favorites], routines: routines.map(routine => ({ ...routine, items: routine.items.map(item => ({ ...item })) })) };
+  return { app: 'fitfinder', version: 1, exportedAt: new Date().toISOString(), favorites: [...favorites], routines: routines.map(copyRoutine) };
 }
 // IDs are local identities. Comparing content makes repeated imports idempotent.
-export const routineSignature = (routine: Routine): string => JSON.stringify({ name: routine.name, items: routine.items.map(item => ({ exerciseId: item.exerciseId, sets: item.sets, reps: item.reps })) });
+const itemSignature = ({ exerciseId, sets, reps, restSeconds }: Routine['items'][number]) => ({ exerciseId, sets, reps, restSeconds: restSeconds ?? 60 });
+export const routineSignature = (routine: Routine): string => JSON.stringify({
+  name: routine.name,
+  isTemplate: routine.isTemplate === true,
+  items: routine.items.map(itemSignature),
+  groups: (routine.groups ?? []).map(group => ({ day: group.day, name: group.name, items: group.items.map(itemSignature) })),
+});
 export function newBackupRoutines(existing: readonly Routine[], incoming: readonly Routine[]): Routine[] {
   const signatures = new Set(existing.map(routineSignature));
   return incoming.filter(routine => {

@@ -1,11 +1,46 @@
 import { readStoredValue, writeStoredValue } from '../services/storage';
-import type { Routine, RoutineItem, RoutineResult } from '../types/routine';
+import { weekdays, type Routine, type RoutineGroup, type RoutineItem, type RoutineResult, type Weekday } from '../types/routine';
 
 export const ROUTINES_KEY = 'fitfinder.routines.v1';
 export const validSets = (value: number): boolean => Number.isInteger(value) && value >= 1 && value <= 50;
+export const validRest = (value: number): boolean => Number.isInteger(value) && value >= 0 && value <= 300;
 export const validReps = (value: number): boolean => Number.isInteger(value) && value >= 1 && value <= 100;
 const validName = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0 && value.trim().length <= 60;
 const record = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+export const isWeekday = (day: unknown): day is Weekday => weekdays.some(value => value === day);
+const copyItems = (items: RoutineItem[]): RoutineItem[] => items.map(item => ({ ...item }));
+export const copyRoutine = (routine: Routine): Routine => ({
+  ...routine,
+  items: copyItems(routine.items),
+  ...(routine.groups && { groups: routine.groups.map(group => ({ ...group, items: copyItems(group.items) })) }),
+});
+
+export function readRoutineItems(value: unknown, allowed: ReadonlySet<string>, onInvalid: () => void): RoutineItem[] {
+  if (!Array.isArray(value)) { onInvalid(); return []; }
+  const items: RoutineItem[] = [];
+  const ids = new Set<string>();
+  for (const item of value) {
+    if (!record(item) || typeof item.exerciseId !== 'string' || !allowed.has(item.exerciseId) || ids.has(item.exerciseId) || typeof item.sets !== 'number' || !validSets(item.sets) || typeof item.reps !== 'number' || !validReps(item.reps)) { onInvalid(); continue; }
+    ids.add(item.exerciseId);
+    if (item.restSeconds !== undefined && (typeof item.restSeconds !== 'number' || !validRest(item.restSeconds))) { onInvalid(); continue; }
+    items.push({ exerciseId: item.exerciseId, sets: item.sets, reps: item.reps, ...(item.restSeconds !== undefined && { restSeconds: item.restSeconds as number }) });
+  }
+  return items;
+}
+
+export function readRoutineGroups(value: unknown, allowed: ReadonlySet<string>, onInvalid: () => void): RoutineGroup[] | undefined {
+  if (value === undefined) return undefined;
+  if (!Array.isArray(value)) { onInvalid(); return undefined; }
+  const groups: RoutineGroup[] = [];
+  const ids = new Set<string>();
+  for (const group of value) {
+    if (!record(group) || typeof group.id !== 'string' || !group.id || group.id.length > 100 || ids.has(group.id) || !isWeekday(group.day) || !validName(group.name) || !Array.isArray(group.items)) { onInvalid(); continue; }
+    ids.add(group.id);
+    groups.push({ id: group.id, day: group.day, name: group.name.trim(), items: readRoutineItems(group.items, allowed, onInvalid) });
+  }
+  return groups.length ? groups : undefined;
+}
 
 export function createRoutines(validExerciseIds: readonly string[]) {
   const allowed = new Set(validExerciseIds);
@@ -20,15 +55,11 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       const seen = new Set<string>();
       for (const value of stored.value) {
         if (!record(value) || typeof value.id !== 'string' || !value.id || seen.has(value.id) || !validName(value.name) || !Array.isArray(value.items)) { repaired = true; continue; }
-        const itemIds = new Set<string>();
-        const items: RoutineItem[] = [];
-        for (const item of value.items) {
-          if (!record(item) || typeof item.exerciseId !== 'string' || !allowed.has(item.exerciseId) || itemIds.has(item.exerciseId) || typeof item.sets !== 'number' || !validSets(item.sets) || typeof item.reps !== 'number' || !validReps(item.reps)) { repaired = true; continue; }
-          itemIds.add(item.exerciseId);
-          items.push({ exerciseId: item.exerciseId, sets: item.sets, reps: item.reps });
-        }
+        const onInvalid = () => { repaired = true; };
+        const items = readRoutineItems(value.items, allowed, onInvalid);
+        const groups = readRoutineGroups(value.groups, allowed, onInvalid);
         seen.add(value.id);
-        routines.push({ id: value.id, name: value.name.trim(), items });
+        routines.push({ id: value.id, name: value.name.trim(), items, ...(groups && { groups }), ...(value.isTemplate === true && { isTemplate: true as const }) });
       }
     }
     if (repaired) warning = 'Se omitieron datos de rutinas no válidos al cargar. Revisa tus rutinas antes de continuar.';
@@ -37,11 +68,16 @@ export function createRoutines(validExerciseIds: readonly string[]) {
     warning = writeStoredValue(ROUTINES_KEY, routines) ? '' : 'No se pudieron guardar las rutinas. Los cambios funcionan en esta sesión, pero podrían perderse al recargar.';
   };
   const fail = (message: string): RoutineResult => ({ ok: false, message });
+  const findRoutine = (id: string) => routines.find(routine => routine.id === id);
+  const findItems = (id: string, groupId?: string) => {
+    const routine = findRoutine(id);
+    return groupId === undefined ? routine?.items : routine?.groups?.find(group => group.id === groupId)?.items;
+  };
   return {
-    get list(): Routine[] { return routines.map(routine => ({ ...routine, items: routine.items.map(item => ({ ...item })) })); },
+    get list(): Routine[] { return routines.map(copyRoutine); },
     get warning(): string { return warning; },
     appendImported(incoming: readonly Routine[]): boolean {
-      routines.push(...incoming.map(routine => ({ id: crypto.randomUUID(), name: routine.name, items: routine.items.map(item => ({ ...item })) })));
+      routines.push(...incoming.map(routine => ({ ...copyRoutine(routine), id: crypto.randomUUID() })));
       persist();
       return !warning;
     },
@@ -63,10 +99,19 @@ export function createRoutines(validExerciseIds: readonly string[]) {
         name = `${original.name.slice(0, 60 - suffix.length).trimEnd()}${suffix}`;
         copyNumber++;
       } while (names.has(name.normalize('NFC').toLocaleLowerCase('es')));
-      const copy: Routine = { id: crypto.randomUUID(), name, items: original.items.map(item => ({ ...item })) };
+      const copy: Routine = { ...copyRoutine(original), id: crypto.randomUUID(), name };
+      delete copy.isTemplate;
       routines.push(copy);
       persist();
       return { ok: true, message: 'Rutina duplicada con los cambios guardados. Puedes editar la copia sin cambiar la original.', routineId: copy.id };
+    },
+    saveTemplate(id: string): RoutineResult {
+      const original = findRoutine(id);
+      if (!original) return fail('No encontramos esa rutina.');
+      const template: Routine = { ...copyRoutine(original), id: crypto.randomUUID(), name: `Plantilla · ${original.name}`.slice(0, 60), isTemplate: true };
+      routines.push(template);
+      persist();
+      return { ok: true, message: 'Plantilla guardada. Puedes crear nuevas rutinas desde ella.', routineId: template.id };
     },
     rename(id: string, name: string): RoutineResult {
       const routine = routines.find(item => item.id === id);
@@ -85,50 +130,107 @@ export function createRoutines(validExerciseIds: readonly string[]) {
     restore(snapshot: Routine, index: number): RoutineResult {
       if (!snapshot.id || routines.some(routine => routine.id === snapshot.id)) return fail('No se puede restaurar: ya existe una rutina con ese identificador.');
       if (!validName(snapshot.name) || !Number.isInteger(index) || index < 0) return fail('No se puede restaurar esa rutina.');
-      const ids = new Set<string>();
-      for (const item of snapshot.items) {
-        if (!allowed.has(item.exerciseId) || ids.has(item.exerciseId) || !validSets(item.sets) || !validReps(item.reps)) return fail('La rutina contiene ejercicios o prescripciones no válidos.');
-        ids.add(item.exerciseId);
-      }
-      routines.splice(Math.min(index, routines.length), 0, { ...snapshot, items: snapshot.items.map(item => ({ ...item })) });
+      let invalid = false;
+      const onInvalid = () => { invalid = true; };
+      readRoutineItems(snapshot.items, allowed, onInvalid);
+      readRoutineGroups(snapshot.groups, allowed, onInvalid);
+      if (invalid) return fail('La rutina contiene grupos, ejercicios o prescripciones no válidas.');
+      routines.splice(Math.min(index, routines.length), 0, copyRoutine(snapshot));
       persist();
       return { ok: true, message: 'Rutina restaurada.', routineId: snapshot.id };
     },
-    add(id: string, exerciseId: string, sets: number, reps: number): RoutineResult {
-      const routine = routines.find(item => item.id === id);
+    saveWorkout(name: string, groups: { day: Weekday; name: string; items: RoutineItem[] }[]): RoutineResult {
+      if (!validName(name) || !groups.length || groups.length > 7) return fail('Revisa el nombre y los días del plan.');
+      let invalid = false;
+      const prepared = readRoutineGroups(groups.map(group => ({ ...group, id: crypto.randomUUID() })), allowed, () => { invalid = true; });
+      if (invalid || !prepared?.length || prepared.some(group => !group.items.length)) return fail('La propuesta contiene datos no válidos.');
+      const routine: Routine = { id: crypto.randomUUID(), name: name.trim(), items: [], groups: prepared };
+      routines.push(routine);
+      persist();
+      return { ok: true, message: 'Plan guardado.', routineId: routine.id };
+    },
+    replaceExercise(id: string, exerciseId: string, replacementId: string, groupId?: string): RoutineResult {
+      const items = findItems(id, groupId);
+      const item = items?.find(item => item.exerciseId === exerciseId);
+      if (!item || !allowed.has(replacementId) || items?.some(item => item.exerciseId === replacementId)) return fail('El sustituto no es válido o ya está en el grupo.');
+      item.exerciseId = replacementId;
+      persist();
+      return { ok: true, message: 'Ejercicio sustituido. Revisa su prescripción.' };
+    },
+    saveGroup(id: string, day: string, name: string, groupId?: string): RoutineResult {
+      const routine = findRoutine(id);
       if (!routine) return fail('Selecciona una rutina válida.');
+      if (!isWeekday(day) || !validName(name)) return fail('Elige un día y escribe un nombre de entre 1 y 60 caracteres.');
+      if (groupId === undefined) {
+        groupId = crypto.randomUUID();
+        (routine.groups ??= []).push({ id: groupId, day, name: name.trim(), items: [] });
+      } else {
+        const group = routine.groups?.find(group => group.id === groupId);
+        if (!group) return fail('No encontramos ese grupo.');
+        group.day = day;
+        group.name = name.trim();
+      }
+      persist();
+      return { ok: true, message: 'Grupo guardado.', groupId };
+    },
+    removeGroup(id: string, groupId: string): RoutineResult {
+      const routine = findRoutine(id);
+      const index = routine?.groups?.findIndex(group => group.id === groupId) ?? -1;
+      if (!routine?.groups || index < 0) return fail('No encontramos ese grupo.');
+      routine.groups.splice(index, 1);
+      if (!routine.groups.length) delete routine.groups;
+      persist();
+      return { ok: true, message: 'Grupo eliminado.' };
+    },
+    add(id: string, exerciseId: string, sets: number, reps: number, groupId?: string): RoutineResult {
+      const items = findItems(id, groupId);
+      if (!items) return fail('Selecciona una rutina válida.');
       if (!allowed.has(exerciseId)) return fail('No encontramos ese ejercicio.');
       if (!validSets(sets) || !validReps(reps)) return fail('Usa enteros: de 1 a 50 series y de 1 a 100 repeticiones.');
-      if (routine.items.some(item => item.exerciseId === exerciseId)) return fail('Este ejercicio ya está en la rutina. Puedes editar sus series y repeticiones en Rutinas.');
-      routine.items.push({ exerciseId, sets, reps });
+      if (items.some(item => item.exerciseId === exerciseId)) return fail('Este ejercicio ya está en esta sección. Puedes editar sus series y repeticiones en Rutinas.');
+      items.push({ exerciseId, sets, reps });
       persist();
-      return { ok: true, message: 'Ejercicio agregado a tu rutina.' };
+      return { ok: true, message: groupId ? 'Ejercicio agregado al grupo.' : 'Ejercicio agregado a tu rutina.' };
     },
-    update(id: string, exerciseId: string, sets: number, reps: number): RoutineResult {
-      const item = routines.find(routine => routine.id === id)?.items.find(item => item.exerciseId === exerciseId);
+    update(id: string, exerciseId: string, sets: number, reps: number, groupId?: string, restSeconds?: number): RoutineResult {
+      const item = findItems(id, groupId)?.find(item => item.exerciseId === exerciseId);
       if (!item) return fail('No encontramos ese ejercicio en la rutina.');
       if (!validSets(sets) || !validReps(reps)) return fail('Usa enteros: de 1 a 50 series y de 1 a 100 repeticiones.');
+      if (restSeconds !== undefined && !validRest(restSeconds)) return fail('El descanso debe estar entre 0 y 300 segundos.');
+      if (restSeconds !== undefined) item.restSeconds = restSeconds;
       item.sets = sets;
       item.reps = reps;
       persist();
       return { ok: true, message: 'Series y repeticiones actualizadas.' };
     },
-    moveExercise(id: string, exerciseId: string, direction: -1 | 1): RoutineResult {
-      const routine = routines.find(item => item.id === id);
-      if (!routine) return fail('No encontramos esa rutina.');
+    moveExercise(id: string, exerciseId: string, direction: -1 | 1, groupId?: string): RoutineResult {
+      const items = findItems(id, groupId);
+      if (!items) return fail('No encontramos esa rutina.');
       if (direction !== -1 && direction !== 1) return fail('La dirección de movimiento no es válida.');
-      const index = routine.items.findIndex(item => item.exerciseId === exerciseId);
+      const index = items.findIndex(item => item.exerciseId === exerciseId);
       if (index < 0) return fail('No encontramos ese ejercicio en la rutina.');
       const target = index + direction;
-      if (target < 0 || target >= routine.items.length) return fail('El ejercicio ya está en el límite de la rutina.');
-      [routine.items[index], routine.items[target]] = [routine.items[target], routine.items[index]];
+      if (target < 0 || target >= items.length) return fail('El ejercicio ya está en el límite de la rutina.');
+      [items[index], items[target]] = [items[target], items[index]];
       persist();
-      return { ok: true, message: `Orden actualizado. Posición ${target + 1} de ${routine.items.length}.` };
+      return { ok: true, message: `Orden actualizado. Posición ${target + 1} de ${items.length}.` };
     },
-    removeExercise(id: string, exerciseId: string): RoutineResult {
-      const routine = routines.find(item => item.id === id);
-      if (!routine || !routine.items.some(item => item.exerciseId === exerciseId)) return fail('No encontramos ese ejercicio en la rutina.');
-      routine.items = routine.items.filter(item => item.exerciseId !== exerciseId);
+    moveBetweenGroups(id: string, exerciseId: string, fromGroupId?: string, toGroupId?: string): RoutineResult {
+      const source = findItems(id, fromGroupId);
+      const target = findItems(id, toGroupId);
+      const index = source?.findIndex(item => item.exerciseId === exerciseId) ?? -1;
+      if (!source || !target || index < 0) return fail('No encontramos el ejercicio o el grupo.');
+      if (target.some(item => item.exerciseId === exerciseId)) return fail('El ejercicio ya está en ese grupo.');
+      target.push(source[index]);
+      source.splice(index, 1);
+      persist();
+      return { ok: true, message: 'Ejercicio movido.' };
+    },
+    removeExercise(id: string, exerciseId: string, groupId?: string): RoutineResult {
+      const items = findItems(id, groupId);
+      const index = items?.findIndex(item => item.exerciseId === exerciseId) ?? -1;
+      if (!items || index < 0) return fail('No encontramos ese ejercicio en la rutina.');
+      items.splice(index, 1);
       persist();
       return { ok: true, message: 'Ejercicio quitado de la rutina.' };
     },

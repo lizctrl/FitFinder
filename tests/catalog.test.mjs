@@ -46,3 +46,12 @@ test('filtros combinados y estados vacíos sin modificar el catálogo', () => {
   assert.equal(filterExercises(exercises,{...base,query:'<script>'}).length,0);
   assert.equal(JSON.stringify(exercises),original);
 });
+
+test('selección de varios grupos combina alternativas y conserva filtros de equipo', () => {
+  const combined = filterExercises(exercises, { ...base, muscleGroups: ['Piernas', 'Core'], equipment: 'Peso corporal' });
+  assert.ok(combined.length > 1);
+  assert.ok(combined.every(exercise => ['Piernas', 'Core'].includes(exercise.muscleGroup) && exercise.equipment === 'Peso corporal'));
+  assert.ok(combined.some(exercise => exercise.muscleGroup === 'Piernas'));
+  assert.ok(combined.some(exercise => exercise.muscleGroup === 'Core'));
+  assert.equal(filterExercises(exercises, { ...base, muscleGroups: [] }).length, 20);
+});

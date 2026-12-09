@@ -5,6 +5,7 @@ export function filterExercises(exercises: Exercise[], filters: ExerciseFilters)
   return exercises.filter(exercise =>
     normalize(exercise.name).includes(query) &&
     (!filters.muscleGroup || exercise.muscleGroup === filters.muscleGroup) &&
+    (!filters.muscleGroups?.length || filters.muscleGroups.includes(exercise.muscleGroup)) &&
     (!filters.difficulty || exercise.difficulty === filters.difficulty) &&
     (!filters.equipment || exercise.equipment === filters.equipment));
 }

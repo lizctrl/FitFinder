@@ -20,6 +20,24 @@ function setup(blocked = false) {
   return {backup,favorites,routines};
 }
 const fixture=()=>({app:'fitfinder',version:1,exportedAt:'2026-11-06T00:00:00Z',favorites:['ex-01'],routines:[{id:'r1',name:'Fuerza',items:[{exerciseId:'ex-02',sets:3,reps:12},{exerciseId:'ex-01',sets:4,reps:10}]}]});
+test('un respaldo conserva los grupos y distingue sus días al importar', () => {
+  const { backup, routines } = setup();
+  const id = routines.create('Noviembre').routineId;
+  const group = routines.saveGroup(id, 'Lunes', 'Glúteos').groupId;
+  routines.add(id, 'ex-01', 4, 10, group);
+  const data = backup.createBackup([], routines.list);
+  const parsed = backup.parseBackup(JSON.stringify(data), ['ex-01', 'ex-02']);
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.data.routines[0].groups[0].items[0].reps, 10);
+  assert.equal(backup.newBackupRoutines(routines.list, parsed.data.routines).length, 0);
+  parsed.data.routines[0].groups[0].day = 'Viernes';
+  const incoming = backup.newBackupRoutines(routines.list, parsed.data.routines);
+  assert.equal(incoming.length, 1);
+  routines.appendImported(incoming);
+  assert.equal(routines.list[1].groups[0].day, 'Viernes');
+  data.routines[0].groups[0].day = 'Día inválido';
+  assert.equal(backup.parseBackup(JSON.stringify(data), ['ex-01', 'ex-02']).ok, false);
+});
 test('exportación independiente del estado y validación completa',()=>{
   const {backup}=setup();const data=fixture();
   const exported=backup.createBackup(data.favorites,data.routines); data.routines[0].items[0].sets=45;
@@ -51,4 +69,19 @@ test('fallos de almacenamiento conservan datos en memoria y notifican',()=>{
   const {favorites,routines}=setup(true);
   assert.equal(favorites.merge(['ex-01']),false);assert.equal(favorites.has('ex-01'),true);assert.ok(favorites.warning);
   assert.equal(routines.appendImported(fixture().routines),false);assert.equal(routines.list.length,1);assert.ok(routines.warning);
+});
+
+test('respaldo conserva descansos y plantillas y distingue sus prescripciones', () => {
+  const { backup, routines } = setup();
+  const id = routines.create('Core').routineId;
+  routines.add(id, 'ex-01', 3, 12);
+  routines.update(id, 'ex-01', 3, 12, undefined, 90);
+  routines.saveTemplate(id);
+  const parsed = backup.parseBackup(JSON.stringify(backup.createBackup([], routines.list)), ['ex-01', 'ex-02']);
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.data.routines[0].items[0].restSeconds, 90);
+  assert.equal(parsed.data.routines[1].isTemplate, true);
+  const copy = JSON.parse(JSON.stringify(parsed.data.routines[0]));
+  copy.items[0].restSeconds = 120;
+  assert.equal(backup.newBackupRoutines(routines.list, [copy]).length, 1);
 });

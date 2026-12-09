@@ -1,0 +1,274 @@
+import { goals, type Preferences, type Session, type WorkoutProposal } from '../types/training';
+import { difficulties, equipmentOptions, muscleGroups, type Exercise } from '../types/exercise';
+import { weekdays, type RoutineItem } from '../types/routine';
+import type { TrainingStore } from '../state/training';
+import { localDate } from '../state/training';
+import type { RoutinesStore } from '../state/routines';
+import { analyzeProgress, coachMessage, createTrainingPlan, estimateMinutes, findAlternatives, reviewRecovery, validateProposal } from '../assistant/workout-agents';
+import { generateWorkout } from '../assistant/hybrid';
+
+export function createTrainingHub(container: HTMLElement, catalogue: Exercise[], training: TrainingStore, routines: RoutinesStore, favoriteCount: () => number, onChange: () => void) {
+  container.innerHTML = `<div class="section-heading"><div><span class="eyebrow muted">TU ENTRENAMIENTO, CON CONTEXTO</span><h2 id="hub-title" tabindex="-1">Cada sesión cuenta<span>.</span></h2><p class="section-subtitle">Tu plan, tu actividad y tu siguiente paso. Todo en un mismo lugar.</p></div></div>
+    <div class="hub-metrics" aria-label="Resumen de actividad"></div>
+    <p class="hub-feedback" role="status" aria-live="polite"></p>
+    <div class="hub-shortcuts"><a class="secondary-button" href="#catalog">Buscar ejercicios</a><a class="secondary-button" href="#routines">Mis rutinas</a><a class="secondary-button" href="#favorites">Favoritos</a><a class="secondary-button" href="#assistant">Asistente</a></div>
+    <section class="hub-card"><h3>Tu siguiente paso</h3><p class="hub-coach"></p><p class="hub-today"></p></section>
+    <section class="hub-week" aria-label="Distribución semanal guardada"></section>
+    <details class="hub-card"><summary><span class="hub-section-number" aria-hidden="true">01</span><span>Tu perfil de entrenamiento<small>Tu punto de partida · Opcional</small></span></summary>
+      <p>Se guarda solo al confirmar. Puedes usar el resto de FitFinder sin completar este perfil.</p>
+      <form class="hub-profile"><div class="hub-fields"></div>
+      <fieldset class="hub-days"><legend>Días disponibles</legend></fieldset>
+      <fieldset class="hub-equipment"><legend>Equipamiento disponible</legend></fieldset>
+      <label class="hub-check"><input type="checkbox" name="precaution" /> Tengo una limitación que requiere revisión profesional</label>
+      <p>Esta preferencia es opcional. Se guarda como una marca local y bloquea la generación automática. Evita introducir diagnósticos en las búsquedas.</p>
+      <label class="hub-check"><input type="checkbox" name="consent" required /> Acepto guardar este perfil en este navegador</label>
+      <button type="submit" class="primary-button">Guardar perfil</button></form></details>
+    <details class="hub-card"><summary><span class="hub-section-number" aria-hidden="true">02</span><span>Diseña un entrenamiento<small>Una propuesta que puedes hacer tuya</small></span></summary>
+      <form class="hub-generate"><label>Qué quieres trabajar<input name="query" maxlength="300" placeholder="Ej. abdomen sin equipo" /></label>
+      <label class="hub-check"><input type="checkbox" name="remote" /> Usar el proveedor de IA configurado y enviar esta búsqueda y mis preferencias</label>
+      <label>Acceso al servidor de IA<input name="token" type="password" autocomplete="off" maxlength="200" /></label>
+      <p>El modo local funciona sin credenciales. El acceso al servidor se utiliza solo durante esta visita. La clave del proveedor se configura exclusivamente en el servidor.</p>
+      <button type="submit" class="primary-button">Preparar entrenamiento</button></form>
+      <p class="hub-generation-status" role="status" aria-live="polite"></p>
+      <form class="hub-proposal" hidden><label>Nombre del plan<input name="name" maxlength="60" required /></label>
+      <fieldset class="hub-plan-days"><legend>Días del plan semanal</legend></fieldset>
+      <div class="hub-proposal-items"></div><p class="hub-proposal-summary"></p><p class="hub-recovery"></p>
+      <button type="submit" class="secondary-button">Confirmar y guardar plan</button></form></details>
+    <details class="hub-card"><summary><span class="hub-section-number" aria-hidden="true">03</span><span>Registrar entrenamiento realizado<small>Guarda lo que hiciste. Observa cómo avanzas.</small></span></summary>
+      <form class="hub-log"><div class="hub-fields">
+      <label>Sesión guardada<select name="workout" required></select></label>
+      <label>Fecha<input name="date" type="date" required /></label>
+      <label>Duración real en minutos<input name="minutes" type="number" min="1" max="300" step="1" value="30" required /></label>
+      </div><p>Revisa los ejercicios que completaste y sus valores reales. Carga en kg corresponde al peso que registras para ese ejercicio.</p>
+      <div class="hub-log-items"></div><button type="submit" class="primary-button">Confirmar registro</button></form></details>
+    <section class="hub-card"><h3>Tu progreso registrado</h3><div class="hub-progress"></div></section>
+    <details class="hub-card"><summary>Privacidad y datos de entrenamiento</summary>
+      <p>El perfil y las sesiones se exportan por separado del respaldo de rutinas. Importar añade sesiones nuevas y conserva el perfil existente.</p>
+      <button type="button" class="secondary-button hub-export">Exportar perfil y sesiones</button>
+      <label>Importar perfil y sesiones<input class="hub-import" type="file" accept=".json,application/json" /></label>
+      <details><summary>Borrar perfil y sesiones</summary><p>Esta acción borra el perfil y el registro de sesiones de este navegador.</p>
+      <button type="button" class="secondary-button hub-delete">Confirmar borrado de perfil y sesiones</button></details></details>`;
+  const feedback = container.querySelector<HTMLElement>('.hub-feedback')!;
+  const profile = container.querySelector<HTMLFormElement>('.hub-profile')!;
+  const generate = container.querySelector<HTMLFormElement>('.hub-generate')!;
+  const proposalForm = container.querySelector<HTMLFormElement>('.hub-proposal')!;
+  const generationStatus = container.querySelector<HTMLElement>('.hub-generation-status')!;
+  const log = container.querySelector<HTMLFormElement>('.hub-log')!;
+  const field = (form: HTMLFormElement, name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
+  const button = (text: string, handler: () => void) => {
+    const element = document.createElement('button');
+    element.type = 'button'; element.className = 'secondary-button'; element.textContent = text;
+    element.addEventListener('click', handler); return element;
+  };
+  const selectField = (name: string, title: string, values: readonly string[]) => {
+    const label = document.createElement('label'); label.textContent = title;
+    const select = document.createElement('select'); select.name = name;
+    select.append(...values.map(value => new Option(value || 'Todos', value)));
+    label.append(select); return label;
+  };
+  profile.querySelector('.hub-fields')!.append(selectField('goal', 'Objetivo', goals), selectField('level', 'Experiencia', difficulties), selectField('focus', 'Preferencia muscular', ['', ...muscleGroups]));
+  const timeLabel = document.createElement('label'); timeLabel.textContent = 'Minutos por sesión';
+  const minutes = document.createElement('input'); minutes.type = 'number'; minutes.name = 'minutes'; minutes.min = '10'; minutes.max = '120'; minutes.value = '30'; minutes.required = true;
+  timeLabel.append(minutes); profile.querySelector('.hub-fields')!.append(timeLabel);
+  function addChecks(target: Element, name: string, values: readonly string[]): void {
+    target.append(...values.map(value => {
+      const label = document.createElement('label'); label.className = 'hub-check';
+      const check = document.createElement('input'); check.type = 'checkbox'; check.name = name; check.value = value;
+      label.append(check, document.createTextNode(value)); return label;
+    }));
+  }
+  addChecks(profile.querySelector('.hub-days')!, 'days', weekdays);
+  addChecks(profile.querySelector('.hub-equipment')!, 'equipment', equipmentOptions);
+  addChecks(proposalForm.querySelector('.hub-plan-days')!, 'days', weekdays);
+  function fillProfile(): void {
+    profile.reset();
+    const preferences = training.data.preferences;
+    if (!preferences) return;
+    for (const key of ['goal', 'level', 'focus', 'minutes'] as const) field(profile, key).value = String(preferences[key]);
+    for (const key of ['days', 'equipment'] as const) profile.querySelectorAll<HTMLInputElement>(`input[name="${key}"]`).forEach(check => { check.checked = preferences[key].some(value => value === check.value); });
+    (field(profile, 'precaution') as HTMLInputElement).checked = preferences.precaution;
+    (field(profile, 'consent') as HTMLInputElement).checked = true;
+  }
+  fillProfile();
+  profile.addEventListener('submit', event => {
+    event.preventDefault(); const data = new FormData(profile);
+    const preferences = { goal: data.get('goal'), level: data.get('level'), focus: data.get('focus'), minutes: Number(data.get('minutes')), days: data.getAll('days'), equipment: data.getAll('equipment'), precaution: data.has('precaution') };
+    if (!data.has('consent') || !training.savePreferences(preferences)) { feedback.textContent = 'Elige al menos un día y un equipo y revisa los datos del perfil.'; return; }
+    feedback.textContent = training.warning || 'Perfil guardado en este navegador.';
+    refresh();
+  });
+  let proposal: WorkoutProposal | null = null;
+  let saving = false;
+  const draftRows = container.querySelector<HTMLElement>('.hub-proposal-items')!;
+  const summary = container.querySelector<HTMLElement>('.hub-proposal-summary')!;
+  const recovery = container.querySelector<HTMLElement>('.hub-recovery')!;
+  function renderProposal(): void {
+    if (!proposal) return;
+    draftRows.replaceChildren(...proposal.items.map((item, index) => {
+      const exercise = catalogue.find(value => value.id === item.exerciseId)!;
+      const row = document.createElement('div'); row.className = 'hub-draft-row';
+      row.setAttribute('role', 'group'); row.setAttribute('aria-label', `Editar ${exercise.name}`);
+      const title = document.createElement('strong'); title.textContent = exercise.name; row.append(title);
+      const number = (key: 'sets' | 'reps' | 'restSeconds', title: string, max: number, min: number) => {
+        const label = document.createElement('label'); label.textContent = title;
+        const input = document.createElement('input'); input.type = 'number'; input.min = String(min); input.max = String(max); input.step = '1'; input.required = true; input.value = String(item[key] ?? 60);
+        input.addEventListener('input', () => { item[key] = input.valueAsNumber; updateSummary(); });
+        label.append(input); row.append(label);
+      };
+      number('sets', 'Series', 6, 1); number('reps', 'Repeticiones', 30, 1); number('restSeconds', 'Descanso (seg)', 300, 0);
+      const moveUp = button('↑', () => {
+        if (index > 0 && proposal) { [proposal.items[index - 1], proposal.items[index]] = [proposal.items[index], proposal.items[index - 1]]; renderProposal(); }
+      });
+      moveUp.disabled = index === 0;
+      moveUp.setAttribute('aria-label', `Subir ${exercise.name}`);
+      const remove = button('Quitar', () => { proposal?.items.splice(index, 1); renderProposal(); });
+      remove.setAttribute('aria-label', `Quitar ${exercise.name} de la propuesta`);
+      row.append(moveUp, remove);
+      const alternativeLabel = document.createElement('label'); alternativeLabel.textContent = 'Sustituir por';
+      const alternatives = document.createElement('select');
+      const options = findAlternatives(exercise.id, catalogue, training.data.preferences).filter(value => !proposal!.items.some(item => item.exerciseId === value.id));
+      alternatives.disabled = !options.length;
+      alternatives.append(new Option(options.length ? 'Elige un sustituto' : 'Sin alternativas compatibles', ''), ...options.map(value => new Option(value.name, value.id)));
+      alternatives.addEventListener('change', () => { if (alternatives.value) { item.exerciseId = alternatives.value; renderProposal(); } });
+      alternativeLabel.append(alternatives); row.append(alternativeLabel);
+      return row;
+    }));
+    updateSummary();
+  }
+  function updateSummary(): void {
+    if (!proposal) return;
+    const distribution = new Map<string, number>();
+    for (const item of proposal.items) {
+      const muscle = catalogue.find(exercise => exercise.id === item.exerciseId)!.muscleGroup;
+      distribution.set(muscle, (distribution.get(muscle) ?? 0) + item.sets);
+    }
+    summary.textContent = `Estimación de trabajo y pausas entre series: ${estimateMinutes(proposal.items)} min. No incluye calentamiento ni transiciones. Distribución por grupo principal: ${[...distribution].map(([muscle, sets]) => `${muscle} ${sets} series`).join(' · ')}`;
+    const days = new FormData(proposalForm).getAll('days').map(String) as Preferences['days'];
+    recovery.textContent = reviewRecovery(days, training.data.preferences?.precaution ?? false).join(' ');
+  }
+  proposalForm.addEventListener('change', updateSummary);
+  generate.addEventListener('submit', async event => {
+    event.preventDefault();
+    const submit = generate.querySelector<HTMLButtonElement>('button')!;
+    if (submit.disabled) return;
+    if (training.data.preferences?.precaution) { generationStatus.textContent = reviewRecovery([], true)[0]; return; }
+    const data = new FormData(generate);
+    submit.disabled = true; proposalForm.hidden = true; generationStatus.textContent = 'Preparando una propuesta del catálogo…';
+    try {
+      const result = await generateWorkout(String(data.get('query') ?? ''), catalogue, training.data.preferences, { enabled: data.has('remote'), token: String(data.get('token') ?? '') });
+      proposal = result.proposal;
+      if (!proposal.items.length) { generationStatus.textContent = result.message.includes('profesional') ? result.message : 'No hay ejercicios compatibles. Prueba otro criterio o revisa tu perfil.'; return; }
+      generationStatus.textContent = result.message;
+      field(proposalForm, 'name').value = proposal.name;
+      proposalForm.querySelectorAll<HTMLInputElement>('input[name="days"]').forEach(check => { check.checked = training.data.preferences?.days.some(day => day === check.value) ?? check.value === 'Lunes'; });
+      renderProposal(); proposalForm.hidden = false;
+    } catch { generationStatus.textContent = 'No se pudo preparar el entrenamiento. Inténtalo de nuevo.'; }
+    finally { submit.disabled = false; }
+  });
+  proposalForm.addEventListener('submit', event => {
+    event.preventDefault(); if (!proposal || saving) return;
+    const data = new FormData(proposalForm);
+    const days = data.getAll('days').map(String) as Preferences['days'];
+    if (!days.length || !validateProposal(proposal, catalogue.map(exercise => exercise.id)) || training.data.preferences?.precaution) { generationStatus.textContent = 'Revisa los días, ejercicios y prescripciones antes de guardar.'; return; }
+    saving = true;
+    const result = routines.saveWorkout(String(data.get('name')), createTrainingPlan(proposal, days));
+    saving = false;
+    if (!result.ok) { generationStatus.textContent = result.message; return; }
+    proposal = null; proposalForm.hidden = true;
+    generationStatus.textContent = routines.warning || 'Plan guardado. Puedes editarlo y descargarlo en Rutinas.';
+    onChange();
+  });
+
+  let sessionChoices: { key: string; name: string; items: RoutineItem[] }[] = [];
+  const workoutSelect = field(log, 'workout') as HTMLSelectElement;
+  const date = field(log, 'date') as HTMLInputElement; date.value = localDate(); date.max = localDate();
+  function renderLog(): void {
+    const choice = sessionChoices.find(choice => choice.key === workoutSelect.value);
+    const target = log.querySelector('.hub-log-items')!;
+    target.replaceChildren(...(choice?.items ?? []).map(item => {
+      const row = document.createElement('div'); row.className = 'hub-draft-row'; row.dataset.exerciseId = item.exerciseId;
+      const checkLabel = document.createElement('label'); checkLabel.className = 'hub-check';
+      const check = document.createElement('input'); check.type = 'checkbox'; check.name = 'completed'; check.checked = false;
+      checkLabel.append(check, document.createTextNode(catalogue.find(value => value.id === item.exerciseId)!.name)); row.append(checkLabel);
+      for (const [key, title, value, max] of [['sets', 'Series realizadas', item.sets, 50], ['reps', 'Repeticiones realizadas', item.reps, 100], ['loadKg', 'Carga en kg', 0, 1000]] as const) {
+        const label = document.createElement('label'); label.textContent = title;
+        const input = document.createElement('input'); input.type = 'number'; input.name = key; input.value = String(value); input.min = key === 'loadKg' ? '0' : '1'; input.max = String(max); input.step = key === 'loadKg' ? '0.5' : '1'; input.required = true;
+        label.append(input); row.append(label);
+      }
+      return row;
+    }));
+  }
+  workoutSelect.addEventListener('change', renderLog);
+  log.addEventListener('submit', event => {
+    event.preventDefault();
+    const choice = sessionChoices.find(choice => choice.key === workoutSelect.value);
+    if (!choice) return;
+    const items = [...log.querySelectorAll<HTMLElement>('[data-exercise-id]')].filter(row => row.querySelector<HTMLInputElement>('input[type="checkbox"]')!.checked).map(row => ({
+      exerciseId: row.dataset.exerciseId!,
+      sets: row.querySelector<HTMLInputElement>('input[name="sets"]')!.valueAsNumber,
+      reps: row.querySelector<HTMLInputElement>('input[name="reps"]')!.valueAsNumber,
+      loadKg: row.querySelector<HTMLInputElement>('input[name="loadKg"]')!.valueAsNumber,
+    }));
+    const session: Session = { id: crypto.randomUUID(), date: date.value, name: choice.name.slice(0, 60), minutes: Number(field(log, 'minutes').value), items };
+    if (!training.logWorkout(session)) { feedback.textContent = 'Marca al menos un ejercicio completado y revisa fecha, duración y valores.'; return; }
+    feedback.textContent = training.warning || 'Entrenamiento registrado.';
+    renderLog(); refresh();
+  });
+  container.querySelector('.hub-export')!.addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(training.data, null, 2)], { type: 'application/json' }));
+    const link = document.createElement('a'); link.href = url; link.download = `fitfinder-entrenamiento-${localDate()}.json`; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  container.querySelector<HTMLInputElement>('.hub-import')!.addEventListener('change', async event => {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+    if (file.size > 1024 * 1024) { feedback.textContent = 'El archivo debe ocupar hasta 1 MB.'; return; }
+    try {
+      if (!training.importData(JSON.parse(await file.text()))) throw new Error('Datos inválidos');
+      fillProfile(); refresh(); feedback.textContent = training.warning || 'Datos importados.';
+    } catch { feedback.textContent = 'No pudimos importar ese archivo. Revisa su formato y contenido.'; }
+    input.value = '';
+  });
+  container.querySelector('.hub-delete')!.addEventListener('click', () => {
+    if (training.forget()) { fillProfile(); refresh(); feedback.textContent = 'Perfil y sesiones borrados.'; }
+    else feedback.textContent = training.warning;
+  });
+  function refresh(): void {
+    const analysis = analyzeProgress(training.data.sessions);
+    container.querySelector('.hub-coach')!.textContent = coachMessage(training.data.sessions, training.data.preferences);
+    const routineCount = routines.list.length;
+    const stats = [[routineCount, 'Rutinas guardadas'], [favoriteCount(), 'Tus favoritos'], [analysis.sessions, 'Sesiones registradas'], [analysis.minutes, 'Minutos de actividad']] as const;
+    container.querySelector('.hub-metrics')!.replaceChildren(...stats.map(([value, label]) => {
+      const card = document.createElement('p');
+      const number = document.createElement('strong'); number.textContent = String(value);
+      const caption = document.createElement('span'); caption.textContent = label;
+      card.append(number, caption); return card;
+    }));
+    const week = container.querySelector('.hub-week')!;
+    const groups = routines.list.filter(routine => !routine.isTemplate).flatMap(routine => (routine.groups ?? []).filter(group => group.items.length).map(group => ({ ...group, routineName: routine.name })));
+    const today = weekdays[(new Date().getDay() + 6) % 7];
+    const planned = groups.filter(group => group.day === today);
+    container.querySelector('.hub-today')!.textContent = planned.length
+      ? `En tus planes para ${today.toLowerCase()}: ${planned.map(group => `${group.name} / ${group.routineName} · ${estimateMinutes(group.items)} min estimados`).join(' · ')}.`
+      : 'Hoy no tienes una sesión planificada. Puedes preparar una propuesta o consultar tus rutinas.';
+    week.replaceChildren(...weekdays.map(day => {
+      const row = document.createElement('p'); const values = groups.filter(group => group.day === day);
+      row.textContent = `${day} · ${values.length ? values.map(group => `${group.routineName} / ${group.name}`).join(' · ') : 'Sin sesión planificada'}`; return row;
+    }));
+    const progress = container.querySelector('.hub-progress')!;
+    const text = document.createElement('p'); text.textContent = analysis.sessions ? `${analysis.days} ${analysis.days === 1 ? 'día' : 'días'} con actividad registrada. Las comparaciones muestran el primer y último registro de cada ejercicio.` : 'Registra tu primer entrenamiento para comenzar a ver tu actividad.';
+    progress.replaceChildren(text, ...analysis.comparisons.map(value => { const p = document.createElement('p'); p.textContent = `${catalogue.find(exercise => exercise.id === value.exerciseId)!.name} · ${value.first.date}: ${value.first.loadKg} kg × ${value.first.reps} rep → ${value.last.date}: ${value.last.loadKg} kg × ${value.last.reps} rep`; return p; }));
+    const previous = workoutSelect.value;
+    sessionChoices = routines.list.filter(routine => !routine.isTemplate).flatMap(routine => [
+      ...(routine.items.length ? [{ key: JSON.stringify([routine.id]), name: routine.name, items: routine.items }] : []),
+      ...(routine.groups ?? []).filter(group => group.items.length).map(group => ({ key: JSON.stringify([routine.id, group.id]), name: `${routine.name} / ${group.day} · ${group.name}`, items: group.items })),
+    ]);
+    workoutSelect.replaceChildren(new Option('Elige una sesión', ''), ...sessionChoices.map(choice => new Option(choice.name, choice.key)));
+    if (sessionChoices.some(choice => choice.key === previous)) workoutSelect.value = previous;
+    log.querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled = !sessionChoices.length;
+    if (!workoutSelect.value) log.querySelector('.hub-log-items')!.replaceChildren();
+    if (training.warning) feedback.textContent = training.warning;
+  }
+  return { refresh };
+}

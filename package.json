@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "dev:ai": "node --env-file-if-exists=.env server/dev.mjs"
   },
   "dependencies": {
     "jspdf": "^4.2.1",

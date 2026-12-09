@@ -1,0 +1,88 @@
+import { difficulties, equipmentOptions, muscleGroups } from '../types/exercise';
+import { weekdays } from '../types/routine';
+import { goals, type Preferences, type Session, type TrainingData } from '../types/training';
+import { readStoredValue, writeStoredValue } from '../services/storage';
+
+export const TRAINING_KEY = 'fitfinder.training.v1';
+const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
+const integer = (value: unknown, min: number, max: number): value is number => typeof value === 'number' && Number.isInteger(value) && value >= min && value <= max;
+const copyPreferences = (value: Preferences): Preferences => ({ goal: value.goal, level: value.level, days: [...value.days], minutes: value.minutes, equipment: [...value.equipment], focus: value.focus, precaution: value.precaution });
+const copySession = (value: Session): Session => ({ id: value.id, date: value.date, name: value.name, minutes: value.minutes, items: value.items.map(({ exerciseId, sets, reps, loadKg }) => ({ exerciseId, sets, reps, loadKg })) });
+export function validPreferences(value: unknown): value is Preferences {
+  if (!record(value)) return false;
+  return goals.some(goal => goal === value.goal) && difficulties.some(level => level === value.level) &&
+    Array.isArray(value.days) && value.days.length > 0 && value.days.length <= 7 && new Set(value.days).size === value.days.length && value.days.every(day => weekdays.some(entry => entry === day)) &&
+    integer(value.minutes, 10, 120) && Array.isArray(value.equipment) && value.equipment.length > 0 && value.equipment.length <= equipmentOptions.length &&
+    new Set(value.equipment).size === value.equipment.length && value.equipment.every(equipment => equipmentOptions.some(entry => entry === equipment)) &&
+    (value.focus === '' || muscleGroups.some(group => group === value.focus)) && typeof value.precaution === 'boolean';
+}
+export function validSession(value: unknown, allowed: ReadonlySet<string>): value is Session {
+  if (!record(value) || typeof value.id !== 'string' || !value.id || value.id.length > 100 ||
+    typeof value.name !== 'string' || !value.name.trim() || value.name.length > 60 ||
+    typeof value.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value.date) ||
+    !Number.isFinite(Date.parse(value.date)) || new Date(value.date).toISOString().slice(0, 10) !== value.date ||
+    value.date > localDate() || !integer(value.minutes, 1, 300) || !Array.isArray(value.items) || !value.items.length || value.items.length > allowed.size) return false;
+  const ids = new Set<string>();
+  return value.items.every(item => {
+    if (!record(item) || typeof item.exerciseId !== 'string' || !allowed.has(item.exerciseId) || ids.has(item.exerciseId) ||
+      !integer(item.sets, 1, 50) || !integer(item.reps, 1, 100) || typeof item.loadKg !== 'number' || !Number.isFinite(item.loadKg) || item.loadKg < 0 || item.loadKg > 1000) return false;
+    ids.add(item.exerciseId);
+    return true;
+  });
+}
+export function localDate(date = new Date()): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+export function createTraining(allowedIds: readonly string[]) {
+  const allowed = new Set(allowedIds);
+  let data: TrainingData = { version: 1, preferences: null, sessions: [] };
+  let warning = '';
+  let unreadable = false;
+  const stored = readStoredValue(TRAINING_KEY);
+  if (!stored.ok) { warning = 'No pudimos leer tu perfil y sesiones.'; unreadable = true; }
+  else if (stored.value !== null) {
+    const value = stored.value;
+    if (record(value) && value.version === 1 && (value.preferences === null || validPreferences(value.preferences)) &&
+      Array.isArray(value.sessions) && value.sessions.length <= 1000 && value.sessions.every(session => validSession(session, allowed)) &&
+      new Set(value.sessions.map(session => (session as Session).id)).size === value.sessions.length) data = { version: 1, preferences: value.preferences ? copyPreferences(value.preferences) : null, sessions: (value.sessions as Session[]).map(copySession) };
+    else { warning = 'El perfil o las sesiones guardadas tienen datos inválidos. Se ha bloqueado su modificación para conservarlos.'; unreadable = true; }
+  }
+  const persist = (): void => {
+    warning = writeStoredValue(TRAINING_KEY, data) ? '' : 'Los cambios de perfil y sesiones funcionan en esta sesión. No se pudieron guardar en el navegador.';
+  };
+  return {
+    get data(): TrainingData { return structuredClone(data); },
+    get warning(): string { return warning; },
+    savePreferences(value: unknown): boolean {
+      if (unreadable || !validPreferences(value)) return false;
+      data.preferences = copyPreferences(value);
+      persist();
+      return true;
+    },
+    logWorkout(value: unknown): boolean {
+      if (unreadable || !validSession(value, allowed) || data.sessions.length >= 1000 || data.sessions.some(session => session.id === value.id)) return false;
+      data.sessions.push(copySession(value));
+      persist();
+      return true;
+    },
+    forget(): boolean {
+      try { window.localStorage.removeItem(TRAINING_KEY); }
+      catch { warning = 'No se pudieron borrar los datos guardados.'; return false; }
+      data = { version: 1, preferences: null, sessions: [] };
+      unreadable = false;
+      warning = '';
+      return true;
+    },
+    importData(value: unknown): boolean {
+      if (unreadable || !record(value) || value.version !== 1 || (value.preferences !== null && !validPreferences(value.preferences)) || !Array.isArray(value.sessions) || value.sessions.length > 1000 || !value.sessions.every(session => validSession(session, allowed))) return false;
+      const incoming = value.sessions as Session[];
+      if (new Set(incoming.map(session => session.id)).size !== incoming.length) return false;
+      const missing = incoming.filter(session => !data.sessions.some(existing => existing.id === session.id));
+      if (data.sessions.length + missing.length > 1000) return false;
+      data = { version: 1, preferences: data.preferences ?? (value.preferences ? copyPreferences(value.preferences as Preferences) : null), sessions: [...data.sessions, ...missing.map(copySession)] };
+      persist();
+      return true;
+    },
+  };
+}
+export type TrainingStore = ReturnType<typeof createTraining>;

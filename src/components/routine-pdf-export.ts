@@ -1,21 +1,19 @@
 import type { Exercise } from '../types/exercise';
-import type { Routine } from '../types/routine';
+import { weekdays, type Routine } from '../types/routine';
 
-const weekdays = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
-
-export function createRoutinePdfExport(getRoutine: () => Routine | undefined, exercises: readonly Exercise[]): HTMLElement {
+export function createRoutinePdfExport(getRoutine: () => Routine | undefined, exercises: readonly Exercise[], grouped: boolean): HTMLElement {
   const panel = document.createElement('details');
   panel.className = 'routine-pdf-export';
   panel.innerHTML = `
     <summary class="secondary-button">Descargar PDF</summary>
     <form>
-      <fieldset>
+      ${grouped ? '<p class="routine-pdf-hint">Cada grupo con ejercicios comienza en una hoja nueva, con su día y nombre.</p>' : `<fieldset>
         <legend>Días de entrenamiento</legend>
         <p class="routine-pdf-hint">Cada día seleccionado comienza en una hoja nueva.</p>
         <div class="routine-pdf-days">
           ${weekdays.map(day => `<label><input type="checkbox" name="day" value="${day}" /> ${day}</label>`).join('')}
         </div>
-      </fieldset>
+      </fieldset>`}
       <button type="submit" class="primary-button">Descargar rutina</button>
       <p class="routine-pdf-status" role="status"></p>
     </form>`;
@@ -27,13 +25,13 @@ export function createRoutinePdfExport(getRoutine: () => Routine | undefined, ex
     event.preventDefault();
     if (button.disabled) return;
     const days = new FormData(form).getAll('day').map(String);
-    if (!days.length) {
+    if (!grouped && !days.length) {
       status.textContent = 'Selecciona al menos un día para descargar la rutina.';
       form.querySelector('input')?.focus();
       return;
     }
     const routine = getRoutine();
-    if (!routine?.items.length) {
+    if (!routine || (!routine.items.length && !routine.groups?.some(group => group.items.length))) {
       status.textContent = 'Añade un ejercicio a la rutina para descargarla.';
       return;
     }

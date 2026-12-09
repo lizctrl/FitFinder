@@ -21,7 +21,7 @@ export function createExerciseDetail(container: HTMLElement, favorites: {
       <figure class="detail-figure"><img width="520" height="310" alt="" /><figcaption>Ilustración del grupo muscular · No representa la técnica del ejercicio.</figcaption></figure>
       <div class="detail-heading"><span class="eyebrow" id="detail-group"></span><h2 id="detail-title"></h2><p id="detail-description"></p></div>
       <dl class="detail-facts"><div><dt>Grupo muscular</dt><dd id="detail-muscle"></dd></div><div><dt>Dificultad</dt><dd id="detail-difficulty"></dd></div><div><dt>Equipamiento</dt><dd id="detail-equipment"></dd></div></dl>
-      <button type="button" class="detail-favorite primary-button"></button><p class="detail-save-status" role="status" aria-live="polite"></p>
+      <div class="detail-quick-actions"><button type="button" class="detail-quick-add primary-button">Añadir a mi rutina <span aria-hidden="true">＋</span></button><button type="button" class="detail-favorite secondary-button"></button></div><p class="detail-save-status" role="status" aria-live="polite"></p>
       <section class="detail-section" aria-labelledby="detail-muscles-title"><h3 id="detail-muscles-title">Músculos principales</h3><ul class="muscle-tags"></ul></section>
       <section class="detail-section" aria-labelledby="detail-steps-title"><h3 id="detail-steps-title">Cómo hacerlo</h3><ol class="detail-steps"></ol></section>
       <p class="detail-footnote">Empieza por conocer el movimiento. Elige un ritmo y una carga que puedas controlar.</p>
@@ -29,6 +29,12 @@ export function createExerciseDetail(container: HTMLElement, favorites: {
   const addToRoutine = createAddToRoutine(dialog.querySelector('.detail-content')!, routines, onRoutineChange);
   container.append(dialog);
   const closeButton = dialog.querySelector<HTMLButtonElement>('.detail-close')!;
+  closeButton.before(dialog.querySelector('.detail-quick-add')!);
+  dialog.querySelector('.detail-quick-add')!.addEventListener('click', () => {
+    const target = dialog.querySelector<HTMLSelectElement>('#target-routine')!;
+    target.scrollIntoView({ block: 'center' });
+    target.focus({ preventScroll: true });
+  });
   let trigger: HTMLButtonElement | null = null;
   let current: Exercise | null = null;
   const favorite = dialog.querySelector<HTMLButtonElement>('.detail-favorite')!;

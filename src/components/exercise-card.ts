@@ -15,7 +15,6 @@ export function exerciseCard(exercise: Exercise, index: number, onOpen: (exercis
     <div class="card-body">
       <div class="card-meta"><span>${exercise.muscleGroup}</span><span class="level"><span class="level-dot ${exercise.difficulty.toLowerCase()}"></span>${exercise.difficulty}</span></div>
       <h3>${exercise.name}</h3>
-      <p>${exercise.description}</p>
       <div class="card-footer"><i data-lucide="focus" aria-hidden="true"></i><span>${exercise.primaryMuscles.join(' · ')}</span></div>
     </div>`;
   card.querySelector<HTMLImageElement>('img')!.alt = exercise.illustration?.alt ?? '';
@@ -23,12 +22,29 @@ export function exerciseCard(exercise: Exercise, index: number, onOpen: (exercis
   openButton.type = 'button';
   openButton.dataset.detailId = exercise.id;
   openButton.className = 'card-detail-button';
-  openButton.textContent = 'Ver ejercicio';
+  openButton.textContent = 'Ver detalle';
   openButton.setAttribute('aria-label', `Ver detalle de ${exercise.name}`);
   openButton.setAttribute('aria-haspopup', 'dialog');
   openButton.setAttribute('aria-controls', 'exercise-detail');
   openButton.addEventListener('click', () => onOpen(exercise, openButton));
-  card.querySelector('.card-body')!.append(openButton);
+  const addButton = document.createElement('button');
+  addButton.type = 'button';
+  addButton.className = 'card-add-button';
+  addButton.dataset.addExerciseId = exercise.id;
+  addButton.textContent = '＋ Añadir';
+  addButton.setAttribute('aria-label', `Añadir ${exercise.name} a una rutina`);
+  addButton.setAttribute('aria-haspopup', 'dialog');
+  addButton.setAttribute('aria-controls', 'exercise-detail');
+  addButton.addEventListener('click', () => {
+    onOpen(exercise, addButton);
+    const target = document.querySelector<HTMLSelectElement>('#target-routine');
+    target?.scrollIntoView({ block: 'center' });
+    target?.focus({ preventScroll: true });
+  });
+  const actions = document.createElement('div');
+  actions.className = 'card-actions';
+  actions.append(openButton, addButton);
+  card.querySelector('.card-body')!.append(actions);
   card.querySelector('.card-image')!.append(favoriteButton(exercise, isFavorite, onToggle));
   return card;
 }

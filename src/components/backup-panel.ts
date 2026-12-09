@@ -21,7 +21,7 @@ export function createBackupPanel(container: HTMLElement, favorites: FavoritesSt
     const newRoutines = newBackupRoutines(routines.list, data.routines);
     container.querySelector('.backup-counts')!.textContent = `El archivo contiene ${quantity(data.favorites.length, 'favorito')} y ${quantity(data.routines.length, 'rutina')}. Se añadirán ${quantity(newFavorites, 'favorito')} y ${quantity(newRoutines.length, 'rutina')}.`;
     container.querySelector('.backup-routine-names')!.replaceChildren(...newRoutines.map(routine => {
-      const li = document.createElement('li'); li.textContent = `${routine.name} · ${quantity(routine.items.length, 'ejercicio')}`; return li;
+      const li = document.createElement('li'); li.textContent = `${routine.name} · ${quantity(routine.items.length + (routine.groups ?? []).reduce((sum, group) => sum + group.items.length, 0), 'ejercicio')}`; return li;
     }));
   };
   fileInput.addEventListener('change', async () => {

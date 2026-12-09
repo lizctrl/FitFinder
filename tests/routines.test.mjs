@@ -10,8 +10,10 @@ function setup(raw = null, blocked = false) {
   const service = { exports: {} };
   const window = { localStorage: { getItem() { return value; }, setItem(_key, next) { if (blocked) throw Error('quota'); value = next; } } };
   vm.runInNewContext(compile('../src/services/storage.ts'), { exports: service.exports, window });
+  const types = { exports: {} };
+  vm.runInNewContext(compile('../src/types/routine.ts'), { exports: types.exports });
   const state = { exports: {} };
-  vm.runInNewContext(compile('../src/state/routines.ts'), { exports: state.exports, require: () => service.exports, crypto: { randomUUID } });
+  vm.runInNewContext(compile('../src/state/routines.ts'), { exports: state.exports, require: path => path === '../types/routine' ? types.exports : service.exports, crypto: { randomUUID } });
   return { create: () => state.exports.createRoutines(['ex-01', 'ex-02']), raw: () => value };
 }
 test('flujo completo, persistencia y aislamiento de copias', () => {
@@ -31,6 +33,31 @@ test('flujo completo, persistencia y aislamiento de copias', () => {
   assert.equal(reload.list[0].items.length, 0);
   assert.equal(reload.remove(id).ok, true);
   assert.equal(env.raw(), '[]');
+});
+test('los grupos guardan prescripciones independientes y permiten mover ejercicios existentes', () => {
+  const env = setup();
+  const store = env.create();
+  const id = store.create('Noviembre').routineId;
+  const monday = store.saveGroup(id, 'Lunes', 'Glúteos').groupId;
+  const friday = store.saveGroup(id, 'Viernes', 'Piernas').groupId;
+  store.add(id, 'ex-01', 4, 10);
+  assert.equal(store.moveBetweenGroups(id, 'ex-01', undefined, monday).ok, true);
+  assert.equal(store.add(id, 'ex-01', 2, 15, friday).ok, true);
+  assert.equal(store.moveBetweenGroups(id, 'ex-01', monday, friday).ok, false);
+
+  const reloaded = env.create();
+  const original = reloaded.list[0];
+  assert.equal(original.items.length, 0);
+  assert.equal(original.groups[0].items[0].sets, 4);
+  assert.equal(original.groups[1].items[0].reps, 15);
+  const copy = reloaded.duplicate(id).routineId;
+  assert.equal(reloaded.update(copy, 'ex-01', 5, 8, monday).ok, true);
+  assert.equal(reloaded.list[0].groups[0].items[0].sets, 4);
+  assert.equal(reloaded.list[1].groups[0].items[0].sets, 5);
+
+  reloaded.remove(id);
+  assert.equal(reloaded.restore(original, 0).ok, true);
+  assert.equal(reloaded.list[0].groups[0].name, 'Glúteos');
 });
 test('validación de nombre, límites e identificadores', () => {
   const store = setup().create();

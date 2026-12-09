@@ -1,16 +1,21 @@
+import { estimateMinutes } from '../assistant/workout-agents';
+import { createRoutineExercisePalette } from './routine-exercise-palette';
 import { createRoutinePdfExport } from './routine-pdf-export';
 import type { Exercise } from '../types/exercise';
 import type { RoutinesStore } from '../state/routines';
-import type { Routine, RoutineResult } from '../types/routine';
+import { weekdays, type Routine, type RoutineGroup, type RoutineResult } from '../types/routine';
 
 export function createRoutinesView(container: HTMLElement, store: RoutinesStore, exercises: Exercise[], onChange: () => void, onOpen: (exercise: Exercise, trigger: HTMLButtonElement) => void) {
   container.innerHTML = `
-    <div class="section-heading"><div><span class="eyebrow muted">UN PLAN QUE SE ADAPTA A TI</span><h2 id="routines-title" tabindex="-1">Tus rutinas<span>.</span></h2></div><span class="routine-kicker">TU ESPACIO PARA ENTRENAR</span></div>
+    <div class="section-heading"><div><span class="eyebrow muted">UN PLAN QUE SE ADAPTA A TI</span><h2 id="routines-title" tabindex="-1">Tu plan. Tus reglas<span>.</span></h2><p class="section-subtitle">Organiza tus meses, crea grupos por día y haz espacio para tu progreso.</p></div><span class="routine-kicker">TU ESPACIO PARA ENTRENAR</span></div>
     <form class="routine-create"><div><label for="routine-name">Crea tu próxima rutina</label><input id="routine-name" name="name" required maxlength="60" placeholder="Ej. Fuerza de cuerpo completo" /></div><button class="primary-button" type="submit">Crear rutina <span aria-hidden="true">↗</span></button></form>
     <p class="routine-status" role="status" aria-live="polite"></p><p class="routine-warning save-warning" role="status" hidden></p>
     <div class="routine-undo" hidden><div><p class="routine-undo-message" role="status" aria-live="polite"></p><p class="routine-undo-hint">Puedes recuperar la última rutina eliminada mientras esta página siga abierta.</p></div><button type="button" class="secondary-button" id="routine-undo-button">Deshacer eliminación</button></div>
-    <div class="routines-list"></div>`;
+    <div class="routine-builder"><div class="routines-list"></div></div>`;
   const list = container.querySelector<HTMLDivElement>('.routines-list')!;
+  const builder = container.querySelector<HTMLDivElement>('.routine-builder')!;
+  const palette = createRoutineExercisePalette(exercises, list);
+  builder.prepend(palette.panel);
   const input = container.querySelector<HTMLInputElement>('#routine-name')!;
   const status = container.querySelector<HTMLParagraphElement>('.routine-status')!;
   const undoPanel = container.querySelector<HTMLDivElement>('.routine-undo')!;
@@ -37,9 +42,53 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
     button.addEventListener('click', handler);
     return button;
   };
-  function render(focusId?: string): void {
+  function groupForm(routine: Routine, group?: RoutineGroup): HTMLFormElement {
+    const form = document.createElement('form');
+    form.className = 'routine-group-form';
+    form.setAttribute('aria-label', group ? 'Editar grupo' : 'Crear grupo');
+    const dayLabel = document.createElement('label');
+    dayLabel.textContent = 'Día';
+    const day = document.createElement('select');
+    day.required = true;
+    day.append(new Option('Elige un día', ''), ...weekdays.map(value => new Option(value, value)));
+    day.value = group?.day ?? '';
+    day.dataset.draftKey = JSON.stringify([routine.id, group?.id ?? 'new', 'group-day']);
+    for (const option of day.options) option.defaultSelected = option.value === day.value;
+    dayLabel.append(day);
+    const nameLabel = document.createElement('label');
+    nameLabel.textContent = 'Nombre del grupo';
+    const name = document.createElement('input');
+    name.required = true;
+    name.maxLength = 60;
+    name.placeholder = 'Ej. Glúteos';
+    name.defaultValue = group?.name ?? '';
+    name.dataset.draftKey = JSON.stringify([routine.id, group?.id ?? 'new', 'group-name']);
+    nameLabel.append(name);
+    const save = document.createElement('button');
+    save.type = 'submit';
+    save.className = 'secondary-button';
+    save.textContent = group ? 'Guardar grupo' : 'Crear grupo';
+    form.append(dayLabel, nameLabel, save);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const result = store.saveGroup(routine.id, day.value, name.value, group?.id);
+      report(result);
+      if (result.ok) {
+        name.defaultValue = name.value.trim();
+        name.value = name.defaultValue;
+        for (const option of day.options) option.defaultSelected = option.value === day.value;
+        render(routine.id, result.groupId);
+      }
+    });
+    return form;
+  }
+
+  function render(focusId?: string, focusGroupId?: string): void {
     // Preserve only edited fields. Clean fields must reflect the latest saved state.
     const drafts = new Map<string, string>();
+    list.querySelectorAll<HTMLSelectElement>('select[data-draft-key]').forEach(field => {
+      if (field.value !== [...field.options].find(option => option.defaultSelected)?.value) drafts.set(field.dataset.draftKey!, field.value);
+    });
     list.querySelectorAll<HTMLInputElement>('input[data-draft-key]').forEach(field => {
       if (field.value !== field.defaultValue) drafts.set(field.dataset.draftKey!, field.value);
     });
@@ -47,13 +96,18 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
     const routines = store.list;
     if (!routines.length) {
       const empty = document.createElement('div'); empty.className = 'empty-state routine-empty';
-      empty.innerHTML = '<span class="empty-symbol" aria-hidden="true">＋</span><h3>Tu próximo entrenamiento empieza aquí</h3><p>Crea una rutina y añade ejercicios desde el catálogo. Tú eliges las series y repeticiones.</p>';
+      empty.innerHTML = '<span class="empty-symbol" aria-hidden="true">＋</span><h3>Tu próximo entrenamiento empieza aquí</h3><p>Crea una rutina para empezar a organizar tus ejercicios.</p>';
       list.append(empty);
     }
     for (const routine of routines) {
       const card = document.createElement('article'); card.className = 'routine-card'; card.dataset.routineId = routine.id; card.setAttribute('aria-label', routine.name);
       const heading = document.createElement('h3'); heading.textContent = routine.name; heading.tabIndex = -1;
-      const meta = document.createElement('p'); meta.className = 'routine-meta'; meta.textContent = `${routine.items.length} ${routine.items.length === 1 ? 'ejercicio' : 'ejercicios'} · ${routine.items.reduce((sum, item) => sum + item.sets, 0)} series en total`;
+      const groups = routine.groups ?? [];
+      const setMeta = (current: Routine) => {
+        const items = [...current.items, ...(current.groups ?? []).flatMap(group => group.items)];
+        meta.textContent = `${items.length} ${items.length === 1 ? 'ejercicio' : 'ejercicios'} · ${items.reduce((sum, item) => sum + item.sets, 0)} series en total`;
+      };
+      const meta = document.createElement('p'); meta.className = 'routine-meta'; setMeta(routine);
       const localStatus = document.createElement('p'); localStatus.className = 'routine-local-status'; localStatus.setAttribute('role', 'status');
       const rename = document.createElement('form'); rename.className = 'routine-rename'; rename.setAttribute('aria-label', `Renombrar ${routine.name}`);
       const nameLabel = document.createElement('label'); nameLabel.className = 'sr-only'; nameLabel.textContent = 'Nombre de la rutina';
@@ -67,72 +121,177 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
         event.preventDefault(); const result = store.rename(routine.id, name.value); report(result, localStatus);
         if (result.ok) { name.value = name.value.trim(); name.defaultValue = name.value; render(routine.id); status.textContent = result.message; }
       });
-      card.append(heading, meta, rename, localStatus);
-      if (!routine.items.length) {
-        const text = document.createElement('p'); text.className = 'routine-hint'; text.textContent = 'Aún no hay ejercicios. Abre uno del catálogo y pulsa Agregar a mi rutina.'; card.append(text);
+      const cardHeader = document.createElement('div');
+      cardHeader.className = 'routine-card-header';
+      const label = document.createElement('span');
+      label.className = 'eyebrow muted';
+      label.textContent = routine.isTemplate ? 'PLANTILLA REUTILIZABLE' : 'TU PLAN DE ENTRENAMIENTO';
+      const nameOptions = document.createElement('details');
+      nameOptions.className = 'routine-name-options';
+      const nameSummary = document.createElement('summary');
+      nameSummary.textContent = 'Editar nombre';
+      nameOptions.append(nameSummary, rename);
+      cardHeader.append(label, heading, meta);
+      card.append(cardHeader, nameOptions, localStatus);
+      function addExercise(exercise: Exercise, group?: RoutineGroup): void {
+        const result = store.add(routine.id, exercise.id, 3, 12, group?.id);
+        report(result);
+        if (result.ok) render(routine.id, group?.id);
       }
-      for (const [index, item] of routine.items.entries()) {
-        const exercise = exercises.find(exercise => exercise.id === item.exerciseId)!;
-        const row = document.createElement('div'); row.className = 'routine-exercise'; row.dataset.exerciseId = exercise.id;
-        const title = action(exercise.name, () => onOpen(exercise, title), 'routine-exercise-title');
-        title.dataset.routineExerciseId = `${routine.id}:${exercise.id}`;
-        title.setAttribute('aria-haspopup', 'dialog');
-        title.setAttribute('aria-controls', 'exercise-detail');
-        const identity = document.createElement('div'); identity.className = 'routine-exercise-heading';
-        const position = document.createElement('span'); position.className = 'routine-position';
-        position.textContent = String(index + 1).padStart(2, '0');
-        position.setAttribute('aria-label', `Posición ${index + 1} de ${routine.items.length}`);
-        identity.append(position, title);
-        const order = document.createElement('div'); order.className = 'routine-order-controls';
-        order.setAttribute('role', 'group'); order.setAttribute('aria-label', `Orden de ${exercise.name}`);
-        const orderLabel = document.createElement('span'); orderLabel.textContent = 'Orden'; orderLabel.className = 'order-label'; order.append(orderLabel);
-        for (const direction of [-1, 1] as const) {
-          const label = `${direction === -1 ? 'Subir' : 'Bajar'} ${exercise.name}`;
-          const move = action(direction === -1 ? '↑' : '↓', () => {
-            const result = store.moveExercise(routine.id, exercise.id, direction);
-            report(result);
-            if (!result.ok) return;
-            render();
-            status.textContent = `${exercise.name}: ${result.message}`;
-            const updatedCard = [...list.querySelectorAll<HTMLElement>('[data-routine-id]')].find(card => card.dataset.routineId === routine.id);
-            const updatedRow = [...(updatedCard?.querySelectorAll<HTMLElement>('[data-exercise-id]') ?? [])].find(row => row.dataset.exerciseId === exercise.id);
-            const sameControl = [...(updatedRow?.querySelectorAll<HTMLButtonElement>('[data-move]') ?? [])].find(button => button.dataset.move === String(direction));
-            if (sameControl && !sameControl.disabled) sameControl.focus();
-            else updatedRow?.querySelector<HTMLButtonElement>('.routine-exercise-title')?.focus();
-          }, 'order-button secondary-button');
-          move.dataset.move = String(direction);
-          move.setAttribute('aria-label', label); move.title = label;
-          move.disabled = direction === -1 ? index === 0 : index === routine.items.length - 1;
-          order.append(move);
+      function renderItems(target: HTMLElement, items: Routine['items'], group: RoutineGroup | undefined): void {
+        for (const [index, item] of items.entries()) {
+          const exercise = exercises.find(exercise => exercise.id === item.exerciseId)!;
+          const row = document.createElement('div'); row.className = 'routine-exercise'; row.dataset.exerciseId = exercise.id;
+          const title = action(exercise.name, () => onOpen(exercise, title), 'routine-exercise-title');
+          title.dataset.routineExerciseId = JSON.stringify([routine.id, group?.id, exercise.id]);
+          title.setAttribute('aria-haspopup', 'dialog');
+          title.setAttribute('aria-controls', 'exercise-detail');
+          const identity = document.createElement('div'); identity.className = 'routine-exercise-heading';
+          const position = document.createElement('span'); position.className = 'routine-position';
+          position.textContent = String(index + 1).padStart(2, '0');
+          position.setAttribute('aria-label', `Posición ${index + 1} de ${items.length}`);
+          const thumbnail = document.createElement('img');
+          thumbnail.className = 'routine-exercise-thumbnail';
+          thumbnail.src = exercise.image;
+          thumbnail.alt = '';
+          thumbnail.width = 60; thumbnail.height = 48; thumbnail.loading = 'lazy';
+          identity.append(position, thumbnail, title);
+          const order = document.createElement('div'); order.className = 'routine-order-controls';
+          order.setAttribute('role', 'group'); order.setAttribute('aria-label', `Orden de ${exercise.name}`);
+          const orderLabel = document.createElement('span'); orderLabel.textContent = 'Orden'; orderLabel.className = 'order-label'; order.append(orderLabel);
+          for (const direction of [-1, 1] as const) {
+            const label = `${direction === -1 ? 'Subir' : 'Bajar'} ${exercise.name}`;
+            const move = action(direction === -1 ? '↑' : '↓', () => {
+              const result = store.moveExercise(routine.id, exercise.id, direction, group?.id);
+              report(result);
+              if (!result.ok) return;
+              render();
+              status.textContent = `${exercise.name}: ${result.message}`;
+              const updatedTitle = [...list.querySelectorAll<HTMLButtonElement>('[data-routine-exercise-id]')].find(button => button.dataset.routineExerciseId === title.dataset.routineExerciseId);
+              const updatedRow = updatedTitle?.closest('.routine-exercise');
+              const sameControl = [...(updatedRow?.querySelectorAll<HTMLButtonElement>('[data-move]') ?? [])].find(button => button.dataset.move === String(direction));
+              if (sameControl && !sameControl.disabled) sameControl.focus();
+              else updatedRow?.querySelector<HTMLButtonElement>('.routine-exercise-title')?.focus();
+            }, 'order-button secondary-button');
+            move.dataset.move = String(direction);
+            move.setAttribute('aria-label', label); move.title = label;
+            move.disabled = direction === -1 ? index === 0 : index === items.length - 1;
+            order.append(move);
+          }
+          const form = document.createElement('form'); form.className = 'routine-prescription'; form.setAttribute('aria-label', `Series y repeticiones de ${exercise.name} en ${routine.name}`);
+          const numberField = (label: string, value: number, max: number, min = 1) => {
+            const field = document.createElement('label'); field.textContent = label;
+            const number = document.createElement('input'); number.type = 'number'; number.required = true; number.min = String(min); number.max = String(max); number.step = '1'; number.defaultValue = String(value); number.dataset.draftKey = `${title.dataset.routineExerciseId}:${label}`;
+            number.setAttribute('aria-label', `${label} de ${exercise.name}`); field.append(number); form.append(field); return number;
+          };
+          const sets = numberField('Series', item.sets, 50); const reps = numberField('Repeticiones', item.reps, 100);
+          const rest = numberField('Descanso (seg)', item.restSeconds ?? 60, 300, 0);
+          const save = document.createElement('button'); save.type = 'submit'; save.className = 'secondary-button'; save.textContent = 'Guardar'; save.setAttribute('aria-label', `Guardar series y repeticiones de ${exercise.name}`); form.append(save);
+          form.addEventListener('submit', event => {
+            event.preventDefault(); const result = store.update(routine.id, exercise.id, sets.valueAsNumber, reps.valueAsNumber, group?.id, rest.valueAsNumber); report(result, localStatus);
+            if (result.ok) { sets.defaultValue = sets.value; reps.defaultValue = reps.value; rest.defaultValue = rest.value; setMeta(store.list.find(item => item.id === routine.id)!); }
+          });
+          const remove = action('Quitar', () => { report(store.removeExercise(routine.id, exercise.id, group?.id)); render(routine.id, group?.id); }, 'text-button danger-button');
+          remove.setAttribute('aria-label', `Quitar ${exercise.name} de ${routine.name}`);
+          row.append(identity, order, form, remove);
+          const destinations = groups.filter(entry => entry.id !== group?.id && !entry.items.some(item => item.exerciseId === exercise.id));
+          const canUngroup = group && !routine.items.some(item => item.exerciseId === exercise.id);
+          if (destinations.length || canUngroup) {
+            const movePanel = document.createElement('details');
+            movePanel.className = 'routine-group-move';
+            const summary = document.createElement('summary');
+            summary.textContent = 'Mover ejercicio';
+            const moveForm = document.createElement('form');
+            moveForm.className = 'routine-group-form';
+            const label = document.createElement('label');
+            label.textContent = 'Destino';
+            const destination = document.createElement('select');
+            destination.append(...destinations.map(entry => new Option(`${entry.day} · ${entry.name}`, entry.id)));
+            if (canUngroup) destination.append(new Option('Sin grupo', ''));
+            label.append(destination);
+            const move = document.createElement('button');
+            move.type = 'submit';
+            move.className = 'secondary-button';
+            move.textContent = 'Mover';
+            moveForm.append(label, move);
+            moveForm.addEventListener('submit', event => {
+              event.preventDefault();
+              const targetId = destination.value || undefined;
+              const result = store.moveBetweenGroups(routine.id, exercise.id, group?.id, targetId);
+              report(result);
+              if (result.ok) render(routine.id, targetId);
+            });
+            movePanel.append(summary, moveForm);
+            row.append(movePanel);
+          }
+          target.append(row);
         }
-        const form = document.createElement('form'); form.className = 'routine-prescription'; form.setAttribute('aria-label', `Series y repeticiones de ${exercise.name} en ${routine.name}`);
-        const numberField = (label: string, value: number, max: number) => {
-          const field = document.createElement('label'); field.textContent = label;
-          const number = document.createElement('input'); number.type = 'number'; number.required = true; number.min = '1'; number.max = String(max); number.step = '1'; number.defaultValue = String(value); number.dataset.draftKey = `${routine.id}:${exercise.id}:${label}`;
-          number.setAttribute('aria-label', `${label} de ${exercise.name}`); field.append(number); form.append(field); return number;
-        };
-        const sets = numberField('Series', item.sets, 50); const reps = numberField('Repeticiones', item.reps, 100);
-        const save = document.createElement('button'); save.type = 'submit'; save.className = 'secondary-button'; save.textContent = 'Guardar'; save.setAttribute('aria-label', `Guardar series y repeticiones de ${exercise.name}`); form.append(save);
-        form.addEventListener('submit', event => {
-          event.preventDefault(); const result = store.update(routine.id, exercise.id, sets.valueAsNumber, reps.valueAsNumber); report(result, localStatus);
-          if (result.ok) { sets.defaultValue = sets.value; reps.defaultValue = reps.value; const updated = store.list.find(item => item.id === routine.id)!; meta.textContent = `${updated.items.length} ${updated.items.length === 1 ? 'ejercicio' : 'ejercicios'} · ${updated.items.reduce((sum, item) => sum + item.sets, 0)} series en total`; }
-        });
-        const remove = action('Quitar', () => { report(store.removeExercise(routine.id, exercise.id)); render(routine.id); }, 'text-button danger-button');
-        remove.setAttribute('aria-label', `Quitar ${exercise.name} de ${routine.name}`);
-        row.append(identity, order, form, remove); card.append(row);
       }
-      if (routine.items.length) {
-        card.append(createRoutinePdfExport(() => store.list.find(item => item.id === routine.id), exercises));
+      const ungrouped = document.createElement(groups.length ? 'details' : 'section');
+      ungrouped.className = 'routine-ungrouped';
+      if (groups.length) ungrouped.toggleAttribute('open', routine.items.length > 0);
+      const ungroupedTitle = document.createElement(groups.length ? 'summary' : 'h4');
+      ungroupedTitle.className = 'routine-group-title';
+      ungroupedTitle.textContent = groups.length ? 'Ejercicios sin grupo' : 'Ejercicios de la rutina';
+      const ungroupedDestination = groups.length ? `ejercicios sin grupo de ${routine.name}` : routine.name;
+      ungrouped.append(ungroupedTitle, palette.addTarget(ungrouped, ungroupedDestination, addExercise));
+      renderItems(ungrouped, routine.items, undefined);
+      card.append(ungrouped);
+      for (const group of groups) {
+        const section = document.createElement('section');
+        section.className = 'routine-group';
+        section.dataset.groupId = group.id;
+        const heading = document.createElement('h4');
+        heading.className = 'routine-group-title';
+        heading.tabIndex = -1;
+        heading.textContent = `${group.day} · ${group.name}`;
+        const options = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = 'Editar grupo';
+        const confirm = document.createElement('details');
+        const confirmSummary = document.createElement('summary');
+        confirmSummary.textContent = 'Eliminar grupo';
+        const warning = document.createElement('p');
+        warning.textContent = 'Se eliminará el grupo y los ejercicios que contiene.';
+        confirm.append(confirmSummary, warning, action('Confirmar eliminación', () => {
+          const result = store.removeGroup(routine.id, group.id);
+          report(result);
+          if (result.ok) render(routine.id);
+        }, 'secondary-button danger-button'));
+        options.append(summary, groupForm(routine, group), confirm);
+        const destination = `${heading.textContent} en ${routine.name}`;
+        const groupMeta = document.createElement('p');
+        groupMeta.className = 'routine-group-meta';
+        groupMeta.textContent = `${group.items.length} ${group.items.length === 1 ? 'ejercicio' : 'ejercicios'} · ${estimateMinutes(group.items)} min estimados`;
+        section.append(heading, groupMeta, palette.addTarget(section, destination, exercise => addExercise(exercise, group)), options);
+        renderItems(section, group.items, group);
+        card.append(section);
+      }
+      const createGroup = document.createElement('details');
+      createGroup.className = 'routine-group-create';
+      const groupSummary = document.createElement('summary');
+      groupSummary.className = 'secondary-button';
+      groupSummary.textContent = '＋ Crear grupo';
+      createGroup.append(groupSummary, groupForm(routine));
+      card.append(createGroup);
+      const hasGroupedExercises = groups.some(group => group.items.length);
+      if (routine.items.length || hasGroupedExercises) {
+        card.append(createRoutinePdfExport(() => store.list.find(item => item.id === routine.id), exercises, hasGroupedExercises));
       }
       const footer = document.createElement('div'); footer.className = 'routine-card-footer';
-      const browse = document.createElement('a'); browse.href = '#catalog'; browse.className = 'secondary-button'; browse.textContent = 'Añadir ejercicios ↗';
-      const copyButton = action('Duplicar rutina', () => {
+      const browse = document.createElement('a'); browse.href = '#catalog'; browse.className = 'secondary-button'; browse.textContent = 'Ver catálogo ↗';
+      const copyButton = action(routine.isTemplate ? 'Usar plantilla' : 'Duplicar rutina', () => {
         const result = store.duplicate(routine.id); report(result);
         if (result.ok) render(result.routineId);
       });
       copyButton.setAttribute('aria-label', `Duplicar ${routine.name}`);
       copyButton.title = 'Crea una copia de los cambios guardados';
       const cardActions = document.createElement('div'); cardActions.className = 'routine-card-actions';
+      if (!routine.isTemplate) cardActions.append(action('Guardar plantilla', () => {
+        const result = store.saveTemplate(routine.id);
+        report(result);
+        if (result.ok) render(result.routineId);
+      }));
       const confirmation = document.createElement('div'); confirmation.className = 'routine-delete-confirm'; confirmation.hidden = true;
       const prompt = document.createElement('p'); prompt.textContent = `¿Eliminar “${routine.name}” y sus ejercicios?`;
       const deleteButton = action('Eliminar rutina', () => { confirmation.hidden = false; deleteButton.setAttribute('aria-expanded', 'true'); confirm.focus(); }, 'text-button danger-button');
@@ -154,13 +313,18 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
       const cancel = action('Conservar rutina', () => { confirmation.hidden = true; deleteButton.setAttribute('aria-expanded', 'false'); deleteButton.focus(); });
       confirmation.append(prompt, confirm, cancel); cardActions.append(copyButton, deleteButton); footer.append(browse, cardActions); card.append(footer, confirmation); list.append(card);
     }
-    list.querySelectorAll<HTMLInputElement>('input[data-draft-key]').forEach(field => {
+    list.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-draft-key]').forEach(field => {
       const draft = drafts.get(field.dataset.draftKey!);
       if (draft !== undefined) field.value = draft;
     });
     const warning = container.querySelector<HTMLParagraphElement>('.routine-warning')!;
     warning.textContent = store.warning; warning.hidden = !store.warning;
-    if (focusId) [...list.querySelectorAll<HTMLElement>('[data-routine-id]')].find(card => card.dataset.routineId === focusId)?.querySelector('h3')?.focus();
+    palette.updateSelection();
+    if (focusId) {
+      const card = [...list.querySelectorAll<HTMLElement>('[data-routine-id]')].find(card => card.dataset.routineId === focusId);
+      const group = [...(card?.querySelectorAll<HTMLElement>('[data-group-id]') ?? [])].find(section => section.dataset.groupId === focusGroupId);
+      (group?.querySelector('h4') ?? card?.querySelector('h3'))?.focus();
+    }
   }
   container.querySelector('.routine-create')!.addEventListener('submit', event => {
     event.preventDefault(); const result = store.create(input.value); report(result);

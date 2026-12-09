@@ -1,0 +1,194 @@
+# Evolución de FitFinder
+
+Revisión del código y validación local del 9 de diciembre de 2026.
+
+## Diagnóstico y alcance
+
+FitFinder permite descubrir movimientos de un catálogo curado de 20 ejercicios, consultar instrucciones e ilustraciones y organizar rutinas con grupos por día. Incorpora favoritos, edición de series y repeticiones, orden, copias independientes, recuperación durante la sesión, respaldos JSON y PDF ilustrados. El constructor ofrece una biblioteca lateral con arrastre y alternativa por selección.
+
+La aplicación es una SPA de TypeScript y Vite. main.ts compone vistas DOM y navegación por hash. Los stores validan datos desconocidos, devuelven copias y persisten bajo claves versionadas. No hay backend, cuentas, APIs de entrenamiento, pagos, base de datos remota ni relaciones entre usuarios. Los candidatos a usuario son personas que preparan su propio entrenamiento y profesionales que elaboran fichas. Son hipótesis de producto que requieren entrevistas.
+
+El valor actual es la combinación de catálogo visual, organización mensual por grupos y fichas imprimibles. La evolución propuesta es ayudar a pasar de una intención concreta a una rutina editable y portable, con explicación y control del usuario.
+
+## Auditoría por área
+
+| Área | Evidencia y conclusión |
+| --- | --- |
+| Arquitectura | Funciones DOM y stores explícitos. Adecuados al catálogo actual. main.ts reúne navegación, filtros y composición. Separar dominios al crecer. |
+| Persistencia | localStorage y respaldo JSON. Datos limitados al origen y navegador. No existe sincronización ni resolución de cambios simultáneos. |
+| Flujos | Catálogo, detalle, favoritos, grupos y PDF operativos. Revisión manual local adicional del asistente y creación de grupos. |
+| Datos | Validación de IDs, nombres y prescripciones. Una misma referencia puede tener prescripciones distintas en grupos diferentes. |
+| Seguridad | Texto dinámico mediante textContent. Sin secretos ni ejecución de instrucciones introducidas por el usuario. Dependencias revisadas mediante npm audit de producción. DOMPurify se actualizó dentro del rango compatible de jsPDF. La verificación posterior reportó cero vulnerabilidades en dependencias de producción. |
+| Privacidad | Historial del asistente desactivado inicialmente, optativo y limitado a 10 búsquedas locales. Puede borrarse. No forma parte del respaldo JSON. |
+| Accesibilidad | Etiquetas, diálogo nativo, foco y alternativa al arrastre. Pendiente auditoría integral WCAG y lectores de pantalla. |
+| Rendimiento | PDF cargado bajo demanda. Catálogo local pequeño. Recursos públicos alrededor de 29 MB en disco. No se midieron Core Web Vitals ni percentiles en dispositivos reales. |
+| Despliegue | Vercel compila y ejecuta pruebas según configuración. Esta entrega se verificó localmente. |
+| Recuperación | Fallos de persistencia conservan estado en memoria y avisan. El importador escribe favoritos y rutinas por separado, sin transacción entre colecciones. |
+| Integraciones | No hay proveedor de IA, servicio de correo, soporte humano, seguimiento remoto ni analítica externos configurados. |
+
+La lectura cubrió composición, filtros, stores, almacenamiento, respaldos, PDF, constructor y detalle, catálogo, tipos, estilos, configuración y pruebas. La auditoría es de código y funcionamiento local. No constituye pentest, certificación de accesibilidad ni ensayo de carga.
+
+## Implementación de esta entrega
+
+- Asistente plegable integrado antes del catálogo y constructor, conservando negro, oliva y verde lima.
+- Finder local que interpreta términos del catálogo como glúteos, sin equipo, mancuernas y dificultad. Se pueden precisar filtros explícitos.
+- Resultados estructurados con identificadores del catálogo, motivos y traza de módulos ejecutados.
+- Selección manual de propuestas y confirmación explícita antes de crear un grupo en una rutina existente.
+- Prescripción inicial visible de 3 series por 12 repeticiones, editable posteriormente.
+- Historial optativo de hasta 10 consultas y retirada del consentimiento con borrado.
+- Conservación de borradores de nombre y día del grupo durante renderizados del constructor.
+- Pruebas de búsqueda, filtros, límites y consultas arbitrarias.
+
+El asistente funciona mediante reglas deterministas. No incorpora un modelo de lenguaje ni inferencias predictivas. La búsqueda admite vocabulario acotado y solicita aclaración cuando no reconoce criterios. No utiliza datos de salud ni ofrece rehabilitación.
+
+## Arquitectura y responsabilidades
+
+La implementación mantiene catálogo → búsqueda validada → respuesta estructurada → vista de revisión → herramientas del store → persistencia. El módulo orchestrator.ts compone interpretación, filtrado y explicación. La interfaz administra consentimiento y la confirmación de una escritura real.
+
+| Responsabilidad solicitada | Estado |
+| --- | --- |
+| Orquestación | Composición local de interpretación, validación y búsqueda. |
+| Finder y recomendaciones | Coincidencias por restricciones del catálogo con motivos verificables. |
+| Planificación | Selección y creación confirmada de un grupo mediante saveGroup y add. |
+| Concierge | Interfaz guiada del asistente. Conversación abierta pendiente. |
+| Perfil | Filtros explícitos durante la consulta. Perfil persistente pendiente. |
+| Memoria | Historial de búsquedas con consentimiento local. |
+| Calidad y seguridad | Pruebas, validación y revisión de dependencias durante desarrollo. No hay un agente autónomo de vigilancia en producción. |
+| Seguimiento, matching y growth | Pendientes. No existe aún evidencia de demanda ni datos autorizados para ejecutarlos. |
+
+Estos módulos constituyen un primer flujo asistido. Un ecosistema multiagente generativo completo queda pendiente. Añadir un proceso o un nombre por cada responsabilidad no aportaría valor al tamaño actual.
+
+## Arquitectura propuesta para IA generativa
+
+Cliente → API autenticada del servidor → orquestador → herramientas autorizadas por usuario → base de datos con control de propietario.
+
+Antes de habilitar un proveedor se necesita un presupuesto aprobado, secreto exclusivamente en servidor, identidad verificada, límites por usuario y solicitudes concurrentes, máximo de tokens, tiempo de espera, respuesta validada por esquema y recuperación al modo local. Una herramienta de escritura debe recibir IDs existentes, permisos revisados en servidor y confirmación vinculada al contenido y a la versión de la propuesta. El texto del modelo nunca autoriza acceso a otros usuarios.
+
+Modelo de datos propuesto para la siguiente etapa. Usuario posee rutinas, rutina posee grupos, grupo posee elementos con exerciseId, series, repeticiones y posición. Sesiones registran entrenamiento realmente realizado. Consentimientos registran alcance y revocación. Historial y preferencias tienen exportación, retención y borrado definidos. Migrar localStorage de forma aditiva y con respaldo previo.
+
+Observabilidad futura debe registrar identificador de solicitud, herramienta, duración, resultado y consumo, sin guardar consultas personales por defecto. La traza local actual no reemplaza métricas operativas de servidor.
+
+## Priorización y roadmap
+
+| Prioridad | Mejora | Valor esperado | Esfuerzo | Riesgo |
+| --- | --- | --- | --- | --- |
+| P0 | Flujo asistido, confirmación y seguridad de dependencias | Reducir esfuerzo para armar grupos | Bajo | Bajo |
+| P1 | Registro de sesiones y panel de progreso real | Distinguir planificación de actividad realizada | Medio | Medio |
+| P1 | Pruebas E2E de grupos, arrastre, PDF y consentimiento | Evitar regresiones del flujo principal | Medio | Bajo |
+| P1 | Perfiles opcionales de equipo y experiencia | Evitar repetir filtros | Bajo | Medio |
+| P2 | Cuentas, sincronización y migración aditiva | Continuidad entre dispositivos | Alto | Alto |
+| P2 | API de IA generativa con presupuesto y controles | Interpretación más flexible de solicitudes | Alto | Alto |
+| P2 | Catálogo ampliado con revisión profesional | Cobertura y confianza | Alto | Medio |
+| P3 | Espacio para profesionales y compartir con permisos | Validar ingresos B2B | Alto | Alto |
+
+## Modelo de negocio e indicadores
+
+Hipótesis recomendada. Mantener gratuita la organización básica, favoritos y portabilidad. Validar un plan profesional para gestionar varias personas, plantillas, seguimiento y colaboración con permisos. Una suscripción individual puede ofrecer sincronización y análisis de sesiones cuando esas funciones estén operativas. Marketplace y comisiones requieren previamente oferta profesional verificada y mecanismos de confianza.
+
+Antes de fijar precios, entrevistar usuarios y entrenadores y observar con consentimiento el tiempo hasta crear el primer grupo, porcentaje de propuestas confirmadas, descargas de PDF y retorno semanal. Las cifras actuales de adquisición, conversión y retención son desconocidas. No se añadieron métricas inventadas, rastreo remoto ni cobros.
+
+## Verificación y condiciones de lanzamiento
+
+Las pruebas automatizadas incluyen 37 casos y pasaron. La compilación TypeScript y Vite pasó. La comprobación manual creó una rutina de prueba, buscó glúteos sin equipo, eligió un ejercicio y confirmó un grupo de lunes. La recarga conservó el grupo y su prescripción. No aparecieron errores de consola en ese flujo.
+
+El entorno de ejecución local usa Node 25, mientras el proyecto declara Node 22. Verificar npm ci, npm test y npm run build en Node 22 antes de publicar. Revisar npm audit después de actualizar dependencias y comprobar PDF, teclado, móvil y consentimiento en staging. No se garantiza la compatibilidad por una sola prueba de escritorio.
+
+Antes de comercializar, completar accesibilidad, pruebas E2E, política de soporte, revisión profesional del catálogo, política de privacidad aplicable al despliegue y restauración probada de los datos. Autenticación, sincronización, progresión personalizada, notificaciones, pagos y arquitectura generativa continúan pendientes.
+
+## Segunda entrega · Arquitectura híbrida y seguimiento
+
+Las secciones anteriores documentan el diagnóstico y la primera entrega. El estado operativo actual incorpora las siguientes mejoras sobre esa base.
+
+### Producto y datos
+
+- Nueva vista Mi espacio con rutinas, favoritos, sesiones y minutos realmente registrados.
+- Resumen semanal derivado de los grupos guardados y orientación contextual basada en perfil y actividad.
+- Perfil opcional con objetivo, experiencia, días, minutos, equipamiento, preferencia muscular y marca opcional de revisión profesional. Guardado explícito con consentimiento.
+- Propuestas locales con orden, series, repeticiones, pausas, sustitución por alternativas compatibles, duración estimada y distribución por grupo principal.
+- Guardado confirmado de un plan semanal en una rutina nueva mediante una operación validada.
+- Plantillas independientes reutilizables mediante copias. Se excluyen de la agenda y del registro de sesiones.
+- Registro confirmado de ejercicios completados, series, repeticiones, cargas y duración real.
+- Comparaciones entre el primer y último registro de fechas diferentes. Se mantienen los registros originales y no se incrementa automáticamente la carga.
+- Exportación, importación aditiva y borrado confirmado de perfil y sesiones.
+- Descansos opcionales compatibles con datos anteriores, preservados en copias, respaldos, edición y PDF. El valor de referencia de datos anteriores es 60 segundos.
+- Pasarela opcional de IA con secreto en servidor y fallback local.
+
+El catálogo tiene grupos y músculos principales. No identifica músculos secundarios ni clasifica patrones de movimiento. No se añadieron datos anatómicos inferidos. La búsqueda conceptual local usa vocabulario y coincidencias del catálogo, sin embeddings. La duración es una aproximación de cuatro segundos por repetición y pausas entre series, sin calentamiento ni transiciones.
+
+### Mapa de responsabilidades ejecutadas
+
+| Responsabilidad | Código y comportamiento |
+| --- | --- |
+| Orchestrator | hybrid.ts selecciona motor local o proveedor y recupera el local ante errores. |
+| Exercise Finder | semanticSearch filtra equipo y nivel y ordena coincidencias por conceptos. El Finder previo conserva su contrato. |
+| Workout Architect | createWorkout propone ejercicios del catálogo dentro del tiempo disponible. validateProposal comprueba la respuesta. |
+| AI Personal Coach | coachMessage resume la actividad real y sugiere el siguiente paso. Es determinista, sin conversación clínica. |
+| Smart Planner | createTrainingPlan distribuye la sesión revisada en los días seleccionados. Se guarda como plantilla semanal repetible. |
+| Progress | analyzeProgress calcula sesiones, días, minutos y comparaciones de registros reales. |
+| Alternative | findAlternatives consulta grupos y músculos existentes con equipo y nivel del perfil. |
+| Recovery & Safety | reviewRecovery avisa de días consecutivos con la misma sesión. La marca de precaución o ciertos términos clínicos detienen la generación. Es un control básico, no una evaluación médica. |
+
+No se implementó un calendario mensual con fechas, progresión adaptativa automática ni diagnóstico de exceso de volumen. La distribución semanal puede guardarse dentro de una rutina nombrada por mes. La arquitectura evita llamadas separadas al modelo por cada responsabilidad.
+
+### Herramientas reales y confirmación
+
+| Operación | Contrato |
+| --- | --- |
+| searchExercises | Finder existente y semanticSearch sobre el catálogo real. |
+| getExerciseDetails | El detalle existente consulta el ejercicio por ID del catálogo. |
+| findAlternatives | Candidatos compatibles del catálogo, excluyendo el original. |
+| createWorkout | Propuesta local editable. La pasarela puede generar una propuesta con el mismo contrato. |
+| updateWorkout | Editor de propuesta y operaciones update, moveExercise y replaceExercise del store. |
+| saveWorkout | Validación de todos los grupos, inserción única y persistencia tras confirmar. |
+| createTrainingPlan | Distribución por días conocidos, con copias independientes de los elementos. |
+| getUserPreferences | Lectura de una copia del perfil local autorizado. |
+| logWorkout | Validación de fecha, ejercicios, valores y duplicados antes de persistir. |
+| analyzeProgress | Agregación y comparación sobre sesiones confirmadas. |
+
+El control de propiedad actual es el ámbito local de un navegador. La pasarela no tiene permisos de escritura sobre perfiles o rutinas. No existe un registro genérico que ejecute nombres arbitrarios de herramientas procedentes del modelo.
+
+### Archivos de esta etapa
+
+- src/types/training.ts y src/state/training.ts definen y persisten perfiles y sesiones.
+- src/assistant/workout-agents.ts y hybrid.ts contienen búsqueda conceptual, propuestas, alternativas, planificación, seguimiento y orquestación.
+- src/components/training-hub.ts y main.ts conectan la experiencia completa y la navegación.
+- src/types/routine.ts, src/state/routines.ts, src/services/backup.ts, src/services/routine-pdf.ts y routines-view.ts incorporan descansos y plantillas.
+- server/workout.mjs, server/dev.mjs y api/workout.mjs implementan la pasarela.
+- vite.config.mjs, vercel.json, package.json y .env.example preparan su ejecución.
+- training.test.mjs, gateway.test.mjs y backup.test.mjs comprueban los contratos y la compatibilidad.
+- main.css conserva la identidad oscuro/oliva/lima y añade diseño responsive para el panel.
+
+No se instalaron dependencias adicionales en esta etapa.
+
+### Resultados y evidencia
+
+- Pasaron 54 pruebas automatizadas, incluyendo búsqueda conceptual, generación, límites de prescripción, alternativas, perfiles, sesiones, plantillas, descansos, respaldos, validación del proveedor, autorización, origen y rate limit.
+- Compilación TypeScript/Vite de producción aprobada. El bundle principal resultó de alrededor de 104 KB sin comprimir y 32 KB gzip. La generación de PDF continúa separada y bajo demanda.
+- npm audit de dependencias de producción reportó cero vulnerabilidades en esta comprobación.
+- En navegador integrado se guardó un perfil de principiante con peso corporal, dos días y veinte minutos. Se generó y guardó un plan con ejercicios reales, se registró una sesión de dieciocho minutos y se comprobó su persistencia tras recargar.
+- El proveedor desactivado devolvió error y se verificó el respaldo local.
+- Se creó una plantilla desde Rutinas, se descargó perfil y sesiones y se reimportó el archivo sin duplicar la sesión.
+- La vista móvil de 390 por 844 píxeles no presentó desbordamiento horizontal en el recorrido inspeccionado.
+- No aparecieron errores de consola en el flujo local de planificación y registro. La respuesta 503 de la pasarela sin configuración es esperada en la prueba de fallback.
+- La llamada a un proveedor real está pendiente. Las pruebas del protocolo usan transporte controlado, no una API de pago. El hosting remoto y la sincronización siguen sin verificar.
+- El PDF incluye ahora pausas en cada fila. La compilación valida esa integración, pero esta etapa no repitió la revisión visual del PDF exportado.
+
+Las capturas muestran datos de prueba creados en un origen local separado del entorno del usuario.
+
+![Panel con actividad de prueba](evolucion-dashboard.jpg)
+![Editor de propuestas](evolucion-plan-editor.jpg)
+![Revisión móvil](evolucion-mobile.jpg)
+
+### Roadmap actualizado
+
+| Estado | Prioridad |
+| --- | --- |
+| Implementado localmente | Perfil opcional, sesiones, progreso registrado, propuestas editables, alternativas, descansos y plantillas. |
+| Preparado y probado con transporte controlado | Pasarela generativa configurable, autorización, contrato estructurado y fallback. |
+| Próxima validación | Activación del modelo y presupuesto por el propietario y prueba real en staging. |
+| Pendiente antes de una IA pública | Autenticación individual, propiedad de datos, cuotas distribuidas y presupuesto diario. |
+| Pendiente de producto | Calendario mensual por fechas, progresión basada en múltiples sesiones, limitaciones más precisas y revisión profesional del catálogo. |
+| Pendiente de calidad | Automatizar en CI los flujos E2E, completar auditoría WCAG y medir rendimiento en dispositivos reales. |
+| Pendiente comercial | Validar demanda Free/Pro, entitlements de servidor, sincronización y soporte. No se activaron pagos ni restricciones. |
+
+Consulta [la configuración de la pasarela](IA-CONFIGURACION.md) antes de habilitar un proveedor. El motor básico utiliza únicamente el navegador y la biblioteca local.
