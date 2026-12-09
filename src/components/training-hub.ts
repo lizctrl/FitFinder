@@ -2,6 +2,7 @@ import { goals, type Preferences, type Session, type WorkoutProposal } from '../
 import { difficulties, equipmentOptions, muscleGroups, type Exercise } from '../types/exercise';
 import { weekdays, routineDateLabel, type RoutineItem } from '../types/routine';
 import { weeklySchedule } from '../assistant/training-schedule';
+import { createExerciseHistory } from './exercise-history';
 import type { TrainingStore } from '../state/training';
 import { localDate } from '../state/training';
 import type { RoutinesStore } from '../state/routines';
@@ -50,6 +51,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       <details><summary>Borrar perfil y sesiones</summary><p>Esta acción borra el perfil y el registro de sesiones de este navegador.</p>
       <button type="button" class="secondary-button hub-delete">Confirmar borrado de perfil y sesiones</button></details></details>`;
   const feedback = container.querySelector<HTMLElement>('.hub-feedback')!;
+  const history = createExerciseHistory(container.querySelector<HTMLElement>('.hub-progress')!, catalogue);
   const profile = container.querySelector<HTMLFormElement>('.hub-profile')!;
   const generate = container.querySelector<HTMLFormElement>('.hub-generate')!;
   const proposalForm = container.querySelector<HTMLFormElement>('.hub-proposal')!;
@@ -274,9 +276,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       const row = document.createElement('p');
       row.textContent = `${day} · ${routineDateLabel(date)} · ${groups.length ? groups.map(group => `${group.routineName} / ${group.name}${group.scheduledDate ? '' : ' (sin fecha, plan semanal)'}`).join(' · ') : 'Sin sesión planificada'}`; return row;
     }));
-    const progress = container.querySelector('.hub-progress')!;
-    const text = document.createElement('p'); text.textContent = analysis.sessions ? `${analysis.days} ${analysis.days === 1 ? 'día' : 'días'} con actividad registrada. Las comparaciones muestran el primer y último registro de cada ejercicio.` : 'Registra tu primer entrenamiento para comenzar a ver tu actividad.';
-    progress.replaceChildren(text, ...analysis.comparisons.map(value => { const p = document.createElement('p'); p.textContent = `${catalogue.find(exercise => exercise.id === value.exerciseId)!.name} · ${value.first.date}: ${value.first.loadKg} kg × ${value.first.reps} rep → ${value.last.date}: ${value.last.loadKg} kg × ${value.last.reps} rep`; return p; }));
+    history.render(training.data.sessions);
     const previous = workoutSelect.value;
     sessionChoices = routines.list.filter(routine => !routine.isTemplate).flatMap(routine => [
       ...(routine.items.length ? [{ key: JSON.stringify([routine.id]), name: routine.name, items: routine.items }] : []),

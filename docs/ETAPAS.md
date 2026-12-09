@@ -84,6 +84,10 @@ Seis cargas aisladas en Chromium, tres en escritorio y tres en móvil emulado. R
 
 Fechas opcionales por grupo, agenda por mes con acceso al grupo, reprogramación y retirada de fecha. Compatibilidad con rutinas existentes, respaldos y plantillas; fecha en el PDF revisado visualmente. Las fechas civiles evitan desplazamientos por zona horaria. Detalles y alcance en [AGENDA-MENSUAL.md](AGENDA-MENSUAL.md). Publicado 588a056; CI #14 aprobado y agenda visible en Vercel.
 
-## Mi espacio conectado con la agenda — implementado localmente
+## Mi espacio conectado con la agenda — publicado y verificado
 
-El panel de hoy y la semana actual respetan las fechas de cada grupo; los planes sin fecha se identifican como semanales. El selector de entrenamiento muestra la fecha planificada sin cambiar la fecha real del registro. Pruebas de semanas, cambios de año, años bisiestos e integración en ambos navegadores. Detalles en [PLANIFICACION-SEMANAL.md](PLANIFICACION-SEMANAL.md). Publicación pendiente.
+El panel de hoy y la semana actual respetan las fechas de cada grupo; los planes sin fecha se identifican como semanales. El selector de entrenamiento muestra la fecha planificada sin cambiar la fecha real del registro. Pruebas de semanas, cambios de año, años bisiestos e integración en ambos navegadores. Detalles en [PLANIFICACION-SEMANAL.md](PLANIFICACION-SEMANAL.md). Publicado b94493f, CI #15 aprobado y despliegue listo y comprobado en Vercel.
+
+## Historial por ejercicio — implementado localmente
+
+Filtro por ejercicio, tabla de fechas y prescripciones completas, diez registros por página y acceso a registros anteriores. Compatible con sesiones guardadas e importadas, sin cambiar almacenamiento. Se validaron 68 pruebas, 22 recorridos E2E, seis cargas de laboratorio, compilación y presupuestos. Detalles y límites en [HISTORIAL-EJERCICIOS.md](HISTORIAL-EJERCICIOS.md). Publicación pendiente.

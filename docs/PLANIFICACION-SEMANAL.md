@@ -14,4 +14,4 @@ Las pruebas comprueban la semana de referencia, la exclusión de citas pasadas y
 
 No se vincula automáticamente una sesión realizada con un grupo de la agenda, ni se infiere progreso o cumplimiento. Esta etapa no cambia el almacenamiento ni el formato de respaldos. VoiceOver y las pruebas físicas omitidas permanecen fuera del alcance acordado.
 
-Validación final: 66 pruebas de lógica y recursos, 20 recorridos E2E, seis cargas de laboratorio, compilación y presupuestos de recursos aprobados. Estado: implementado localmente; publicación pendiente.
+Validación final: 66 pruebas de lógica y recursos, 20 recorridos E2E, seis cargas de laboratorio, compilación y presupuestos de recursos aprobados. Estado: publicado en el commit `b94493f`. La [validación remota #15](https://github.com/lizctrl/FitFinder/actions/runs/48401428028) pasó en 2 minutos y 12 segundos. Vercel confirmó la versión lista en producción, y se verificaron las fechas de la semana en el sitio público sin introducir datos de prueba allí.

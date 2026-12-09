@@ -187,7 +187,8 @@ Las capturas muestran datos de prueba creados en un origen local separado del en
 | Preparado y probado con transporte controlado | Pasarela generativa configurable, autorización, contrato estructurado y fallback. |
 | Próxima validación | Activación del modelo y presupuesto por el propietario y prueba real en staging. |
 | Pendiente antes de una IA pública | Autenticación individual, propiedad de datos, cuotas distribuidas y presupuesto diario. |
-| Implementado localmente, sin publicar | Agenda mensual por fechas opcionales de grupos; detalle en [AGENDA-MENSUAL.md](AGENDA-MENSUAL.md). |
+| Publicado y verificado | Agenda mensual por fechas y conexión con Mi espacio; detalle en [AGENDA-MENSUAL.md](AGENDA-MENSUAL.md) y [PLANIFICACION-SEMANAL.md](PLANIFICACION-SEMANAL.md). |
+| Implementado localmente, sin publicar | [Historial descriptivo por ejercicio](HISTORIAL-EJERCICIOS.md), con series, repeticiones, cargas y paginación. |
 | Pendiente de producto | Progresión basada en múltiples sesiones, limitaciones más precisas y revisión profesional del catálogo. |
 | Pendiente de calidad | E2E y mediciones de laboratorio ya publicados en CI. Queda medir rendimiento en dispositivos reales y ampliar la auditoría WCAG dentro del alcance acordado; se mantienen las pruebas físicas omitidas. |
 | Pendiente comercial | Validar demanda Free/Pro, entitlements de servidor, sincronización y soporte. No se activaron pagos ni restricciones. |

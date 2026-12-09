@@ -263,3 +263,38 @@ test('Mi espacio respeta la fecha de agenda y distingue planes semanales', async
   await expect(page.locator('.hub-today')).not.toContainText('Semana pasada');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('historial por ejercicio filtra, pagina, conserva los valores y recarga', async ({ page }, info) => {
+  await page.goto('/#home');
+  const history = page.locator('.hub-progress');
+  await expect(history).toContainText('Registra tu primer entrenamiento');
+  await expect(history.locator('table')).not.toBeVisible();
+  const sessions = Array.from({ length: 12 }, (_, index) => ({
+    id: `history-${index}`, date: `2026-11-${String(index + 1).padStart(2, '0')}`, name: `Sesión QA ${index + 1}`, minutes: 20,
+    items: [{ exerciseId: 'ex-01', sets: index % 2 ? 4 : 3, reps: 12, loadKg: index * 2.5 }, ...(index === 11 ? [{ exerciseId: 'ex-18', sets: 2, reps: 30, loadKg: 0 }] : [])],
+  }));
+  await page.locator('summary').filter({ hasText: 'Privacidad y datos de entrenamiento' }).click();
+  await page.locator('.hub-import').setInputFiles({ name: 'sesiones-qa.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ version: 1, preferences: null, sessions })) });
+  const select = history.getByRole('combobox', { name: 'Ejercicio del historial', exact: true });
+  await select.selectOption({ label: 'Sentadilla' });
+  await expect(history.locator('tbody tr')).toHaveCount(10);
+  await expect(history.locator('caption')).toHaveText('Sentadilla: registros 1 a 10 de 12, más recientes primero.');
+  await expect(history.locator('tbody tr').first()).toContainText('12 de noviembre de 2026');
+  await expect(history.locator('tbody tr').first().locator('td').last()).toHaveText('27.5');
+  await history.getByRole('button', { name: 'Registros anteriores', exact: true }).click();
+  await expect(history.locator('tbody tr')).toHaveCount(2);
+  await expect(history.locator('caption')).toBeFocused();
+  await expect(history.locator('tbody tr').last().locator('td').last()).toHaveText('0');
+  await history.getByRole('button', { name: 'Registros más recientes', exact: true }).click();
+  await expect(history.locator('caption')).toBeFocused();
+  await expect(history.locator('tbody tr')).toHaveCount(10);
+  await select.selectOption({ label: 'Plancha' });
+  await expect(history.locator('tbody tr')).toHaveCount(1);
+  await expect(history.locator('caption')).toContainText('Plancha');
+  await expect(history.locator('.hub-history-pages')).not.toBeVisible();
+  await info.attach('history-preview', { body: await history.screenshot(), contentType: 'image/png' });
+  await page.reload();
+  await select.selectOption({ label: 'Sentadilla' });
+  await expect(history.locator('caption')).toContainText('de 12');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

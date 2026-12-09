@@ -224,3 +224,13 @@ body{background:radial-gradient(ellipse at 85% 0,rgba(126,156,77,.1),transparent
 .routine-calendar-entry span { color: var(--muted); font-size: 13px; }
 .routine-group-form > p { flex-basis: 100%; margin: 0; }
 @media (max-width: 480px) { .routine-calendar-controls { width: 100%; } .routine-calendar-controls label { flex: 1; min-width: 0; } }
+
+.hub-history-filter { max-width: 360px; }
+.hub-history-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--color-line); border-radius: 10px; }
+.hub-history-scroll:focus-visible, .hub-history-scroll caption:focus { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.hub-history-scroll table { width: 100%; min-width: 560px; border-collapse: collapse; text-align: left; font-size: 13px; }
+.hub-history-scroll caption { text-align: left; padding: 14px; color: var(--color-secondary); }
+.hub-history-scroll th, .hub-history-scroll td { padding: 12px; border-top: 1px solid var(--color-line); overflow-wrap: anywhere; max-width: 260px; }
+.hub-history-scroll thead { background: var(--color-field); }
+.hub-history-scroll tbody th { font-weight: 500; }
+.hub-history-pages { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
