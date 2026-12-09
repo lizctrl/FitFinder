@@ -42,6 +42,7 @@ Abre la URL que indique Vite. Si utilizas nvm, ejecuta `nvm use` antes de instal
 | `npm run dev` | Servidor de desarrollo con recarga automática |
 | `npm test` | 60 pruebas de catálogo, filtros, estado, persistencia y respaldos |
 | `npm run build` | Comprobación de TypeScript y compilación en `dist/` |
+| `npm run test:e2e` | Compilación y 16 ejecuciones de interfaz en Chromium y WebKit móvil emulado |
 | `npm run preview` | Vista local de la última compilación de producción |
 
 ## Arquitectura
@@ -76,7 +77,7 @@ Paleta de grafito `#0C0E12`, superficies `#161A20` y lima `#BDFB45`, centralizad
 
 La interfaz incorpora etiquetas, foco visible, controles con nombres accesibles, estados anunciados y respeto a `prefers-reduced-motion`. El buscador ofrece Ctrl+K o Comando+K y la pestaña identifica la vista activa. El diálogo nativo bloquea la interacción con el fondo, se cierra con Escape y devuelve el foco al disparador. Se han revisado tamaños móviles y escritorio, pero **no se ha realizado una auditoría WCAG completa ni con lector de pantalla**.
 
-Las ilustraciones tienen variantes WebP responsive para reducir las descargas; los PNG originales se conservan para el PDF y como alternativa de formato. Consulta la [etapa de optimización de recursos](docs/redesign/RECURSOS.md), todavía local.
+Las ilustraciones tienen variantes WebP responsive para reducir las descargas; los PNG originales se conservan para el PDF y como alternativa de formato. Consulta la [etapa de optimización de recursos](docs/redesign/RECURSOS.md), publicada y verificada.
 
 ## Persistencia y límites
 
@@ -88,9 +89,9 @@ Si localStorage falla, la sesión continúa en memoria y muestra un aviso. En un
 
 ## Pruebas y despliegue
 
-Los 60 casos automatizados comprueban catálogo, filtros, persistencia simulada, datos dañados, límites, orden, copias, recuperación y respaldos. Las pruebas no alteran el almacenamiento real del navegador. Las comprobaciones de UI se documentan por etapa; no forman parte de una suite E2E automatizada del repositorio.
+Los 60 casos automatizados comprueban catálogo, filtros, persistencia simulada, datos dañados, límites, orden, copias, recuperación y respaldos. Las pruebas no alteran el almacenamiento real del navegador. La suite E2E añade ocho flujos de interfaz ejecutados en Chromium de escritorio y WebKit móvil emulado (16 ejecuciones). Comprueba mapa, foco, favoritos, rutinas, PDF, asistente, respaldos y sesiones. Consulta [ejecución, cobertura y límites](docs/quality/E2E.md). Las pruebas físicas omitidas no se consideran sustituidas por la emulación.
 
-GitHub Actions tiene configurados `npm ci`, `npm test` y `npm run build` en Node 22. Su ejecución remota no está verificada en esta entrega. Vercel está configurado para instalar, probar y compilar, con salida `dist`. El modo local no necesita variables de entorno. La pasarela opcional requiere la configuración descrita en docs/IA-CONFIGURACION.md.
+La nueva configuración local de GitHub Actions usa Node 22, ejecuta `npm ci`, `npm test` e instala los navegadores para `npm run test:e2e`, que incluye la compilación. Guarda informe y trazas cuando falla. Esta ampliación todavía debe subirse para verificar su ejecución remota. Vercel está configurado para instalar, probar y compilar, con salida `dist`. El modo local no necesita variables de entorno. La pasarela opcional requiere la configuración descrita en docs/IA-CONFIGURACION.md.
 
 **Publicado en Vercel:** [fit-finder-coral.vercel.app](https://fit-finder-coral.vercel.app/). Se verificaron catálogo, búsqueda, detalle, favoritos, creación de rutinas y persistencia tras recargar. Consulta la [guía de publicación](docs/PUBLICACION.md).
 

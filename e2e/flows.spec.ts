@@ -1,0 +1,168 @@
+import { test, expect, type Page } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+
+const nav = (page: Page) => page.getByRole('navigation', { name: 'Navegación principal' });
+async function createRoutine(page: Page, name = 'Noviembre QA') {
+  await page.goto('/#routines');
+  await page.getByRole('textbox', { name: 'Crea tu próxima rutina', exact: true }).fill(name);
+  await page.getByRole('button', { name: 'Crear rutina', exact: true }).click();
+  const routine = page.getByRole('article', { name, exact: true });
+  await expect(routine).toBeVisible();
+  return routine;
+}
+
+test.beforeEach(async ({ page }) => {
+  // Keep the suite independent of external font services and provider credentials.
+  await page.route('https://fonts.googleapis.com/**', route => route.abort());
+  await page.route('https://fonts.gstatic.com/**', route => route.abort());
+});
+
+test('mapa, controles equivalentes y filtros se sincronizan con teclado', async ({ page }) => {
+  await page.goto('/#catalog');
+  await page.locator('.muscle-map > summary').click();
+  const chest = page.locator('#muscle-map-front').getByRole('button', { name: 'Pecho', exact: true });
+  await chest.focus();
+  await chest.press('Enter');
+  await expect(chest).toBeFocused();
+  await expect(chest).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('checkbox', { name: 'Pecho 3 en catálogo', exact: true })).toBeChecked();
+  await expect(page.locator('#result-count')).toHaveText('3 ejercicios disponibles');
+  await page.getByRole('button', { name: 'Vista posterior', exact: true }).click();
+  const glutes = page.locator('#muscle-map-back').getByRole('button', { name: 'Glúteos', exact: true });
+  await glutes.press('Space');
+  await page.getByRole('checkbox', { name: 'Espalda 3 en catálogo', exact: true }).check();
+  await expect(page.locator('#result-count')).toHaveText('9 ejercicios disponibles');
+  await expect(page.locator('.muscle-map-status')).toContainText('Pecho, Glúteos, Espalda');
+  await page.getByRole('button', { name: 'Limpiar filtros', exact: true }).click();
+  await expect(page.locator('#result-count')).toHaveText('20 ejercicios disponibles');
+  await expect(page.getByRole('searchbox', { name: 'Buscar por nombre', exact: true })).toBeFocused();
+  await expect(page.locator('.muscle-map input:checked')).toHaveCount(0);
+});
+
+test('diálogo contiene el foco, carga WebP y devuelve el disparador', async ({ page }) => {
+  const originalRequests: string[] = [];
+  page.on('request', request => { if (/\/images\/anatomia\/[^/]+\.png$/.test(request.url())) originalRequests.push(request.url()); });
+  await page.goto('/#catalog');
+  const opener = page.getByRole('button', { name: 'Ver ejercicio destacado: Sentadilla', exact: true });
+  await opener.click();
+  const dialog = page.getByRole('dialog', { name: 'Sentadilla', exact: true });
+  const close = dialog.getByRole('button', { name: 'Cerrar detalle del ejercicio', exact: true });
+  await expect(close).toBeFocused();
+  await expect.poll(() => dialog.locator('img').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+  await expect.poll(() => dialog.locator('img').evaluate(img => img.currentSrc)).toMatch(/\/responsive\/sentadilla-v1-\d+\.webp$/);
+  await dialog.getByRole('link', { name: 'Ver mis rutinas ↗', exact: true }).press('Tab');
+  await expect(dialog.getByRole('button', { name: 'Añadir a mi rutina', exact: true })).toBeFocused();
+  await dialog.getByRole('button', { name: 'Añadir a mi rutina', exact: true }).press('Shift+Tab');
+  await expect(dialog.getByRole('link', { name: 'Ver mis rutinas ↗', exact: true })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(opener).toBeFocused();
+  expect(originalRequests).toEqual([]);
+});
+
+test('favoritos persisten después de recargar', async ({ page }) => {
+  await page.goto('/#catalog');
+  await page.getByRole('button', { name: 'Guardar en favoritos: Sentadilla', exact: true }).click();
+  await nav(page).getByRole('link', { name: /^Favoritos/ }).click();
+  await expect(page.locator('.exercise-card')).toHaveCount(1);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Quitar de favoritos: Sentadilla', exact: true })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('rutina agrupada conserva prescripción y descarga un PDF', async ({ page }) => {
+  let routine = await createRoutine(page);
+  await routine.locator('summary').filter({ hasText: 'Crear grupo' }).click();
+  await routine.getByRole('combobox', { name: 'Día', exact: true }).selectOption('Lunes');
+  await routine.getByRole('textbox', { name: 'Nombre del grupo', exact: true }).fill('Glúteos');
+  await routine.getByRole('button', { name: 'Crear grupo', exact: true }).click();
+  await page.getByRole('button', { name: 'Sentadilla Piernas', exact: true }).click();
+  await routine.getByRole('button', { name: 'Añadir Sentadilla a Lunes · Glúteos en Noviembre QA', exact: true }).click();
+  await routine.getByRole('spinbutton', { name: 'Series de Sentadilla', exact: true }).fill('4');
+  await routine.getByRole('button', { name: 'Guardar series y repeticiones de Sentadilla', exact: true }).click();
+  await page.reload();
+  routine = page.getByRole('article', { name: 'Noviembre QA', exact: true });
+  await expect(routine.getByRole('heading', { name: 'Lunes · Glúteos', exact: true })).toBeVisible();
+  await expect(routine.getByRole('spinbutton', { name: 'Series de Sentadilla', exact: true })).toHaveValue('4');
+  await routine.locator('summary').filter({ hasText: 'Descargar PDF' }).click();
+  const downloadPromise = page.waitForEvent('download');
+  await routine.getByRole('button', { name: 'Descargar rutina', exact: true }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/\.pdf$/);
+  const pdf = await readFile((await download.path())!);
+  expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
+  expect(pdf.length).toBeGreaterThan(1000);
+});
+
+test('asistente crea un grupo y conserva un foco útil al confirmar', async ({ page }) => {
+  await createRoutine(page);
+  await nav(page).getByRole('link', { name: 'Asistente', exact: true }).click();
+  await page.getByRole('button', { name: 'Core principiante', exact: true }).click();
+  await page.getByRole('checkbox', { name: 'Plancha Core · Peso corporal · Principiante', exact: true }).check();
+  await page.getByRole('combobox', { name: 'Rutina', exact: true }).selectOption({ label: 'Noviembre QA' });
+  await page.getByRole('combobox', { name: 'Día', exact: true }).selectOption('Viernes');
+  await page.getByRole('textbox', { name: 'Nombre del grupo', exact: true }).fill('Core');
+  await page.getByRole('button', { name: 'Confirmar y crear grupo', exact: true }).click();
+  await expect(page.locator('.assistant-status')).toBeFocused();
+  await expect(page.locator('.assistant-status')).toContainText('Grupo creado');
+  await nav(page).getByRole('link', { name: 'Mis rutinas', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Viernes · Core', exact: true })).toBeVisible();
+});
+
+test('importación comunica errores, permite cancelar y no duplica datos', async ({ page }) => {
+  await page.goto('/#routines');
+  await page.locator('.backup-panel > summary').click();
+  const file = page.locator('#backup-file');
+  await file.setInputFiles({ name: 'invalid.json', mimeType: 'application/json', buffer: Buffer.from('{invalid') });
+  await expect(file).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('.backup-status')).toHaveText('El archivo no contiene un JSON válido.');
+  await expect(page.locator('.backup-preview')).not.toBeVisible();
+  const valid = { name: 'valid.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'fitfinder', version: 1, exportedAt: '2026-12-09T12:00:00Z', favorites: ['ex-01'], routines: [] })) };
+  await file.setInputFiles(valid);
+  await expect(page.locator('#backup-preview-title')).toBeFocused();
+  await expect(file).not.toHaveAttribute('aria-invalid');
+  await page.getByRole('button', { name: 'Cancelar', exact: true }).click();
+  await expect(file).toBeFocused();
+  await file.setInputFiles(valid);
+  await page.getByRole('button', { name: 'Añadir respaldo', exact: true }).click();
+  await expect(page.locator('.backup-status')).toContainText('1 favorito');
+  await file.setInputFiles(valid);
+  await expect(page.locator('.backup-counts')).toContainText('Se añadirán 0 favoritos');
+  await page.getByRole('button', { name: 'Cancelar', exact: true }).click();
+  await nav(page).getByRole('link', { name: /^Favoritos/ }).click();
+  await expect(page.locator('.exercise-card')).toHaveCount(1);
+});
+
+test('editor de propuesta mantiene foco al reordenar, quitar y guardar', async ({ page }) => {
+  await page.goto('/#home');
+  await page.locator('summary').filter({ hasText: 'Diseña un entrenamiento' }).click();
+  await page.getByRole('textbox', { name: 'Qué quieres trabajar', exact: true }).fill('core sin equipo');
+  await page.getByRole('button', { name: 'Preparar entrenamiento', exact: true }).click();
+  await page.getByRole('button', { name: 'Subir Dead bug', exact: true }).press('Enter');
+  await expect(page.getByRole('group', { name: 'Editar Dead bug', exact: true }).locator('strong')).toBeFocused();
+  await page.getByRole('button', { name: 'Quitar Dead bug de la propuesta', exact: true }).press('Enter');
+  await expect(page.getByRole('group', { name: 'Editar Plancha', exact: true }).locator('strong')).toBeFocused();
+  await page.getByRole('textbox', { name: 'Nombre del plan', exact: true }).fill('Plan QA');
+  await page.getByRole('button', { name: 'Confirmar y guardar plan', exact: true }).click();
+  await expect(page.locator('.hub-generation-status')).toBeFocused();
+  await expect(page.locator('.hub-generation-status')).toContainText('Plan guardado');
+  await nav(page).getByRole('link', { name: 'Mis rutinas', exact: true }).click();
+  await expect(page.getByRole('article', { name: 'Plan QA', exact: true })).toBeVisible();
+});
+
+test('registro de sesión valida, confirma junto al formulario y persiste', async ({ page }) => {
+  const routine = await createRoutine(page);
+  await page.getByRole('button', { name: 'Sentadilla Piernas', exact: true }).click();
+  await routine.getByRole('button', { name: 'Añadir Sentadilla a Noviembre QA', exact: true }).click();
+  await nav(page).getByRole('link', { name: 'Mi espacio', exact: true }).click();
+  await page.locator('summary').filter({ hasText: 'Registrar entrenamiento realizado' }).click();
+  await page.getByRole('combobox', { name: 'Sesión guardada', exact: true }).selectOption({ label: 'Noviembre QA' });
+  await page.getByRole('button', { name: 'Confirmar registro', exact: true }).click();
+  await expect(page.locator('.hub-log-status')).toBeFocused();
+  await expect(page.locator('.hub-log-status')).toContainText('Marca al menos un ejercicio');
+  await page.getByRole('checkbox', { name: 'Sentadilla', exact: true }).check();
+  await page.getByRole('button', { name: 'Confirmar registro', exact: true }).click();
+  await expect(page.locator('.hub-log-status')).toHaveText('Entrenamiento registrado.');
+  await expect(page.locator('.hub-log-status')).toBeFocused();
+  await page.reload();
+  await expect(page.locator('.hub-progress')).toContainText('1 día con actividad registrada');
+});

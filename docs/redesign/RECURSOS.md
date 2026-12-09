@@ -31,7 +31,7 @@ Estos valores comparan archivos, no tiempos de carga, LCP ni velocidad real en e
 - En una ejecución de la compilación desde un origen local nuevo (127.0.0.1:5191), el registro del servidor mostró 41 solicitudes WebP y ninguna solicitud PNG durante el recorrido de catálogo, detalle, asistente y rutina. El único 404 registrado fue favicon.ico. No se presenta esta ejecución como un benchmark de red.
 - Se restauró el viewport del navegador, se cerraron las pestañas temporales y se detuvo el servidor de verificación.
 
-El respaldo PNG se mantiene mediante marcado nativo; no se ejecutó un navegador antiguo sin WebP. La exportación PDF no cambió y no se repitió su revisión visual en esta etapa. La optimización todavía no se ha publicado ni medido en un dispositivo físico.
+El respaldo PNG se mantiene mediante marcado nativo; no se ejecutó un navegador antiguo sin WebP. La exportación PDF no cambió y no se repitió su revisión visual en esta etapa. La optimización se publicó posteriormente con el commit c9d52945ec0ff8605781f08086d69785d947cf0b. Vercel confirmó Production Ready en ChyHqADTh8zRhoBzMFfhq13gDNro; se comprobaron en el dominio público la portada y el detalle con sentadilla-v1-1536.webp y la miniatura con sentadilla-v1-160.webp. No se midió velocidad en un dispositivo físico.
 
 ## Regeneración
 

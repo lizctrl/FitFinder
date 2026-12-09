@@ -1,0 +1,37 @@
+# Flujos de navegador automatizados
+
+La etapa añade pruebas de integración de interfaz sobre la compilación de producción. Cada caso usa un contexto de navegador nuevo y el origen local exclusivo 127.0.0.1:5192. No usa el perfil personal de Chrome ni toca Vercel, rutinas del iPhone o un proveedor de IA.
+
+## Cobertura
+
+Los mismos ocho casos se ejecutan en Chromium de escritorio y en WebKit con emulación de iPhone 13:
+
+1. Mapa frontal/posterior, Enter y Espacio, casillas equivalentes, selección múltiple y limpiar filtros.
+2. Modal, foco inicial y circular con Tab, retorno al disparador y recursos WebP sin solicitar PNG en ese recorrido.
+3. Favoritos conservados tras recargar.
+4. Rutina con grupo por día, ejercicio, prescripción guardada, recarga y descarga de un PDF con cabecera válida.
+5. Resultados del asistente, creación confirmada de grupo y foco del mensaje de éxito.
+6. Importación de JSON inválido, recuperación con archivo válido, cancelación, asociación del error y deduplicación.
+7. Edición de propuesta local, foco después de subir/quitar y confirmación del plan.
+8. Registro de sesión inválido y válido, mensaje local enfocado y persistencia.
+
+La prueba del PDF comprueba descarga y formato, sin sustituir una revisión visual de sus páginas. Los casos no hacen llamadas al proveedor generativo. Se bloquean las fuentes externas para que su disponibilidad no condicione el recorrido.
+
+## Ejecución
+
+- Instalar dependencias con `npm ci`.
+- Instalar navegadores con `npx playwright install chromium webkit` (en Linux CI, añadir `--with-deps`).
+- Ejecutar `npm run test:e2e`. Compila primero la app, abre un servidor preview temporal y ejecuta los casos.
+- Consultar el reporte con `npx playwright show-report`. Los fallos conservan captura y traza en directorios ignorados por Git.
+
+El puerto 5192 debe estar libre. No se reutiliza un servidor existente para evitar comprobar otra compilación por accidente. No hay pausas fijas ni reintentos que oculten fallos; las verificaciones esperan condiciones observables.
+
+## Integración continua
+
+El workflow Validate FitFinder instala Node 22, ejecuta npm ci, las 60 pruebas de lógica/recursos, instala Chromium y WebKit y lanza test:e2e, que también verifica la compilación. Si falla, conserva el informe y las trazas durante siete días como artefacto del workflow.
+
+La configuración nueva todavía no se ha subido a GitHub; su ejecución remota queda pendiente de publicar esta etapa. La validación local completó 16 de 16 ejecuciones en 16,1 segundos, sin reintentos, junto con las 60 pruebas existentes y la compilación. Se usaron Playwright 1.65.2, Chromium 159 y WebKit 27.2 en macOS con Node 25.8.1; la configuración remota declara Node 22. La primera tentativa solo falló por faltar los binarios de prueba; tras instalarlos no aparecieron fallos de los flujos.
+
+## Alcance
+
+WebKit con viewport y eventos móviles es una emulación. No equivale a Safari en el iPhone físico, teclado virtual completo, gesto de pinza o rotación física. Esas tres pruebas manuales siguen omitidas por decisión de la usuaria. VoiceOver permanece excluido. Esta suite tampoco certifica WCAG ni mide Core Web Vitals.

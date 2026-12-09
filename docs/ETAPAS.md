@@ -64,6 +64,10 @@ Imagen de vista previa, Open Graph, URL canónica, robots y sitemap. Compilació
 
 Commit `62724c0` sincronizado con la referencia local de origin/main. Verificados en el navegador del sitio publicado: URL canónica, título e imagen Open Graph, robots.txt, sitemap e imagen JPEG de 1200 × 630. Sin cambios en datos del usuario. La tarjeta de cada plataforma social sigue sin verificarse. Registro en `docs/ETAPA-14.md`.
 
-## Optimización de recursos — implementada localmente
+## Optimización de recursos — publicada y verificada
 
-Después del mapa muscular y de cerrar el alcance de accesibilidad, se generaron 80 variantes WebP de las veinte ilustraciones. La colección de máxima resolución pasa de 30,59 MB a 1,33 MB; los originales se conservan para PDF y fallback. Integración en todas las superficies visuales, 60 pruebas y compilación verificadas. Evidencia, límites y regeneración en [RECURSOS.md](redesign/RECURSOS.md). Publicación y mediciones reales de rendimiento pendientes.
+Después del mapa muscular y de cerrar el alcance de accesibilidad, se generaron 80 variantes WebP de las veinte ilustraciones. La colección de máxima resolución pasa de 30,59 MB a 1,33 MB; los originales se conservan para PDF y fallback. Integración en todas las superficies visuales, 60 pruebas y compilación verificadas. Evidencia, límites y regeneración en [RECURSOS.md](redesign/RECURSOS.md). Publicación verificada en Vercel mediante el commit c9d5294; mediciones reales de rendimiento pendientes.
+
+## Flujos E2E — implementados y validados localmente
+
+Ocho flujos en Chromium y WebKit móvil emulado: 16 ejecuciones aprobadas, además de 60 pruebas existentes y compilación. Los contextos y el origen de pruebas están aislados de los datos personales. Se preparó el workflow con artefactos de diagnóstico; su subida y ejecución remota quedan pendientes. Detalles en [E2E.md](quality/E2E.md). No se realizaron las pruebas físicas de teclado virtual, rotación ni pinza omitidas por la usuaria.
