@@ -2,7 +2,7 @@
 
 Ejecutar `npm run test:performance` compila la app y mide tres cargas nuevas por perfil, en Chromium de escritorio y Chromium móvil emulado. Utiliza contextos aislados y un servidor preview exclusivo en `127.0.0.1:5193`; no accede a datos personales ni servicios de IA.
 
-El informe JSON queda en `performance-results/results.json` (ignorado por Git), con un adjunto `load-metrics.json` por ejecución. Incluye versión de navegador y Node, viewport efectivo, densidad, LCP observado, CLS observado, DOMContentLoaded y bytes de recursos del mismo origen. El workflow usa Ubuntu 24.04 y Node 22. La ampliación local conserva ese informe durante siete días, incluso si falla la medición; aún falta publicarla.
+El informe JSON queda en `performance-results/results.json` (ignorado por Git), con un adjunto `load-metrics.json` por ejecución. Incluye versión de navegador y Node, viewport efectivo, densidad, LCP observado, CLS observado, DOMContentLoaded y bytes de recursos del mismo origen. El workflow usa Ubuntu 24.04 y Node 22. La ampliación local conserva ese informe durante siete días, incluso si falla la medición; publicada en el commit `16cc2bd`. La [ejecución remota #13](https://github.com/lizctrl/FitFinder/actions/runs/48397424189) pasó: job validate en 2 minutos y 12 segundos, con el artefacto load-lab-results disponible. Vercel confirmó la misma versión lista en producción.
 
 ## Condiciones y resultados
 
@@ -23,4 +23,4 @@ Se exige que haya WebP, que no se pidan originales PNG ni chunks de PDF antes de
 
 Estas cifras no son una puntuación Lighthouse, Core Web Vitals de campo, INP ni una garantía sobre conexiones móviles reales. No incluyen fuentes externas ni la navegación posterior, PDF o llamadas de IA. No se reabren las pruebas físicas de teclado virtual, rotación o pinza omitidas por la usuaria. VoiceOver permanece excluido.
 
-Estado: implementado y validado localmente; publicación pendiente.
+Estado: publicado y verificado en GitHub Actions y Vercel el 9 de diciembre de 2026.

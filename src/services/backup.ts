@@ -47,7 +47,7 @@ export const routineSignature = (routine: Routine): string => JSON.stringify({
   name: routine.name,
   isTemplate: routine.isTemplate === true,
   items: routine.items.map(itemSignature),
-  groups: (routine.groups ?? []).map(group => ({ day: group.day, name: group.name, items: group.items.map(itemSignature) })),
+  groups: (routine.groups ?? []).map(group => ({ day: group.day, name: group.name, scheduledDate: group.scheduledDate, items: group.items.map(itemSignature) })),
 });
 export function newBackupRoutines(existing: readonly Routine[], incoming: readonly Routine[]): Routine[] {
   const signatures = new Set(existing.map(routineSignature));

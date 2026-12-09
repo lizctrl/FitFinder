@@ -141,8 +141,8 @@ async function loadIllustration(path: string): Promise<Pick<PdfRow, 'image' | 'i
 
 export async function downloadRoutinePdf(routine: Routine, days: readonly string[], exercises: readonly Exercise[]): Promise<void> {
   const groups = (routine.groups ?? []).filter(group => group.items.length)
-    .sort((a, b) => weekdays.indexOf(a.day) - weekdays.indexOf(b.day));
-  const sections: { heading: string; title: string; items: RoutineItem[] }[] = groups.map(group => ({ heading: group.day, title: group.name, items: group.items }));
+    .sort((a, b) => a.scheduledDate && b.scheduledDate ? a.scheduledDate.localeCompare(b.scheduledDate) : a.scheduledDate ? -1 : b.scheduledDate ? 1 : weekdays.indexOf(a.day) - weekdays.indexOf(b.day));
+  const sections: { heading: string; title: string; items: RoutineItem[] }[] = groups.map(group => ({ heading: group.scheduledDate ? `${group.day} ${group.scheduledDate.split('-').reverse().join('/')}` : group.day, title: group.name, items: group.items }));
   if (routine.items.length) {
     const headings = groups.length ? ['Ejercicios sin grupo'] : days;
     sections.push(...headings.map(heading => ({ heading, title: routine.name, items: routine.items })));

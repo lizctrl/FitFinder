@@ -4,7 +4,7 @@ La etapa añade pruebas de integración de interfaz sobre la compilación de pro
 
 ## Cobertura
 
-Los mismos ocho casos se ejecutan en Chromium de escritorio y en WebKit con emulación de iPhone 13:
+Los mismos nueve casos se ejecutan en Chromium de escritorio y en WebKit con emulación de iPhone 13:
 
 1. Mapa frontal/posterior, Enter y Espacio, casillas equivalentes, selección múltiple y limpiar filtros.
 2. Modal, foco inicial y circular con Tab, retorno al disparador y recursos WebP sin solicitar PNG en ese recorrido.
@@ -14,6 +14,7 @@ Los mismos ocho casos se ejecutan en Chromium de escritorio y en WebKit con emul
 6. Importación de JSON inválido, recuperación con archivo válido, cancelación, asociación del error y deduplicación.
 7. Edición de propuesta local, foco después de subir/quitar y confirmación del plan.
 8. Registro de sesión inválido y válido, mensaje local enfocado y persistencia.
+9. Agenda mensual: fechas, nombre obligatorio, recarga, foco al abrir, reprogramación, navegación, validación recuperable, retirada de fecha, PDF y ancho móvil (ampliación local pendiente de publicar).
 
 La prueba del PDF comprueba descarga y formato, sin sustituir una revisión visual de sus páginas. Los casos no hacen llamadas al proveedor generativo. Se bloquean las fuentes externas para que su disponibilidad no condicione el recorrido.
 
@@ -35,3 +36,5 @@ La configuración se publicó en el commit `29341ac`. GitHub Actions completó c
 ## Alcance
 
 WebKit con viewport y eventos móviles es una emulación. No equivale a Safari en el iPhone físico, teclado virtual completo, gesto de pinza o rotación física. Esas tres pruebas manuales siguen omitidas por decisión de la usuaria. VoiceOver permanece excluido. Esta suite tampoco certifica WCAG ni mide Core Web Vitals.
+
+La ampliación local de agenda añade un caso por navegador (18 ejecuciones en total) y eleva las pruebas de lógica/recursos a 64. El PDF con fecha se revisó también visualmente en esta etapa; las comprobaciones automáticas mantienen descarga y cabecera válida.

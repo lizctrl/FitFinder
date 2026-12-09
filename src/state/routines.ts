@@ -1,5 +1,5 @@
 import { readStoredValue, writeStoredValue } from '../services/storage';
-import { weekdays, type Routine, type RoutineGroup, type RoutineItem, type RoutineResult, type Weekday } from '../types/routine';
+import { weekdays, isRoutineDate, routineDateDay, type Routine, type RoutineGroup, type RoutineItem, type RoutineResult, type Weekday } from '../types/routine';
 
 export const ROUTINES_KEY = 'fitfinder.routines.v1';
 export const validSets = (value: number): boolean => Number.isInteger(value) && value >= 1 && value <= 50;
@@ -37,7 +37,9 @@ export function readRoutineGroups(value: unknown, allowed: ReadonlySet<string>, 
   for (const group of value) {
     if (!record(group) || typeof group.id !== 'string' || !group.id || group.id.length > 100 || ids.has(group.id) || !isWeekday(group.day) || !validName(group.name) || !Array.isArray(group.items)) { onInvalid(); continue; }
     ids.add(group.id);
-    groups.push({ id: group.id, day: group.day, name: group.name.trim(), items: readRoutineItems(group.items, allowed, onInvalid) });
+    const validDate = group.scheduledDate === undefined || (isRoutineDate(group.scheduledDate) && routineDateDay(group.scheduledDate) === group.day);
+    if (!validDate) onInvalid();
+    groups.push({ id: group.id, day: group.day, name: group.name.trim(), items: readRoutineItems(group.items, allowed, onInvalid), ...(validDate && group.scheduledDate !== undefined && { scheduledDate: group.scheduledDate as string }) });
   }
   return groups.length ? groups : undefined;
 }
@@ -101,6 +103,7 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       } while (names.has(name.normalize('NFC').toLocaleLowerCase('es')));
       const copy: Routine = { ...copyRoutine(original), id: crypto.randomUUID(), name };
       delete copy.isTemplate;
+      if (original.isTemplate) copy.groups?.forEach(group => { delete group.scheduledDate; });
       routines.push(copy);
       persist();
       return { ok: true, message: 'Rutina duplicada con los cambios guardados. Puedes editar la copia sin cambiar la original.', routineId: copy.id };
@@ -109,6 +112,7 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       const original = findRoutine(id);
       if (!original) return fail('No encontramos esa rutina.');
       const template: Routine = { ...copyRoutine(original), id: crypto.randomUUID(), name: `Plantilla · ${original.name}`.slice(0, 60), isTemplate: true };
+      template.groups?.forEach(group => { delete group.scheduledDate; });
       routines.push(template);
       persist();
       return { ok: true, message: 'Plantilla guardada. Puedes crear nuevas rutinas desde ella.', routineId: template.id };
@@ -157,18 +161,24 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       persist();
       return { ok: true, message: 'Ejercicio sustituido. Revisa su prescripción.' };
     },
-    saveGroup(id: string, day: string, name: string, groupId?: string): RoutineResult {
+    saveGroup(id: string, day: string, name: string, groupId?: string, scheduledDate?: string): RoutineResult {
       const routine = findRoutine(id);
       if (!routine) return fail('Selecciona una rutina válida.');
       if (!isWeekday(day) || !validName(name)) return fail('Elige un día y escribe un nombre de entre 1 y 60 caracteres.');
+      const current = routine.groups?.find(group => group.id === groupId);
+      const date = scheduledDate ?? current?.scheduledDate;
+      if (date && (!isRoutineDate(date) || routineDateDay(date) !== day)) return fail('La fecha debe ser válida y coincidir con el día elegido. Cambia la fecha o déjala vacía.');
+      if (date && routine.isTemplate) return fail('Usa la plantilla para crear una rutina antes de asignar fechas.');
       if (groupId === undefined) {
         groupId = crypto.randomUUID();
-        (routine.groups ??= []).push({ id: groupId, day, name: name.trim(), items: [] });
+        (routine.groups ??= []).push({ id: groupId, day, name: name.trim(), items: [], ...(date && { scheduledDate: date }) });
       } else {
         const group = routine.groups?.find(group => group.id === groupId);
         if (!group) return fail('No encontramos ese grupo.');
         group.day = day;
         group.name = name.trim();
+        if (date) group.scheduledDate = date;
+        else delete group.scheduledDate;
       }
       persist();
       return { ok: true, message: 'Grupo guardado.', groupId };

@@ -85,3 +85,20 @@ test('respaldo conserva descansos y plantillas y distingue sus prescripciones', 
   copy.items[0].restSeconds = 120;
   assert.equal(backup.newBackupRoutines(routines.list, [copy]).length, 1);
 });
+
+test('respaldo conserva fechas y no deduplica entrenamientos programados en fechas distintas', () => {
+  const { backup, routines } = setup();
+  const id = routines.create('Noviembre').routineId;
+  routines.saveGroup(id, 'Lunes', 'Glúteos', undefined, '2026-11-02');
+  const data = backup.createBackup([], routines.list);
+  const parsed = backup.parseBackup(JSON.stringify(data), ['ex-01', 'ex-02']);
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.data.routines[0].groups[0].scheduledDate, '2026-11-02');
+  assert.equal(backup.newBackupRoutines(routines.list, parsed.data.routines).length, 0);
+  data.routines[0].groups[0].scheduledDate = '2026-11-09';
+  const other = backup.parseBackup(JSON.stringify(data), ['ex-01', 'ex-02']);
+  assert.equal(other.ok, true);
+  assert.equal(backup.newBackupRoutines(routines.list, other.data.routines).length, 1);
+  data.routines[0].groups[0].scheduledDate = '2026-11-03';
+  assert.equal(backup.parseBackup(JSON.stringify(data), ['ex-01', 'ex-02']).ok, false);
+});

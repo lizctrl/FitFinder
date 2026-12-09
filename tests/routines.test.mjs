@@ -155,3 +155,36 @@ test('restaurar con almacenamiento bloqueado conserva la recuperación en memori
   const store=setup(null,true).create();const id=store.create('Recuperar').routineId;const snapshot=store.list[0];store.remove(id);
   assert.equal(store.restore(snapshot,0).ok,true);assert.equal(store.list[0].id,id);assert.ok(store.warning);
 });
+
+test('fechas civiles de grupos: persistencia, años bisiestos, día y eliminación', () => {
+  const env = setup(); const store = env.create();
+  const id = store.create('Noviembre').routineId;
+  const group = store.saveGroup(id, 'Lunes', 'Glúteos', undefined, '2026-11-02').groupId;
+  assert.ok(group);
+  assert.equal(env.create().list[0].groups[0].scheduledDate, '2026-11-02');
+  for (const date of ['2026-02-29', '2026-11-31', '2026-1-02', '0000-01-01', 'bad']) {
+    assert.equal(store.saveGroup(id, 'Lunes', 'Cambio', group, date).ok, false);
+  }
+  assert.equal(store.saveGroup(id, 'Martes', 'Cambio', group, '2026-11-02').ok, false);
+  assert.equal(store.list[0].groups[0].name, 'Glúteos');
+  assert.equal(store.saveGroup(id, 'Martes', 'Bisiesto', group, '2028-02-29').ok, true);
+  assert.equal(env.create().list[0].groups[0].scheduledDate, '2028-02-29');
+  assert.equal(store.saveGroup(id, 'Viernes', 'Sin fecha', group, '').ok, true);
+  assert.equal(env.create().list[0].groups[0].scheduledDate, undefined);
+});
+
+test('fechas dañadas se reparan sin perder ejercicios y plantillas no heredan citas', () => {
+  const env = setup(JSON.stringify([{ id: 'r', name: 'Plan', items: [], groups: [{ id: 'g', day: 'Lunes', name: 'A', scheduledDate: '2026-11-03', items: [{ exerciseId: 'ex-01', sets: 3, reps: 12 }] }] }]));
+  const store = env.create();
+  assert.ok(store.warning);
+  assert.equal(store.list[0].groups[0].scheduledDate, undefined);
+  assert.equal(store.list[0].groups[0].items.length, 1);
+  assert.equal(store.saveGroup('r', 'Lunes', 'A', 'g', '2026-11-02').ok, true);
+  const copy = store.duplicate('r').routineId;
+  assert.equal(store.list.find(routine => routine.id === copy).groups[0].scheduledDate, '2026-11-02');
+  const template = store.saveTemplate('r').routineId;
+  assert.equal(store.list.find(routine => routine.id === template).groups[0].scheduledDate, undefined);
+  assert.equal(store.saveGroup(template, 'Lunes', 'A', 'g', '2026-11-02').ok, false);
+  const plan = store.duplicate(template).routineId;
+  assert.equal(store.list.find(routine => routine.id === plan).groups[0].scheduledDate, undefined);
+});

@@ -207,3 +207,20 @@ body{background:radial-gradient(ellipse at 85% 0,rgba(126,156,77,.1),transparent
 .hub-draft-row > strong { flex: 1 1 100%; font-size: 15px; }
 .hub-draft-row > label { flex: 1 1 100px; min-width: 0; }
 @media(max-width:600px) { .hub-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } .hub-card, .hub-metrics p { padding: 14px; } .hub-fields { grid-template-columns: minmax(0,1fr); } }
+
+/* Monthly agenda: native month/date inputs and keyboard-operable entries. */
+.routine-calendar { margin: 24px 0; padding: clamp(16px, 3vw, 28px); background: var(--color-surface); border: 1px solid var(--border); border-radius: 18px; }
+.routine-calendar-header, .routine-calendar-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.routine-calendar-header { justify-content: space-between; }
+.routine-calendar h2 { margin: 6px 0; }
+.routine-calendar-controls label { display: grid; gap: 6px; color: var(--muted); font-size: 12px; }
+.routine-calendar-controls input { width: 100%; min-width: 0; max-width: 220px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--color-field); color: var(--color-text); color-scheme: dark; font-size: 16px; }
+.routine-calendar-count, .routine-calendar-hint { color: var(--muted); font-size: 13px; }
+.routine-calendar-days { display: grid; gap: 18px; }
+.routine-calendar-days h3 { font-size: 15px; margin: 0 0 10px; }
+.routine-calendar-days ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.routine-calendar-entry { display: grid; gap: 5px; width: 100%; padding: 14px; text-align: left; border: 1px solid var(--border); border-radius: 10px; background: var(--color-field); color: var(--color-text); overflow-wrap: anywhere; cursor: pointer; }
+.routine-calendar-entry strong { color: var(--color-accent); }
+.routine-calendar-entry span { color: var(--muted); font-size: 13px; }
+.routine-group-form > p { flex-basis: 100%; margin: 0; }
+@media (max-width: 480px) { .routine-calendar-controls { width: 100%; } .routine-calendar-controls label { flex: 1; min-width: 0; } }

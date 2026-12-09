@@ -2,9 +2,10 @@ import { responsiveIllustration } from './responsive-illustration';
 import { estimateMinutes } from '../assistant/workout-agents';
 import { createRoutineExercisePalette } from './routine-exercise-palette';
 import { createRoutinePdfExport } from './routine-pdf-export';
+import { createRoutineCalendar } from './routine-calendar';
 import type { Exercise } from '../types/exercise';
 import type { RoutinesStore } from '../state/routines';
-import { weekdays, type Routine, type RoutineGroup, type RoutineResult } from '../types/routine';
+import { weekdays, isRoutineDate, routineDateDay, routineDateLabel, type Routine, type RoutineGroup, type RoutineResult } from '../types/routine';
 
 export function createRoutinesView(container: HTMLElement, store: RoutinesStore, exercises: Exercise[], onChange: () => void, onOpen: (exercise: Exercise, trigger: HTMLButtonElement) => void) {
   container.innerHTML = `
@@ -17,6 +18,12 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
   const builder = container.querySelector<HTMLDivElement>('.routine-builder')!;
   const palette = createRoutineExercisePalette(exercises, list);
   builder.prepend(palette.panel);
+  const calendar = createRoutineCalendar(store, (routineId, groupId) => {
+    const card = [...list.querySelectorAll<HTMLElement>('[data-routine-id]')].find(element => element.dataset.routineId === routineId);
+    const group = [...(card?.querySelectorAll<HTMLElement>('[data-group-id]') ?? [])].find(element => element.dataset.groupId === groupId);
+    group?.querySelector('h3')?.focus();
+  });
+  builder.before(calendar.panel);
   const input = container.querySelector<HTMLInputElement>('#routine-name')!;
   const status = container.querySelector<HTMLParagraphElement>('.routine-status')!;
   const undoPanel = container.querySelector<HTMLDivElement>('.routine-undo')!;
@@ -46,6 +53,9 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
   function groupForm(routine: Routine, group?: RoutineGroup): HTMLFormElement {
     const form = document.createElement('form');
     form.className = 'routine-group-form';
+    // Validate the optional civil date in the store. WebKit can reject a cleared
+    // date during automatic form validation despite reporting validity.valid.
+    form.noValidate = true;
     form.setAttribute('aria-label', group ? 'Editar grupo' : 'Crear grupo');
     const dayLabel = document.createElement('label');
     dayLabel.textContent = 'Día';
@@ -65,18 +75,44 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
     name.defaultValue = group?.name ?? '';
     name.dataset.draftKey = JSON.stringify([routine.id, group?.id ?? 'new', 'group-name']);
     nameLabel.append(name);
+    const dateLabel = document.createElement('label');
+    dateLabel.textContent = 'Fecha (opcional)';
+    const date = document.createElement('input');
+    date.type = 'date'; date.min = '0001-01-01'; date.max = '9999-12-31';
+    date.defaultValue = group?.scheduledDate ?? '';
+    date.dataset.draftKey = JSON.stringify([routine.id, group?.id ?? 'new', 'group-date']);
+    dateLabel.append(date);
+    const clearDate = action('Quitar fecha', () => {
+      date.value = '';
+      date.removeAttribute('aria-invalid');
+      feedback.textContent = '';
+    });
+    date.addEventListener('change', () => {
+      if (isRoutineDate(date.value)) day.value = routineDateDay(date.value);
+    });
+    const feedback = document.createElement('p');
+    feedback.setAttribute('role', 'status'); feedback.tabIndex = -1;
+    feedback.id = `${routine.id}-${group?.id ?? 'new'}-group-feedback`;
+    date.setAttribute('aria-describedby', feedback.id);
+    day.setAttribute('aria-describedby', feedback.id);
     const save = document.createElement('button');
     save.type = 'submit';
     save.className = 'secondary-button';
     save.textContent = group ? 'Guardar grupo' : 'Crear grupo';
-    form.append(dayLabel, nameLabel, save);
+    form.append(dayLabel, nameLabel);
+    if (!routine.isTemplate) form.append(dateLabel, clearDate);
+    form.append(save, feedback);
     form.addEventListener('submit', event => {
       event.preventDefault();
-      const result = store.saveGroup(routine.id, day.value, name.value, group?.id);
-      report(result);
+      if (!day.reportValidity() || !name.reportValidity()) return;
+      if (date.validity.badInput) { date.reportValidity(); return; }
+      const result = store.saveGroup(routine.id, day.value, name.value, group?.id, routine.isTemplate ? '' : date.value);
+      report(result, result.ok ? undefined : feedback);
+      if (!result.ok) { date.setAttribute('aria-invalid', 'true'); feedback.focus(); }
       if (result.ok) {
         name.defaultValue = name.value.trim();
         name.value = name.defaultValue;
+        date.defaultValue = date.value;
         for (const option of day.options) option.defaultSelected = option.value === day.value;
         render(routine.id, result.groupId);
       }
@@ -262,7 +298,7 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
         const destination = `${heading.textContent} en ${routine.name}`;
         const groupMeta = document.createElement('p');
         groupMeta.className = 'routine-group-meta';
-        groupMeta.textContent = `${group.items.length} ${group.items.length === 1 ? 'ejercicio' : 'ejercicios'} · ${estimateMinutes(group.items)} min estimados`;
+        groupMeta.textContent = `${group.scheduledDate ? `${routineDateLabel(group.scheduledDate)} · ` : ''}${group.items.length} ${group.items.length === 1 ? 'ejercicio' : 'ejercicios'} · ${estimateMinutes(group.items)} min estimados`;
         section.append(heading, groupMeta, palette.addTarget(section, destination, exercise => addExercise(exercise, group)), options);
         renderItems(section, group.items, group);
         card.append(section);
@@ -320,6 +356,7 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
     const warning = container.querySelector<HTMLParagraphElement>('.routine-warning')!;
     warning.textContent = store.warning; warning.hidden = !store.warning;
     palette.updateSelection();
+    calendar.render();
     if (focusId) {
       const card = [...list.querySelectorAll<HTMLElement>('[data-routine-id]')].find(card => card.dataset.routineId === focusId);
       const group = [...(card?.querySelectorAll<HTMLElement>('[data-group-id]') ?? [])].find(section => section.dataset.groupId === focusGroupId);
