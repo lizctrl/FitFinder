@@ -17,6 +17,7 @@ import { filterExercises } from './filter-exercises';
 import type { ExerciseFilters, MuscleGroup } from './types/exercise';
 import './styles/main.css';
 import './styles/premium.css';
+import './styles/progress.css';
 
 const icons = { Dumbbell, ArrowUpRight, Search, LayoutGrid, Focus, SlidersHorizontal, RotateCcw, MoveUpRight, Leaf, Heart, House, Layers, Sparkles, ArrowRight, List, Settings2 };
 const app = document.querySelector<HTMLDivElement>('#app');

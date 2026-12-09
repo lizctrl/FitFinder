@@ -51,6 +51,57 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       <details><summary>Borrar perfil y sesiones</summary><p>Esta acción borra el perfil y el registro de sesiones de este navegador.</p>
       <button type="button" class="secondary-button hub-delete">Confirmar borrado de perfil y sesiones</button></details></details>`;
   const feedback = container.querySelector<HTMLElement>('.hub-feedback')!;
+  const metricsNote = document.createElement('p'); metricsNote.className = 'ff-progress-note'; metricsNote.textContent = 'Resumen de todo tu historial';
+  container.querySelector('.hub-metrics')!.before(metricsNote);
+  const shortcuts = container.querySelector('.hub-shortcuts')!;
+  function jump(text: string, selector: string, open = false): void {
+    const control = document.createElement('button'); control.type = 'button'; control.className = 'secondary-button'; control.textContent = text;
+    control.addEventListener('click', () => {
+      const target = container.querySelector<HTMLElement>(selector)!;
+      if (open) { const details = target.closest('details'); if (details) details.open = true; }
+      target.scrollIntoView({ block: 'start', behavior: 'auto' });
+      const focus = target.querySelector<HTMLElement>('summary, h2, input, select') ?? target;
+      focus.tabIndex = focus.tabIndex < 0 ? -1 : focus.tabIndex; focus.focus({ preventScroll: true });
+    }); shortcuts.append(control);
+  }
+  jump('Ver mi semana', '.hub-week');
+  jump('Registrar sesión', '.hub-log', true);
+  const progressHost = document.createElement('section');
+  progressHost.className = 'ff-progress-loading';
+  progressHost.setAttribute('aria-label', 'FitFinder Progress');
+  progressHost.innerHTML = '<p role="status">Preparando tu centro de progreso…</p>';
+  container.querySelector('.hub-shortcuts')!.after(progressHost);
+  let progress: { render(sessions: readonly Session[], warning?: string): void } | undefined;
+  let progressLoading = false;
+  let progressRefreshScheduled = false;
+  function refreshProgress(): void {
+    if (progress) {
+      if (!progressRefreshScheduled) {
+        progressRefreshScheduled = true;
+        queueMicrotask(() => { progressRefreshScheduled = false; progress?.render(training.data.sessions, training.warning); });
+      }
+      return;
+    }
+    if (progressLoading) return;
+    progressLoading = true;
+    void import('./progress-center').then(({ createProgressCenter }) => {
+      progress = createProgressCenter(progressHost, catalogue, exerciseId => {
+        const target = container.querySelector<HTMLElement>('.hub-progress')!;
+        const select = target.querySelector<HTMLSelectElement>('select')!;
+        if (exerciseId && [...select.options].some(option => option.value === exerciseId)) { select.value = exerciseId; select.dispatchEvent(new Event('change')); }
+        target.scrollIntoView({ block: 'start', behavior: 'auto' });
+        if (!select.parentElement!.hidden) select.focus({ preventScroll: true });
+        else { const heading = target.closest('section')?.querySelector('h2'); if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); } }
+      });
+      progress.render(training.data.sessions, training.warning);
+    }).catch(() => {
+      progressLoading = false;
+      progressHost.replaceChildren();
+      const message = document.createElement('p'); message.textContent = 'No pudimos cargar Progress. Tu historial sigue disponible más abajo.';
+      const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'secondary-button'; retry.textContent = 'Reintentar Progress'; retry.addEventListener('click', refreshProgress);
+      progressHost.append(message, retry);
+    });
+  }
   const history = createExerciseHistory(container.querySelector<HTMLElement>('.hub-progress')!, catalogue, record => {
     const ok = training.updateRecord(record.sessionId, record.exerciseId, record.sets, record.reps, record.loadKg);
     if (ok) { refresh(); onChange(); }
@@ -258,6 +309,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     else feedback.textContent = training.warning;
   });
   function refresh(): void {
+    refreshProgress();
     const analysis = analyzeProgress(training.data.sessions);
     container.querySelector('.hub-coach')!.textContent = coachMessage(training.data.sessions, training.data.preferences);
     const routineCount = routines.list.length;

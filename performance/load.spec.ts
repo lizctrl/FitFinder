@@ -58,6 +58,7 @@ test('carga inicial: métricas de laboratorio y recursos bajo demanda', async ({
   expect(requests.filter(url => /\/images\/anatomia\/[^/]+\.png(?:\?|$)/.test(url))).toEqual([]);
   expect(requests.filter(url => /\/assets\/(?:routine-pdf|html2canvas|purify|index\.es)-/.test(url))).toEqual([]);
   expect(report.resources.some(resource => resource.path.endsWith('.webp'))).toBe(true);
+  expect(requests.filter(url => /\/assets\/progress-center-/.test(url))).toEqual([]);
   expect(report.lcpMs).not.toBeNull();
   expect(report.cls).not.toBeNull();
   expect(report.decodedResourceBytes).toBeLessThanOrEqual(1_000_000);

@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-09",
+  "status": "validated-locally-not-published",
+  "publishedPreviousStage": "0b2bf72",
+  "unitTests": {
+    "passed": 79,
+    "failed": 0
+  },
+  "browserFlows": {
+    "passed": 38,
+    "failed": 0,
+    "engines": [
+      "Chromium desktop",
+      "WebKit mobile emulation"
+    ]
+  },
+  "loadLab": {
+    "passed": 6,
+    "failed": 0,
+    "samples": [
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "dpr": 1
+        },
+        "lcpMs": 192,
+        "cls": 0,
+        "decodedResourceBytes": 481358,
+        "resources": 30
+      },
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "dpr": 1
+        },
+        "lcpMs": 108,
+        "cls": 0,
+        "decodedResourceBytes": 481358,
+        "resources": 30
+      },
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "dpr": 1
+        },
+        "lcpMs": 108,
+        "cls": 0,
+        "decodedResourceBytes": 481358,
+        "resources": 30
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 664,
+          "dpr": 3
+        },
+        "lcpMs": 112,
+        "cls": 0,
+        "decodedResourceBytes": 920446,
+        "resources": 30
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 664,
+          "dpr": 3
+        },
+        "lcpMs": 76,
+        "cls": 0,
+        "decodedResourceBytes": 920446,
+        "resources": 30
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 664,
+          "dpr": 3
+        },
+        "lcpMs": 92,
+        "cls": 0,
+        "decodedResourceBytes": 920446,
+        "resources": 30
+      }
+    ]
+  },
+  "resources": {
+    "entryJsGzipBytes": 42009,
+    "entryCssGzipBytes": 19396,
+    "progressLazyChunkGzipBytes": 9656
+  },
+  "environment": {
+    "node": "v25.8.1",
+    "playwright": "1.65.2"
+  },
+  "limits": [
+    "Synthetic QA sessions only in screenshots",
+    "No physical iPhone checks or VoiceOver",
+    "Laboratory measurements, not field Core Web Vitals"
+  ]
+}

@@ -4,7 +4,7 @@ La etapa añade pruebas de integración de interfaz sobre la compilación de pro
 
 ## Cobertura
 
-Los mismos doce casos se ejecutan en Chromium de escritorio y en WebKit con emulación de iPhone 13:
+Los mismos diecinueve casos se ejecutan en Chromium de escritorio y en WebKit con emulación de iPhone 13:
 
 1. Mapa frontal/posterior, Enter y Espacio, casillas equivalentes, selección múltiple y limpiar filtros.
 2. Modal, foco inicial y circular con Tab, retorno al disparador y recursos WebP sin solicitar PNG en ese recorrido.
@@ -17,7 +17,7 @@ Los mismos doce casos se ejecutan en Chromium de escritorio y en WebKit con emul
 9. Agenda mensual: fechas, nombre obligatorio, recarga, foco al abrir, reprogramación, navegación, validación recuperable, retirada de fecha, PDF y ancho móvil (publicada en 588a056).
 10. Mi espacio y fechas reales: hoy, semana actual, grupos sin fecha, exclusión de otras semanas, fecha planificada y conservación de la fecha real (publicado en b94493f).
 11. Historial por ejercicio: importación de sesiones, filtrado, paginación, foco en límites, valores y recarga (publicado en 4f4c4e8).
-12. Corrección por ejercicio: cancelar, validar, guardar, deshacer, recargar, conservar otros ejercicios y foco local (ampliación local).
+12. Corrección por ejercicio: cancelar, validar, guardar, deshacer, recargar, conservar otros ejercicios y foco local (publicado en 0b2bf72).
 
 La prueba del PDF comprueba descarga y formato, sin sustituir una revisión visual de sus páginas. Los casos no hacen llamadas al proveedor generativo. Se bloquean las fuentes externas para que su disponibilidad no condicione el recorrido.
 
@@ -47,3 +47,7 @@ La conexión local de Mi espacio con la agenda eleva la suite a diez casos por n
 La ampliación local de historial eleva la suite a once casos por navegador (22 ejecuciones) y las pruebas de lógica/recursos a 68.
 
 La ampliación local de corrección eleva la suite a doce casos por navegador (24 ejecuciones) y las pruebas de lógica/recursos a 70.
+
+## FitFinder Progress — ampliación local
+
+Siete casos nuevos por proyecto: vacío sin gráficos ficticios; cifras/filtros/récords/tablas/teclado; corrección/deshacer con recálculo y persistencia; 320 px con detalles abiertos; revisión visual y enlace al historial; colores forzados/movimiento reducido/foco al adaptar tamaño; 1000 sesiones con calendario completo y DOM acotado. Total: 38 ejecuciones en dos navegadores. Las pruebas de lógica/recursos suben a 79. Condiciones, capturas y límites en [FITFINDER-PROGRESS.md](../FITFINDER-PROGRESS.md).

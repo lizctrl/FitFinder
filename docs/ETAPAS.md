@@ -92,6 +92,10 @@ El panel de hoy y la semana actual respetan las fechas de cada grupo; los planes
 
 Filtro por ejercicio, tabla de fechas y prescripciones completas, diez registros por página y acceso a registros anteriores. Compatible con sesiones guardadas e importadas, sin cambiar almacenamiento. Se validaron 68 pruebas, 22 recorridos E2E, seis cargas de laboratorio, compilación y presupuestos. Detalles y límites en [HISTORIAL-EJERCICIOS.md](HISTORIAL-EJERCICIOS.md). Publicado 4f4c4e8, CI #16 aprobado y versión lista en Vercel.
 
-## Corrección de registros — implementada localmente
+## Corrección de registros — publicada y verificada
 
-Edición de series, repeticiones y carga por ejercicio, cancelación y deshacer la última corrección durante la visita. Conserva el resto de la sesión y valida antes de persistir. Detalles en [CORRECCION-REGISTROS.md](CORRECCION-REGISTROS.md). Publicación pendiente.
+Edición de series, repeticiones y carga por ejercicio, cancelación y deshacer la última corrección durante la visita. Conserva el resto de la sesión y valida antes de persistir. Detalles en [CORRECCION-REGISTROS.md](CORRECCION-REGISTROS.md). Publicado 0b2bf72; CI #17 aprobado y versión lista en Vercel.
+
+## FitFinder Progress — implementado localmente
+
+Centro visual integrado en Mi espacio, con períodos compartidos, carga por ejercicio, volumen semanal, comparación anterior, distribución muscular, calendario completo por ventanas, marcas, frecuencia y constancia. Solo usa sesiones realizadas; recalcula tras corregir y deshacer. Benchmark de seis aplicaciones documentado, diseño grafito/lima y gráficos ligeros con controles y tablas accesibles. 79 pruebas, 38 recorridos E2E, seis cargas, compilación y presupuestos verificados. Capturas reales y límites en [FITFINDER-PROGRESS.md](FITFINDER-PROGRESS.md). Publicación pendiente.
