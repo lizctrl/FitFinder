@@ -80,6 +80,10 @@ Control del JS y CSS iniciales, chunks dinámicos y colección WebP, con límite
 
 Seis cargas aisladas en Chromium, tres en escritorio y tres en móvil emulado. Registra LCP, CLS inicial y recursos; comprueba WebP, ausencia de PNG y PDF al inicio y límite de 1 MB de recursos locales observados. Las seis cargas y la compilación pasan. Publicado el commit 16cc2bd; CI #13 aprobado, informe remoto disponible y despliegue listo en Vercel. Condiciones y límites en [CARGA-LAB.md](quality/CARGA-LAB.md).
 
-## Agenda mensual — implementada localmente
+## Agenda mensual — publicada y verificada
 
-Fechas opcionales por grupo, agenda por mes con acceso al grupo, reprogramación y retirada de fecha. Compatibilidad con rutinas existentes, respaldos y plantillas; fecha en el PDF revisado visualmente. Las fechas civiles evitan desplazamientos por zona horaria. Detalles y alcance en [AGENDA-MENSUAL.md](AGENDA-MENSUAL.md). Publicación pendiente.
+Fechas opcionales por grupo, agenda por mes con acceso al grupo, reprogramación y retirada de fecha. Compatibilidad con rutinas existentes, respaldos y plantillas; fecha en el PDF revisado visualmente. Las fechas civiles evitan desplazamientos por zona horaria. Detalles y alcance en [AGENDA-MENSUAL.md](AGENDA-MENSUAL.md). Publicado 588a056; CI #14 aprobado y agenda visible en Vercel.
+
+## Mi espacio conectado con la agenda — implementado localmente
+
+El panel de hoy y la semana actual respetan las fechas de cada grupo; los planes sin fecha se identifican como semanales. El selector de entrenamiento muestra la fecha planificada sin cambiar la fecha real del registro. Pruebas de semanas, cambios de año, años bisiestos e integración en ambos navegadores. Detalles en [PLANIFICACION-SEMANAL.md](PLANIFICACION-SEMANAL.md). Publicación pendiente.

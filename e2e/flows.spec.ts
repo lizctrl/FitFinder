@@ -226,3 +226,40 @@ test('agenda mensual conserva fechas, permite reprogramar y abre el grupo con fo
   await expect(routine.locator('.routine-group-meta')).not.toContainText('noviembre');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('Mi espacio respeta la fecha de agenda y distingue planes semanales', async ({ page }, info) => {
+  await page.clock.setFixedTime(new Date('2026-12-09T18:00:00Z'));
+  const routine = await createRoutine(page, 'Semana QA');
+  await page.getByRole('button', { name: 'Sentadilla Piernas', exact: true }).click();
+  for (const [name, date] of [['Para hoy', '2026-12-09'], ['Semana pasada', '2026-12-02'], ['Semana futura', '2026-12-16'], ['Semanal', '']] as const) {
+    await routine.locator('summary').filter({ hasText: 'Crear grupo' }).click();
+    const form = routine.getByRole('form', { name: 'Crear grupo', exact: true });
+    await form.getByLabel('Nombre del grupo', { exact: true }).fill(name);
+    if (date) await form.getByLabel('Fecha (opcional)', { exact: true }).fill(date);
+    else await form.getByRole('combobox', { name: 'Día', exact: true }).selectOption('Miércoles');
+    await form.getByRole('button', { name: 'Crear grupo', exact: true }).click();
+    await routine.getByRole('button', { name: `Añadir Sentadilla a Miércoles · ${name} en Semana QA`, exact: true }).click();
+  }
+  await nav(page).getByRole('link', { name: 'Mi espacio', exact: true }).click();
+  await expect(page.locator('.hub-today')).toContainText('9 de diciembre de 2026');
+  await expect(page.locator('.hub-today')).toContainText('Para hoy');
+  await expect(page.locator('.hub-today')).toContainText('Semanal');
+  await expect(page.locator('.hub-today')).not.toContainText('Semana pasada');
+  await expect(page.locator('.hub-today')).not.toContainText('Semana futura');
+  await expect(page.locator('.hub-week')).toContainText('7 de diciembre de 2026');
+  await expect(page.locator('.hub-week')).toContainText('13 de diciembre de 2026');
+  await expect(page.locator('.hub-week')).toContainText('Semanal (sin fecha, plan semanal)');
+  await expect(page.locator('.hub-week')).not.toContainText('Semana pasada');
+  await expect(page.locator('.hub-week')).not.toContainText('Semana futura');
+  await info.attach('week-preview', { body: await page.locator('.hub-week').screenshot(), contentType: 'image/png' });
+  await page.locator('summary').filter({ hasText: 'Registrar entrenamiento realizado' }).click();
+  await page.getByRole('combobox', { name: 'Sesión guardada', exact: true }).selectOption({ label: 'Semana QA / Miércoles · Semana futura · 16 de diciembre de 2026' });
+  await expect(page.locator('.hub-log-plan')).toContainText('16 de diciembre de 2026');
+  await expect(page.locator('.hub-log input[name="date"]')).toHaveValue('2026-12-09');
+  await page.getByRole('combobox', { name: 'Sesión guardada', exact: true }).selectOption({ label: 'Semana QA / Miércoles · Semanal' });
+  await expect(page.locator('.hub-log-plan')).toBeEmpty();
+  await page.reload();
+  await expect(page.locator('.hub-today')).toContainText('Para hoy');
+  await expect(page.locator('.hub-today')).not.toContainText('Semana pasada');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

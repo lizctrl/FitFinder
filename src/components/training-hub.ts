@@ -1,6 +1,7 @@
 import { goals, type Preferences, type Session, type WorkoutProposal } from '../types/training';
 import { difficulties, equipmentOptions, muscleGroups, type Exercise } from '../types/exercise';
-import { weekdays, type RoutineItem } from '../types/routine';
+import { weekdays, routineDateLabel, type RoutineItem } from '../types/routine';
+import { weeklySchedule } from '../assistant/training-schedule';
 import type { TrainingStore } from '../state/training';
 import { localDate } from '../state/training';
 import type { RoutinesStore } from '../state/routines';
@@ -39,7 +40,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       <label>Sesión guardada<select name="workout" required></select></label>
       <label>Fecha<input name="date" type="date" required /></label>
       <label>Duración real en minutos<input name="minutes" type="number" min="1" max="300" step="1" value="30" required /></label>
-      </div><p>Revisa los ejercicios que completaste y sus valores reales. Carga en kg corresponde al peso que registras para ese ejercicio.</p>
+      </div><p class="hub-log-plan" role="status"></p><p>Revisa los ejercicios que completaste y sus valores reales. Carga en kg corresponde al peso que registras para ese ejercicio.</p>
       <div class="hub-log-items"></div><button type="submit" class="primary-button">Confirmar registro</button><p class="hub-log-status" role="status" tabindex="-1"></p></form></details>
     <section class="hub-card"><h2>Tu progreso registrado</h2><div class="hub-progress"></div></section>
     <details class="hub-card"><summary>Privacidad y datos de entrenamiento</summary>
@@ -186,11 +187,17 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     onChange();
   });
 
-  let sessionChoices: { key: string; name: string; items: RoutineItem[] }[] = [];
+  let sessionChoices: { key: string; name: string; items: RoutineItem[]; scheduledDate?: string }[] = [];
   const workoutSelect = field(log, 'workout') as HTMLSelectElement;
   const date = field(log, 'date') as HTMLInputElement; date.value = localDate(); date.max = localDate();
+  function updateLogPlan(): void {
+    const choice = sessionChoices.find(choice => choice.key === workoutSelect.value);
+    log.querySelector('.hub-log-plan')!.textContent = choice?.scheduledDate
+      ? `Planificada para el ${routineDateLabel(choice.scheduledDate)}. Revisa la fecha real y registra solo lo que hayas realizado.` : '';
+  }
   function renderLog(): void {
     const choice = sessionChoices.find(choice => choice.key === workoutSelect.value);
+    updateLogPlan();
     const target = log.querySelector('.hub-log-items')!;
     target.replaceChildren(...(choice?.items ?? []).map(item => {
       const row = document.createElement('div'); row.className = 'hub-draft-row'; row.dataset.exerciseId = item.exerciseId;
@@ -256,15 +263,16 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       card.append(number, caption); return card;
     }));
     const week = container.querySelector('.hub-week')!;
-    const groups = routines.list.filter(routine => !routine.isTemplate).flatMap(routine => (routine.groups ?? []).filter(group => group.items.length).map(group => ({ ...group, routineName: routine.name })));
-    const today = weekdays[(new Date().getDay() + 6) % 7];
-    const planned = groups.filter(group => group.day === today);
+    const todayDate = localDate();
+    const schedule = weeklySchedule(routines.list, todayDate);
+    const today = schedule.find(row => row.date === todayDate)!;
+    const planned = today.groups;
     container.querySelector('.hub-today')!.textContent = planned.length
-      ? `En tus planes para ${today.toLowerCase()}: ${planned.map(group => `${group.name} / ${group.routineName} · ${estimateMinutes(group.items)} min estimados`).join(' · ')}.`
+      ? `En tus planes para hoy, ${routineDateLabel(todayDate)}: ${planned.map(group => `${group.name} / ${group.routineName} · ${group.estimatedMinutes} min estimados`).join(' · ')}.`
       : 'Hoy no tienes una sesión planificada. Puedes preparar una propuesta o consultar tus rutinas.';
-    week.replaceChildren(...weekdays.map(day => {
-      const row = document.createElement('p'); const values = groups.filter(group => group.day === day);
-      row.textContent = `${day} · ${values.length ? values.map(group => `${group.routineName} / ${group.name}`).join(' · ') : 'Sin sesión planificada'}`; return row;
+    week.replaceChildren(...schedule.map(({ day, date, groups }) => {
+      const row = document.createElement('p');
+      row.textContent = `${day} · ${routineDateLabel(date)} · ${groups.length ? groups.map(group => `${group.routineName} / ${group.name}${group.scheduledDate ? '' : ' (sin fecha, plan semanal)'}`).join(' · ') : 'Sin sesión planificada'}`; return row;
     }));
     const progress = container.querySelector('.hub-progress')!;
     const text = document.createElement('p'); text.textContent = analysis.sessions ? `${analysis.days} ${analysis.days === 1 ? 'día' : 'días'} con actividad registrada. Las comparaciones muestran el primer y último registro de cada ejercicio.` : 'Registra tu primer entrenamiento para comenzar a ver tu actividad.';
@@ -272,10 +280,12 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     const previous = workoutSelect.value;
     sessionChoices = routines.list.filter(routine => !routine.isTemplate).flatMap(routine => [
       ...(routine.items.length ? [{ key: JSON.stringify([routine.id]), name: routine.name, items: routine.items }] : []),
-      ...(routine.groups ?? []).filter(group => group.items.length).map(group => ({ key: JSON.stringify([routine.id, group.id]), name: `${routine.name} / ${group.day} · ${group.name}`, items: group.items })),
+      ...(routine.groups ?? []).filter(group => group.items.length).map(group => ({ key: JSON.stringify([routine.id, group.id]), name: `${routine.name} / ${group.day} · ${group.name}${group.scheduledDate ? ` · ${routineDateLabel(group.scheduledDate)}` : ''}`, items: group.items, scheduledDate: group.scheduledDate })),
     ]);
     workoutSelect.replaceChildren(new Option('Elige una sesión', ''), ...sessionChoices.map(choice => new Option(choice.name, choice.key)));
     if (sessionChoices.some(choice => choice.key === previous)) workoutSelect.value = previous;
+    date.max = todayDate;
+    updateLogPlan();
     log.querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled = !sessionChoices.length;
     if (!workoutSelect.value) log.querySelector('.hub-log-items')!.replaceChildren();
     if (training.warning) feedback.textContent = training.warning;
