@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-10",
+  "stage": "Repetir un entrenamiento",
+  "status": "local-ready",
+  "baseCommit": "08e8bdf",
+  "unit": {
+    "passed": 132,
+    "failed": 0
+  },
+  "e2e": {
+    "passed": 112,
+    "failed": 0,
+    "retries": 0,
+    "seconds": 48.8
+  },
+  "finalTargeted": {
+    "passed": 6,
+    "failed": 0
+  },
+  "loadLab": {
+    "passed": 6,
+    "seconds": 6.5
+  },
+  "initialGzip": {
+    "js": 48994,
+    "css": 21132
+  },
+  "offline": {
+    "resources": 96,
+    "bytes": 2489668,
+    "version": "1ce3057e3b66a6fc"
+  },
+  "screenshots": [
+    "preview-chromium-desktop.png",
+    "preview-webkit-mobile.png",
+    "contrast-chromium-desktop.png",
+    "contrast-webkit-mobile.png"
+  ],
+  "limitations": [
+    "Pruebas de WebKit móvil emulado; no iPhone físico ni VoiceOver.",
+    "PDF ilustrado y proveedor remoto requieren red.",
+    "No hay sincronización ni transacción atómica entre pestañas."
+  ]
+}

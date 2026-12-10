@@ -87,6 +87,13 @@ export function createLiveWorkout(allowedIds: readonly string[], clock: () => nu
   };
   // Reload means interruption, but wall-clock time up to reopening is retained.
   if (data?.status === 'running') { freeze(data); data.status = 'interrupted'; persist(); }
+  const prepareExercises = (name: string, source: string, unit: LoadUnit, exercises: LiveExercise[]): boolean => {
+    if (!readable || !fresh() || (data && active(data))) return false;
+    const now = clock();
+    const next: LiveWorkout = { version: 1, id: crypto.randomUUID(), revision: 0, name: name.trim(), source, date: localDate(new Date(now)), status: 'prepared', unit, preparedAt: now, startedAt: null, runningSince: null, elapsedMs: 0, finishedAt: null, notes: '', rest: null, exercises };
+    if (!validLiveWorkout(next, allowed)) return false;
+    data = next; persist(); return true;
+  };
   return {
     get data(): LiveWorkout | null { return data ? copyLiveWorkout(data) : null; },
     get warning(): string { return warning; },
@@ -95,11 +102,23 @@ export function createLiveWorkout(allowedIds: readonly string[], clock: () => nu
     prepare(value: LivePreparation): boolean {
       if (!readable || !fresh() || (data && active(data)) || !value || !text(value.name, 60) || !value.name.trim() || !Array.isArray(value.items) || !value.items.length || value.items.length > allowed.size ||
         !value.items.every(item => record(item) && typeof item.exerciseId === 'string' && allowed.has(item.exerciseId) && integer(item.sets, 1, 50) && integer(item.reps, 1, 100) && (item.restSeconds === undefined || integer(item.restSeconds, 0, 3600)))) return false;
-      const now = clock();
-      const next: LiveWorkout = { version: 1, id: crypto.randomUUID(), revision: 0, name: value.name.trim(), source: value.source ?? '', date: localDate(new Date(now)), status: 'prepared', unit: value.unit ?? 'kg', preparedAt: now, startedAt: null, runningSince: null, elapsedMs: 0, finishedAt: null, notes: '', rest: null,
-        exercises: value.items.map(item => ({ exerciseId: item.exerciseId, restSeconds: item.restSeconds ?? 60, notes: '', sets: Array.from({ length: Number.isInteger(item.sets) && item.sets <= 50 ? Math.max(0, item.sets) : 0 }, () => newSet(item.reps)) })) };
-      if (!validLiveWorkout(next, allowed)) return false;
-      data = next; persist(); return true;
+      return prepareExercises(value.name, value.source ?? '', value.unit ?? 'kg', value.items.map(item => ({ exerciseId: item.exerciseId, restSeconds: item.restSeconds ?? 60, notes: '', sets: Array.from({ length: item.sets }, () => newSet(item.reps)) })));
+    },
+    repeat(session: Session, training: TrainingStore): boolean {
+      // Re-read history before copying: a stale preview must never silently use old values.
+      const stored = readStoredValue(TRAINING_KEY);
+      const latest = stored.ok ? stored.value ?? { version: 1, preferences: null, sessions: [] } : null;
+      if (!stored.ok || !validTrainingData(latest, allowed) || (!training.warning && JSON.stringify(copyTrainingData(latest)) !== JSON.stringify(training.data))) {
+        warning = 'El historial guardado cambió o no se puede leer. Recarga y revisa la sesión antes de repetirla.'; return false;
+      }
+      const current = training.data.sessions.find(item => item.id === session?.id);
+      if (!current || JSON.stringify(current) !== JSON.stringify(session) || !validTrainingData({ version: 1, preferences: null, sessions: [session] }, allowed)) {
+        warning = 'La sesión cambió. Vuelve a seleccionarla para revisar sus valores.'; return false;
+      }
+      return prepareExercises(session.name, `history:${session.id}`, 'kg', session.items.map(item => ({
+        exerciseId: item.exerciseId, restSeconds: 60, notes: '',
+        sets: (item.setDetails ?? Array.from({ length: item.sets }, () => ({ reps: item.reps, loadKg: item.loadKg, kind: 'work' as const }))).map(set => ({ ...newSet(set.reps, set.loadKg), kind: set.kind })),
+      })));
     },
     start(): boolean { return mutate(v => { if (v.status !== 'prepared') return false; v.status = 'running'; v.startedAt = clock(); v.runningSince = clock(); v.date = localDate(new Date(clock())); return true; }); },
     pause(): boolean { return mutate(v => { if (v.status !== 'running') return false; freeze(v); v.status = 'paused'; return true; }); },

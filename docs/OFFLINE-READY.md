@@ -1,6 +1,6 @@
 # FitFinder Offline Ready
 
-Etapa completada localmente el 10 de diciembre de 2026, después de Live Workout `fa9a1ad`. Ambas etapas están pendientes de publicación; esta entrega no realizó otro despliegue.
+Publicada el 10 de diciembre de 2026 junto con Live Workout, Offline Ready y Corrección por serie en `08e8bdf`. [GitHub Actions #23 aprobado](https://github.com/lizctrl/FitFinder/actions/runs/48630247493) (4 min 45 s), Vercel Production Ready; 44/44 pruebas de producción aprobadas en Chromium y WebKit móvil emulado, sin reintentos. [Evidencia de publicación](releases/2026-12-10-production.json).
 
 ## Resultado
 

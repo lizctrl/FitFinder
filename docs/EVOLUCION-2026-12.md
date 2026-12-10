@@ -231,3 +231,13 @@ Respaldo integral publicado en `442b9bd`: CI #22, Vercel Ready y doce flujos de 
 ### Corrección por serie — 10 de diciembre de 2026
 
 [Corrección por serie](CORRECCION-POR-SERIE.md) completa el registro detallado de Live Workout con edición individual, precisión kg/lb, esfuerzo/notas y cancelar/deshacer sin homogeneizar otras series. Añade protección frente a instantáneas obsoletas y cambios consecutivos de otra pestaña, y acceso móvil al respaldo de cambios en memoria. El editor diferido queda incluido en la descarga offline. Validación: 128 pruebas, 106 E2E y seis cargas; cuatro capturas. Sigue local sobre Live Workout y Offline Ready. Se recomienda publicar y validar juntas estas tres etapas antes de ampliar el producto.
+
+
+### Publicación conjunta — 10 de diciembre de 2026
+
+Live Workout `fa9a1ad`, Offline Ready `17bb9a6` y Corrección por serie `08e8bdf` publicados juntos. GitHub Actions #23 aprobado en 4 min 45 s; Vercel Production Ready para `08e8bdf`, dominio principal actualizado. Las 44 comprobaciones sobre producción pasaron sin reintentos (62,3 s), con datos sintéticos en contextos aislados de Chromium y WebKit móvil emulado. Incluyen recuperación y nueva apertura sin red, corrección/deshacer, unidades, cuotas bloqueadas y respaldo/restauración. [Evidencia](releases/2026-12-10-production.json). No se usó VoiceOver ni se retomaron las pruebas físicas omitidas.
+
+
+### Repetir un entrenamiento — 10 de diciembre de 2026
+
+[Repetir un entrenamiento](REPETIR-ENTRENAMIENTO.md) conecta el historial realizado con Live Workout: revisión del desglose, búsqueda y paginación, copia explícita de cargas y series individuales sin esfuerzo/notas antiguos ni series completadas. Reinicia fecha, identificadores y relojes, conserva el original y evita atribuir la repetición a un grupo de agenda. Rechaza borradores activos y vistas previas obsoletas. 132 pruebas, 112 E2E, seis cargas y cuatro capturas; etapa local preparada para publicar. La publicación anterior de las tres etapas está verificada en `08e8bdf`, CI #23 y Vercel Ready.

@@ -1,6 +1,6 @@
 # FitFinder — Corrección por serie
 
-Etapa completada localmente el 10 de diciembre de 2026 sobre Offline Ready `17bb9a6`. Esta entrega no realizó una publicación. Live Workout, Offline Ready y esta etapa quedan preparadas para publicar juntas.
+Publicada el 10 de diciembre de 2026 junto con Live Workout, Offline Ready y Corrección por serie en `08e8bdf`. [GitHub Actions #23 aprobado](https://github.com/lizctrl/FitFinder/actions/runs/48630247493) (4 min 45 s), Vercel Production Ready; 44/44 pruebas de producción aprobadas en Chromium y WebKit móvil emulado, sin reintentos. [Evidencia de publicación](releases/2026-12-10-production.json).
 
 ## Resultado
 

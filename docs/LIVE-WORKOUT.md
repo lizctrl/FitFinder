@@ -1,6 +1,6 @@
 # FitFinder Live Workout
 
-Etapa local del 10 de diciembre de 2026. Conserva Signature Experience y amplía el entrenamiento existente; no sustituye el registro posterior ni vuelve a diseñar la aplicación.
+Publicada el 10 de diciembre de 2026 junto con Live Workout, Offline Ready y Corrección por serie en `08e8bdf`. [GitHub Actions #23 aprobado](https://github.com/lizctrl/FitFinder/actions/runs/48630247493) (4 min 45 s), Vercel Production Ready; 44/44 pruebas de producción aprobadas en Chromium y WebKit móvil emulado, sin reintentos. [Evidencia de publicación](releases/2026-12-10-production.json).
 
 ## Publicación previa comprobada
 

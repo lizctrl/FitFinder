@@ -193,3 +193,31 @@ test('live: restoration preview cannot overwrite a session created in another ta
     }
   }
 });
+
+const repeatRecord = () => ({id:'past',date:'2026-01-01',name:'Piernas anterior',minutes:30,source:'old-plan/old-group',durationSeconds:1800,notes:'Nota de ayer',items:[{exerciseId:'ex-1',sets:2,reps:10,loadKg:45.359237,notes:'Sensación anterior',setDetails:[{reps:10,loadKg:5,kind:'warmup',rpe:3,note:'Anterior'},{reps:8,loadKg:45.359237,kind:'work',rpe:8,rir:2}]}]});
+function repeatEnv(record=repeatRecord()) {return setup({'fitfinder.training.v1':JSON.stringify({version:1,preferences:null,sessions:[record]})});}
+test('repeat copies exact variable sets but resets completion, effort, notes, clocks and plan attribution',()=>{
+ const env=repeatEnv(),training=env.training(),live=env.create(),original=JSON.stringify(training.data);
+ assert.equal(live.repeat(training.data.sessions[0],training),true);
+ const draft=live.data;assert.notEqual(draft.id,'past');assert.equal(draft.date,'2026-01-02');assert.equal(draft.status,'prepared');assert.equal(draft.source,'history:past');assert.equal(draft.elapsedMs,0);assert.equal(draft.startedAt,null);assert.equal(draft.rest,null);assert.equal(draft.notes,'');assert.equal(draft.exercises[0].restSeconds,60);assert.equal(draft.exercises[0].notes,'');
+ assert.deepEqual(plain(draft.exercises[0].sets.map(({reps,loadKg,kind,completed,rpe,rir,notes})=>({reps,loadKg,kind,completed,rpe,rir,notes}))),[{reps:10,loadKg:5,kind:'warmup',completed:false,notes:''},{reps:8,loadKg:45.359237,kind:'work',completed:false,notes:''}]);
+ assert.equal(JSON.stringify(training.data),original);draft.exercises[0].sets[0].loadKg=999;assert.equal(live.data.exercises[0].sets[0].loadKg,5);
+ assert.equal(new Set(live.data.exercises[0].sets.map(s=>s.id)).size,2);
+ assert.equal(env.create().data.id,live.data.id);
+});
+test('repeat expands legacy aggregates explicitly and requires a separate start and completion',()=>{
+ const record=repeatRecord();delete record.items[0].setDetails;const env=repeatEnv(record),training=env.training(),live=env.create();
+ assert.equal(live.repeat(training.data.sessions[0],training),true);assert.equal(live.data.exercises[0].sets.every(s=>s.loadKg===45.359237&&s.reps===10&&s.kind==='work'&&!s.completed),true);
+ assert.equal(env.core.completedLiveSession(live.data),null);assert.equal(live.start(),true);assert.equal(live.completeSet('ex-1',live.data.exercises[0].sets[0].id),true);assert.equal(live.finish(training),true);assert.equal(training.data.sessions.length,2);assert.equal(training.data.sessions[0].id,'past');
+});
+test('repeat rejects active drafts, stale previews, invalid inputs and sequential cross-tab history changes',()=>{
+ const env=repeatEnv(),training=env.training(),live=env.create(),record=training.data.sessions[0];
+ const stale=structuredClone(record);stale.items[0].setDetails[0].loadKg=999;assert.equal(live.repeat(stale,training),false);assert.equal(live.data,null);
+ assert.equal(live.repeat(undefined,training),false);
+ live.prepare(plan());const raw=env.storage.get('fitfinder.live.v1');assert.equal(live.repeat(record,training),false);assert.equal(env.storage.get('fitfinder.live.v1'),raw);live.cancel();
+ const changed=JSON.parse(env.storage.get('fitfinder.training.v1'));changed.sessions[0].items[0].setDetails[0].reps=9;env.storage.set('fitfinder.training.v1',JSON.stringify(changed));assert.equal(live.repeat(record,training),false);assert.match(live.warning,/historial guardado cambió/);
+ const broken=repeatEnv();broken.storage.set('fitfinder.training.v1','{broken');assert.equal(broken.create().repeat(record,training),false);
+});
+test('repeat keeps the prepared copy in memory when persistence fails and reports the warning',()=>{
+ const env=repeatEnv(),training=env.training(),live=env.create();env.block('fitfinder.live.v1');assert.equal(live.repeat(training.data.sessions[0],training),true);assert.equal(live.data.status,'prepared');assert.match(live.warning,/no se pudo guardar/);assert.equal(env.storage.has('fitfinder.live.v1'),false);assert.equal(training.data.sessions.length,1);
+});

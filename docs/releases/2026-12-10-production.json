@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-10",
+  "timezone": "America/Costa_Rica",
+  "commit": "08e8bdf62357e871f0f77a3146120f063728c299",
+  "url": "https://fit-finder-coral.vercel.app/",
+  "actions": "https://github.com/lizctrl/FitFinder/actions/runs/48630247493",
+  "vercel": "https://vercel.com/virtual-buddy/fit-finder/7xoh3V9WjDcp8GYg7UQ2hGgrvEyc",
+  "productionTests": {
+    "startTime": "2026-12-10T19:39:19.371Z",
+    "duration": 62332.706,
+    "expected": 44,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "projects": [
+    "Chromium desktop",
+    "WebKit iPhone 13 emulated"
+  ],
+  "scope": [
+    "Live Workout",
+    "Corrección por serie",
+    "Respaldo integral",
+    "Preparación offline, recarga y nueva pestaña sin red"
+  ],
+  "limitations": [
+    "Datos sintéticos en contextos aislados; no prueba física de iPhone ni VoiceOver.",
+    "Actualización entre dos builds y reparación de caché se validan en la suite local/CI, no mediante cambios artificiales en producción.",
+    "PDF ilustrado e IA remota requieren conexión."
+  ],
+  "actionsResult": {
+    "status": "Success",
+    "run": 23,
+    "durationSeconds": 285,
+    "validateDurationSeconds": 280
+  },
+  "vercelResult": {
+    "status": "Ready",
+    "environment": "Production",
+    "current": true,
+    "buildDurationSeconds": 44
+  }
+}
