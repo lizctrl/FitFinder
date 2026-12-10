@@ -1,7 +1,8 @@
+import type { Session } from '../types/training';
 import type { RoutinesStore } from '../state/routines';
 import { routineDateLabel } from '../types/routine';
 
-export function createRoutineCalendar(store: RoutinesStore, onChoose: (routineId: string, groupId: string) => void) {
+export function createRoutineCalendar(store: RoutinesStore, onChoose: (routineId: string, groupId: string) => void, sessions: () => readonly Session[] = () => []) {
   const panel = document.createElement('section');
   panel.className = 'routine-calendar';
   panel.setAttribute('aria-label', 'Agenda mensual');
@@ -47,6 +48,8 @@ export function createRoutineCalendar(store: RoutinesStore, onChoose: (routineId
       const detail = document.createElement('span');
       detail.textContent = `${routine.name} · ${group.items.length} ${group.items.length === 1 ? 'ejercicio' : 'ejercicios'}`;
       button.setAttribute('aria-label', `Abrir ${group.name} de ${routine.name}, ${routineDateLabel(date)}`);
+      const completed = sessions().filter(session => session.source === `${routine.id}/${group.id}` && session.date === date).length;
+      if (completed) detail.textContent += ` · ${completed} ${completed === 1 ? 'sesión realizada' : 'sesiones realizadas'}`;
       button.append(title, detail);
       button.addEventListener('click', () => onChoose(routine.id, group.id));
       item.append(button); list!.append(item);

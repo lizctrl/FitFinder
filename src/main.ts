@@ -1,3 +1,4 @@
+import type { LivePreparation } from './types/live-workout';
 import { illustrationSource } from './components/responsive-illustration';
 import { createMuscleMap } from './components/muscle-map';
 import { createTrainingHub } from './components/training-hub';
@@ -49,6 +50,7 @@ app.innerHTML = `
     </section>
     <p id="save-warning" class="save-warning" role="status" aria-live="polite" hidden></p>
     <p id="favorite-feedback" class="sr-only" role="status" aria-live="polite"></p>
+    <section id="live-workout" aria-labelledby="live-title" hidden></section>
     <section id="home" aria-labelledby="hub-title" hidden></section>
     <section id="assistant" aria-labelledby="assistant-page-title" hidden><div class="section-heading"><div><span class="eyebrow muted">UN POCO DE CONTEXTO. UN PLAN MÁS TUYO.</span><h1 id="assistant-page-title" tabindex="-1">Encuentra tu enfoque<span>.</span></h1><p class="section-subtitle">Cuéntanos qué quieres trabajar y elige los movimientos que van contigo.</p></div></div><div id="assistant-content"></div></section>
     <section id="catalog" tabindex="-1" class="catalog" aria-labelledby="catalog-title">
@@ -75,7 +77,7 @@ document.querySelector<HTMLAnchorElement>('.skip-link')!.addEventListener('click
 const favorites = createFavorites(exercises.map(exercise => exercise.id));
 const routines = createRoutines(exercises.map(exercise => exercise.id));
 const training = createTraining(exercises.map(exercise => exercise.id));
-const viewFromHash = (): string => location.hash === '#assistant' ? 'assistant' : location.hash === '#backups' ? 'home' : location.hash === '#home' ? 'home' : location.hash === '#routines' ? 'routines' : location.hash === '#favorites' ? 'favorites' : 'exercises';
+const viewFromHash = (): string => location.hash === '#live-workout' ? 'live' : location.hash === '#assistant' ? 'assistant' : location.hash === '#backups' ? 'home' : location.hash === '#home' ? 'home' : location.hash === '#routines' ? 'routines' : location.hash === '#favorites' ? 'favorites' : 'exercises';
 let currentView = viewFromHash();
 let detailChanged = false;
 const detail = createExerciseDetail(app, {
@@ -85,6 +87,7 @@ const detail = createExerciseDetail(app, {
   onClose: (id, opener) => {
     const fromBody = !!opener?.closest('.body-intelligence');
     if (detailChanged) { render(); detailChanged = false; }
+    if (currentView === 'live' && opener?.isConnected) return opener;
     if (fromBody && currentView === 'home') {
       const replacement = document.querySelector<HTMLButtonElement>(`.body-intelligence button[data-body-detail="${id}"]`);
       if (!replacement) document.querySelector<HTMLHeadingElement>('#body-title')!.focus({ preventScroll: true });
@@ -108,7 +111,7 @@ const detail = createExerciseDetail(app, {
 const highlightedExercise = document.querySelector<HTMLButtonElement>('.hero-exercise-open')!;
 highlightedExercise.addEventListener('click', () => detail.open(exercises[0], highlightedExercise));
 const routineSection = document.querySelector<HTMLElement>('#routines')!;
-const routineView = createRoutinesView(routineSection, routines, exercises, showWarning, detail.open);
+const routineView = createRoutinesView(routineSection, routines, exercises, showWarning, detail.open, prepareLive, () => training.data.sessions);
 
 const search = document.querySelector<HTMLInputElement>('#search')!;
 const muscle = document.querySelector<HTMLSelectElement>('#muscle')!;
@@ -154,11 +157,39 @@ const hub = createTrainingHub(document.querySelector<HTMLElement>('#home')!, exe
   },
 });
 
+let livePanel: ReturnType<typeof import('./components/live-workout')['createLiveWorkoutPanel']> | undefined;
+let liveLoading: Promise<void> | undefined;
+function loadLive(): Promise<void> {
+  if (livePanel) return Promise.resolve();
+  if (liveLoading) return liveLoading;
+  const host = document.querySelector<HTMLElement>('#live-workout')!;
+  host.textContent = 'Cargando tu entrenamiento…';
+  liveLoading = import('./components/live-workout').then(({ createLiveWorkoutPanel }) => {
+    host.replaceChildren();
+    livePanel = createLiveWorkoutPanel(host, exercises, training, routines, render, detail.open, (exercise, mode) => {
+      const explore = () => { if(mode === 'history') hub.openHistory(exercise.id); else hub.openBody(exercise.muscleGroup); };
+      if(location.hash === '#home') explore();
+      else { window.addEventListener('hashchange', explore, {once:true}); location.hash='home'; }
+    });
+  }).catch(() => {
+    host.replaceChildren(); const text = document.createElement('p'); text.textContent = 'No pudimos abrir el entrenamiento. Revisa tu conexión para cargar esta pantalla.';
+    const retry = document.createElement('button'); retry.textContent = 'Reintentar entrenamiento'; retry.className = 'secondary-button'; retry.addEventListener('click', () => { void loadLive(); }); host.append(text, retry);
+  }).finally(() => { liveLoading = undefined; });
+  return liveLoading;
+}
+async function prepareLive(value: LivePreparation): Promise<void> {
+  location.hash = 'live-workout'; await loadLive(); livePanel?.prepare(value);
+}
+const liveShortcut = document.createElement('a'); liveShortcut.href = '#live-workout'; liveShortcut.className = 'primary-button'; liveShortcut.textContent = 'Entrenar en vivo';
+document.querySelector('.hub-shortcuts')!.prepend(liveShortcut);
 const assistant = createAssistantPanel(document.querySelector<HTMLElement>('#assistant-content')!, exercises, routines, render);
 
 function render(): void {
   assistant.refresh();
   muscleMap.sync(selectedMuscles);
+  const inLive = currentView === 'live';
+  document.querySelector<HTMLElement>('#live-workout')!.hidden = !inLive;
+  if (inLive) void loadLive();
   const inHome = currentView === 'home';
   if (inHome) hub.refresh();
   document.querySelector<HTMLElement>('#home')!.hidden = !inHome;
@@ -168,8 +199,8 @@ function render(): void {
   if (inAssistant) document.querySelector<HTMLDetailsElement>('.assistant-panel')!.open = true;
   document.querySelector<HTMLElement>('#backups')!.hidden = !inHome && currentView !== 'routines';
   const inRoutines = currentView === 'routines';
-  document.title = `${inAssistant ? 'Asistente' : inHome ? 'Mi espacio' : inRoutines ? 'Rutinas' : currentView === 'favorites' ? 'Favoritos' : 'Ejercicios'} · FitFinder`;
-  document.querySelector<HTMLElement>('#catalog')!.hidden = inRoutines || inHome || inAssistant;
+  document.title = `${inLive ? 'Entrenamiento en vivo' : inAssistant ? 'Asistente' : inHome ? 'Mi espacio' : inRoutines ? 'Rutinas' : currentView === 'favorites' ? 'Favoritos' : 'Ejercicios'} · FitFinder`;
+  document.querySelector<HTMLElement>('#catalog')!.hidden = inRoutines || inHome || inAssistant || inLive;
   routineSection.hidden = !inRoutines;
   if (inRoutines) routineView.render();
   const filters: ExerciseFilters = {
@@ -185,13 +216,13 @@ function render(): void {
   document.querySelector('#favorite-count')!.textContent = String(favorites.size);
   document.querySelector('#catalog-title')!.textContent = currentView === 'favorites' ? 'Los que van contigo.' : 'Elige dónde empezar.';
   document.querySelector('#catalog-subtitle')!.textContent = currentView === 'favorites' ? 'Tu selección de movimientos, siempre a mano.' : 'Explora por grupo muscular o encuentra tu próximo ejercicio.';
-  document.querySelector('#workspace-location')!.textContent = ({ exercises: 'Explorar', routines: 'Mis rutinas', assistant: 'Asistente', favorites: 'Favoritos', home: 'Mi espacio' } as Record<string, string>)[currentView];
+  document.querySelector('#workspace-location')!.textContent = ({ exercises: 'Explorar', routines: 'Mis rutinas', assistant: 'Asistente', favorites: 'Favoritos', home: 'Mi espacio', live: 'Entrenamiento en vivo' } as Record<string, string>)[currentView];
   document.querySelector('#catalog-title')!.setAttribute('tabindex', '-1');
 
   document.querySelectorAll<HTMLAnchorElement>('[data-view]').forEach(link => {
-    const active = link.dataset.view === currentView;
+    const active = link.dataset.view === (currentView === 'live' ? 'home' : currentView);
     link.classList.toggle('current', active);
-    if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+    if (active) link.setAttribute('aria-current', currentView === 'live' ? 'location' : 'page'); else link.removeAttribute('aria-current');
   });
   const noFavorites = currentView === 'favorites' && favorites.size === 0;
   empty.querySelector('#empty-state-title')!.textContent = noFavorites ? 'Tu selección empieza aquí' : 'No encontramos ese movimiento';
@@ -249,6 +280,7 @@ function syncView(): void {
   detail.close();
   currentView = viewFromHash();
   render();
+  if (location.hash === '#live-workout') { void loadLive().then(() => { document.querySelector<HTMLElement>('#live-title')?.focus(); document.querySelector('#live-workout')!.scrollIntoView({block:'start'}); }); return; }
   if (location.hash === '#assistant') {
     document.querySelector<HTMLDetailsElement>('.assistant-panel')!.open = true;
     document.querySelector<HTMLElement>('#assistant')!.scrollIntoView({ block: 'start' });

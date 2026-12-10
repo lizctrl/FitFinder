@@ -144,3 +144,16 @@ test('prevalidación detecta capacidad y datos protegidos sin escribir; fallo de
   const corrupt=setup(false,'{broken'); assert.equal(corrupt.training.readable,false); assert.equal(corrupt.training.canImportData(trainingData()),false); assert.equal(corrupt.training.importData(trainingData()),false); assert.equal(corrupt.storage.get('fitfinder.training.v1'),'{broken');
   const blocked=setup(true); assert.equal(blocked.training.importData(trainingData()),true); assert.ok(blocked.training.warning); assert.equal(blocked.training.data.sessions.length,1); assert.equal(blocked.training.readable,true);
 });
+
+test('respaldo integral conserva series variables, esfuerzo y notas sin compartir referencias', () => {
+  const { backup } = setup();
+  const training = { version: 1, preferences: null, sessions: [{ id: 'live', date: '2026-01-01', name: 'Sesión real', minutes: 12, durationSeconds: 721, notes: 'Sesión', items: [{ exerciseId: 'ex-01', sets: 2, reps: 10, loadKg: 30, notes: 'Ejercicio', setDetails: [{ kind: 'warmup', reps: 10, loadKg: 10, note: 'Suave' }, { kind: 'work', reps: 6, loadKg: 30, rpe: 8, rir: 2 }] }] }] };
+  const file = backup.createBackup([], [], training);
+  const restored = backup.parseBackup(JSON.stringify(file), ['ex-01', 'ex-02']);
+  assert.equal(restored.ok, true);
+  assert.deepEqual(JSON.parse(JSON.stringify(restored.data.training)), training);
+  file.training.sessions[0].items[0].setDetails[0].loadKg = 999;
+  assert.equal(training.sessions[0].items[0].setDetails[0].loadKg, 10);
+  assert.equal(restored.data.training.sessions[0].items[0].setDetails[0].loadKg, 10);
+  assert.equal(backup.previewTrainingImport(training, restored.data.training).repeated, 1);
+});

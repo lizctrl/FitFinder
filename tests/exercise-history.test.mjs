@@ -23,3 +23,13 @@ test('historial vacío o ejercicio sin registros no inventa resultados', () => {
   assert.equal(exerciseHistory([], 'ex-01').length, 0);
   assert.equal(exerciseHistory([session('1', '2026-11-01', 'A', 5)], 'missing').length, 0);
 });
+
+test('el historial conserva el desglose individual sin compartir referencias', () => {
+  const entry = session('detailed', '2026-11-01', 'Live', 20);
+  entry.items[0].setDetails = [{ kind: 'work', reps: 8, loadKg: 20, note: 'Real' }];
+  entry.items[0].sets = 1;
+  const result = exerciseHistory([entry], 'ex-01');
+  assert.equal(result[0].setDetails[0].note, 'Real');
+  result[0].setDetails[0].loadKg = 999;
+  assert.equal(entry.items[0].setDetails[0].loadKg, 20);
+});

@@ -216,3 +216,8 @@ Body Intelligence publicado primero en `baa1e76`, CI #20 aprobado y diez flujos 
 ### Respaldo integral — 10 de diciembre de 2026
 
 Signature Experience publicado en `f5b0451`: CI #21, Vercel Ready y veinte pruebas de producción aprobadas. La siguiente etapa local, [respaldo integral](RESPALDO-INTEGRAL.md), cierra la separación entre copias de rutinas y exportación de sesiones: archivo v2, restauración con vista previa, perfil y agenda, compatibilidad v1 y conservación de registros existentes. 95 pruebas, 70 E2E y seis cargas aprobadas. No incorpora sincronización ni transacciones entre claves de localStorage. Las secciones anteriores conservan el contexto histórico de cada entrega.
+
+
+### Live Workout — 10 de diciembre de 2026
+
+Respaldo integral publicado en `442b9bd`: CI #22, Vercel Ready y doce flujos de producción aprobados. [Live Workout](LIVE-WORKOUT.md) amplía el registro con sesión persistente, series detalladas, cargas/unidades, temporizadores y recuperación, conservando Signature. El desglose es la fuente exacta de repeticiones y volumen; las series efectivas determinan las marcas. Referencia al grupo guardado conecta la agenda sin inferir que todo plan del día se haya realizado. 117 pruebas, 86 E2E y seis cargas aprobados. [Capturas](LIVE-WORKOUT-GALLERY.md). Etapa local pendiente de publicar. El borrador usa un archivo separado del respaldo integral; no se afirma recarga offline completa ni avisos fiables en segundo plano.

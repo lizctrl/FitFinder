@@ -1,3 +1,4 @@
+import { validSetDetails, copySessionItem, itemRepCount, itemVolumeKg, itemBestWorkSet, type SessionItem } from '../types/training';
 import { muscleGroups, type Exercise, type MuscleGroup } from '../types/exercise';
 import { isRoutineDate } from '../types/routine';
 
@@ -48,7 +49,7 @@ export interface ProgressAnalytics {
   quality: { excludedSessions: number; excludedItems: number; unknownExerciseItems: number; duplicateSessionIds: number; futureSessions: number };
 }
 
-interface Item { exerciseId: string; sets: number; reps: number; loadKg: number }
+type Item = SessionItem;
 interface Session { id: string; date: string; name: string; minutes: number; items: Item[] }
 const record = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 const integer = (value: unknown, min: number, max: number): value is number => typeof value === 'number' && Number.isInteger(value) && value >= min && value <= max;
@@ -70,9 +71,12 @@ function summarize(sessions: readonly Session[]): ProgressSummary {
     summary.minutes += session.minutes;
     for (const item of session.items) {
       summary.sets += item.sets;
-      summary.reps += item.sets * item.reps;
-      summary.volumeKg += item.sets * item.reps * item.loadKg;
-      if (item.loadKg > 0) summary.loadedSets += item.sets;
+      summary.reps += itemRepCount(item);
+      summary.volumeKg += itemVolumeKg(item);
+      if (item.setDetails) {
+        summary.loadedSets += item.setDetails.filter(set => set.loadKg > 0).length;
+        summary.zeroLoadSets += item.setDetails.filter(set => set.loadKg === 0).length;
+      } else if (item.loadKg > 0) summary.loadedSets += item.sets;
       else summary.zeroLoadSets += item.sets;
     }
   }
@@ -105,9 +109,9 @@ export function normalizeProgressSessions(input: readonly unknown[], catalogue: 
     for (const item of value.items) {
       if (!record(item) || typeof item.exerciseId !== 'string') { quality.excludedItems++; continue; }
       if (!allowed.has(item.exerciseId)) { quality.excludedItems++; quality.unknownExerciseItems++; continue; }
-      if (itemIds.has(item.exerciseId) || !integer(item.sets, 1, 50) || !integer(item.reps, 1, 100) || typeof item.loadKg !== 'number' || !Number.isFinite(item.loadKg) || item.loadKg < 0 || item.loadKg > 1000) { quality.excludedItems++; continue; }
+      if (itemIds.has(item.exerciseId) || !integer(item.sets, 1, 50) || !integer(item.reps, 1, 100) || typeof item.loadKg !== 'number' || !Number.isFinite(item.loadKg) || item.loadKg < 0 || item.loadKg > 1000 || (item.notes !== undefined && (typeof item.notes !== 'string' || item.notes.length > 1000)) || (item.setDetails !== undefined && !validSetDetails(item.setDetails, item.sets))) { quality.excludedItems++; continue; }
       itemIds.add(item.exerciseId);
-      items.push({ exerciseId: item.exerciseId, sets: item.sets, reps: item.reps, loadKg: item.loadKg });
+      items.push(copySessionItem(item as unknown as SessionItem));
     }
     if (!items.length) { quality.excludedSessions++; continue; }
     seen.add(value.id);
@@ -164,15 +168,17 @@ export function buildProgressAnalytics(input: readonly unknown[], catalogue: rea
     const personalRecords: PersonalRecord[] = [];
     const loadSeries: LoadPoint[] = [];
     for (const [date, values] of daily) {
-      const best = values.reduce((best, value) => value.item.loadKg > best.item.loadKg ? value : best);
-      if (date >= start) loadSeries.push({ date, maxLoadKg: best.item.loadKg, records: values.length });
-      if (best.item.loadKg > high) {
-        high = best.item.loadKg;
+      const effective = values.map(value => itemBestWorkSet(value.item)).filter(value => value.sets > 0);
+      if (!effective.length) continue;
+      const best = effective.reduce((best, value) => value.loadKg > best.loadKg ? value : best);
+      if (date >= start) loadSeries.push({ date, maxLoadKg: best.loadKg, records: effective.length });
+      if (best.loadKg > high) {
+        high = best.loadKg;
         if (date < start) baseline = high;
-        else personalRecords.push({ date, loadKg: high, sets: best.item.sets, reps: best.item.reps });
+        else personalRecords.push({ date, loadKg: high, sets: best.sets, reps: best.reps });
       }
     }
-    exercises.push({ id, name: exercise.name, muscleGroup: exercise.muscleGroup, records: current.length, sets: current.reduce((sum, record) => sum + record.item.sets, 0), reps: current.reduce((sum, record) => sum + record.item.sets * record.item.reps, 0), volumeKg: cleanNumber(current.reduce((sum, record) => sum + record.item.sets * record.item.reps * record.item.loadKg, 0)), maxLoadKg: Math.max(...current.map(record => record.item.loadKg)), loadSeries, personalRecords, personalRecordBaselineKg: baseline, personalRecordCount: personalRecords.length });
+    exercises.push({ id, name: exercise.name, muscleGroup: exercise.muscleGroup, records: current.length, sets: current.reduce((sum, record) => sum + record.item.sets, 0), reps: current.reduce((sum, record) => sum + itemRepCount(record.item), 0), volumeKg: cleanNumber(current.reduce((sum, record) => sum + itemVolumeKg(record.item), 0)), maxLoadKg: current.some(record => itemBestWorkSet(record.item).sets > 0) ? Math.max(...current.map(record => itemBestWorkSet(record.item)).filter(value => value.sets > 0).map(value => value.loadKg)) : null, loadSeries, personalRecords, personalRecordBaselineKg: baseline, personalRecordCount: personalRecords.length });
   }
   exercises.sort((a, b) => b.records - a.records || a.name.localeCompare(b.name, 'es'));
   const muscles = muscleGroups.map(group => {

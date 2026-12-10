@@ -116,6 +116,11 @@ Atlas SVG original frontal/posterior, tres modos (explorar, actividad y distribu
 Refinamiento integral sin nuevas funciones: dirección Intelligent Fitness con energía deportiva y ritmo editorial, monograma/favicons originales, DS2 centralizado, jerarquía diaria y registro prioritarios, biblioteca legible, atlas/gráficos abiertos y controles consistentes. Tres rondas visuales, 216 capturas antes/intermedias/finales y matriz de ocho anchos en ambos motores. 91 pruebas, 58 E2E, seis cargas, compilación y presupuestos aprobados. [Entrega](SIGNATURE-EXPERIENCE.md), [benchmark](SIGNATURE-BENCHMARK.md), [Design System](SIGNATURE-DESIGN-SYSTEM.md), [galería](SIGNATURE-GALLERY.md). Publicado `f5b0451`, CI #21 aprobado, Vercel Ready y veinte pruebas de producción correctas.
 
 
-## Respaldo integral — completado localmente
+## Respaldo integral — publicado
 
-Formato v2 que reúne favoritos, rutinas/grupos/agenda, perfil y sesiones. Vista previa de nuevas sesiones, repetidas y diferencias; conserva correcciones y perfil existentes. Compatible con archivos v1, validación completa y límites antes de escribir, cancelación y advertencias ante fallos de persistencia. 95 pruebas, 70 E2E y seis cargas aprobadas; compilación y presupuestos correctos. [Entrega, capturas y límites](RESPALDO-INTEGRAL.md). Preparado para publicación; producción permanece en Signature.
+Formato v2 que reúne favoritos, rutinas/grupos/agenda, perfil y sesiones. Vista previa de nuevas sesiones, repetidas y diferencias; conserva correcciones y perfil existentes. Compatible con archivos v1, validación completa y límites antes de escribir, cancelación y advertencias ante fallos de persistencia. 95 pruebas, 70 E2E y seis cargas aprobadas; compilación y presupuestos correctos. [Entrega, capturas y límites](RESPALDO-INTEGRAL.md). Publicado `442b9bd`: CI #22 aprobado, Vercel Ready y doce pruebas de producción correctas.
+
+
+## FitFinder Live Workout — completado localmente
+
+Entrenamiento preparado/en curso/pausado/interrumpido/completado/cancelado, series variables con calentamiento/efectiva, kg/lb, esfuerzo y notas, relojes por referencias temporales, recuperación y respaldo independiente del borrador. Inicio desde grupos/agenda/Mi espacio o selección manual, gestión dinámica e instrucciones/historial/mapa. Resumen exacto integrado con Progress, Body, historial y agenda, corrección/deshacer conservados. 117 pruebas, 86 E2E y seis cargas aprobadas; compilación y presupuestos correctos. [Entrega y arquitectura](LIVE-WORKOUT.md), [benchmark](LIVE-WORKOUT-BENCHMARK.md), [galería](LIVE-WORKOUT-GALLERY.md). Preparado para publicación; producción permanece en Respaldo integral `442b9bd`. No hay recarga offline completa ni avisos de fondo garantizados.

@@ -1,0 +1,163 @@
+import { readStoredValue, writeStoredValue } from '../services/storage';
+import { isRoutineDate } from '../types/routine';
+import type { LiveExercise, LivePreparation, LiveSet, LiveWorkout, LoadUnit } from '../types/live-workout';
+import type { Session } from '../types/training';
+import { localDate, TRAINING_KEY, validTrainingData, copyTrainingData, type TrainingStore } from './training';
+
+export const LIVE_WORKOUT_KEY = 'fitfinder.live.v1';
+const MAX_ELAPSED_MS = 7 * 24 * 60 * 60 * 1000;
+const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+const number = (v: unknown, min: number, max: number): v is number => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
+const integer = (v: unknown, min: number, max: number): v is number => number(v, min, max) && Number.isInteger(v);
+const text = (v: unknown, max: number): v is string => typeof v === 'string' && v.length <= max;
+// Small clock corrections are tolerated; implausible future epochs are rejected.
+const timestamp = (v: unknown): v is number => number(v, 1, Math.min(8.64e15, Date.now() + 300000));
+const optionalTime = (v: unknown) => v === null || timestamp(v);
+const active = (value: LiveWorkout) => ['prepared', 'running', 'paused', 'interrupted'].includes(value.status);
+export const copyLiveWorkout = (value: LiveWorkout): LiveWorkout => structuredClone(value);
+export const loadToKg = (value: number, unit: LoadUnit): number => unit === 'lb' ? value * 0.45359237 : value;
+export const loadFromKg = (value: number, unit: LoadUnit): number => unit === 'lb' ? value / 0.45359237 : value;
+export const liveElapsedMs = (value: LiveWorkout, now = Date.now()): number => Math.min(MAX_ELAPSED_MS, value.elapsedMs + (value.runningSince === null ? 0 : Math.max(0, now - value.runningSince)));
+export const liveRestRemainingMs = (value: LiveWorkout, now = Date.now()): number => value.rest ? Math.max(0, value.rest.remainingMs - (value.rest.startedAt === null ? 0 : Math.max(0, now - value.rest.startedAt))) : 0;
+function validSet(v: unknown): v is LiveSet {
+  return record(v) && text(v.id, 100) && !!v.id && integer(v.reps, 1, 100) && number(v.loadKg, 0, 1000) &&
+    (v.kind === 'warmup' || v.kind === 'work') && typeof v.completed === 'boolean' && text(v.notes, 300) &&
+    (v.rpe === undefined || number(v.rpe, 1, 10)) && (v.rir === undefined || integer(v.rir, 0, 10));
+}
+export function validLiveWorkout(v: unknown, allowed: ReadonlySet<string>): v is LiveWorkout {
+  if (!record(v) || v.version !== 1 || !text(v.id, 100) || !v.id || !integer(v.revision, 0, Number.MAX_SAFE_INTEGER) ||
+    !text(v.name, 60) || !v.name.trim() || !isRoutineDate(v.date) || v.date > localDate() || !text(v.source, 240) ||
+    (typeof v.status !== 'string' || !['prepared', 'running', 'paused', 'interrupted', 'completed', 'cancelled'].includes(v.status)) ||
+    (v.unit !== 'kg' && v.unit !== 'lb') || !timestamp(v.preparedAt) || !optionalTime(v.startedAt) ||
+    !optionalTime(v.runningSince) || !number(v.elapsedMs, 0, MAX_ELAPSED_MS) || !optionalTime(v.finishedAt) || !text(v.notes, 1000) ||
+    !Array.isArray(v.exercises) || !v.exercises.length || v.exercises.length > allowed.size) return false;
+  if ((v.status === 'running') !== (v.runningSince !== null)) return false;
+  if (v.status === 'prepared' && v.startedAt !== null) return false;
+  if (['running', 'paused', 'interrupted', 'completed'].includes(String(v.status)) && v.startedAt === null) return false;
+  if (['completed', 'cancelled'].includes(String(v.status)) !== (v.finishedAt !== null)) return false;
+  if (v.rest !== null && (!record(v.rest) || !number(v.rest.remainingMs, 0, 3600000) || !optionalTime(v.rest.startedAt) || (v.rest.startedAt !== null && v.status !== 'running'))) return false;
+  const ids = new Set<string>(); const setIds = new Set<string>();
+  return v.exercises.every(ex => {
+    if (!record(ex) || typeof ex.exerciseId !== 'string' || !allowed.has(ex.exerciseId) || ids.has(ex.exerciseId) ||
+      !integer(ex.restSeconds, 0, 3600) || !text(ex.notes, 1000) || !Array.isArray(ex.sets) || !ex.sets.length || ex.sets.length > 50 || !ex.sets.every(validSet)) return false;
+    ids.add(ex.exerciseId);
+    for (const set of ex.sets) { if (setIds.has(set.id)) return false; setIds.add(set.id); }
+    return true;
+  });
+}
+const newSet = (reps = 12, loadKg = 0): LiveSet => ({ id: crypto.randomUUID(), reps, loadKg, kind: 'work', completed: false, notes: '' });
+export function createLiveWorkout(allowedIds: readonly string[], clock: () => number = Date.now) {
+  const allowed = new Set(allowedIds);
+  let data: LiveWorkout | null = null;
+  let warning = '';
+  let readable = true;
+  let persistedRevision = -1;
+  let persistedId: string | null = null;
+  const stored = readStoredValue(LIVE_WORKOUT_KEY);
+  if (!stored.ok || (stored.value !== null && !validLiveWorkout(stored.value, allowed))) {
+    readable = false; warning = 'No pudimos leer el entrenamiento activo. Conservamos sus datos originales sin modificarlos.';
+  } else if (stored.value) { data = copyLiveWorkout(stored.value as LiveWorkout); persistedRevision = data.revision; persistedId = data.id; }
+  const persist = () => {
+    if (!data) return;
+    data.revision++;
+    const saved = writeStoredValue(LIVE_WORKOUT_KEY, data);
+    if (saved) { persistedRevision = data.revision; persistedId = data.id; }
+    warning = saved ? '' : 'El entrenamiento sigue en esta pestaña, pero no se pudo guardar. Descarga un respaldo antes de cerrar.';
+  };
+  // Another tab may have changed the session. Never silently overwrite its newer revision.
+  const fresh = () => {
+    const latest = readStoredValue(LIVE_WORKOUT_KEY);
+    if (!latest.ok) { warning = 'No pudimos comprobar el entrenamiento guardado. Inténtalo de nuevo.'; return false; }
+    if (latest.value !== null && !validLiveWorkout(latest.value, allowed)) { readable = false; warning = 'El entrenamiento guardado no es válido. Conservamos los datos originales.'; return false; }
+    if (latest.value && (latest.value.id !== persistedId || latest.value.revision !== persistedRevision)) {
+      data = copyLiveWorkout(latest.value); persistedRevision = data.revision; persistedId = data.id; warning = 'Otra pestaña cambió el entrenamiento. Revisa los valores antes de continuar.'; return false;
+    }
+    if (latest.value === null && persistedId !== null) { warning = 'Otra pestaña borró el entrenamiento guardado. Descarga tus cambios antes de continuar.'; return false; }
+    return true;
+  };
+  const mutate = (fn: (value: LiveWorkout) => boolean) => {
+    if (!readable || !data || !active(data) || !fresh()) return false;
+    const draft = copyLiveWorkout(data);
+    if (!fn(draft) || !validLiveWorkout(draft, allowed)) return false;
+    data = draft; persist(); return true;
+  };
+  const freeze = (value: LiveWorkout) => {
+    value.elapsedMs = liveElapsedMs(value, clock()); value.runningSince = null;
+    if (value.rest) { value.rest.remainingMs = liveRestRemainingMs(value, clock()); value.rest.startedAt = null; }
+  };
+  // Reload means interruption, but wall-clock time up to reopening is retained.
+  if (data?.status === 'running') { freeze(data); data.status = 'interrupted'; persist(); }
+  return {
+    get data(): LiveWorkout | null { return data ? copyLiveWorkout(data) : null; },
+    get warning(): string { return warning; },
+    get readable(): boolean { return readable; },
+    get isActive(): boolean { return !!data && active(data); },
+    prepare(value: LivePreparation): boolean {
+      if (!readable || !fresh() || (data && active(data)) || !value || !text(value.name, 60) || !value.name.trim() || !Array.isArray(value.items) || !value.items.length || value.items.length > allowed.size ||
+        !value.items.every(item => record(item) && typeof item.exerciseId === 'string' && allowed.has(item.exerciseId) && integer(item.sets, 1, 50) && integer(item.reps, 1, 100) && (item.restSeconds === undefined || integer(item.restSeconds, 0, 3600)))) return false;
+      const now = clock();
+      const next: LiveWorkout = { version: 1, id: crypto.randomUUID(), revision: 0, name: value.name.trim(), source: value.source ?? '', date: localDate(new Date(now)), status: 'prepared', unit: value.unit ?? 'kg', preparedAt: now, startedAt: null, runningSince: null, elapsedMs: 0, finishedAt: null, notes: '', rest: null,
+        exercises: value.items.map(item => ({ exerciseId: item.exerciseId, restSeconds: item.restSeconds ?? 60, notes: '', sets: Array.from({ length: Number.isInteger(item.sets) && item.sets <= 50 ? Math.max(0, item.sets) : 0 }, () => newSet(item.reps)) })) };
+      if (!validLiveWorkout(next, allowed)) return false;
+      data = next; persist(); return true;
+    },
+    start(): boolean { return mutate(v => { if (v.status !== 'prepared') return false; v.status = 'running'; v.startedAt = clock(); v.runningSince = clock(); v.date = localDate(new Date(clock())); return true; }); },
+    pause(): boolean { return mutate(v => { if (v.status !== 'running') return false; freeze(v); v.status = 'paused'; return true; }); },
+    interrupt(): boolean { return mutate(v => { if (v.status !== 'running') return false; freeze(v); v.status = 'interrupted'; return true; }); },
+    resume(): boolean { return mutate(v => { if (!['paused', 'interrupted'].includes(v.status)) return false; v.status = 'running'; v.runningSince = clock(); if (v.rest && v.rest.remainingMs) v.rest.startedAt = clock(); return true; }); },
+    cancel(): boolean { return mutate(v => { freeze(v); v.status = 'cancelled'; v.finishedAt = clock(); v.rest = null; return true; }); },
+    setUnit(unit: LoadUnit): boolean { return mutate(v => { v.unit = unit; return true; }); },
+    setNotes(notes: string): boolean { return mutate(v => { v.notes = notes; return true; }); },
+    updateExercise(exerciseId: string, patch: Partial<Pick<LiveExercise, 'notes' | 'restSeconds'>>): boolean { return mutate(v => { const ex = v.exercises.find(ex => ex.exerciseId === exerciseId); if (!ex) return false; if (patch.notes !== undefined) ex.notes = patch.notes; if (patch.restSeconds !== undefined) ex.restSeconds = patch.restSeconds; return true; }); },
+    updateSet(exerciseId: string, setId: string, patch: Partial<Omit<LiveSet, 'id'>>): boolean { return mutate(v => { const set = v.exercises.find(ex => ex.exerciseId === exerciseId)?.sets.find(set => set.id === setId); if (!set) return false; for (const key of ['reps', 'loadKg', 'kind', 'completed', 'rpe', 'rir', 'notes'] as const) if (key in patch) Object.assign(set, { [key]: patch[key] }); return true; }); },
+    completeSet(exerciseId: string, setId: string): boolean { return mutate(v => { if (v.status !== 'running') return false; const ex = v.exercises.find(ex => ex.exerciseId === exerciseId); const set = ex?.sets.find(set => set.id === setId); if (!ex || !set || set.completed) return false; set.completed = true; v.rest = { remainingMs: ex.restSeconds * 1000, startedAt: clock() }; return true; }); },
+    addExercise(exerciseId: string): boolean { return mutate(v => { if (!allowed.has(exerciseId) || v.exercises.some(ex => ex.exerciseId === exerciseId)) return false; v.exercises.push({ exerciseId, restSeconds: 60, notes: '', sets: [newSet()] }); return true; }); },
+    removeExercise(exerciseId: string): boolean { return mutate(v => { if (v.exercises.length <= 1 || !v.exercises.some(ex => ex.exerciseId === exerciseId)) return false; v.exercises = v.exercises.filter(ex => ex.exerciseId !== exerciseId); return true; }); },
+    moveExercise(exerciseId: string, direction: -1 | 1): boolean { return mutate(v => { const index = v.exercises.findIndex(ex => ex.exerciseId === exerciseId); const target = index + direction; if (index < 0 || target < 0 || target >= v.exercises.length) return false; [v.exercises[index], v.exercises[target]] = [v.exercises[target], v.exercises[index]]; return true; }); },
+    replaceExercise(exerciseId: string, replacement: string): boolean { return mutate(v => { const ex = v.exercises.find(ex => ex.exerciseId === exerciseId); if (!ex || !allowed.has(replacement) || v.exercises.some(ex => ex.exerciseId === replacement) || ex.sets.some(set => set.completed)) return false; ex.exerciseId = replacement; ex.sets = ex.sets.map(set => ({ ...set, loadKg: 0 })); return true; }); },
+    addSet(exerciseId: string): boolean { return mutate(v => { const ex = v.exercises.find(ex => ex.exerciseId === exerciseId); if (!ex || ex.sets.length >= 50) return false; const prev = ex.sets.at(-1); ex.sets.push(newSet(prev?.reps, prev?.loadKg)); return true; }); },
+    removeSet(exerciseId: string, setId: string): boolean { return mutate(v => { const ex = v.exercises.find(ex => ex.exerciseId === exerciseId); if (!ex || ex.sets.length <= 1 || !ex.sets.some(set => set.id === setId)) return false; ex.sets = ex.sets.filter(set => set.id !== setId); return true; }); },
+    startRest(seconds: number): boolean { return mutate(v => { if (v.status !== 'running' || !integer(seconds, 0, 3600)) return false; v.rest = { remainingMs: seconds * 1000, startedAt: clock() }; return true; }); },
+    pauseRest(): boolean { return mutate(v => { if (!v.rest) return false; v.rest.remainingMs = liveRestRemainingMs(v, clock()); v.rest.startedAt = null; return true; }); },
+    resumeRest(): boolean { return mutate(v => { if (!v.rest || v.status !== 'running') return false; v.rest.startedAt = clock(); return true; }); },
+    adjustRest(seconds: number): boolean { return mutate(v => { if (!v.rest || !integer(seconds, -3600, 3600)) return false; const paused = v.rest.startedAt === null; v.rest.remainingMs = Math.max(0, Math.min(3600000, liveRestRemainingMs(v, clock()) + seconds * 1000)); v.rest.startedAt = paused ? null : clock(); return true; }); },
+    elapsedMs(now = clock()): number { return data ? liveElapsedMs(data, now) : 0; },
+    restRemainingMs(now = clock()): number { return data ? liveRestRemainingMs(data, now) : 0; },
+    canImport(value: unknown): value is LiveWorkout { return readable && validLiveWorkout(value, allowed) && fresh() && (!data || !active(data)); },
+    importData(value: unknown): boolean {
+      if (!readable || !validLiveWorkout(value, allowed) || (data && active(data))) return false;
+      if (!fresh()) return false;
+      data = copyLiveWorkout(value);
+      if (data.status === 'running') { freeze(data); data.status = 'interrupted'; }
+      persist(); return true;
+    },
+    finish(training: TrainingStore): boolean {
+      if (!data || !['running', 'paused', 'interrupted', 'completed'].includes(data.status) || !fresh()) return false;
+      if (liveElapsedMs(data, clock()) > 18000000) { warning = 'El registro admite hasta cinco horas de entrenamiento. Conserva el respaldo del entrenamiento activo.'; return false; }
+      const storedTraining = readStoredValue(TRAINING_KEY);
+      if (!storedTraining.ok || (storedTraining.value !== null && !validTrainingData(storedTraining.value, allowed))) { warning = 'No se pudo comprobar el historial guardado. El entrenamiento sigue protegido aquí.'; return false; }
+      const persistedTraining = storedTraining.value === null ? { version: 1 as const, preferences: null, sessions: [] } : copyTrainingData(storedTraining.value);
+      if (!training.warning && JSON.stringify(persistedTraining) !== JSON.stringify(training.data)) { warning = 'El historial cambió en otra pestaña. Recarga para recuperarlo antes de finalizar.'; return false; }
+      const session = completedLiveSession(data, clock());
+      if (!session) return false;
+      const existing = training.data.sessions.find(entry => entry.id === session.id);
+      if (!existing && !training.logWorkout(session)) return false;
+      if (existing && training.warning) training.importData(training.data);
+      if (training.warning) { warning = 'No se pudo guardar el registro final. Conservamos el entrenamiento activo; reintenta o descarga un respaldo antes de cerrar.'; return false; }
+      if (existing && data.status !== 'completed' && JSON.stringify(copyTrainingData({ version: 1, preferences: null, sessions: [existing] }).sessions[0].items) !== JSON.stringify(copyTrainingData({ version: 1, preferences: null, sessions: [session] }).sessions[0].items)) { warning = 'Ya existe un registro con este identificador. Se conservó sin reemplazarlo.'; return false; }
+      if (data.status !== 'completed') { freeze(data); data.status = 'completed'; data.finishedAt = clock(); data.rest = null; persist(); }
+      return true;
+    },
+  };
+}
+export function completedLiveSession(value: LiveWorkout, now = Date.now()): Session | null {
+  const items = value.exercises.flatMap(ex => {
+    const completed = ex.sets.filter(set => set.completed);
+    if (!completed.length) return [];
+    return [{ exerciseId: ex.exerciseId, ...(ex.notes ? { notes: ex.notes } : {}), sets: completed.length, reps: completed[0].reps, loadKg: Math.max(...completed.map(set => set.loadKg)),
+      setDetails: completed.map(set => ({ reps: set.reps, loadKg: set.loadKg, kind: set.kind, ...(set.rpe !== undefined ? { rpe: set.rpe } : {}), ...(set.rir !== undefined ? { rir: set.rir } : {}), ...(set.notes ? { note: set.notes } : {}) })) }];
+  });
+  if (!items.length) return null;
+  return { id: value.id, ...(value.source ? { source: value.source } : {}), date: value.date, name: value.name, minutes: Math.max(1, Math.min(300, Math.round(liveElapsedMs(value, now) / 60000))), durationSeconds: Math.min(18000, Math.floor(liveElapsedMs(value, now) / 1000)), ...(value.notes ? { notes: value.notes } : {}), items };
+}
+export type LiveWorkoutStore = ReturnType<typeof createLiveWorkout>;

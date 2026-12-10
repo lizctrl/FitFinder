@@ -18,10 +18,10 @@ export function createRecordReference(row: HTMLElement, exerciseId: string, name
   fields.forEach(input => input.addEventListener('input', invalidate));
   function refresh() {
     const records = recordContext(sessions(), exerciseId, date(), allowed);
-    caption.textContent = records.length ? `Tu última vez · ${routineDateLabel(records[0].date)} · ${records[0].sets} × ${records[0].reps} · ${records[0].loadKg} kg` : 'Sin registros anteriores a esta fecha para este ejercicio.';
+    caption.textContent = records.length ? `Tu última vez · ${routineDateLabel(records[0].date)} · ${records[0].sets} × ${records[0].reps} · ${records[0].loadKg} kg${records[0].detailed ? ' · valores de la última serie efectiva' : ''}` : 'Sin registros anteriores a esta fecha para este ejercicio.';
     copy.disabled = !records.length;
     details.hidden = !records.length;
-    list.replaceChildren(...records.map(record => { const li = document.createElement('li'); li.textContent = `${routineDateLabel(record.date)} · ${record.name} · ${record.sets} series × ${record.reps} repeticiones · ${record.loadKg} kg`; return li; }));
+    list.replaceChildren(...records.map(record => { const li = document.createElement('li'); li.textContent = `${routineDateLabel(record.date)} · ${record.name} · ${record.sets} series × ${record.reps} repeticiones · ${record.loadKg} kg${record.detailed ? ' · carga/repeticiones de la última serie efectiva; series efectivas totales' : ''}`; return li; }));
   }
   copy.addEventListener('click', () => {
     const latest = recordContext(sessions(), exerciseId, date(), allowed)[0];

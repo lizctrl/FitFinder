@@ -139,7 +139,7 @@ export function createProgressCenter(container: HTMLElement, catalogue: readonly
     }
     content.append(stats);
     const methodology = element('details', '', 'ff-progress-methodology'); methodology.append(element('summary', 'Cómo leemos tus datos'));
-    methodology.append(element('p', 'Repeticiones acumuladas = series × repeticiones. Volumen con carga = series × repeticiones × kg introducidos; 0 kg no estima el peso corporal. La distribución usa solo el grupo principal del catálogo. Las mejores cargas no son una estimación de fuerza ni de 1RM. La agenda no se cuenta como actividad completada.'));
+    methodology.append(element('p', 'Repeticiones acumuladas = suma de las repeticiones realizadas. Volumen con carga = suma de repeticiones × kg de cada serie completada; 0 kg no estima el peso corporal. La distribución usa solo el grupo principal del catálogo. Las mejores cargas no son una estimación de fuerza ni de 1RM. La agenda no se cuenta como actividad completada.'));
     methodology.append(element('p', `${number(data.summary.loadedSets)} series con carga positiva · ${number(data.summary.zeroLoadSets)} series con 0 kg · ${number(data.summary.reps)} repeticiones acumuladas.`));
     if (data.quality.excludedSessions || data.quality.excludedItems) methodology.append(element('p', `Datos omitidos de todo el historial recibido, incluso fuera del filtro: ${data.quality.excludedSessions} sesiones y ${data.quality.excludedItems} ejercicios inválidos o desconocidos. No se modificaron los datos guardados.`));
     content.append(methodology);
@@ -167,7 +167,7 @@ export function createProgressCenter(container: HTMLElement, catalogue: readonly
     }
   }
   function renderLoad(grid: HTMLElement, exercise: ExerciseProgress | undefined, options: ExerciseProgress[]) {
-    const node = card('Tu carga, en el tiempo', 'Máxima carga introducida por día. Cada punto conserva su fecha real.', true);
+    const node = card('Tu carga, en el tiempo', 'Máxima carga efectiva registrada por día. En sesiones con desglose se excluyen calentamientos. Cada punto conserva su fecha real.', true);
     const label = element('label', 'Ejercicio de progreso'); const select = element('select');
     select.dataset.progressFocus = 'exercise'; select.disabled = !options.length;
     select.append(...(options.length ? options.map(exercise => new Option(exercise.name, exercise.id)) : [new Option('Sin registros en este período', '')])); select.value = selectedExercise;

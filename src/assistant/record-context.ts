@@ -8,6 +8,7 @@ export interface RecordReference {
   sets: number;
   reps: number;
   loadKg: number;
+  detailed?: boolean;
 }
 
 // Civil dates are ordered lexically. A session on the selected day is never
@@ -20,6 +21,12 @@ export function recordContext(sessions: readonly Session[], exerciseId: string, 
     .sort((a, b) => b.session.date.localeCompare(a.session.date) || b.index - a.index)
     .flatMap(({ session }) => {
       const item = session.items.find(item => item.exerciseId === exerciseId);
-      return item ? [{ sessionId: session.id, date: session.date, name: session.name, sets: item.sets, reps: item.reps, loadKg: item.loadKg }] : [];
+      if (!item) return [];
+      if (item.setDetails) {
+        const work = item.setDetails.filter(set => set.kind === 'work');
+        const last = work.at(-1);
+        return last ? [{ sessionId: session.id, date: session.date, name: session.name, sets: work.length, reps: last.reps, loadKg: last.loadKg, detailed: true }] : [];
+      }
+      return [{ sessionId: session.id, date: session.date, name: session.name, sets: item.sets, reps: item.reps, loadKg: item.loadKg }];
     }).slice(0, 3);
 }

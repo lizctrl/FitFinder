@@ -1,10 +1,14 @@
 # FitFinder — Respaldo integral
 
-Completado y validado localmente el 10 de diciembre de 2026. Preparado para publicar; producción permanece en Signature Experience `f5b0451`.
+Publicado y verificado el 10 de diciembre de 2026 como `442b9bd`. Producción contiene esta etapa.
+
+## Publicación de Respaldo integral
+
+[GitHub Actions #22](https://github.com/lizctrl/FitFinder/actions/runs/48614079835) aprobado: trabajo validate 2 min 56 s, ejecución total 3 min 1 s. Vercel Production Ready con fuente `442b9bd`, dominio principal actualizado. Doce pruebas de respaldo y restauración aprobadas en producción en Chromium y WebKit, sin reintentos (10,9 s), en contextos aislados con datos sintéticos. Incluyen exportación real/restauración entre contextos, cancelación, conflictos, corrección/deshacer, persistencia, datos dañados, capacidades y fallos parciales de escritura. La advertencia del runtime Node de las acciones no impidió la validación.
 
 ## Publicación anterior
 
-[GitHub Actions #21](https://github.com/lizctrl/FitFinder/actions/runs/48573418331) aprobado (2 min 50 s). Vercel Production Ready con fuente `f5b0451`. Dominio principal y veinte pruebas de producción correctos en Chromium y WebKit, con contextos aislados y datos sintéticos. No se alteraron datos personales ni se publicará esta nueva etapa sin una nueva instrucción.
+[GitHub Actions #21](https://github.com/lizctrl/FitFinder/actions/runs/48573418331) aprobado (2 min 50 s). Vercel Production Ready con fuente `f5b0451`. Dominio principal y veinte pruebas de producción correctos en Chromium y WebKit, con contextos aislados y datos sintéticos. No se alteraron datos personales.
 
 ## Resultado
 

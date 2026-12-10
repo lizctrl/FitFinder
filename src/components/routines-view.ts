@@ -1,3 +1,5 @@
+import type { Session } from '../types/training';
+import type { LivePreparation } from '../types/live-workout';
 import { responsiveIllustration } from './responsive-illustration';
 import { estimateMinutes } from '../assistant/workout-agents';
 import { createRoutineExercisePalette } from './routine-exercise-palette';
@@ -7,7 +9,7 @@ import type { Exercise } from '../types/exercise';
 import type { RoutinesStore } from '../state/routines';
 import { weekdays, isRoutineDate, routineDateDay, routineDateLabel, type Routine, type RoutineGroup, type RoutineResult } from '../types/routine';
 
-export function createRoutinesView(container: HTMLElement, store: RoutinesStore, exercises: Exercise[], onChange: () => void, onOpen: (exercise: Exercise, trigger: HTMLButtonElement) => void) {
+export function createRoutinesView(container: HTMLElement, store: RoutinesStore, exercises: Exercise[], onChange: () => void, onOpen: (exercise: Exercise, trigger: HTMLButtonElement) => void, onTrain?: (value: LivePreparation) => void, sessions: () => readonly Session[] = () => []) {
   container.innerHTML = `
     <div class="section-heading"><div><span class="eyebrow muted">UN PLAN QUE SE ADAPTA A TI</span><h1 id="routines-title" tabindex="-1">Tu plan. Tus reglas<span>.</span></h1><p class="section-subtitle">Organiza tus meses, crea grupos por día y haz espacio para tu progreso.</p></div><span class="routine-kicker">TU ESPACIO PARA ENTRENAR</span></div>
     <form class="routine-create"><div><label for="routine-name">Crea tu próxima rutina</label><input id="routine-name" name="name" required maxlength="60" placeholder="Ej. Fuerza de cuerpo completo" /></div><button class="primary-button" type="submit">Crear rutina <span aria-hidden="true">↗</span></button></form>
@@ -22,7 +24,7 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
     const card = [...list.querySelectorAll<HTMLElement>('[data-routine-id]')].find(element => element.dataset.routineId === routineId);
     const group = [...(card?.querySelectorAll<HTMLElement>('[data-group-id]') ?? [])].find(element => element.dataset.groupId === groupId);
     group?.querySelector('h3')?.focus();
-  });
+  }, sessions);
   builder.before(calendar.panel);
   const input = container.querySelector<HTMLInputElement>('#routine-name')!;
   const status = container.querySelector<HTMLParagraphElement>('.routine-status')!;
@@ -271,6 +273,7 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
       ungroupedTitle.textContent = groups.length ? 'Ejercicios sin grupo' : 'Ejercicios de la rutina';
       const ungroupedDestination = groups.length ? `ejercicios sin grupo de ${routine.name}` : routine.name;
       ungrouped.append(ungroupedTitle, palette.addTarget(ungrouped, ungroupedDestination, addExercise));
+      if (routine.items.length && onTrain) ungrouped.append(action('Entrenar esta rutina', () => onTrain({name:routine.name,items:routine.items,source:routine.id}), 'primary-button'));
       renderItems(ungrouped, routine.items, undefined);
       card.append(ungrouped);
       for (const group of groups) {
@@ -300,6 +303,7 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
         groupMeta.className = 'routine-group-meta';
         groupMeta.textContent = `${group.scheduledDate ? `${routineDateLabel(group.scheduledDate)} · ` : ''}${group.items.length} ${group.items.length === 1 ? 'ejercicio' : 'ejercicios'} · ${estimateMinutes(group.items)} min estimados`;
         section.append(heading, groupMeta, palette.addTarget(section, destination, exercise => addExercise(exercise, group)), options);
+        if (group.items.length && onTrain) section.append(action('Entrenar este grupo', () => onTrain({name: `${group.day} · ${group.name}`.slice(0,60),items:group.items,source:`${routine.id}/${group.id}`}), 'primary-button'));
         renderItems(section, group.items, group);
         card.append(section);
       }

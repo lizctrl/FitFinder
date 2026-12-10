@@ -170,3 +170,32 @@ test('las zonas horarias y DST no cambian filtros, semanas ni días de calendari
   });
   assert.ok(results.every(value => value === results[0]));
 });
+
+test('series variables suman repeticiones y volumen reales; calentamiento no produce récords', () => {
+  const detailed = item('squat', 3, 10, 200);
+  detailed.setDetails = [{ kind: 'warmup', reps: 10, loadKg: 200 }, { kind: 'work', reps: 8, loadKg: 40 }, { kind: 'work', reps: 6, loadKg: 50 }];
+  const entry = session('live', '2026-12-09', [detailed]);
+  const report = analyze([entry], catalogue, '7', '2026-12-09');
+  assert.equal(report.summary.sets, 3);
+  assert.equal(report.summary.reps, 24);
+  assert.equal(report.summary.volumeKg, 2620);
+  assert.equal(report.summary.loadedSets, 3);
+  assert.equal(report.exercises[0].volumeKg, 2620);
+  assert.equal(report.exercises[0].maxLoadKg, 50);
+  assert.deepEqual(plain(report.personalRecords[0]), { date: '2026-12-09', loadKg: 50, reps: 6, sets: 1, exerciseId: 'squat', exerciseName: 'Sentadilla' });
+  detailed.setDetails[2].loadKg = 999;
+  assert.equal(report.exercises[0].maxLoadKg, 50);
+});
+
+test('desglose corrupto se excluye sin inventar valores agregados', () => {
+  const detailed = item('squat', 1, 10, 200); detailed.setDetails = [{ kind: 'work', reps: 10, loadKg: -1 }];
+  const report = analyze([session('bad', '2026-12-09', [detailed])], catalogue, 'all', '2026-12-09');
+  assert.equal(report.summary.sessions, 0); assert.equal(report.quality.excludedItems, 1);
+});
+
+test('solo calentamientos aportan actividad sin inventar puntos de carga efectiva cero', () => {
+  const warm = item('squat', 1, 10, 20); warm.setDetails = [{kind:'warmup',reps:10,loadKg:20}];
+  const report = analyze([session('warm-only','2026-12-09',[warm])],catalogue,'all','2026-12-09');
+  assert.equal(report.summary.volumeKg,200);assert.equal(report.summary.sets,1);
+  assert.equal(report.exercises[0].maxLoadKg,null);assert.equal(report.exercises[0].loadSeries.length,0);assert.equal(report.personalRecords.length,0);
+});

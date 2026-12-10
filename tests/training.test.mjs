@@ -166,3 +166,37 @@ test('corrección con almacenamiento bloqueado conserva el cambio en memoria y a
   assert.equal(store.data.sessions[0].items[0].sets, 4);
   assert.ok(store.warning);
 });
+
+test('series individuales conservan notas y esfuerzo, sobreviven recarga y corrección/deshacer', () => {
+  const env = setup(); const store = env.create(); const entry = session();
+  entry.durationSeconds = 1234; entry.notes = 'Sesión de prueba';
+  entry.items[0] = { exerciseId: 'ex-18', sets: 2, reps: 10, loadKg: 12.5, setDetails: [
+    { kind: 'warmup', reps: 10, loadKg: 5, note: 'Preparación' },
+    { kind: 'work', reps: 8, loadKg: 12.5, rpe: 8.5, rir: 2 },
+  ] };
+  assert.equal(store.logWorkout(entry), true);
+  entry.items[0].setDetails[0].note = 'Mutado';
+  const original = store.data.sessions[0].items[0];
+  assert.equal(original.setDetails[0].note, 'Preparación');
+  assert.equal(env.create().data.sessions[0].durationSeconds, 1234);
+  assert.equal(env.create().data.sessions[0].notes, 'Sesión de prueba');
+  assert.equal(store.updateRecord(entry.id, 'ex-18', 3, 12, 15), true);
+  assert.equal(store.data.sessions[0].items[0].setDetails, undefined);
+  assert.equal(store.updateRecord(entry.id, 'ex-18', original.sets, original.reps, original.loadKg, original.setDetails), true);
+  assert.deepEqual(JSON.parse(JSON.stringify(store.data.sessions[0].items[0])), JSON.parse(JSON.stringify(original)));
+  const backup = store.data;
+  store.forget(); assert.equal(store.importData(backup), true);
+  assert.equal(store.data.sessions[0].items[0].setDetails[1].rpe, 8.5);
+});
+
+test('sesiones con desglose inválido no se degradan a agregados ni modifican el historial', () => {
+  const env = setup(); const store = env.create();
+  const details = [{ kind: 'work', reps: 12, loadKg: 10 }];
+  for (const patch of [{ sets: 2 }, { setDetails: [] }, { setDetails: [{ ...details[0], rpe: 11 }] }, { setDetails: [{ ...details[0], rir: 1.5 }] }, { setDetails: [{ ...details[0], kind: 'inventado' }] }, { setDetails: [{ ...details[0], note: 'x'.repeat(301) }] }]) {
+    const entry = session(); entry.items[0] = { exerciseId: 'ex-18', sets: 1, reps: 12, loadKg: 10, setDetails: details, ...patch };
+    assert.equal(store.logWorkout(entry), false);
+  }
+  const entry = session(); entry.durationSeconds = 18001; assert.equal(store.logWorkout(entry), false);
+  entry.durationSeconds = 60; entry.notes = 'x'.repeat(2001); assert.equal(store.logWorkout(entry), false);
+  assert.equal(store.data.sessions.length, 0);
+});

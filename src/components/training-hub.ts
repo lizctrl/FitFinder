@@ -81,6 +81,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
   progressHost.before(bodyHost);
   let bodyCenter: { render(values: readonly Session[], warning?: string): void; select(group: MuscleGroup, period?: ProgressPeriod): void } | undefined;
   let bodyLoading = false;
+  let pendingBodyGroup: MuscleGroup | undefined;
   function openHistory(exerciseId?: string) {
     const target = container.querySelector<HTMLElement>('.hub-progress')!;
     const select = target.querySelector<HTMLSelectElement>('select')!;
@@ -96,6 +97,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       bodyCenter = createBodyIntelligence(bodyHost, catalogue, { ...bodyNavigation, history: openHistory, progress: () => {
         const target = progressHost.querySelector<HTMLElement>('h2') ?? progressHost; target.tabIndex = -1; target.scrollIntoView({ block: 'start' }); target.focus({ preventScroll: true });
       } }); bodyCenter.render(training.data.sessions, training.warning);
+      if (pendingBodyGroup) { bodyCenter.select(pendingBodyGroup, '30'); pendingBodyGroup = undefined; }
     }).catch(() => { bodyLoading = false; bodyHost.replaceChildren(); const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'secondary-button'; retry.textContent = 'Reintentar mapa muscular'; retry.addEventListener('click', refreshBody); bodyHost.append(retry); });
   }
   const bodyShortcut = document.createElement('button'); bodyShortcut.type = 'button'; bodyShortcut.className = 'secondary-button'; bodyShortcut.textContent = 'Mapa y actividad'; bodyShortcut.addEventListener('click', () => bodyCenter?.select('Piernas', '30')); shortcuts.append(bodyShortcut);
@@ -124,7 +126,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     });
   }
   const history = createExerciseHistory(container.querySelector<HTMLElement>('.hub-progress')!, catalogue, record => {
-    const ok = training.updateRecord(record.sessionId, record.exerciseId, record.sets, record.reps, record.loadKg);
+    const ok = training.updateRecord(record.sessionId, record.exerciseId, record.sets, record.reps, record.loadKg, record.setDetails);
     if (ok) { refresh(); onChange(); }
     return { ok, message: training.warning || (ok ? 'Registro corregido.' : 'No pudimos corregir el registro. Revisa sus valores.'), persisted: ok && !training.warning };
   });
@@ -390,5 +392,5 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
   historyPanel.after(generatorPanel); generatorPanel.after(profilePanel);
   const progressShortcut = document.createElement('button'); progressShortcut.type = 'button'; progressShortcut.className = 'secondary-button'; progressShortcut.textContent = 'Ver Progress';
   progressShortcut.addEventListener('click', () => { const heading = progressHost.querySelector<HTMLElement>('h2') ?? progressHost; heading.tabIndex = -1; heading.scrollIntoView({ block: 'start' }); heading.focus({ preventScroll: true }); }); shortcuts.append(progressShortcut);
-  return { refresh };
+  return { refresh, openHistory, openBody: (group: MuscleGroup) => { if (bodyCenter) bodyCenter.select(group, '30'); else { pendingBodyGroup = group; refreshBody(); } } };
 }

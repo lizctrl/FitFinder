@@ -1,6 +1,6 @@
 import { difficulties, type Exercise } from '../types/exercise';
 import { weekdays, routineDateLabel, type RoutineItem, type Weekday } from '../types/routine';
-import type { Preferences, Session, WorkoutProposal } from '../types/training';
+import { itemBestWorkSet, type Preferences, type Session, type WorkoutProposal } from '../types/training';
 
 export const normalize = (text: string): string => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const concepts: Record<string, string[]> = {
@@ -87,7 +87,8 @@ export function analyzeProgress(sessions: readonly Session[]) {
   const grouped = new Map<string, { date: string; loadKg: number; reps: number }[]>();
   for (const session of sessions) for (const item of session.items) {
     const values = grouped.get(item.exerciseId) ?? [];
-    values.push({ date: session.date, loadKg: item.loadKg, reps: item.reps });
+    const best = itemBestWorkSet(item);
+    values.push({ date: session.date, loadKg: best.loadKg, reps: best.reps });
     grouped.set(item.exerciseId, values);
   }
   const comparisons = [...grouped].flatMap(([exerciseId, values]) => {

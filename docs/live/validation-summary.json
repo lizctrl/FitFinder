@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-10",
+  "production": {
+    "commit": "442b9bd",
+    "actionsRun": 22,
+    "actionsURL": "https://github.com/lizctrl/FitFinder/actions/runs/48614079835",
+    "jobSeconds": 176,
+    "vercel": "Production Ready; source 442b9bd; main domain verified",
+    "smoke": {
+      "passed": 12,
+      "failed": 0,
+      "seconds": 10.9,
+      "personalDataChanged": false
+    }
+  },
+  "local": {
+    "unit": {
+      "passed": 117,
+      "failed": 0
+    },
+    "e2e": {
+      "passed": 86,
+      "failed": 0,
+      "retries": 0,
+      "seconds": 45.5,
+      "projects": [
+        "chromium-desktop",
+        "webkit-mobile"
+      ]
+    },
+    "loadLab": {
+      "passed": 6,
+      "failed": 0,
+      "samples": [
+        {
+          "project": "desktop-lab",
+          "run": 1,
+          "lcpMs": 148,
+          "cls": 0,
+          "domContentLoadedMs": 47.29999998211861,
+          "sampledAtMs": 645.8999999761581,
+          "viewport": {
+            "width": 1280,
+            "height": 720,
+            "dpr": 1
+          },
+          "decodedResourceBytes": 509589,
+          "resources": 30
+        },
+        {
+          "project": "desktop-lab",
+          "run": 2,
+          "lcpMs": 116,
+          "cls": 0,
+          "domContentLoadedMs": 36.39999997615814,
+          "sampledAtMs": 630.8999999761581,
+          "viewport": {
+            "width": 1280,
+            "height": 720,
+            "dpr": 1
+          },
+          "decodedResourceBytes": 509589,
+          "resources": 30
+        },
+        {
+          "project": "desktop-lab",
+          "run": 3,
+          "lcpMs": 100,
+          "cls": 0,
+          "domContentLoadedMs": 33.30000001192093,
+          "sampledAtMs": 631.5999999940395,
+          "viewport": {
+            "width": 1280,
+            "height": 720,
+            "dpr": 1
+          },
+          "decodedResourceBytes": 509589,
+          "resources": 30
+        },
+        {
+          "project": "mobile-lab",
+          "run": 1,
+          "lcpMs": 100,
+          "cls": 0,
+          "domContentLoadedMs": 35.20000001788139,
+          "sampledAtMs": 600.3000000119209,
+          "viewport": {
+            "width": 390,
+            "height": 664,
+            "dpr": 3
+          },
+          "decodedResourceBytes": 957127,
+          "resources": 18
+        },
+        {
+          "project": "mobile-lab",
+          "run": 2,
+          "lcpMs": 96,
+          "cls": 0,
+          "domContentLoadedMs": 28.200000017881393,
+          "sampledAtMs": 601.5,
+          "viewport": {
+            "width": 390,
+            "height": 664,
+            "dpr": 3
+          },
+          "decodedResourceBytes": 957127,
+          "resources": 18
+        },
+        {
+          "project": "mobile-lab",
+          "run": 3,
+          "lcpMs": 72,
+          "cls": 0,
+          "domContentLoadedMs": 31.69999998807907,
+          "sampledAtMs": 585.2999999821186,
+          "viewport": {
+            "width": 390,
+            "height": 664,
+            "dpr": 3
+          },
+          "decodedResourceBytes": 957127,
+          "resources": 18
+        }
+      ]
+    },
+    "resourceBytes": {
+      "initialJsGzip": 47742,
+      "initialJsLimit": 50000,
+      "initialCssGzip": 21106,
+      "initialCssLimit": 22000,
+      "lazyLiveJsGzip": 11770,
+      "responsiveWebP": 2113872
+    },
+    "physicalDevices": false,
+    "screenReaders": false,
+    "voiceOverUsed": false,
+    "published": false
+  }
+}

@@ -1,9 +1,9 @@
 import { exerciseHistory } from '../assistant/exercise-history';
 import { routineDateLabel } from '../types/routine';
 import type { Exercise } from '../types/exercise';
-import type { Session } from '../types/training';
+import type { CompletedSet, Session } from '../types/training';
 
-interface RecordValues { sets: number; reps: number; loadKg: number }
+interface RecordValues { sets: number; reps: number; loadKg: number; setDetails?: CompletedSet[] }
 interface Correction extends RecordValues { sessionId: string; exerciseId: string }
 interface CorrectionResult { ok: boolean; message: string; persisted: boolean }
 
@@ -21,7 +21,7 @@ export function createExerciseHistory(container: HTMLElement, catalogue: readonl
   container.querySelector('thead tr')!.append(actionHeader);
   const editor = document.createElement('form');
   editor.className = 'hub-history-editor'; editor.hidden = true; editor.setAttribute('aria-label', 'Corregir registro');
-  editor.innerHTML = `<h3></h3><div class="hub-fields"><label>Series registradas<input name="sets" type="number" min="1" max="50" step="1" required /></label><label>Repeticiones registradas<input name="reps" type="number" min="1" max="100" step="1" required /></label><label>Carga registrada en kg<input name="loadKg" type="number" min="0" max="1000" step="any" required /></label></div><div class="hub-history-actions"><button type="submit" class="primary-button">Guardar corrección</button><button type="button" class="secondary-button">Cancelar corrección</button></div>`;
+  editor.innerHTML = `<h3></h3><div class="hub-fields"><label>Series registradas<input name="sets" type="number" min="1" max="50" step="1" required /></label><label>Repeticiones registradas<input name="reps" type="number" min="1" max="100" step="1" required /></label><label>Carga registrada en kg<input name="loadKg" type="number" min="0" max="1000" step="any" required /></label></div><p class="hub-history-detail-warning" hidden>Este registro tiene series individuales. Guardar esta corrección reemplaza su desglose por series iguales con estos valores. Deshacer recupera el desglose original.</p><div class="hub-history-actions"><button type="submit" class="primary-button">Guardar corrección</button><button type="button" class="secondary-button">Cancelar corrección</button></div>`;
   const status = document.createElement('p'); status.setAttribute('role', 'status'); status.tabIndex = -1;
   status.className = 'hub-history-correction-status';
   const undo = document.createElement('button'); undo.type = 'button'; undo.className = 'secondary-button';
@@ -43,7 +43,8 @@ export function createExerciseHistory(container: HTMLElement, catalogue: readonl
     event.preventDefault();
     if (!editing) return;
     const previous = { ...editing };
-    const result = onCorrect({ ...editing, sets: Number(field('sets').value), reps: Number(field('reps').value), loadKg: Number(field('loadKg').value) });
+    const { setDetails: _details, ...aggregate } = editing;
+    const result = onCorrect({ ...aggregate, sets: Number(field('sets').value), reps: Number(field('reps').value), loadKg: Number(field('loadKg').value) });
     status.textContent = result.message;
     if (result.ok) {
       lastCorrection = previous; closeEditor(); undo.hidden = false;
@@ -84,7 +85,7 @@ export function createExerciseHistory(container: HTMLElement, catalogue: readonl
       const date = document.createElement('th'); date.scope = 'row';
       const time = document.createElement('time'); time.dateTime = record.date; time.textContent = routineDateLabel(record.date); date.append(time);
       row.append(date);
-      for (const value of [record.name, record.sets, record.reps, record.loadKg]) {
+      for (const value of [record.name, record.sets, record.setDetails ? 'Ver series' : record.reps, record.setDetails ? 'Ver series' : record.loadKg]) {
         const cell = document.createElement('td'); cell.textContent = String(value); row.append(cell);
       }
       const actions = document.createElement('td');
@@ -92,11 +93,22 @@ export function createExerciseHistory(container: HTMLElement, catalogue: readonl
       correct.textContent = 'Corregir'; correct.dataset.sessionId = record.sessionId;
       correct.setAttribute('aria-label', `Corregir ${exercise?.name}, ${routineDateLabel(record.date)}, ${record.name}`);
       correct.addEventListener('click', () => {
-        editing = { sessionId: record.sessionId, exerciseId: select.value, sets: record.sets, reps: record.reps, loadKg: record.loadKg };
+        editing = { sessionId: record.sessionId, exerciseId: select.value, sets: record.sets, reps: record.reps, loadKg: record.loadKg, ...(record.setDetails && { setDetails: record.setDetails.map(set => ({ ...set })) }) };
         editor.querySelector('h3')!.textContent = `${exercise?.name} · ${routineDateLabel(record.date)} · ${record.name}`;
         for (const name of ['sets', 'reps', 'loadKg'] as const) field(name).value = String(record[name]);
+        editor.querySelector<HTMLElement>('.hub-history-detail-warning')!.hidden = !record.setDetails;
         editor.hidden = false; status.textContent = ''; field('sets').focus();
       });
+      if (record.notes) { const notes = document.createElement('p'); notes.textContent = record.notes; actions.append(notes); }
+      if (record.setDetails) {
+        const details = document.createElement('details');
+        const summary = document.createElement('summary'); summary.textContent = 'Series realizadas'; details.append(summary);
+        const list = document.createElement('ol');
+        for (const set of record.setDetails) {
+          const entry = document.createElement('li'); entry.textContent = `${set.kind === 'warmup' ? 'Calentamiento' : 'Efectiva'}: ${set.reps} rep × ${set.loadKg} kg${set.rpe !== undefined ? ` · RPE ${set.rpe}` : ''}${set.rir !== undefined ? ` · RIR ${set.rir}` : ''}${set.note ? ` · ${set.note}` : ''}`; list.append(entry);
+        }
+        details.append(list); actions.append(details);
+      }
       actions.append(correct); row.append(actions);
       return row;
     }));

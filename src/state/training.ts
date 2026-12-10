@@ -1,13 +1,13 @@
 import { difficulties, equipmentOptions, muscleGroups } from '../types/exercise';
 import { weekdays } from '../types/routine';
-import { goals, type Preferences, type Session, type TrainingData } from '../types/training';
+import { goals, validSetDetails, copySessionItem, type CompletedSet, type Preferences, type Session, type TrainingData } from '../types/training';
 import { readStoredValue, writeStoredValue } from '../services/storage';
 
 export const TRAINING_KEY = 'fitfinder.training.v1';
 const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 const integer = (value: unknown, min: number, max: number): value is number => typeof value === 'number' && Number.isInteger(value) && value >= min && value <= max;
 const copyPreferences = (value: Preferences): Preferences => ({ goal: value.goal, level: value.level, days: [...value.days], minutes: value.minutes, equipment: [...value.equipment], focus: value.focus, precaution: value.precaution });
-const copySession = (value: Session): Session => ({ id: value.id, date: value.date, name: value.name, minutes: value.minutes, items: value.items.map(({ exerciseId, sets, reps, loadKg }) => ({ exerciseId, sets, reps, loadKg })) });
+const copySession = (value: Session): Session => ({ id: value.id, date: value.date, name: value.name, minutes: value.minutes, items: value.items.map(copySessionItem), ...(value.source !== undefined && { source: value.source }), ...(value.durationSeconds !== undefined && { durationSeconds: value.durationSeconds }), ...(value.notes !== undefined && { notes: value.notes }) });
 export function validPreferences(value: unknown): value is Preferences {
   if (!record(value)) return false;
   return goals.some(goal => goal === value.goal) && difficulties.some(level => level === value.level) &&
@@ -21,11 +21,11 @@ export function validSession(value: unknown, allowed: ReadonlySet<string>): valu
     typeof value.name !== 'string' || !value.name.trim() || value.name.length > 60 ||
     typeof value.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value.date) ||
     !Number.isFinite(Date.parse(value.date)) || new Date(value.date).toISOString().slice(0, 10) !== value.date ||
-    value.date > localDate() || !integer(value.minutes, 1, 300) || !Array.isArray(value.items) || !value.items.length || value.items.length > allowed.size) return false;
+    value.date > localDate() || (value.source !== undefined && (typeof value.source !== 'string' || value.source.length > 240)) || (value.durationSeconds !== undefined && !integer(value.durationSeconds, 0, 18000)) || (value.notes !== undefined && (typeof value.notes !== 'string' || value.notes.length > 2000)) || !integer(value.minutes, 1, 300) || !Array.isArray(value.items) || !value.items.length || value.items.length > allowed.size) return false;
   const ids = new Set<string>();
   return value.items.every(item => {
     if (!record(item) || typeof item.exerciseId !== 'string' || !allowed.has(item.exerciseId) || ids.has(item.exerciseId) ||
-      !integer(item.sets, 1, 50) || !integer(item.reps, 1, 100) || typeof item.loadKg !== 'number' || !Number.isFinite(item.loadKg) || item.loadKg < 0 || item.loadKg > 1000) return false;
+      !integer(item.sets, 1, 50) || !integer(item.reps, 1, 100) || typeof item.loadKg !== 'number' || !Number.isFinite(item.loadKg) || item.loadKg < 0 || item.loadKg > 1000 || (item.notes !== undefined && (typeof item.notes !== 'string' || item.notes.length > 1000)) || (item.setDetails !== undefined && !validSetDetails(item.setDetails, item.sets))) return false;
     ids.add(item.exerciseId);
     return true;
   });
@@ -75,7 +75,7 @@ export function createTraining(allowedIds: readonly string[]) {
       persist();
       return true;
     },
-    updateRecord(sessionId: string, exerciseId: string, sets: number, reps: number, loadKg: number): boolean {
+    updateRecord(sessionId: string, exerciseId: string, sets: number, reps: number, loadKg: number, setDetails?: CompletedSet[]): boolean {
       if (unreadable) return false;
       const index = data.sessions.findIndex(session => session.id === sessionId);
       const session = data.sessions[index];
@@ -83,6 +83,8 @@ export function createTraining(allowedIds: readonly string[]) {
       const updated = copySession(session);
       const item = updated.items.find(item => item.exerciseId === exerciseId)!;
       Object.assign(item, { sets, reps, loadKg });
+      delete item.setDetails;
+      if (setDetails !== undefined) item.setDetails = setDetails.map(set => ({ ...set }));
       if (!validSession(updated, allowed)) return false;
       data.sessions[index] = updated;
       persist();
