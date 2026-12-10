@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-10",
+  "published": false,
+  "dependsOnLocalCommit": "fa9a1ad",
+  "offline": {
+    "resources": 93,
+    "contentBytes": 2473199,
+    "version": "cdf3136d32a35e14",
+    "preparation": "explicit user action",
+    "personalDataInStaticCache": false,
+    "offlineScenarios": [
+      "reload active workout",
+      "resume and finish",
+      "Progress and Body",
+      "JSON backup download",
+      "new tab library and illustrations",
+      "routine agenda"
+    ],
+    "onlineRequired": [
+      "first preparation",
+      "updates",
+      "illustrated PDF",
+      "remote AI provider"
+    ]
+  },
+  "tests": {
+    "unit": {
+      "passed": 123,
+      "failed": 0
+    },
+    "e2e": {
+      "passed": 94,
+      "failed": 0,
+      "retries": 0,
+      "seconds": 44.0
+    },
+    "load": {
+      "passed": 6,
+      "failed": 0,
+      "samples": [
+        {
+          "project": "desktop-lab",
+          "run": 1,
+          "lcpMs": 108,
+          "cls": 0,
+          "domContentLoadedMs": 25.399999976158142,
+          "sampledAtMs": 615.5999999940395,
+          "viewport": {
+            "width": 1280,
+            "height": 720,
+            "dpr": 1
+          },
+          "decodedResourceBytes": 510445,
+          "resources": 30
+        },
+        {
+          "project": "desktop-lab",
+          "run": 2,
+          "lcpMs": 108,
+          "cls": 0,
+          "domContentLoadedMs": 22.599999994039536,
+          "sampledAtMs": 597.0999999940395,
+          "viewport": {
+            "width": 1280,
+            "height": 720,
+            "dpr": 1
+          },
+          "decodedResourceBytes": 510445,
+          "resources": 30
+        },
+        {
+          "project": "desktop-lab",
+          "run": 3,
+          "lcpMs": 144,
+          "cls": 0,
+          "domContentLoadedMs": 25.30000001192093,
+          "sampledAtMs": 619.5999999940395,
+          "viewport": {
+            "width": 1280,
+            "height": 720,
+            "dpr": 1
+          },
+          "decodedResourceBytes": 510445,
+          "resources": 30
+        },
+        {
+          "project": "mobile-lab",
+          "run": 1,
+          "lcpMs": 64,
+          "cls": 0,
+          "domContentLoadedMs": 19.19999998807907,
+          "sampledAtMs": 585.4000000059605,
+          "viewport": {
+            "width": 390,
+            "height": 664,
+            "dpr": 3
+          },
+          "decodedResourceBytes": 957983,
+          "resources": 18
+        },
+        {
+          "project": "mobile-lab",
+          "run": 2,
+          "lcpMs": 72,
+          "cls": 0,
+          "domContentLoadedMs": 28.900000005960464,
+          "sampledAtMs": 588.6999999880791,
+          "viewport": {
+            "width": 390,
+            "height": 664,
+            "dpr": 3
+          },
+          "decodedResourceBytes": 957983,
+          "resources": 18
+        },
+        {
+          "project": "mobile-lab",
+          "run": 3,
+          "lcpMs": 68,
+          "cls": 0,
+          "domContentLoadedMs": 22.900000005960464,
+          "sampledAtMs": 583.0999999940395,
+          "viewport": {
+            "width": 390,
+            "height": 664,
+            "dpr": 3
+          },
+          "decodedResourceBytes": 957983,
+          "resources": 18
+        }
+      ]
+    }
+  },
+  "resources": {
+    "initialJsGzipBytes": 48016,
+    "initialJsLimit": 50000,
+    "initialCssGzipBytes": 21106,
+    "initialCssLimit": 22000
+  },
+  "manual": {
+    "integratedBrowserPreparation": true,
+    "viewport320": true,
+    "physicalDevice": false,
+    "physicalAirplaneMode": false,
+    "nativeInstallation": false,
+    "voiceOver": false
+  }
+}

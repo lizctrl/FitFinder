@@ -1,0 +1,36 @@
+import { readFile, writeFile, readdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { resolve, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/** Explicit offline scope: app screens and WebP illustrations; no PDF or remote data. */
+export async function buildOffline(root) {
+  const manifest = JSON.parse(await readFile(join(root, '.vite/manifest.json'), 'utf8'));
+  const files = new Set(['index.html', 'favicon.svg', 'app-icon.svg', 'app.webmanifest']);
+  const visited = new Set();
+  function visit(key) {
+    if (visited.has(key)) return;
+    visited.add(key);
+    const entry = manifest[key];
+    if (!entry) throw Error(`Missing offline screen: ${key}`);
+    files.add(entry.file);
+    for (const css of entry.css ?? []) files.add(css);
+    for (const dependency of entry.imports ?? []) visit(dependency);
+  }
+  for (const key of ['index.html', 'src/components/live-workout.ts', 'src/components/body-intelligence.ts', 'src/components/progress-center.ts', 'src/components/offline-panel.ts']) visit(key);
+  for (const file of await readdir(join(root, 'images/anatomia/responsive'))) if (/^[a-z0-9-]+\.webp$/.test(file)) files.add(`images/anatomia/responsive/${file}`);
+  const entries = [];
+  for (const file of [...files].sort()) {
+    if (file.includes('..') || file.startsWith('/') || /(?:routine-pdf|html2canvas|purify|index\.es)-/.test(file)) throw Error(`Unsafe offline asset: ${file}`);
+    const content = await readFile(join(root, file));
+    entries.push({ url: file === 'index.html' ? '/' : `/${file}`, integrity: `sha256-${createHash('sha256').update(content).digest('base64')}`, bytes: content.length });
+  }
+  const bytes = entries.reduce((sum, entry) => sum + entry.bytes, 0);
+  if (bytes > 4_000_000) throw Error('Offline download exceeds 4 MB');
+  const template = await readFile(new URL('../src/offline/worker.js', import.meta.url), 'utf8');
+  const version = createHash('sha256').update(JSON.stringify(entries)).update(template).digest('hex').slice(0, 16);
+  await writeFile(join(root, 'sw.js'), `const BUILD = ${JSON.stringify({ version, entries, bytes })};\n${template}`);
+  console.log(`Offline: ${entries.length} recursos, ${bytes} bytes, versión ${version}`);
+  return { version, entries, bytes };
+}
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await buildOffline(resolve(process.argv[2] ?? 'dist'));

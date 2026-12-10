@@ -182,6 +182,19 @@ async function prepareLive(value: LivePreparation): Promise<void> {
 }
 const liveShortcut = document.createElement('a'); liveShortcut.href = '#live-workout'; liveShortcut.className = 'primary-button'; liveShortcut.textContent = 'Entrenar en vivo';
 document.querySelector('.hub-shortcuts')!.prepend(liveShortcut);
+const offlineSettings = document.createElement('details'); offlineSettings.className = 'offline-settings';
+offlineSettings.innerHTML = '<summary>Uso sin conexión y actualizaciones</summary><div class="offline-content"><p>Abre este panel para preparar la app.</p></div>';
+document.querySelector('#backups')!.append(offlineSettings);
+let offlinePanel: ReturnType<typeof import('./components/offline-panel')['createOfflinePanel']> | undefined;
+let offlineLoading = false;
+offlineSettings.addEventListener('toggle', () => {
+  if (!offlineSettings.open || offlineLoading) return;
+  if (offlinePanel) { offlinePanel.verify(); return; }
+  offlineLoading = true;
+  void import('./components/offline-panel').then(({ createOfflinePanel }) => { offlinePanel = createOfflinePanel(offlineSettings.querySelector<HTMLElement>('.offline-content')!); }).catch(() => {
+    const note = offlineSettings.querySelector('p'); if (note) note.textContent = 'No pudimos abrir esta opción. Conéctate y vuelve a cerrar y abrir el panel.';
+  }).finally(() => { offlineLoading = false; });
+});
 const assistant = createAssistantPanel(document.querySelector<HTMLElement>('#assistant-content')!, exercises, routines, render);
 
 function render(): void {
@@ -191,7 +204,7 @@ function render(): void {
   document.querySelector<HTMLElement>('#live-workout')!.hidden = !inLive;
   if (inLive) void loadLive();
   const inHome = currentView === 'home';
-  if (inHome) hub.refresh();
+  if (inHome) { hub.refresh(); offlinePanel?.refresh(); }
   document.querySelector<HTMLElement>('#home')!.hidden = !inHome;
   document.querySelector<HTMLElement>('.hero')!.hidden = currentView !== 'exercises';
   const inAssistant = currentView === 'assistant';
@@ -287,7 +300,7 @@ function syncView(): void {
     document.querySelector<HTMLInputElement>('.assistant-search input')!.focus({ preventScroll: true });
     return;
   }
-  if (location.hash === '#backups') { document.querySelector<HTMLDetailsElement>('.backup-panel')!.open = true; document.querySelector('#backups')!.scrollIntoView({ block: 'start' }); return; }
+  if (location.hash === '#backups') { document.querySelector<HTMLDetailsElement>('#backups .backup-panel')!.open = true; document.querySelector('#backups')!.scrollIntoView({ block: 'start' }); return; }
   document.querySelector(currentView === 'home' ? '#home' : currentView === 'routines' ? '#routines' : '#catalog')!.scrollIntoView({ block: 'start' });
   document.querySelector<HTMLHeadingElement>(currentView === 'home' ? '#hub-title' : currentView === 'routines' ? '#routines-title' : '#catalog-title')!.focus({ preventScroll: true });
 }

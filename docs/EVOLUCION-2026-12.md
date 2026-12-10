@@ -221,3 +221,8 @@ Signature Experience publicado en `f5b0451`: CI #21, Vercel Ready y veinte prueb
 ### Live Workout — 10 de diciembre de 2026
 
 Respaldo integral publicado en `442b9bd`: CI #22, Vercel Ready y doce flujos de producción aprobados. [Live Workout](LIVE-WORKOUT.md) amplía el registro con sesión persistente, series detalladas, cargas/unidades, temporizadores y recuperación, conservando Signature. El desglose es la fuente exacta de repeticiones y volumen; las series efectivas determinan las marcas. Referencia al grupo guardado conecta la agenda sin inferir que todo plan del día se haya realizado. 117 pruebas, 86 E2E y seis cargas aprobados. [Capturas](LIVE-WORKOUT-GALLERY.md). Etapa local pendiente de publicar. El borrador usa un archivo separado del respaldo integral; no se afirma recarga offline completa ni avisos fiables en segundo plano.
+
+
+### Offline Ready — 10 de diciembre de 2026
+
+[Offline Ready](OFFLINE-READY.md) prepara explícitamente pantallas e ilustraciones para recargar y abrir una nueva pestaña sin red, incluyendo recuperación del entrenamiento. Caché estática con integridad, sin APIs ni datos personales; reparación y actualizaciones protegidas. Se conserva Signature. Validación: 123 pruebas, 94 E2E y seis cargas. Queda local sobre Live Workout `fa9a1ad`; no hubo nueva publicación. Se mantienen los límites de PDF/IA con conexión, almacenamiento del navegador, instalación nativa y pruebas físicas.

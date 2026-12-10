@@ -124,3 +124,8 @@ Formato v2 que reúne favoritos, rutinas/grupos/agenda, perfil y sesiones. Vista
 ## FitFinder Live Workout — completado localmente
 
 Entrenamiento preparado/en curso/pausado/interrumpido/completado/cancelado, series variables con calentamiento/efectiva, kg/lb, esfuerzo y notas, relojes por referencias temporales, recuperación y respaldo independiente del borrador. Inicio desde grupos/agenda/Mi espacio o selección manual, gestión dinámica e instrucciones/historial/mapa. Resumen exacto integrado con Progress, Body, historial y agenda, corrección/deshacer conservados. 117 pruebas, 86 E2E y seis cargas aprobadas; compilación y presupuestos correctos. [Entrega y arquitectura](LIVE-WORKOUT.md), [benchmark](LIVE-WORKOUT-BENCHMARK.md), [galería](LIVE-WORKOUT-GALLERY.md). Preparado para publicación; producción permanece en Respaldo integral `442b9bd`. No hay recarga offline completa ni avisos de fondo garantizados.
+
+
+## FitFinder Offline Ready — completado localmente
+
+Preparación opcional de 93 recursos estáticos (2,5 MB), apertura/recarga y recuperación de Live Workout sin red, biblioteca e ilustraciones, agenda, Mi espacio, Body y Progress. Verificación y reparación de descargas, eliminación que conserva datos personales y actualizaciones explícitas bloqueadas con sesiones activas o varias pestañas. Manifiesto web y configuración del worker, sin dependencias nuevas. 123 pruebas, 94 E2E, seis cargas, compilación y presupuestos aprobados. [Entrega, arquitectura, capturas y límites](OFFLINE-READY.md). Pendiente de publicación junto con Live Workout `fa9a1ad`. PDF y proveedor de IA necesitan red; no se afirman instalación nativa, pruebas físicas ni alarmas de fondo garantizadas.
