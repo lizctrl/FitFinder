@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-09",
+  "status": "validated-locally-not-published",
+  "publishedPreviousStage": {
+    "commit": "687e7da",
+    "githubActions": "https://github.com/lizctrl/FitFinder/actions/runs/48426474029",
+    "jobSeconds": 167,
+    "result": "success",
+    "vercel": "Production Ready, source 687e7da, primary domain checked",
+    "productionSmoke": {
+      "passed": 6,
+      "engines": [
+        "Chromium desktop",
+        "WebKit mobile emulation"
+      ],
+      "isolatedBrowserStorage": true
+    }
+  },
+  "checks": {
+    "unit": {
+      "passed": 91,
+      "failed": 0
+    },
+    "e2e": {
+      "passed": 54,
+      "failed": 0,
+      "seconds": 21.6
+    },
+    "load": {
+      "passed": 6,
+      "failed": 0,
+      "seconds": 6.6
+    },
+    "build": "passed",
+    "resources": "passed"
+  },
+  "resourceBytes": {
+    "initialJsGzip": 44658,
+    "initialCssGzip": 20753,
+    "bodyChunkGzip": 4662,
+    "sharedAnalyticsChunkGzip": 2238,
+    "webp": 2113872,
+    "desktopObserved": 497497,
+    "mobileObserved": 936585
+  },
+  "loadSamples": [
+    {
+      "profile": "desktop",
+      "lcpMs": 152,
+      "cls": 0,
+      "resourceBytes": 497497
+    },
+    {
+      "profile": "desktop",
+      "lcpMs": 92,
+      "cls": 0,
+      "resourceBytes": 497497
+    },
+    {
+      "profile": "desktop",
+      "lcpMs": 108,
+      "cls": 0,
+      "resourceBytes": 497497
+    },
+    {
+      "profile": "mobile",
+      "lcpMs": 80,
+      "cls": 0,
+      "resourceBytes": 936585
+    },
+    {
+      "profile": "mobile",
+      "lcpMs": 92,
+      "cls": 0,
+      "resourceBytes": 936585
+    },
+    {
+      "profile": "mobile",
+      "lcpMs": 92,
+      "cls": 0,
+      "resourceBytes": 936585
+    }
+  ],
+  "environment": {
+    "node": "25.8.1 local; CI uses Node 22",
+    "playwright": "1.65.2",
+    "fontNetwork": "blocked",
+    "responsiveWidths": [
+      320,
+      768,
+      1440
+    ],
+    "physicalDeviceTest": false,
+    "voiceOverUsed": false
+  },
+  "limits": [
+    "Seven broad catalogue groups; no secondary-muscle field",
+    "Original regional SVG without clinical review",
+    "No recovery, fatigue or physiological inference",
+    "Local storage; no accounts/sync",
+    "No new stage publication"
+  ]
+}

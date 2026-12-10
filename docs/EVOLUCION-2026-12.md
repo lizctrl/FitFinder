@@ -201,3 +201,8 @@ Consulta [la configuración de la pasarela](IA-CONFIGURACION.md) antes de habili
 ### Publicación de Progress y continuidad del registro — 9 de diciembre de 2026
 
 Progress publicado en `b7b857e`, CI #18 aprobado (2 min 22 s) y Vercel Ready/Current en el dominio principal. La etapa local siguiente, [registro con contexto](REGISTRO-CONTEXTO.md), reutiliza hasta tres sesiones anteriores por ejercicio y permite copiar/deshacer valores antes de confirmar el registro real. No prescribe aumentos de carga ni modifica planes. La progresión personalizada automática mantiene sus requisitos independientes de revisión profesional.
+
+
+### Body Intelligence — 9 de diciembre de 2026
+
+Registro con contexto publicado primero en `687e7da`, con CI #19 aprobado, Vercel Ready y seis comprobaciones de producción correctas. [Body Intelligence](BODY-INTELLIGENCE.md) queda completo localmente: anatomía original por siete grupos, tres modos, intervalos y métricas reales, normalizador compartido con Progress e integraciones existentes. [Benchmark de siete aplicaciones](BODY-BENCHMARK.md) y licencias documentados. Validación: 91 pruebas, 54 recorridos E2E y seis cargas; 320 px/tablet/escritorio y ambos motores. No se publicó esta nueva etapa. La revisión profesional y las funciones fisiológicas/personalizadas mantienen sus requisitos independientes.

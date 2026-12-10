@@ -1,5 +1,5 @@
 import { muscleGroups, type Exercise, type MuscleGroup } from '../types/exercise';
-import { bodyOutline, muscleViews } from '../data/muscle-map';
+import { bodyOutline, muscleViews, bodyDetails } from '../data/muscle-map';
 
 export function createMuscleMap(exercises: readonly Exercise[], onToggle: (group: MuscleGroup) => void) {
   const panel = document.createElement('details');
@@ -26,12 +26,12 @@ export function createMuscleMap(exercises: readonly Exercise[], onToggle: (group
     wrapper.id = 'muscle-map-' + view;
     wrapper.hidden = view !== 'front';
     wrapper.innerHTML = `<svg viewBox="0 0 240 470" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${view === 'front' ? 'Mapa frontal del cuerpo' : 'Mapa posterior del cuerpo'}" class="muscle-map-svg" aria-describedby="muscle-map-help">
-      <ellipse cx="120" cy="40" rx="23" ry="30" class="muscle-map-body" />
+
       <path d="${bodyOutline}" class="muscle-map-body" />
       ${muscleViews[view].map(region => `<g role="button" tabindex="0" class="muscle-region" data-muscle="${region.group}" aria-label="${region.group}" aria-pressed="false">
         <path d="${region.path}" />${region.mirrored ? `<path d="${region.path}" transform="translate(240 0) scale(-1 1)" />` : ''}
       </g>`).join('')}
-      <path d="M120 79 V100 M120 274 V310" class="muscle-map-guide" />
+      <path d="${bodyDetails[view]}" class="muscle-map-details" aria-hidden="true" />
     </svg>`;
     drawings.append(wrapper);
   }

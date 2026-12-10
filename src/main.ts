@@ -18,6 +18,7 @@ import type { ExerciseFilters, MuscleGroup } from './types/exercise';
 import './styles/main.css';
 import './styles/premium.css';
 import './styles/progress.css';
+import './styles/body.css';
 
 const icons = { Dumbbell, ArrowUpRight, Search, LayoutGrid, Focus, SlidersHorizontal, RotateCcw, MoveUpRight, Leaf, Heart, House, Layers, Sparkles, ArrowRight, List, Settings2 };
 const app = document.querySelector<HTMLDivElement>('#app');
@@ -82,7 +83,13 @@ const detail = createExerciseDetail(app, {
   toggle: toggleFavorite,
   warning: () => favorites.warning,
   onClose: (id, opener) => {
+    const fromBody = !!opener?.closest('.body-intelligence');
     if (detailChanged) { render(); detailChanged = false; }
+    if (fromBody && currentView === 'home') {
+      const replacement = document.querySelector<HTMLButtonElement>(`.body-intelligence button[data-body-detail="${id}"]`);
+      if (!replacement) document.querySelector<HTMLHeadingElement>('#body-title')!.focus({ preventScroll: true });
+      return replacement;
+    }
     if (opener?.classList.contains('hero-exercise-open') && !document.querySelector<HTMLElement>('.hero')!.hidden) return opener;
     if (currentView === 'routines') {
       routineView.render();
@@ -117,7 +124,35 @@ const muscleMap = createMuscleMap(exercises, toggleMuscle);
 document.querySelector('#muscle-map-container')!.append(muscleMap.panel);
 createBackupPanel(document.querySelector<HTMLElement>('#backups')!, favorites, routines, exercises.map(exercise => exercise.id), render);
 
-const hub = createTrainingHub(document.querySelector<HTMLElement>('#home')!, exercises, training, routines, () => favorites.size, render);
+const hub = createTrainingHub(document.querySelector<HTMLElement>('#home')!, exercises, training, routines, () => favorites.size, render, {
+  detail: (exercise, opener) => detail.open(exercise, opener),
+  navigate: (target, group, selectedEquipment, exerciseId) => {
+    const apply = () => {
+      if (target === 'catalog') {
+        selectedMuscles.clear(); selectedMuscles.add(group); muscle.value = group;
+        search.value = difficulty.value = ''; equipment.value = selectedEquipment; render();
+        document.querySelector<HTMLElement>('#catalog-title')!.focus();
+      } else if (target === 'assistant') {
+        const form = document.querySelector<HTMLFormElement>('.assistant-search')!;
+        (form.elements.namedItem('query') as HTMLInputElement).value = '';
+        (form.elements.namedItem('muscle') as HTMLSelectElement).value = group;
+        (form.elements.namedItem('equipment') as HTMLSelectElement).value = selectedEquipment;
+        (form.elements.namedItem('difficulty') as HTMLSelectElement).value = '';
+        form.requestSubmit(); form.querySelector<HTMLInputElement>('input')!.focus();
+      } else {
+        const exercise = exercises.find(value => value.id === exerciseId);
+        const palette = document.querySelector<HTMLInputElement>('#routine-exercise-search')!;
+        palette.value = exercise?.name ?? ''; palette.dispatchEvent(new Event('input'));
+        const control = [...document.querySelectorAll<HTMLButtonElement>('.routine-palette button[data-exercise]')].find(button => button.dataset.exercise === exerciseId);
+        if (control) { if (control.getAttribute('aria-pressed') !== 'true') control.click(); control.focus(); }
+        else palette.focus();
+      }
+    };
+    const hash = '#' + target;
+    if (location.hash === hash) { syncView(); apply(); }
+    else { window.addEventListener('hashchange', apply, { once: true }); location.hash = hash; }
+  },
+});
 
 const assistant = createAssistantPanel(document.querySelector<HTMLElement>('#assistant-content')!, exercises, routines, render);
 

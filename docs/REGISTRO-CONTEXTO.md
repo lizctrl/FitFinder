@@ -1,6 +1,6 @@
 # Registro con contexto
 
-Estado: implementado y validado localmente el 9 de diciembre de 2026. Pendiente de publicación. Progress ya está publicado en `b7b857e`, con [CI #18 aprobado](https://github.com/lizctrl/FitFinder/actions/runs/48423232673) y [Vercel Ready/Current](https://vercel.com/virtual-buddy/fit-finder/J9NdBfjD7Yo9pGGuwgN2N8dvt8qb).
+Estado: publicado y verificado el 9 de diciembre de 2026 en `687e7da`. [GitHub Actions #19](https://github.com/lizctrl/FitFinder/actions/runs/48426474029) aprobado (validate: 2 min 47 s), Vercel Production Ready con el mismo commit y dominio principal comprobado. Seis flujos reales en producción aprobados en Chromium/WebKit con almacenamiento de prueba aislado: copia/deshacer/confirmación, persistencia, borradores, corrección/deshacer y 320 px. No se modificaron datos personales. Progress ya está publicado en `b7b857e`, con [CI #18 aprobado](https://github.com/lizctrl/FitFinder/actions/runs/48423232673) y [Vercel Ready/Current](https://vercel.com/virtual-buddy/fit-finder/J9NdBfjD7Yo9pGGuwgN2N8dvt8qb).
 
 ## Flujo
 

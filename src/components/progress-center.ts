@@ -1,3 +1,4 @@
+import type { MuscleGroup } from '../types/exercise';
 import { buildProgressAnalytics, type ProgressAnalytics, type ProgressPeriod, type ExerciseProgress } from '../assistant/progress-analytics';
 import { localDate } from '../state/training';
 import { routineDateLabel } from '../types/routine';
@@ -38,7 +39,7 @@ function svgNode(tag: string, attributes: Record<string, string>, text?: string)
 }
 
 /** No chart dependencies, tracking, or extra persistent state. Rebuilt from current sessions. */
-export function createProgressCenter(container: HTMLElement, catalogue: readonly Exercise[], onHistory: (exerciseId?: string) => void) {
+export function createProgressCenter(container: HTMLElement, catalogue: readonly Exercise[], onHistory: (exerciseId?: string) => void, onBody?: (group: MuscleGroup, period: ProgressPeriod) => void) {
   container.className = 'ff-progress'; container.id = 'fitfinder-progress'; container.setAttribute('aria-labelledby', 'ff-progress-title');
   container.innerHTML = `<header class="ff-progress-header"><div><span class="eyebrow">FITFINDER / PROGRESS</span><h2 id="ff-progress-title" tabindex="-1">Tu esfuerzo,<br /><em>en perspectiva.</em></h2><p>Tus sesiones cuentan una historia. Descubre la tuya.</p></div><div class="ff-progress-periods" role="group" aria-label="Período de progreso"></div></header><p class="ff-progress-range" role="status"></p><div class="ff-progress-content"></div>`;
   const periods = container.querySelector<HTMLElement>('.ff-progress-periods')!;
@@ -221,14 +222,16 @@ export function createProgressCenter(container: HTMLElement, catalogue: readonly
   }
   function renderMuscles(grid: HTMLElement) {
     const node = card('Dónde pones tu energía', 'Distribución de series por grupo principal. No representa activación ni recuperación muscular.');
+    let selectedBodyGroup: MuscleGroup = 'Piernas';
     const list = element('div', '', 'ff-progress-muscles'); const detail = element('p', 'Selecciona un grupo para leer su reparto.', 'ff-progress-detail'); detail.setAttribute('role', 'status');
     for (const muscle of data.muscles) {
-      const control = button('', () => { for (const button of list.querySelectorAll('button')) button.setAttribute('aria-pressed', 'false'); control.setAttribute('aria-pressed', 'true'); detail.textContent = `${muscle.group}: ${muscle.sets} series · ${number(muscle.share * 100, 1)} % de las series registradas.`; }, 'ff-progress-muscle');
+      const control = button('', () => { selectedBodyGroup = muscle.group; for (const button of list.querySelectorAll('button')) button.setAttribute('aria-pressed', 'false'); control.setAttribute('aria-pressed', 'true'); detail.textContent = `${muscle.group}: ${muscle.sets} series · ${number(muscle.share * 100, 1)} % de las series registradas.`; }, 'ff-progress-muscle');
       control.setAttribute('aria-pressed', 'false'); control.setAttribute('aria-label', `${muscle.group}: ${muscle.sets} series`);
       control.append(element('span', muscle.group), element('strong', `${muscle.sets} · ${number(muscle.share * 100, 0)} %`));
       const fill = element('span'); fill.dataset.muscleFill = ''; fill.style.setProperty('--bar-size', `${muscle.share * 100}%`); control.append(fill); list.append(control);
     }
     node.append(list, detail, dataTable('distribución muscular', ['Grupo principal', 'Series', 'Porcentaje'], data.muscles.map(muscle => [muscle.group, muscle.sets, number(muscle.share * 100, 2) + ' %']))); grid.append(node);
+    if (onBody) node.append(button('Ver mapa muscular ↗', () => onBody(selectedBodyGroup, data.period)));
   }
   function renderActivity(grid: HTMLElement) {
     const node = card('La constancia deja huella', 'Cada casilla representa sesiones guardadas, no toda tu actividad física.', true);

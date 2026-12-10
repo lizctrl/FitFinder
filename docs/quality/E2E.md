@@ -51,3 +51,8 @@ La ampliación local de corrección eleva la suite a doce casos por navegador (2
 ## FitFinder Progress — ampliación local
 
 Siete casos nuevos por proyecto: vacío sin gráficos ficticios; cifras/filtros/récords/tablas/teclado; corrección/deshacer con recálculo y persistencia; 320 px con detalles abiertos; revisión visual y enlace al historial; colores forzados/movimiento reducido/foco al adaptar tamaño; 1000 sesiones con calendario completo y DOM acotado. Total: 38 ejecuciones en dos navegadores. Las pruebas de lógica/recursos suben a 79. Condiciones, capturas y límites en [FITFINDER-PROGRESS.md](../FITFINDER-PROGRESS.md).
+
+
+## Body Intelligence — validación local
+
+`e2e/body.spec.ts` incorpora cinco flujos en dos motores (10 ejecuciones): atlas vacío y teclado, actividad/distribución/personalizado, navegación contextual y foco tras favoritos, historial/corrección/deshacer/Progress/persistencia y responsive/alto contraste. La suite completa suma **54 ejecuciones aprobadas**. Las capturas reales y las diferencias de plataforma resueltas se describen en [Body Intelligence](../BODY-INTELLIGENCE.md). La etapa anterior registro con contexto se verificó también contra producción en seis contextos aislados; esa prueba no sustituye las pruebas físicas omitidas.

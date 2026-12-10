@@ -1,0 +1,73 @@
+/* Original anatomical atlas: shared by the catalogue and Body Intelligence. */
+.muscle-map-body { fill: #20262c; stroke: #84918f; stroke-width: 1.2; }
+.muscle-map-details { fill: none; stroke: #c1cbbd; stroke-width: .7; opacity: .44; pointer-events: none; stroke-linecap: round; stroke-linejoin: round; }
+.muscle-region path { fill: #3d4c4b; stroke: #a6b2a8; stroke-width: .9; stroke-linejoin: round; }
+.muscle-region:hover path { fill: #5e7163; }
+.muscle-region[aria-pressed="true"] path { fill: var(--color-accent); stroke: #f5f7fa; stroke-width: 2; }
+.muscle-region:focus-visible path { stroke: #fff; stroke-width: 3; stroke-dasharray: 4 2; }
+.body-intelligence { margin: 0 0 36px; padding: clamp(20px,3vw,36px) 0; border-block: 1px solid var(--color-line); }
+.body-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 28px; margin-bottom: 24px; }
+.body-heading h2 { font: 750 clamp(27px,3.1vw,42px)/1.1 var(--font-heading); letter-spacing: -.045em; margin: 9px 0 12px; }
+.body-range { color: var(--color-secondary); font-size: 13px; line-height: 1.6; margin: 0 0 20px; }
+.body-warning:empty { display: none; }
+.body-warning { color: var(--color-warning); font-size: 13px; line-height: 1.6; }
+.body-method { margin-top: 24px; color: var(--color-secondary); font-size: 13px; line-height: 1.7; }
+.body-method summary { min-height: 44px; cursor: pointer; color: var(--color-text); }
+.body-heading p { max-width: 620px; margin: 0; color: var(--color-secondary); line-height: 1.65; font-size: 14px; }
+.body-modes,.body-periods,.body-orientation,.body-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.body-modes { margin: 0 0 20px; }
+.body-intelligence :is(.body-modes,.body-periods,.body-orientation) button { border: 1px solid transparent; border-radius: 7px; min-height: 44px; padding: 10px 14px; background: var(--color-field); color: var(--color-secondary); font: 600 13px/1.35 var(--font-body); cursor: pointer; }
+.body-intelligence :is(.body-modes,.body-periods,.body-orientation) button[aria-pressed="true"] { color: var(--color-accent); background: var(--color-accent-soft); border-color: var(--color-accent); }
+.body-intelligence :is(.body-modes,.body-periods,.body-orientation) button:hover { color: var(--color-text); }
+.body-periods { align-items: center; margin: 0 0 12px; }
+.body-custom { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 16px; }
+.body-custom label { display: grid; gap: 6px; min-width: 0; color: var(--color-secondary); font-size: 12px; }
+.body-intelligence :is(.body-equipment,.body-custom input) { min-height: 44px; padding: 10px 12px; border: 1px solid var(--color-control-line); border-radius: 7px; background: var(--color-field); color: var(--color-text); font: 400 14px/1.4 var(--font-body); }
+.body-custom input { min-width: 0; max-width: 100%; }
+.body-layout { display: grid; grid-template-columns: minmax(240px,.9fr) minmax(0,1.1fr); gap: clamp(24px,4vw,60px); align-items: start; }
+.body-figure { position: relative; min-width: 0; margin: 0; padding: 14px; background: radial-gradient(ellipse at 50% 42%,#bdfb450b,transparent 68%); }
+.body-orientation { justify-content: center; }
+.body-drawings { min-width: 0; }
+.body-drawings svg { display: block; width: 100%; height: auto; max-width: 280px; max-height: 540px; margin: 16px auto 0; }
+.body-figure figcaption,.body-legend { color: var(--color-secondary); font-size: 12px; line-height: 1.6; text-align: center; }
+.body-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin-top: 16px; }
+.body-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.body-legend i { display: inline-block; width: 10px; height: 10px; border: 1px solid #a6b2a8; border-radius: 2px; }
+.body-intelligence [data-level="0"] path { fill: #26302d; }
+.body-intelligence [data-level="1"] path { fill: #3c6039; }
+.body-intelligence [data-level="2"] path { fill: #6c913c; }
+.body-intelligence [data-level="3"] path { fill: #94c141; }
+.body-intelligence [data-level="4"] path { fill: #bdfb45; }
+.body-intelligence .muscle-region[aria-pressed="true"] path { stroke: #fff; stroke-width: 2.2; }
+.body-intelligence[data-mode="explore"] .muscle-region[aria-pressed="true"] path { fill: var(--color-accent); }
+.body-insight { min-width: 0; padding-top: 10px; }
+.body-insight h3 { font: 750 clamp(24px,2.7vw,34px)/1.2 var(--font-heading); letter-spacing: -.035em; margin: 0 0 10px; }
+.body-insight > label { display: grid; gap: 8px; color: var(--color-secondary); font-size: 13px; }
+.body-equipment { width: 100%; min-width: 0; }
+.body-insight p { color: var(--color-secondary); font-size: 14px; line-height: 1.65; }
+.body-region-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; margin-bottom: 26px; }
+.body-region-list button { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 46px; min-width: 0; padding: 10px 12px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--color-secondary); text-align: left; font: 500 13px/1.4 var(--font-body); cursor: pointer; }
+.body-region-list button[aria-pressed="true"] { color: var(--color-text); border-color: var(--color-control-line); background: var(--color-field); }
+.body-region-list button:hover { color: var(--color-text); background: var(--color-hover); }
+.body-region-list button strong { color: var(--color-accent); font-size: 13px; white-space: nowrap; }
+.body-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin: 20px 0; padding: 16px 0; border-block: 1px solid var(--color-line); }
+.body-stats p { margin: 0; }
+.body-stats strong { display: block; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; font-size: clamp(20px,2vw,28px); font-weight: 750; letter-spacing: -.03em; color: var(--color-text); }
+.body-stats span { display: block; margin-top: 5px; font-size: 12px; color: var(--color-secondary); }
+.body-observation { margin: 14px 0; }
+.body-exercises { list-style: none; padding: 0; margin: 14px 0 20px; }
+.body-exercises li { padding: 12px 0; border-bottom: 1px solid var(--color-line); }
+.body-exercises :is(a,button) { min-height: 44px; }
+.body-exercises strong { display: block; font-size: 14px; color: var(--color-text); }
+.body-exercises small { display: block; margin-top: 4px; color: var(--color-secondary); font-size: 12px; line-height: 1.5; }
+.body-links { margin-top: 20px; }
+.body-links :is(a,button) { min-height: 44px; }
+.body-empty { padding: 20px 0; color: var(--color-secondary); line-height: 1.7; }
+.body-intelligence :is(button,a,input,select,summary):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+.body-intelligence [hidden] { display: none !important; }
+@media(max-width:900px) { .body-intelligence :is(.body-equipment,.body-custom input) { font-size: 16px; } .body-layout { grid-template-columns: minmax(210px,.85fr) minmax(0,1.15fr); gap: 24px; } .body-drawings svg { max-height: 470px; } }
+@media(max-width:650px) { .body-layout { grid-template-columns: minmax(0,1fr); gap: 16px; } .body-heading { margin-bottom: 20px; } .body-figure { padding: 4px 0; } .body-drawings svg { max-width: 220px; max-height: 430px; } .body-region-list { margin-bottom: 20px; } .body-custom label { flex: 1 1 130px; } .body-modes { gap: 6px; } .body-modes button { flex: 1 1 120px; } }
+@media(prefers-reduced-motion:reduce) { .muscle-region path { transition: none; } }
+@media(forced-colors:active) { .muscle-map-body { fill: Canvas; stroke: CanvasText; } .muscle-map-details { stroke: CanvasText; opacity: .7; } .body-intelligence .muscle-region path { fill: Canvas; stroke: ButtonText; } .body-intelligence .muscle-region:not([data-level="0"]) path { fill: Highlight; stroke: HighlightText; } .muscle-region[aria-pressed="true"] path,.body-intelligence[data-mode] .muscle-region[aria-pressed="true"] path { fill: Highlight; stroke: HighlightText; stroke-width: 3; stroke-dasharray: 3 2; } .muscle-region:focus-visible path { stroke: CanvasText; stroke-width: 4; } .body-intelligence button[aria-pressed="true"] { border-color: Highlight; text-decoration: underline; } .body-region-list button strong { color: CanvasText; } }
+
+.body-equipment { appearance: none; height: 48px; padding-right: 36px !important; background-image: linear-gradient(45deg, transparent 50%, #afb6c5 50%), linear-gradient(135deg, #afb6c5 50%, transparent 50%); background-position: right 17px top 50%, right 12px top 50%; background-size: 5px 5px; background-repeat: no-repeat; }

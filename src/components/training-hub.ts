@@ -3,6 +3,9 @@ import { difficulties, equipmentOptions, muscleGroups, type Exercise } from '../
 import { weekdays, routineDateLabel, type RoutineItem } from '../types/routine';
 import { weeklySchedule } from '../assistant/training-schedule';
 import { createExerciseHistory } from './exercise-history';
+import type { BodyActions } from './body-intelligence';
+import type { MuscleGroup } from '../types/exercise';
+import type { ProgressPeriod } from '../assistant/progress-analytics';
 import { createRecordReference } from './record-reference';
 import type { TrainingStore } from '../state/training';
 import { localDate } from '../state/training';
@@ -10,7 +13,7 @@ import type { RoutinesStore } from '../state/routines';
 import { analyzeProgress, coachMessage, createTrainingPlan, estimateMinutes, findAlternatives, reviewRecovery, validateProposal } from '../assistant/workout-agents';
 import { generateWorkout } from '../assistant/hybrid';
 
-export function createTrainingHub(container: HTMLElement, catalogue: Exercise[], training: TrainingStore, routines: RoutinesStore, favoriteCount: () => number, onChange: () => void) {
+export function createTrainingHub(container: HTMLElement, catalogue: Exercise[], training: TrainingStore, routines: RoutinesStore, favoriteCount: () => number, onChange: () => void, bodyNavigation: Pick<BodyActions, 'navigate' | 'detail'>) {
   container.innerHTML = `<div class="section-heading"><div><span class="eyebrow muted">TU ENTRENAMIENTO, CON CONTEXTO</span><h1 id="hub-title" tabindex="-1">Cada sesión cuenta<span>.</span></h1><p class="section-subtitle">Tu plan, tu actividad y tu siguiente paso. Todo en un mismo lugar.</p></div></div>
     <div class="hub-metrics" aria-label="Resumen de actividad"></div>
     <p class="hub-feedback" role="status" aria-live="polite"></p>
@@ -72,6 +75,29 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
   progressHost.setAttribute('aria-label', 'FitFinder Progress');
   progressHost.innerHTML = '<p role="status">Preparando tu centro de progreso…</p>';
   container.querySelector('.hub-shortcuts')!.after(progressHost);
+  const bodyHost = document.createElement('section'); bodyHost.className = 'body-loading';
+  bodyHost.innerHTML = '<p role="status">Preparando tu mapa muscular…</p>';
+  progressHost.before(bodyHost);
+  let bodyCenter: { render(values: readonly Session[], warning?: string): void; select(group: MuscleGroup, period?: ProgressPeriod): void } | undefined;
+  let bodyLoading = false;
+  function openHistory(exerciseId?: string) {
+    const target = container.querySelector<HTMLElement>('.hub-progress')!;
+    const select = target.querySelector<HTMLSelectElement>('select')!;
+    if (exerciseId && [...select.options].some(option => option.value === exerciseId)) { select.value = exerciseId; select.dispatchEvent(new Event('change')); }
+    target.scrollIntoView({ block: 'start' });
+    if (!select.parentElement!.hidden) select.focus({ preventScroll: true });
+    else { const heading = target.closest('section')!.querySelector('h2')!; heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+  }
+  function refreshBody() {
+    if (bodyCenter) { bodyCenter.render(training.data.sessions, training.warning); return; }
+    if (bodyLoading) return; bodyLoading = true;
+    void import('./body-intelligence').then(({ createBodyIntelligence }) => {
+      bodyCenter = createBodyIntelligence(bodyHost, catalogue, { ...bodyNavigation, history: openHistory, progress: () => {
+        const target = progressHost.querySelector<HTMLElement>('h2') ?? progressHost; target.tabIndex = -1; target.scrollIntoView({ block: 'start' }); target.focus({ preventScroll: true });
+      } }); bodyCenter.render(training.data.sessions, training.warning);
+    }).catch(() => { bodyLoading = false; bodyHost.replaceChildren(); const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'secondary-button'; retry.textContent = 'Reintentar mapa muscular'; retry.addEventListener('click', refreshBody); bodyHost.append(retry); });
+  }
+  const bodyShortcut = document.createElement('button'); bodyShortcut.type = 'button'; bodyShortcut.className = 'secondary-button'; bodyShortcut.textContent = 'Mapa y actividad'; bodyShortcut.addEventListener('click', () => bodyCenter?.select('Piernas', '30')); shortcuts.append(bodyShortcut);
   let progress: { render(sessions: readonly Session[], warning?: string): void } | undefined;
   let progressLoading = false;
   let progressRefreshScheduled = false;
@@ -86,14 +112,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     if (progressLoading) return;
     progressLoading = true;
     void import('./progress-center').then(({ createProgressCenter }) => {
-      progress = createProgressCenter(progressHost, catalogue, exerciseId => {
-        const target = container.querySelector<HTMLElement>('.hub-progress')!;
-        const select = target.querySelector<HTMLSelectElement>('select')!;
-        if (exerciseId && [...select.options].some(option => option.value === exerciseId)) { select.value = exerciseId; select.dispatchEvent(new Event('change')); }
-        target.scrollIntoView({ block: 'start', behavior: 'auto' });
-        if (!select.parentElement!.hidden) select.focus({ preventScroll: true });
-        else { const heading = target.closest('section')?.querySelector('h2'); if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); } }
-      });
+      progress = createProgressCenter(progressHost, catalogue, openHistory, (group, period) => bodyCenter?.select(group, period));
       progress.render(training.data.sessions, training.warning);
     }).catch(() => {
       progressLoading = false;
@@ -316,6 +335,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
   });
   function refresh(): void {
     refreshProgress();
+    refreshBody();
     const analysis = analyzeProgress(training.data.sessions);
     container.querySelector('.hub-coach')!.textContent = coachMessage(training.data.sessions, training.data.preferences);
     const routineCount = routines.list.length;

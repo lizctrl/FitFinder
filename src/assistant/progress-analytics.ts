@@ -89,10 +89,9 @@ function bucket(sessions: readonly Session[], key: (date: string) => string) {
   return [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([date, values]) => ({ date, ...summarize(values) }));
 }
 
-/** Only completed-session records enter analytics; plans and future dates never do. */
-export function buildProgressAnalytics(input: readonly unknown[], catalogue: readonly Exercise[], period: ProgressPeriod, referenceDate: string): ProgressAnalytics {
+/** Canonical validation shared by Progress and Body Intelligence. */
+export function normalizeProgressSessions(input: readonly unknown[], catalogue: readonly Exercise[], referenceDate: string): { sessions: Session[]; quality: ProgressAnalytics['quality'] } {
   if (!isRoutineDate(referenceDate)) throw new Error('La fecha de referencia no es válida.');
-  if (!['7', '30', '90', 'all'].includes(period)) throw new Error('El período no es válido.');
   const quality: ProgressAnalytics['quality'] = { excludedSessions: 0, excludedItems: 0, unknownExerciseItems: 0, duplicateSessionIds: 0, futureSessions: 0 };
   const allowed = new Map(catalogue.map(exercise => [exercise.id, exercise]));
   const sessions: Session[] = [];
@@ -115,6 +114,15 @@ export function buildProgressAnalytics(input: readonly unknown[], catalogue: rea
     sessions.push({ id: value.id, date: value.date, name: value.name, minutes: value.minutes, items });
   }
   sessions.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+  return { sessions, quality };
+}
+
+/** Only completed-session records enter analytics; plans and future dates never do. */
+export function buildProgressAnalytics(input: readonly unknown[], catalogue: readonly Exercise[], period: ProgressPeriod, referenceDate: string): ProgressAnalytics {
+  if (!isRoutineDate(referenceDate)) throw new Error('La fecha de referencia no es válida.');
+  if (!['7', '30', '90', 'all'].includes(period)) throw new Error('El período no es válido.');
+  const { sessions, quality } = normalizeProgressSessions(input, catalogue, referenceDate);
+  const allowed = new Map(catalogue.map(exercise => [exercise.id, exercise]));
   const requestedDays = period === 'all' ? null : Number(period);
   const rawStart = requestedDays === null ? sessions[0]?.date ?? referenceDate : shift(referenceDate, 1 - requestedDays);
   const start = rawStart < '0001-01-01' ? '0001-01-01' : rawStart;
