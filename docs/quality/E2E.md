@@ -61,3 +61,8 @@ Siete casos nuevos por proyecto: vacío sin gráficos ficticios; cifras/filtros/
 ## Signature Experience — validación local
 
 `e2e/signature.spec.ts` añade dos flujos en dos motores: galería/estados y matriz de ocho anchos. El total es **58 ejecuciones aprobadas**. Comprueba búsqueda con foco, controles de filtro/registro ≥44 px, texto del asistente en columna amplia, navegación y ausencia de desbordamiento en 320/360/390/430/768/1024/1440/1920. Las 91 pruebas y los seis perfiles/muestras de carga siguen aprobados; la evidencia visual no se reduce a tests. [Tres rondas, galería y límites](../SIGNATURE-EXPERIENCE.md). Body Intelligence anterior se comprobó también contra producción: diez flujos aislados aprobados.
+
+
+## Respaldo integral — validación local, 10 de diciembre de 2026
+
+`e2e/backup-integral.spec.ts` añade seis flujos por motor: exportación y restauración a contexto nuevo con cancelación y persistencia; conflictos e idempotencia con corrección/deshacer; archivos y almacenamiento dañados; capacidad acumulada de sesiones; fallo parcial de escritura recuperable mediante descarga; y capacidad acumulada de rutinas antes de escribir. Total **70 ejecuciones aprobadas**, sin reintentos. Las pruebas de lógica/recursos suman **95**. Se verifican perfil/precaución, agenda, descansos y actualización de Progress. Revisión manual adicional a 320 px, teclado y enlace directo `#backups`, sin VoiceOver ni pruebas físicas omitidas. [Capturas y límites](../RESPALDO-INTEGRAL.md). Signature se publicó antes: CI #21, Vercel y veinte pruebas aisladas de producción aprobadas.

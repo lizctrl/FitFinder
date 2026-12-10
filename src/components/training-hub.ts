@@ -49,7 +49,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       <div class="hub-log-items"></div><div class="hub-log-actions"><button type="submit" class="primary-button">Confirmar registro</button><p class="hub-log-status" role="status" tabindex="-1"></p></div></form></details>
     <section class="hub-card"><h2>Tu progreso registrado</h2><div class="hub-progress"></div></section>
     <details class="hub-card"><summary>Privacidad y datos de entrenamiento</summary>
-      <p>El perfil y las sesiones se exportan por separado del respaldo de rutinas. Importar añade sesiones nuevas y conserva el perfil existente.</p>
+      <p>Puedes exportar perfil y sesiones solos aquí, o incluirlos en la copia integral de Datos y respaldo. Importar añade sesiones nuevas y conserva el perfil existente.</p>
       <button type="button" class="secondary-button hub-export">Exportar perfil y sesiones</button>
       <label>Importar perfil y sesiones<input class="hub-import" aria-describedby="hub-import-status" type="file" accept=".json,application/json" /></label><p class="hub-import-status" id="hub-import-status" role="status"></p>
       <details><summary>Borrar perfil y sesiones</summary><p>Esta acción borra el perfil y el registro de sesiones de este navegador.</p>
@@ -170,6 +170,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     (field(profile, 'consent') as HTMLInputElement).checked = true;
   }
   fillProfile();
+  let renderedPreferences = JSON.stringify(training.data.preferences);
   profile.addEventListener('submit', event => {
     event.preventDefault(); const data = new FormData(profile);
     const preferences = { goal: data.get('goal'), level: data.get('level'), focus: data.get('focus'), minutes: Number(data.get('minutes')), days: data.getAll('days'), equipment: data.getAll('equipment'), precaution: data.has('precaution') };
@@ -335,6 +336,8 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     else feedback.textContent = training.warning;
   });
   function refresh(): void {
+    const preferencesKey = JSON.stringify(training.data.preferences);
+    if (preferencesKey !== renderedPreferences) { fillProfile(); renderedPreferences = preferencesKey; }
     refreshProgress();
     refreshBody();
     const analysis = analyzeProgress(training.data.sessions);

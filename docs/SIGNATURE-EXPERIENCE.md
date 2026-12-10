@@ -1,8 +1,12 @@
 # FitFinder Signature Experience
 
-Estado: refinamiento integral completado y validado localmente el 9 de diciembre de 2026, **pendiente de autorización para publicar**. Esta etapa mejora diseño y presentación; no incorpora nuevas funciones de entrenamiento, almacenamiento o IA.
+Estado: refinamiento integral completado y validado localmente el 9 de diciembre de 2026, publicado el 10 de diciembre de 2026 como `f5b0451`. Esta etapa mejora diseño y presentación; no incorpora nuevas funciones de entrenamiento, almacenamiento o IA.
 
 Primero se publicó Body Intelligence (`baa1e76`): [GitHub Actions #20](https://github.com/lizctrl/FitFinder/actions/runs/48455099346) aprobado (validate: 2 min 23 s), Vercel Production Ready con el mismo commit y dominio principal comprobado. Diez flujos reales sobre producción pasaron en Chromium y WebKit: atlas, tres modos, períodos, contexto, biblioteca, detalle/foco, asistente, constructor, historial/corrección/deshacer/Progress y responsive. Se utilizaron contextos nuevos con datos sintéticos en su almacenamiento aislado; no se modificaron datos personales ni datos de servidor.
+
+## Publicación verificada
+
+[GitHub Actions #21](https://github.com/lizctrl/FitFinder/actions/runs/48573418331) aprobado (validate: 2 min 50 s). Vercel Production Ready con fuente `f5b0451` y dominio https://fit-finder-coral.vercel.app/ comprobado. Veinte pruebas de producción aprobadas en Chromium y WebKit (Signature, Body Intelligence y registro con contexto), en contextos aislados con datos sintéticos. No se modificaron datos personales. La advertencia del runtime Node de Actions no impidió la ejecución.
 
 ## Dirección y diagnóstico
 

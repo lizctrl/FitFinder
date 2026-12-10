@@ -4,20 +4,22 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { randomUUID } from 'node:crypto';
 import ts from 'typescript';
-function setup(blocked = false) {
+function setup(blocked = false, savedTraining) {
   const cache = new Map(); const storage = new Map();
+  if (savedTraining !== undefined) storage.set('fitfinder.training.v1', savedTraining);
   const window = {localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>{if(blocked) throw Error('quota'); storage.set(key,value);}}};
   function load(url) {
     if(cache.has(url.href)) return cache.get(url.href);
     const exports={};cache.set(url.href,exports);
     const code=ts.transpileModule(fs.readFileSync(url,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
-    vm.runInNewContext(code,{exports,require:path=>load(new URL(path+'.ts',url)),window,crypto:{randomUUID},TextEncoder});
+    vm.runInNewContext(code,{exports,require:path=>load(new URL(path+'.ts',url)),window,crypto:{randomUUID},TextEncoder,structuredClone});
     return exports;
   }
   const backup=load(new URL('../src/services/backup.ts',import.meta.url));
   const favorites=load(new URL('../src/state/favorites.ts',import.meta.url)).createFavorites(['ex-01','ex-02']);
   const routines=load(new URL('../src/state/routines.ts',import.meta.url)).createRoutines(['ex-01','ex-02']);
-  return {backup,favorites,routines};
+  const training=load(new URL('../src/state/training.ts',import.meta.url)).createTraining(['ex-01','ex-02']);
+  return {backup,favorites,routines,training,storage};
 }
 const fixture=()=>({app:'fitfinder',version:1,exportedAt:'2026-11-06T00:00:00Z',favorites:['ex-01'],routines:[{id:'r1',name:'Fuerza',items:[{exerciseId:'ex-02',sets:3,reps:12},{exerciseId:'ex-01',sets:4,reps:10}]}]});
 test('un respaldo conserva los grupos y distingue sus días al importar', () => {
@@ -101,4 +103,44 @@ test('respaldo conserva fechas y no deduplica entrenamientos programados en fech
   assert.equal(backup.newBackupRoutines(routines.list, other.data.routines).length, 1);
   data.routines[0].groups[0].scheduledDate = '2026-11-03';
   assert.equal(backup.parseBackup(JSON.stringify(data), ['ex-01', 'ex-02']).ok, false);
+});
+
+
+const sessionData = (id = 'session-a', loadKg = 20.25) => ({ id, date: '2026-12-01', name: 'Piernas', minutes: 30, items: [{ exerciseId: 'ex-01', sets: 3, reps: 10, loadKg }] });
+const profileData = () => ({ goal: 'Constancia', level: 'Principiante', days: ['Lunes'], minutes: 30, equipment: ['Peso corporal'], focus: 'Piernas', precaution: true });
+const trainingData = () => ({ version: 1, preferences: profileData(), sessions: [sessionData()] });
+test('respaldo integral conserva perfil, sesiones, agenda y copias independientes; v1 sigue compatible', () => {
+  const { backup } = setup(); const source=trainingData(); const routine=fixture().routines[0];
+  routine.groups=[{id:'group',day:'Miércoles',name:'Piernas',scheduledDate:'2026-12-09',items:[{exerciseId:'ex-01',sets:3,reps:10}]}];
+  const exported=backup.createBackup(['ex-01'],[routine],source);
+  assert.equal(exported.version,2); source.sessions[0].items[0].loadKg=99; source.preferences.days.push('Martes');
+  const parsed=backup.parseBackup(JSON.stringify(exported),['ex-01','ex-02']);
+  assert.equal(parsed.ok,true); assert.equal(parsed.data.training.sessions[0].items[0].loadKg,20.25);
+  assert.equal(parsed.data.training.preferences.days.length,1); assert.equal(parsed.data.routines[0].groups[0].scheduledDate,'2026-12-09');
+  assert.equal(backup.parseBackup(JSON.stringify(fixture()),['ex-01','ex-02']).data.version,1);
+});
+test('v2 rechaza entrenamiento incompleto, sesiones duplicadas, futuros y elementos corruptos antes de importar', () => {
+  const { backup }=setup();
+  for(const mutate of [d=>delete d.training,d=>d.training.version=2,d=>d.training.preferences.precaution='yes',d=>d.training.sessions.push(d.training.sessions[0]),d=>d.training.sessions[0].date='9999-12-31',d=>d.training.sessions[0].items[0].loadKg=-1,d=>d.training.sessions[0].items[0].exerciseId='unknown']) {
+    const data=backup.createBackup([],[],trainingData()); mutate(data);
+    assert.equal(backup.parseBackup(JSON.stringify(data),['ex-01','ex-02']).ok,false);
+  }
+});
+test('vista previa distingue nuevas, idénticas y conflictos sin sustituir correcciones; importar es idempotente', () => {
+  const { backup,training }=setup(); const source=trainingData(); assert.equal(training.importData(source),true);
+  assert.equal(training.updateRecord('session-a','ex-01',4,8,25),true);
+  const incoming=trainingData(); incoming.sessions.push(sessionData('session-b',0));
+  const before=JSON.stringify(training.data);
+  const preview=backup.previewTrainingImport(training.data,incoming);
+  assert.equal(preview.added,1); assert.equal(preview.conflicts,1); assert.equal(preview.profile,'preserved'); assert.equal(JSON.stringify(training.data),before);
+  assert.equal(training.importData(incoming),true); assert.equal(training.data.sessions[0].items[0].loadKg,25);
+  assert.equal(training.importData(incoming),true); assert.equal(training.data.sessions.length,2);
+  assert.equal(backup.previewTrainingImport(training.data,incoming).repeated,1);
+});
+test('prevalidación detecta capacidad y datos protegidos sin escribir; fallo de cuota conserva copia en memoria', () => {
+  const { training,storage }=setup(); const many={version:1,preferences:null,sessions:Array.from({length:1000},(_,i)=>sessionData(`s-${i}`))};
+  assert.equal(training.importData(many),true); const before=storage.get('fitfinder.training.v1');
+  assert.equal(training.canImportData(trainingData()),false); assert.equal(storage.get('fitfinder.training.v1'),before);
+  const corrupt=setup(false,'{broken'); assert.equal(corrupt.training.readable,false); assert.equal(corrupt.training.canImportData(trainingData()),false); assert.equal(corrupt.training.importData(trainingData()),false); assert.equal(corrupt.storage.get('fitfinder.training.v1'),'{broken');
+  const blocked=setup(true); assert.equal(blocked.training.importData(trainingData()),true); assert.ok(blocked.training.warning); assert.equal(blocked.training.data.sessions.length,1); assert.equal(blocked.training.readable,true);
 });

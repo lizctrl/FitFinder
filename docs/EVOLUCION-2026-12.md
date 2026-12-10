@@ -190,7 +190,7 @@ Las capturas muestran datos de prueba creados en un origen local separado del en
 | Publicado y verificado | Agenda mensual por fechas y conexión con Mi espacio; detalle en [AGENDA-MENSUAL.md](AGENDA-MENSUAL.md) y [PLANIFICACION-SEMANAL.md](PLANIFICACION-SEMANAL.md). |
 | Publicado y verificado | [Historial descriptivo por ejercicio](HISTORIAL-EJERCICIOS.md), con series, repeticiones, cargas y paginación. |
 | Publicado y verificado | [Corrección por ejercicio y deshacer](CORRECCION-REGISTROS.md), conservando la sesión. |
-| Implementado localmente, sin publicar | [FitFinder Progress](FITFINDER-PROGRESS.md): analítica visual, calendario, marcas y comparación, sin datos inventados. |
+| Publicado en `b7b857e` | [FitFinder Progress](FITFINDER-PROGRESS.md): analítica visual, calendario, marcas y comparación, sin datos inventados. |
 | Pendiente de producto | Progresión basada en múltiples sesiones, limitaciones más precisas y revisión profesional del catálogo. |
 | Pendiente de calidad | E2E y mediciones de laboratorio ya publicados en CI. Queda medir rendimiento en dispositivos reales y ampliar la auditoría WCAG dentro del alcance acordado; se mantienen las pruebas físicas omitidas. |
 | Pendiente comercial | Validar demanda Free/Pro, entitlements de servidor, sincronización y soporte. No se activaron pagos ni restricciones. |
@@ -211,3 +211,8 @@ Registro con contexto publicado primero en `687e7da`, con CI #19 aprobado, Verce
 ### Signature Experience — 9 de diciembre de 2026
 
 Body Intelligence publicado primero en `baa1e76`, CI #20 aprobado y diez flujos de producción correctos. [Signature Experience](SIGNATURE-EXPERIENCE.md) refina la experiencia existente sin nuevas funciones: dirección B+A+C documentada, DS2, identidad FF, acción diaria/registro prioritarios, biblioteca y visualizaciones más claras. Tres rondas y 216 capturas; 91 pruebas, 58 E2E y seis cargas aprobados, ocho anchos desde 320 a 1920 en ambos motores. Nuevo commit local limpio, publicación pendiente. [Galería](SIGNATURE-GALLERY.md). Continúan los límites profesionales del catálogo y las validaciones físicas/manuales acordadas.
+
+
+### Respaldo integral — 10 de diciembre de 2026
+
+Signature Experience publicado en `f5b0451`: CI #21, Vercel Ready y veinte pruebas de producción aprobadas. La siguiente etapa local, [respaldo integral](RESPALDO-INTEGRAL.md), cierra la separación entre copias de rutinas y exportación de sesiones: archivo v2, restauración con vista previa, perfil y agenda, compatibilidad v1 y conservación de registros existentes. 95 pruebas, 70 E2E y seis cargas aprobadas. No incorpora sincronización ni transacciones entre claves de localStorage. Las secciones anteriores conservan el contexto histórico de cada entrega.

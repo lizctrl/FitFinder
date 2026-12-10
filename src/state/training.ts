@@ -30,6 +30,12 @@ export function validSession(value: unknown, allowed: ReadonlySet<string>): valu
     return true;
   });
 }
+export function validTrainingData(value: unknown, allowed: ReadonlySet<string>): value is TrainingData {
+  return record(value) && value.version === 1 && (value.preferences === null || validPreferences(value.preferences)) &&
+    Array.isArray(value.sessions) && value.sessions.length <= 1000 && value.sessions.every(session => validSession(session, allowed)) &&
+    new Set(value.sessions.map(session => (session as Session).id)).size === value.sessions.length;
+}
+export const copyTrainingData = (value: TrainingData): TrainingData => ({ version: 1, preferences: value.preferences ? copyPreferences(value.preferences) : null, sessions: value.sessions.map(copySession) });
 export function localDate(date = new Date()): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
@@ -42,15 +48,19 @@ export function createTraining(allowedIds: readonly string[]) {
   if (!stored.ok) { warning = 'No pudimos leer tu perfil y sesiones.'; unreadable = true; }
   else if (stored.value !== null) {
     const value = stored.value;
-    if (record(value) && value.version === 1 && (value.preferences === null || validPreferences(value.preferences)) &&
-      Array.isArray(value.sessions) && value.sessions.length <= 1000 && value.sessions.every(session => validSession(session, allowed)) &&
-      new Set(value.sessions.map(session => (session as Session).id)).size === value.sessions.length) data = { version: 1, preferences: value.preferences ? copyPreferences(value.preferences) : null, sessions: (value.sessions as Session[]).map(copySession) };
+    if (validTrainingData(value, allowed)) data = copyTrainingData(value);
     else { warning = 'El perfil o las sesiones guardadas tienen datos inválidos. Se ha bloqueado su modificación para conservarlos.'; unreadable = true; }
   }
   const persist = (): void => {
     warning = writeStoredValue(TRAINING_KEY, data) ? '' : 'Los cambios de perfil y sesiones funcionan en esta sesión. No se pudieron guardar en el navegador.';
   };
+  const canImport = (value: unknown): value is TrainingData => {
+    if (unreadable || !validTrainingData(value, allowed)) return false;
+    return data.sessions.length + value.sessions.filter(session => !data.sessions.some(existing => existing.id === session.id)).length <= 1000;
+  };
   return {
+    get readable(): boolean { return !unreadable; },
+    canImportData: canImport,
     get data(): TrainingData { return structuredClone(data); },
     get warning(): string { return warning; },
     savePreferences(value: unknown): boolean {
@@ -87,12 +97,9 @@ export function createTraining(allowedIds: readonly string[]) {
       return true;
     },
     importData(value: unknown): boolean {
-      if (unreadable || !record(value) || value.version !== 1 || (value.preferences !== null && !validPreferences(value.preferences)) || !Array.isArray(value.sessions) || value.sessions.length > 1000 || !value.sessions.every(session => validSession(session, allowed))) return false;
-      const incoming = value.sessions as Session[];
-      if (new Set(incoming.map(session => session.id)).size !== incoming.length) return false;
-      const missing = incoming.filter(session => !data.sessions.some(existing => existing.id === session.id));
-      if (data.sessions.length + missing.length > 1000) return false;
-      data = { version: 1, preferences: data.preferences ?? (value.preferences ? copyPreferences(value.preferences as Preferences) : null), sessions: [...data.sessions, ...missing.map(copySession)] };
+      if (!canImport(value)) return false;
+      const missing = value.sessions.filter(session => !data.sessions.some(existing => existing.id === session.id));
+      data = { version: 1, preferences: data.preferences ?? (value.preferences ? copyPreferences(value.preferences) : null), sessions: [...data.sessions, ...missing.map(copySession)] };
       persist();
       return true;
     },

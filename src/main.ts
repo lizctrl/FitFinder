@@ -122,7 +122,7 @@ const categories = document.querySelectorAll<HTMLButtonElement>('[data-group]');
 const selectedMuscles = new Set<MuscleGroup>();
 const muscleMap = createMuscleMap(exercises, toggleMuscle);
 document.querySelector('#muscle-map-container')!.append(muscleMap.panel);
-createBackupPanel(document.querySelector<HTMLElement>('#backups')!, favorites, routines, exercises.map(exercise => exercise.id), render);
+createBackupPanel(document.querySelector<HTMLElement>('#backups')!, favorites, routines, exercises.map(exercise => exercise.id), render, training);
 
 const hub = createTrainingHub(document.querySelector<HTMLElement>('#home')!, exercises, training, routines, () => favorites.size, render, {
   detail: (exercise, opener) => detail.open(exercise, opener),
@@ -301,4 +301,5 @@ document.addEventListener('keydown', event => {
     search.focus();
   }
 });
-render();
+if (location.hash === '#backups') syncView();
+else render();
