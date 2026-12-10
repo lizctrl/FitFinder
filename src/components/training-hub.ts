@@ -126,7 +126,9 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     });
   }
   const history = createExerciseHistory(container.querySelector<HTMLElement>('.hub-progress')!, catalogue, record => {
-    const ok = training.updateRecord(record.sessionId, record.exerciseId, record.sets, record.reps, record.loadKg, record.setDetails);
+    const ok = record.mode === 'series'
+      ? training.updateDetailedRecord(record.sessionId, record.exerciseId, record.setDetails, record.expected)
+      : training.updateRecord(record.sessionId, record.exerciseId, record.sets, record.reps, record.loadKg, record.setDetails, record.expected);
     if (ok) { refresh(); onChange(); }
     return { ok, message: training.warning || (ok ? 'Registro corregido.' : 'No pudimos corregir el registro. Revisa sus valores.'), persisted: ok && !training.warning };
   });

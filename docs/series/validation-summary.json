@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-10",
+  "published": false,
+  "dependsOnLocalCommits": [
+    "fa9a1ad",
+    "17bb9a6"
+  ],
+  "tests": {
+    "unit": {
+      "passed": 128,
+      "failed": 0
+    },
+    "e2e": {
+      "passed": 106,
+      "failed": 0,
+      "retries": 0,
+      "seconds": 48.6
+    },
+    "load": {
+      "passed": 6,
+      "failed": 0,
+      "samples": [
+        {
+          "project": "desktop-lab",
+          "run": 1,
+          "lcpMs": 148,
+          "cls": 0,
+          "domContentLoadedMs": 33.099999994039536,
+          "sampledAtMs": 622.5,
+          "viewport": {
+            "width": 1280,
+            "height": 720,
+            "dpr": 1
+          },
+          "decodedResourceBytes": 513922,
+          "resources": 30
+        },
+        {
+          "project": "desktop-lab",
+          "run": 2,
+          "lcpMs": 164,
+          "cls": 0,
+          "domContentLoadedMs": 33.70000001788139,
+          "sampledAtMs": 629.2000000178814,
+          "viewport": {
+            "width": 1280,
+            "height": 720,
+            "dpr": 1
+          },
+          "decodedResourceBytes": 513922,
+          "resources": 30
+        },
+        {
+          "project": "desktop-lab",
+          "run": 3,
+          "lcpMs": 112,
+          "cls": 0,
+          "domContentLoadedMs": 27.30000001192093,
+          "sampledAtMs": 608,
+          "viewport": {
+            "width": 1280,
+            "height": 720,
+            "dpr": 1
+          },
+          "decodedResourceBytes": 513922,
+          "resources": 30
+        },
+        {
+          "project": "mobile-lab",
+          "run": 1,
+          "lcpMs": 64,
+          "cls": 0,
+          "domContentLoadedMs": 26,
+          "sampledAtMs": 580.3000000119209,
+          "viewport": {
+            "width": 390,
+            "height": 664,
+            "dpr": 3
+          },
+          "decodedResourceBytes": 961460,
+          "resources": 18
+        },
+        {
+          "project": "mobile-lab",
+          "run": 2,
+          "lcpMs": 96,
+          "cls": 0,
+          "domContentLoadedMs": 27.099999994039536,
+          "sampledAtMs": 595.0999999940395,
+          "viewport": {
+            "width": 390,
+            "height": 664,
+            "dpr": 3
+          },
+          "decodedResourceBytes": 961460,
+          "resources": 18
+        },
+        {
+          "project": "mobile-lab",
+          "run": 3,
+          "lcpMs": 72,
+          "cls": 0,
+          "domContentLoadedMs": 29.5,
+          "sampledAtMs": 593.2000000178814,
+          "viewport": {
+            "width": 390,
+            "height": 664,
+            "dpr": 3
+          },
+          "decodedResourceBytes": 961460,
+          "resources": 18
+        }
+      ]
+    }
+  },
+  "resources": {
+    "initialJsGzipBytes": 48991,
+    "initialJsLimit": 50000,
+    "initialCssGzipBytes": 21132,
+    "initialCssLimit": 22000,
+    "lazyEditorGzipBytes": 2356
+  },
+  "offline": {
+    "resources": 96,
+    "contentBytes": 2484490,
+    "version": "31bddf658f85e38b",
+    "editorColdOpenVerified": true
+  },
+  "verifiedExample": {
+    "originalVolumeKgReps": 367,
+    "correctedVolumeKgReps": 385,
+    "undoVolumeKgReps": 367,
+    "exactKgAfterUnitRoundTrip": 45.359237
+  },
+  "manual": {
+    "integratedBrowser": true,
+    "viewport320": true,
+    "physicalDevice": false,
+    "screenReader": false,
+    "voiceOver": false
+  }
+}

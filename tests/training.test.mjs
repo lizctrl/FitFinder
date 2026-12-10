@@ -200,3 +200,30 @@ test('sesiones con desglose inválido no se degradan a agregados ni modifican el
   entry.durationSeconds = 60; entry.notes = 'x'.repeat(2001); assert.equal(store.logWorkout(entry), false);
   assert.equal(store.data.sessions.length, 0);
 });
+
+test('corrección por serie deriva agregados y conserva metadatos y otros ejercicios sin referencias compartidas', () => {
+  const env=setup();const store=env.create();const entry=session();entry.notes='Sesión original';entry.source='plan/grupo';entry.durationSeconds=1200;entry.items[0].notes='Nota del ejercicio';entry.items.push({exerciseId:'ex-19',sets:2,reps:8,loadKg:0});store.logWorkout(entry);
+  const expected=store.data.sessions[0].items[0];const details=[{kind:'warmup',reps:10,loadKg:5,note:'Preparación'},{kind:'work',reps:8,loadKg:20.25,rpe:8.25,rir:2}];
+  assert.equal(store.updateDetailedRecord(entry.id,'ex-18',details,expected),true);details[0].note='Mutado';const saved=JSON.parse(JSON.stringify(env.create().data.sessions[0]));assert.equal(saved.items[0].sets,2);assert.equal(saved.items[0].reps,10);assert.equal(saved.items[0].loadKg,20.25);assert.equal(saved.items[0].setDetails[0].note,'Preparación');assert.equal(saved.items[0].setDetails[1].rpe,8.25);assert.equal(saved.items[0].notes,'Nota del ejercicio');assert.deepEqual(saved.items[1],entry.items[1]);assert.equal(saved.notes,entry.notes);assert.equal(saved.source,entry.source);assert.equal(saved.durationSeconds,1200);
+});
+test('desglose corregido inválido se rechaza completo y conserva series y almacenamiento',()=>{
+ const env=setup();const store=env.create();const entry=session();store.logWorkout(entry);const before=JSON.stringify(store.data);
+ for(const details of [[],Array.from({length:51},()=>({kind:'work',reps:1,loadKg:0})),[{kind:'work',reps:0,loadKg:10}],[{kind:'work',reps:8,loadKg:NaN}],[{kind:'work',reps:8,loadKg:1001}],[{kind:'work',reps:8,loadKg:1,rpe:11}],[{kind:'work',reps:8,loadKg:1,rir:1.5}],[{kind:'work',reps:8,loadKg:1,note:'x'.repeat(301)}]])assert.equal(store.updateDetailedRecord(entry.id,'ex-18',details),false);
+ assert.equal(JSON.stringify(store.data),before);assert.equal(JSON.stringify(env.create().data),before);
+});
+test('corrección y deshacer rechazan una instantánea obsoleta sin reemplazar cambios recientes',()=>{
+ const store=setup().create();const entry=session();store.logWorkout(entry);const original=store.data.sessions[0].items[0];
+ assert.equal(store.updateDetailedRecord(entry.id,'ex-18',[{kind:'work',reps:8,loadKg:12.5}],original),true);const changed=store.data.sessions[0].items[0];
+ assert.equal(store.updateDetailedRecord(entry.id,'ex-18',[{kind:'work',reps:9,loadKg:20}],original),false);assert.equal(store.data.sessions[0].items[0].loadKg,12.5);
+ assert.equal(store.updateRecord(entry.id,'ex-18',original.sets,original.reps,original.loadKg,original.setDetails,changed),true);assert.deepEqual(JSON.parse(JSON.stringify(store.data.sessions[0].items[0])),JSON.parse(JSON.stringify(original)));
+});
+test('otra pestaña puede corregir; el store antiguo no sobrescribe su historial',()=>{
+ const env=setup();const first=env.create();const entry=session();first.logWorkout(entry);const second=env.create();
+ assert.equal(second.updateDetailedRecord(entry.id,'ex-18',[{kind:'work',reps:8,loadKg:30}]),true);const saved=JSON.stringify(second.data);
+ assert.equal(first.updateDetailedRecord(entry.id,'ex-18',[{kind:'work',reps:9,loadKg:20}]),false);assert.match(first.warning,/Recarga/);assert.deepEqual(JSON.parse(JSON.stringify(env.create().data)),JSON.parse(saved));
+});
+test('correcciones sucesivas con cuota bloqueada conservan el desglose en memoria para respaldarlo',()=>{
+ const store=setup(true).create();const entry=session();store.logWorkout(entry);
+ assert.equal(store.updateDetailedRecord(entry.id,'ex-18',[{kind:'work',reps:8,loadKg:.0001}]),true);const original=store.data.sessions[0].items[0];
+ assert.equal(store.updateDetailedRecord(entry.id,'ex-18',[{kind:'warmup',reps:7,loadKg:0,note:'Sin carga'}],original),true);assert.ok(store.warning);assert.equal(store.data.sessions.length,1);assert.equal(store.data.sessions[0].items[0].setDetails[0].note,'Sin carga');
+});

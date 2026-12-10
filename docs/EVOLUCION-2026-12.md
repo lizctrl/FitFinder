@@ -226,3 +226,8 @@ Respaldo integral publicado en `442b9bd`: CI #22, Vercel Ready y doce flujos de 
 ### Offline Ready — 10 de diciembre de 2026
 
 [Offline Ready](OFFLINE-READY.md) prepara explícitamente pantallas e ilustraciones para recargar y abrir una nueva pestaña sin red, incluyendo recuperación del entrenamiento. Caché estática con integridad, sin APIs ni datos personales; reparación y actualizaciones protegidas. Se conserva Signature. Validación: 123 pruebas, 94 E2E y seis cargas. Queda local sobre Live Workout `fa9a1ad`; no hubo nueva publicación. Se mantienen los límites de PDF/IA con conexión, almacenamiento del navegador, instalación nativa y pruebas físicas.
+
+
+### Corrección por serie — 10 de diciembre de 2026
+
+[Corrección por serie](CORRECCION-POR-SERIE.md) completa el registro detallado de Live Workout con edición individual, precisión kg/lb, esfuerzo/notas y cancelar/deshacer sin homogeneizar otras series. Añade protección frente a instantáneas obsoletas y cambios consecutivos de otra pestaña, y acceso móvil al respaldo de cambios en memoria. El editor diferido queda incluido en la descarga offline. Validación: 128 pruebas, 106 E2E y seis cargas; cuatro capturas. Sigue local sobre Live Workout y Offline Ready. Se recomienda publicar y validar juntas estas tres etapas antes de ampliar el producto.

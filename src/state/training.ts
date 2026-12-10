@@ -1,6 +1,6 @@
 import { difficulties, equipmentOptions, muscleGroups } from '../types/exercise';
 import { weekdays } from '../types/routine';
-import { goals, validSetDetails, copySessionItem, type CompletedSet, type Preferences, type Session, type TrainingData } from '../types/training';
+import { goals, validSetDetails, copySessionItem, copyCompletedSet, type CompletedSet, type SessionItem, type Preferences, type Session, type TrainingData } from '../types/training';
 import { readStoredValue, writeStoredValue } from '../services/storage';
 
 export const TRAINING_KEY = 'fitfinder.training.v1';
@@ -45,6 +45,7 @@ export function createTraining(allowedIds: readonly string[]) {
   let warning = '';
   let unreadable = false;
   const stored = readStoredValue(TRAINING_KEY);
+  let persistedSnapshot = stored.ok ? JSON.stringify(stored.value) : undefined;
   if (!stored.ok) { warning = 'No pudimos leer tu perfil y sesiones.'; unreadable = true; }
   else if (stored.value !== null) {
     const value = stored.value;
@@ -52,8 +53,31 @@ export function createTraining(allowedIds: readonly string[]) {
     else { warning = 'El perfil o las sesiones guardadas tienen datos inválidos. Se ha bloqueado su modificación para conservarlos.'; unreadable = true; }
   }
   const persist = (): void => {
-    warning = writeStoredValue(TRAINING_KEY, data) ? '' : 'Los cambios de perfil y sesiones funcionan en esta sesión. No se pudieron guardar en el navegador.';
+    const saved = writeStoredValue(TRAINING_KEY, data);
+    if (saved) persistedSnapshot = JSON.stringify(data);
+    warning = saved ? '' : 'Los cambios de perfil y sesiones funcionan en esta sesión. No se pudieron guardar en el navegador.';
   };
+  function applyRecord(sessionId: string, exerciseId: string, values: Pick<SessionItem, 'sets' | 'reps' | 'loadKg' | 'setDetails'>, expected?: SessionItem): boolean {
+    if (unreadable) return false;
+    const index = data.sessions.findIndex(session => session.id === sessionId);
+    const session = data.sessions[index];
+    const current = session?.items.find(item => item.exerciseId === exerciseId);
+    if (!session || !current) return false;
+    if (expected && JSON.stringify(copySessionItem(current)) !== JSON.stringify(copySessionItem(expected))) {
+      warning = 'Este registro cambió después de abrir el editor. Cancela y vuelve a abrirlo para revisar sus valores.'; return false;
+    }
+    const updated = copySession(session);
+    const item = updated.items.find(item => item.exerciseId === exerciseId)!;
+    Object.assign(item, { sets: values.sets, reps: values.reps, loadKg: values.loadKg });
+    delete item.setDetails;
+    if (values.setDetails !== undefined) item.setDetails = values.setDetails.map(copyCompletedSet);
+    if (!validSession(updated, allowed)) return false;
+    const latest = readStoredValue(TRAINING_KEY);
+    if (!latest.ok || JSON.stringify(latest.value) !== persistedSnapshot) {
+      warning = 'El historial guardado cambió o no se pudo leer. Recarga antes de corregir para conservar los datos de las otras pestañas.'; return false;
+    }
+    data.sessions[index] = updated; persist(); return true;
+  }
   const canImport = (value: unknown): value is TrainingData => {
     if (unreadable || !validTrainingData(value, allowed)) return false;
     return data.sessions.length + value.sessions.filter(session => !data.sessions.some(existing => existing.id === session.id)).length <= 1000;
@@ -75,25 +99,18 @@ export function createTraining(allowedIds: readonly string[]) {
       persist();
       return true;
     },
-    updateRecord(sessionId: string, exerciseId: string, sets: number, reps: number, loadKg: number, setDetails?: CompletedSet[]): boolean {
-      if (unreadable) return false;
-      const index = data.sessions.findIndex(session => session.id === sessionId);
-      const session = data.sessions[index];
-      if (!session || !session.items.some(item => item.exerciseId === exerciseId)) return false;
-      const updated = copySession(session);
-      const item = updated.items.find(item => item.exerciseId === exerciseId)!;
-      Object.assign(item, { sets, reps, loadKg });
-      delete item.setDetails;
-      if (setDetails !== undefined) item.setDetails = setDetails.map(set => ({ ...set }));
-      if (!validSession(updated, allowed)) return false;
-      data.sessions[index] = updated;
-      persist();
-      return true;
+    updateRecord(sessionId: string, exerciseId: string, sets: number, reps: number, loadKg: number, setDetails?: CompletedSet[], expected?: SessionItem): boolean {
+      return applyRecord(sessionId, exerciseId, { sets, reps, loadKg, setDetails }, expected);
+    },
+    updateDetailedRecord(sessionId: string, exerciseId: string, details: unknown, expected?: SessionItem): boolean {
+      if (!Array.isArray(details) || !validSetDetails(details, details.length)) return false;
+      return applyRecord(sessionId, exerciseId, { sets: details.length, reps: details[0].reps, loadKg: Math.max(...details.map(set => set.loadKg)), setDetails: details }, expected);
     },
     forget(): boolean {
       try { window.localStorage.removeItem(TRAINING_KEY); }
       catch { warning = 'No se pudieron borrar los datos guardados.'; return false; }
       data = { version: 1, preferences: null, sessions: [] };
+      persistedSnapshot = 'null';
       unreadable = false;
       warning = '';
       return true;

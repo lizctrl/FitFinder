@@ -90,6 +90,7 @@ test('sesión manual conserva series variables, unidades y esfuerzo, finaliza un
   const actualVolume = saved[0].items[0].setDetails.reduce((sum: number, set: { reps: number; loadKg: number }) => sum + set.reps * set.loadKg, 0);
   expect(actualVolume).toBeCloseTo(562.873896, 6);
   await expect(page.locator('.hub-progress').getByText('Series realizadas', { exact: true })).toBeVisible();
+  await page.locator('.hub-progress').getByText('Editar con valores iguales',{exact:true}).click();
   await page.locator('.hub-progress').getByRole('button', { name: /^Corregir Sentadilla/ }).click();
   await expect(page.locator('.hub-history-detail-warning')).toBeVisible();
   await page.locator('.hub-history-editor').getByLabel('Carga registrada en kg', { exact: true }).fill('25');

@@ -76,3 +76,8 @@ Siete casos nuevos por proyecto: vacío sin gráficos ficticios; cifras/filtros/
 ## Offline Ready — validación local
 
 `e2e/offline.spec.ts` incorpora cuatro recorridos por motor: preparación explícita y entrenamiento/recarga/respaldos/nueva pestaña sin red; dos revisiones del worker con sesión y múltiples pestañas protegidas; expulsión/reparación/retirada de descargas sin borrar favoritos/rutinas/sesiones y exclusión de API privada; y 320 px/teclado/alto contraste/movimiento reducido con borrador ilegible. Total **94/94** sin reintentos, más **123/123** pruebas de lógica y seis cargas de laboratorio. Se comprueba `fromServiceWorker()` y se corta la red del contexto; no se simula el éxito solo con un indicador. El servidor aislado de actualizaciones sirve archivos reales de dist con dos revisiones del worker. [Capturas, condiciones y límites](../OFFLINE-READY.md). No se usó VoiceOver ni se realizaron pruebas físicas o instalación nativa.
+
+
+## Corrección por serie — validación local
+
+Seis casos nuevos de `e2e/series-correction.spec.ts` en dos motores: corrección/cancelar/guardar/deshacer con recálculo; añadir/quitar/validar/unidades exactas; clasificación/opcionales/respaldo; otra pestaña y borrador obsoleto; primera apertura del editor sin red con teclado/alto contraste a 320 px; y cuota bloqueada con descarga de cambios en memoria y deshacer. El recorrido previo de Live Workout abre explícitamente Editar con valores iguales para comprobar esa alternativa. Total **106/106**, sin reintentos, además de **128/128** pruebas de lógica y seis cargas. [Evidencia, cuatro capturas y límites](../CORRECCION-POR-SERIE.md). Sin VoiceOver ni pruebas físicas nuevas.

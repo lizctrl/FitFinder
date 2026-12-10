@@ -812,3 +812,6 @@ footer { min-height: 80px; color: var(--color-secondary); font-size: 11px; }
 .hub-log-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 20px; padding: 24px 0 0; border-top: 1px solid var(--color-line); }
 .hub-log-actions .hub-log-status { flex: 1 1 240px; margin: 0; line-height: 1.6; }
 @media(max-width:480px) { .hub-log-actions .primary-button { width: 100%; } }
+
+/* Detailed records keep uniform editing as an explicit secondary choice. */
+.history-uniform>summary{cursor:pointer;min-height:44px;padding-block:12px}.history-uniform button{margin-block:12px}

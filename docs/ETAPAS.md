@@ -129,3 +129,8 @@ Entrenamiento preparado/en curso/pausado/interrumpido/completado/cancelado, seri
 ## FitFinder Offline Ready — completado localmente
 
 Preparación opcional de 93 recursos estáticos (2,5 MB), apertura/recarga y recuperación de Live Workout sin red, biblioteca e ilustraciones, agenda, Mi espacio, Body y Progress. Verificación y reparación de descargas, eliminación que conserva datos personales y actualizaciones explícitas bloqueadas con sesiones activas o varias pestañas. Manifiesto web y configuración del worker, sin dependencias nuevas. 123 pruebas, 94 E2E, seis cargas, compilación y presupuestos aprobados. [Entrega, arquitectura, capturas y límites](OFFLINE-READY.md). Pendiente de publicación junto con Live Workout `fa9a1ad`. PDF y proveedor de IA necesitan red; no se afirman instalación nativa, pruebas físicas ni alarmas de fondo garantizadas.
+
+
+## Corrección por serie — completado localmente
+
+Editor individual para registros detallados: repeticiones, kg/lb sin pérdida de precisión al cambiar unidad, calentamiento/efectiva, RPE/RIR y notas. Añadir/quitar con confirmación, guardar explícito, cancelar y deshacer completo; conserva metadatos y otros ejercicios y recalcula Progress/Body. Guardas para borradores obsoletos y cambios consecutivos desde otras pestañas; respaldo accesible de cambios en memoria ante cuota bloqueada. Incluido en la descarga offline. 128 pruebas, 106 E2E y seis cargas aprobadas, compilación y presupuestos correctos. [Entrega y capturas](CORRECCION-POR-SERIE.md). Pendiente de publicación junto con Live Workout y Offline Ready. Siguiente paso recomendado: publicar y verificar las tres etapas locales juntas.
