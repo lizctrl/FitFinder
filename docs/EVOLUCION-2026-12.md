@@ -206,3 +206,8 @@ Progress publicado en `b7b857e`, CI #18 aprobado (2 min 22 s) y Vercel Ready/Cur
 ### Body Intelligence — 9 de diciembre de 2026
 
 Registro con contexto publicado primero en `687e7da`, con CI #19 aprobado, Vercel Ready y seis comprobaciones de producción correctas. [Body Intelligence](BODY-INTELLIGENCE.md) queda completo localmente: anatomía original por siete grupos, tres modos, intervalos y métricas reales, normalizador compartido con Progress e integraciones existentes. [Benchmark de siete aplicaciones](BODY-BENCHMARK.md) y licencias documentados. Validación: 91 pruebas, 54 recorridos E2E y seis cargas; 320 px/tablet/escritorio y ambos motores. No se publicó esta nueva etapa. La revisión profesional y las funciones fisiológicas/personalizadas mantienen sus requisitos independientes.
+
+
+### Signature Experience — 9 de diciembre de 2026
+
+Body Intelligence publicado primero en `baa1e76`, CI #20 aprobado y diez flujos de producción correctos. [Signature Experience](SIGNATURE-EXPERIENCE.md) refina la experiencia existente sin nuevas funciones: dirección B+A+C documentada, DS2, identidad FF, acción diaria/registro prioritarios, biblioteca y visualizaciones más claras. Tres rondas y 216 capturas; 91 pruebas, 58 E2E y seis cargas aprobados, ocho anchos desde 320 a 1920 en ambos motores. Nuevo commit local limpio, publicación pendiente. [Galería](SIGNATURE-GALLERY.md). Continúan los límites profesionales del catálogo y las validaciones físicas/manuales acordadas.

@@ -17,10 +17,10 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
   container.innerHTML = `<div class="section-heading"><div><span class="eyebrow muted">TU ENTRENAMIENTO, CON CONTEXTO</span><h1 id="hub-title" tabindex="-1">Cada sesión cuenta<span>.</span></h1><p class="section-subtitle">Tu plan, tu actividad y tu siguiente paso. Todo en un mismo lugar.</p></div></div>
     <div class="hub-metrics" aria-label="Resumen de actividad"></div>
     <p class="hub-feedback" role="status" aria-live="polite"></p>
-    <div class="hub-shortcuts"><a class="secondary-button" href="#catalog">Buscar ejercicios</a><a class="secondary-button" href="#routines">Mis rutinas</a><a class="secondary-button" href="#favorites">Favoritos</a><a class="secondary-button" href="#assistant">Asistente</a></div>
-    <section class="hub-card"><h2>Tu siguiente paso</h2><p class="hub-coach"></p><p class="hub-today"></p></section>
+    <div class="hub-shortcuts" aria-label="Accesos a tu entrenamiento"><a class="secondary-button" href="#routines">Abrir mi plan ↗</a></div>
+    <section class="hub-card hub-next"><span class="eyebrow muted">HOY ES UN BUEN DÍA</span><h2>Tu siguiente paso</h2><p class="hub-coach"></p><p class="hub-today"></p></section>
     <section class="hub-week" aria-label="Distribución semanal guardada"></section>
-    <details class="hub-card"><summary><span class="hub-section-number" aria-hidden="true">01</span><span>Tu perfil de entrenamiento<small>Tu punto de partida · Opcional</small></span></summary>
+    <details class="hub-card"><summary><span class="hub-section-number" aria-hidden="true">03</span><span>Tu perfil de entrenamiento<small>Tu punto de partida · Opcional</small></span></summary>
       <p>Se guarda solo al confirmar. Puedes usar el resto de FitFinder sin completar este perfil.</p>
       <form class="hub-profile"><div class="hub-fields"></div>
       <fieldset class="hub-days"><legend>Días disponibles</legend></fieldset>
@@ -40,13 +40,13 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       <fieldset class="hub-plan-days"><legend>Días del plan semanal</legend></fieldset>
       <div class="hub-proposal-items"></div><p class="hub-proposal-summary"></p><p class="hub-recovery"></p>
       <button type="submit" class="secondary-button">Confirmar y guardar plan</button></form></details>
-    <details class="hub-card"><summary><span class="hub-section-number" aria-hidden="true">03</span><span>Registrar entrenamiento realizado<small>Guarda lo que hiciste. Observa cómo avanzas.</small></span></summary>
+    <details class="hub-card"><summary><span class="hub-section-number" aria-hidden="true">01</span><span>Registrar entrenamiento realizado<small>Guarda lo que hiciste. Observa cómo avanzas.</small></span></summary>
       <form class="hub-log"><div class="hub-fields">
       <label>Sesión guardada<select name="workout" required></select></label>
       <label>Fecha<input name="date" type="date" required /></label>
       <label>Duración real en minutos<input name="minutes" type="number" min="1" max="300" step="1" value="30" required /></label>
       </div><p class="hub-log-plan" role="status"></p><p>Revisa los ejercicios que completaste y sus valores reales. Carga en kg corresponde al peso que registras para ese ejercicio.</p>
-      <div class="hub-log-items"></div><button type="submit" class="primary-button">Confirmar registro</button><p class="hub-log-status" role="status" tabindex="-1"></p></form></details>
+      <div class="hub-log-items"></div><div class="hub-log-actions"><button type="submit" class="primary-button">Confirmar registro</button><p class="hub-log-status" role="status" tabindex="-1"></p></div></form></details>
     <section class="hub-card"><h2>Tu progreso registrado</h2><div class="hub-progress"></div></section>
     <details class="hub-card"><summary>Privacidad y datos de entrenamiento</summary>
       <p>El perfil y las sesiones se exportan por separado del respaldo de rutinas. Importar añade sesiones nuevas y conserva el perfil existente.</p>
@@ -70,11 +70,12 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
   }
   jump('Ver mi semana', '.hub-week');
   jump('Registrar sesión', '.hub-log', true);
+  shortcuts.querySelector('button:last-child')!.className = 'primary-button';
   const progressHost = document.createElement('section');
   progressHost.className = 'ff-progress-loading';
   progressHost.setAttribute('aria-label', 'FitFinder Progress');
   progressHost.innerHTML = '<p role="status">Preparando tu centro de progreso…</p>';
-  container.querySelector('.hub-shortcuts')!.after(progressHost);
+  container.querySelector('.hub-progress')!.closest('section')!.before(progressHost);
   const bodyHost = document.createElement('section'); bodyHost.className = 'body-loading';
   bodyHost.innerHTML = '<p role="status">Preparando tu mapa muscular…</p>';
   progressHost.before(bodyHost);
@@ -286,7 +287,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       checkLabel.append(check, document.createTextNode(catalogue.find(value => value.id === item.exerciseId)!.name)); row.append(checkLabel);
       for (const [key, title, value, max] of [['sets', 'Series realizadas', item.sets, 50], ['reps', 'Repeticiones realizadas', item.reps, 100], ['loadKg', 'Carga en kg', 0, 1000]] as const) {
         const label = document.createElement('label'); label.textContent = title;
-        const input = document.createElement('input'); input.type = 'number'; input.name = key; input.value = String(value); input.min = key === 'loadKg' ? '0' : '1'; input.max = String(max); input.step = key === 'loadKg' ? 'any' : '1'; input.required = true;
+        const input = document.createElement('input'); input.type = 'number'; input.name = key; input.value = String(value); input.min = key === 'loadKg' ? '0' : '1'; input.max = String(max); input.step = key === 'loadKg' ? 'any' : '1'; input.inputMode = key === 'loadKg' ? 'decimal' : 'numeric'; input.required = true;
         label.append(input); row.append(label);
       }
       recordReferences.push(createRecordReference(row, item.exerciseId, catalogue.find(value => value.id === item.exerciseId)!.name, () => training.data.sessions, () => date.value, catalogue.map(exercise => exercise.id)));
@@ -373,5 +374,18 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     if (!workoutSelect.value) { log.querySelector('.hub-log-items')!.replaceChildren(); recordReferences = []; }
     if (training.warning) feedback.textContent = training.warning;
   }
+  const next = container.querySelector('.hub-next')!;
+  const logPanel = log.closest('details')!; logPanel.classList.add('hub-record');
+  const profilePanel = profile.closest('details')!;
+  const generatorPanel = generate.closest('details')!;
+  const historyPanel = container.querySelector('.hub-progress')!.closest('section')!; historyPanel.classList.add('hub-history');
+  const week = container.querySelector('.hub-week')!;
+  metricsNote.before(next);
+  next.append(shortcuts.querySelector('.primary-button')!);
+  shortcuts.after(logPanel); logPanel.after(week);
+  generatorPanel.remove(); profilePanel.remove();
+  historyPanel.after(generatorPanel); generatorPanel.after(profilePanel);
+  const progressShortcut = document.createElement('button'); progressShortcut.type = 'button'; progressShortcut.className = 'secondary-button'; progressShortcut.textContent = 'Ver Progress';
+  progressShortcut.addEventListener('click', () => { const heading = progressHost.querySelector<HTMLElement>('h2') ?? progressHost; heading.tabIndex = -1; heading.scrollIntoView({ block: 'start' }); heading.focus({ preventScroll: true }); }); shortcuts.append(progressShortcut);
   return { refresh };
 }

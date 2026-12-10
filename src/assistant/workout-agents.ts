@@ -1,5 +1,5 @@
 import { difficulties, type Exercise } from '../types/exercise';
-import { weekdays, type RoutineItem, type Weekday } from '../types/routine';
+import { weekdays, routineDateLabel, type RoutineItem, type Weekday } from '../types/routine';
 import type { Preferences, Session, WorkoutProposal } from '../types/training';
 
 export const normalize = (text: string): string => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -104,5 +104,5 @@ export function coachMessage(sessions: readonly Session[], preferences: Preferen
   if (!sessions.length) return 'Elige un entrenamiento guardado y registra únicamente lo que hayas completado para comenzar tu seguimiento.';
   const dates = [...new Set(sessions.map(session => session.date))].sort();
   if (dates.length < 2) return 'Tu primer día de actividad está registrado. Harán falta sesiones de otros días para comparar registros.';
-  return `Tienes actividad registrada en ${dates.length} días. Último registro ${dates[dates.length - 1]}. Compara cargas y repeticiones en el panel de progreso antes de ajustar tu plan.`;
+  return `Tienes actividad registrada en ${dates.length} días. Último registro: ${routineDateLabel(dates[dates.length - 1])}. Compara cargas y repeticiones en el panel de progreso antes de ajustar tu plan.`;
 }

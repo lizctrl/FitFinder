@@ -106,6 +106,11 @@ Centro visual integrado en Mi espacio, con períodos compartidos, carga por ejer
 En el formulario existente de Mi espacio, cada ejercicio muestra su último registro anterior a la fecha elegida y permite consultar hasta tres sesiones, copiar sus valores y deshacer la copia. No marca ejercicios ni guarda automáticamente; las rutinas permanecen intactas. La referencia se actualiza tras corregir/deshacer registros sin sobrescribir borradores. 83 pruebas de lógica, 44 recorridos E2E, seis cargas, compilación y presupuestos aprobados. [Detalles y capturas](REGISTRO-CONTEXTO.md). Publicado `687e7da`; CI #19 aprobado, Vercel Ready y seis comprobaciones en producción correctas.
 
 
-## FitFinder Body Intelligence — completado localmente
+## FitFinder Body Intelligence — publicado y verificado
 
-Atlas SVG original frontal/posterior, tres modos (explorar, actividad y distribución), ventanas temporales y fechas personalizadas. Analítica regional coherente con Progress y actualizada tras corregir/deshacer; navegación hacia biblioteca, detalle, historial, asistente y constructor. Sin datos ficticios, secundarios inventados ni recuperación fisiológica. 91 pruebas, 54 recorridos E2E, seis cargas, compilación y presupuestos aprobados. [Entrega, archivos, capturas y límites](BODY-INTELLIGENCE.md), [benchmark de siete marcas](BODY-BENCHMARK.md). Publicación pendiente de autorización.
+Atlas SVG original frontal/posterior, tres modos (explorar, actividad y distribución), ventanas temporales y fechas personalizadas. Analítica regional coherente con Progress y actualizada tras corregir/deshacer; navegación hacia biblioteca, detalle, historial, asistente y constructor. Sin datos ficticios, secundarios inventados ni recuperación fisiológica. 91 pruebas, 54 recorridos E2E, seis cargas, compilación y presupuestos aprobados. [Entrega, archivos, capturas y límites](BODY-INTELLIGENCE.md), [benchmark de siete marcas](BODY-BENCHMARK.md). Publicado `baa1e76`; CI #20 aprobado, Vercel Ready y diez flujos de producción correctos.
+
+
+## FitFinder Signature Experience — completado localmente
+
+Refinamiento integral sin nuevas funciones: dirección Intelligent Fitness con energía deportiva y ritmo editorial, monograma/favicons originales, DS2 centralizado, jerarquía diaria y registro prioritarios, biblioteca legible, atlas/gráficos abiertos y controles consistentes. Tres rondas visuales, 216 capturas antes/intermedias/finales y matriz de ocho anchos en ambos motores. 91 pruebas, 58 E2E, seis cargas, compilación y presupuestos aprobados. [Entrega](SIGNATURE-EXPERIENCE.md), [benchmark](SIGNATURE-BENCHMARK.md), [Design System](SIGNATURE-DESIGN-SYSTEM.md), [galería](SIGNATURE-GALLERY.md). Pendiente de autorización para publicar.

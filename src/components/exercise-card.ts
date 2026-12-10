@@ -9,7 +9,7 @@ export function exerciseCard(exercise: Exercise, index: number, onOpen: (exercis
   // This template contains only the trusted, local catalog; search input is never inserted here.
   card.innerHTML = `
     <div class="card-image${anatomical ? ' anatomy-image' : ''}">
-      <picture class="responsive-illustration">${illustrationSource(exercise.image, '(max-width: 700px) 50vw, (max-width: 900px) 33vw, (max-width: 1200px) 50vw, (min-width: 1500px) 25vw, 33vw')}<img src="${exercise.image}" alt="" decoding="async" loading="lazy" width="${anatomical ? 1536 : 260}" height="${anatomical ? 1024 : 210}" /></picture>
+      <picture class="responsive-illustration">${illustrationSource(exercise.image, '(max-width: 480px) 100vw, (max-width: 900px) 50vw, (max-width: 1200px) 50vw, (min-width: 1500px) 25vw, 33vw')}<img src="${exercise.image}" alt="" decoding="async" loading="lazy" width="${anatomical ? 1536 : 260}" height="${anatomical ? 1024 : 210}" /></picture>
       <span class="image-label">${anatomical ? 'Anatomía' : 'Ilustración'} · ${String(index + 1).padStart(2, '0')}</span>
       <span class="equipment-label">${exercise.equipment}</span>
     </div>

@@ -6,7 +6,7 @@ function options(items: readonly string[]): string {
 }
 export function filtersMarkup(exercises: readonly Exercise[] = []): string {
   return `<section class="filter-panel" aria-label="Buscar y filtrar ejercicios">
-    <div class="search-field"><i data-lucide="search" aria-hidden="true"></i><label class="sr-only" for="search">Buscar por nombre</label><input id="search" type="search" placeholder="Encuentra un ejercicio, encuentra tu ritmo" autocomplete="off" maxlength="100" aria-keyshortcuts="Control+k Meta+k" aria-describedby="search-shortcut-hint" /><kbd aria-hidden="true">⌘ / Ctrl K</kbd><span id="search-shortcut-hint" class="sr-only">Atajo: Control más K, o Comando más K en Mac, cuando no estás editando un campo.</span></div>
+    <div class="search-field"><i data-lucide="search" aria-hidden="true"></i><label class="sr-only" for="search">Buscar por nombre</label><input id="search" type="search" placeholder="Busca un ejercicio" autocomplete="off" maxlength="100" aria-keyshortcuts="Control+k Meta+k" aria-describedby="search-shortcut-hint" /><kbd aria-hidden="true">⌘ / Ctrl K</kbd><span id="search-shortcut-hint" class="sr-only">Atajo: Control más K, o Comando más K en Mac, cuando no estás editando un campo.</span></div>
     <details class="advanced-filters"><summary><i data-lucide="sliders-horizontal" aria-hidden="true"></i><span id="filter-toggle-label">Filtros</span></summary>
       <div class="filter-selects">
         <div class="select-field"><label for="muscle">Grupo muscular</label><select id="muscle"><option value="">Todos los músculos</option>${options(muscleGroups)}</select></div>

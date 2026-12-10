@@ -1,6 +1,6 @@
 # FitFinder Body Intelligence
 
-Estado: completado y validado localmente el 9 de diciembre de 2026. **No publicado.** La etapa anterior, registro con contexto (`687e7da`), se publicó primero: [GitHub Actions #19](https://github.com/lizctrl/FitFinder/actions/runs/48426474029) aprobado (validate: 2 min 47 s), Vercel Production Ready con ese commit y dominio principal comprobado. Además pasaron seis comprobaciones de los flujos nuevos contra producción, en contextos aislados de Chromium y WebKit. Sus datos de prueba vivieron en el almacenamiento de esos contextos desechables; no se modificaron datos personales ni servicios de servidor.
+Estado: publicado y verificado el 9 de diciembre de 2026 en `baa1e76`. [GitHub Actions #20](https://github.com/lizctrl/FitFinder/actions/runs/48455099346) aprobado (validate: 2 min 23 s), Vercel Production Ready con el mismo commit y dominio principal comprobado. Diez flujos sobre producción aprobados en Chromium y WebKit con datos de prueba en contextos aislados, sin modificar datos personales. La etapa anterior, registro con contexto (`687e7da`), se publicó primero: [GitHub Actions #19](https://github.com/lizctrl/FitFinder/actions/runs/48426474029) aprobado (validate: 2 min 47 s), Vercel Production Ready con ese commit y dominio principal comprobado. Además pasaron seis comprobaciones de los flujos nuevos contra producción, en contextos aislados de Chromium y WebKit. Sus datos de prueba vivieron en el almacenamiento de esos contextos desechables; no se modificaron datos personales ni servicios de servidor.
 
 ## Experiencia entregada
 
@@ -114,4 +114,4 @@ Regenerar: `npm run build` y `FITFINDER_BODY_CAPTURE=1 npx playwright test e2e/b
 
 No se mide activación individual, carga interna, fatiga, recuperación, calorías ni riesgo de lesión. La revisión profesional de anatomía/clasificación y la validación adicional de accesibilidad manual/rendimiento físico siguen pendientes. El almacenamiento continúa local, sin cuentas ni sincronización. El rango temporal se conserva durante la visita, no tras recargar. El equipo elegido filtra alternativas, no reconstruye el equipamiento de sesiones históricas.
 
-GitHub Actions de la etapa publicada conserva una advertencia de runtime de las acciones v4; no impidió la validación. Su actualización se mantiene como tarea separada. Esta nueva etapa queda preparada en un commit local limpio y requiere autorización de publicación.
+GitHub Actions de la etapa publicada conserva una advertencia de runtime de las acciones v4; no impidió la validación. Su actualización se mantiene como tarea separada. La etapa se publicó con autorización posterior; la evidencia figura al inicio de este documento.

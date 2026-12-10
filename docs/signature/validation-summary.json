@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-09",
+  "status": "validated-locally-not-published",
+  "publishedPreviousStage": {
+    "commit": "baa1e76",
+    "githubActions": "https://github.com/lizctrl/FitFinder/actions/runs/48455099346",
+    "jobSeconds": 143,
+    "result": "success",
+    "vercel": "Production Ready source baa1e76, main domain checked",
+    "productionSmoke": {
+      "passed": 10,
+      "failed": 0,
+      "isolatedBrowserStorage": true
+    }
+  },
+  "checks": {
+    "unit": {
+      "passed": 91,
+      "failed": 0
+    },
+    "e2e": {
+      "passed": 58,
+      "failed": 0,
+      "seconds": 32.6
+    },
+    "load": {
+      "passed": 6,
+      "failed": 0,
+      "seconds": 9.7
+    },
+    "build": "passed",
+    "resources": "passed"
+  },
+  "visual": {
+    "rounds": 3,
+    "screensPerProfile": 27,
+    "profiles": [
+      "Chromium desktop 1440x1000",
+      "WebKit mobile 390x844"
+    ],
+    "captures": 216,
+    "testedWidths": [
+      320,
+      360,
+      390,
+      430,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "integratedBrowserReview": true,
+    "gallery": "gallery.html"
+  },
+  "resourceBytes": {
+    "initialJsGzip": 44933,
+    "initialCssGzip": 21106,
+    "bodyChunkGzip": 4664,
+    "sharedAnalyticsChunkGzip": 2240,
+    "desktopObserved": 501282,
+    "mobileObserved": 948820,
+    "webp": 2113872
+  },
+  "loadSamples": [
+    {
+      "profile": "desktop",
+      "lcpMs": 176,
+      "cls": 0,
+      "resourceBytes": 501282
+    },
+    {
+      "profile": "desktop",
+      "lcpMs": 136,
+      "cls": 0,
+      "resourceBytes": 501282
+    },
+    {
+      "profile": "desktop",
+      "lcpMs": 168,
+      "cls": 0,
+      "resourceBytes": 501282
+    },
+    {
+      "profile": "mobile",
+      "lcpMs": 112,
+      "cls": 0,
+      "resourceBytes": 948820
+    },
+    {
+      "profile": "mobile",
+      "lcpMs": 108,
+      "cls": 0,
+      "resourceBytes": 948820
+    },
+    {
+      "profile": "mobile",
+      "lcpMs": 100,
+      "cls": 0,
+      "resourceBytes": 948820
+    }
+  ],
+  "limits": [
+    "No VoiceOver; no new physical keyboard/rotation/pinch tests",
+    "No WCAG certification or field Core Web Vitals claim",
+    "Atlas remains seven broad catalogue groups, clinical review pending",
+    "SVG app icon is reusable artwork, no PWA installation added",
+    "No new domain features, accounts, sync, payments or automatic progression",
+    "New stage not published"
+  ]
+}

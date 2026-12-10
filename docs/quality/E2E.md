@@ -56,3 +56,8 @@ Siete casos nuevos por proyecto: vacío sin gráficos ficticios; cifras/filtros/
 ## Body Intelligence — validación local
 
 `e2e/body.spec.ts` incorpora cinco flujos en dos motores (10 ejecuciones): atlas vacío y teclado, actividad/distribución/personalizado, navegación contextual y foco tras favoritos, historial/corrección/deshacer/Progress/persistencia y responsive/alto contraste. La suite completa suma **54 ejecuciones aprobadas**. Las capturas reales y las diferencias de plataforma resueltas se describen en [Body Intelligence](../BODY-INTELLIGENCE.md). La etapa anterior registro con contexto se verificó también contra producción en seis contextos aislados; esa prueba no sustituye las pruebas físicas omitidas.
+
+
+## Signature Experience — validación local
+
+`e2e/signature.spec.ts` añade dos flujos en dos motores: galería/estados y matriz de ocho anchos. El total es **58 ejecuciones aprobadas**. Comprueba búsqueda con foco, controles de filtro/registro ≥44 px, texto del asistente en columna amplia, navegación y ausencia de desbordamiento en 320/360/390/430/768/1024/1440/1920. Las 91 pruebas y los seis perfiles/muestras de carga siguen aprobados; la evidencia visual no se reduce a tests. [Tres rondas, galería y límites](../SIGNATURE-EXPERIENCE.md). Body Intelligence anterior se comprobó también contra producción: diez flujos aislados aprobados.

@@ -26,7 +26,7 @@ if (!app) throw new Error('No se encontró el contenedor de FitFinder.');
 app.innerHTML = `
   <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
   <header class="site-header"><div class="header-inner">
-    <a href="#catalog" class="brand" aria-label="FitFinder, inicio"><span class="brand-symbol"><i data-lucide="dumbbell" aria-hidden="true"></i></span>Fit<span>Finder</span><span class="brand-dot">.</span></a>
+    <a href="#catalog" class="brand" aria-label="FitFinder, inicio"><span class="brand-symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 30V10h13v5h-8v4h7v5h-7v6zM24 30V10h9v5h-4v4h4v5h-4v6z" fill="currentColor"/></svg></span>Fit<span>Finder</span><span class="brand-dot">.</span></a>
     <p class="sidebar-caption">TU ESPACIO DE MOVIMIENTO</p>
     <nav aria-label="Navegación principal">
       <a class="nav-link current" href="#catalog" data-view="exercises" aria-current="page"><i data-lucide="search" aria-hidden="true"></i><span>Explorar</span></a>
@@ -41,9 +41,9 @@ app.innerHTML = `
   <main id="main-content" tabindex="-1">
     <section class="hero hero-editorial" aria-labelledby="hero-title">
       <div class="hero-copy"><span class="eyebrow"><span></span> HECHO PARA TU FORMA DE ENTRENAR</span>
-      <h1 id="hero-title">Encuentra<br>tu <em>movimiento.</em></h1>
-      <p>Conoce tu cuerpo. Descubre ejercicios.<br>Construye un entrenamiento que sientas tuyo.</p>
-      <div class="hero-actions"><a href="#catalog" class="primary-button">Explorar ejercicios <i data-lucide="arrow-right" aria-hidden="true"></i></a><a href="#assistant" class="hero-link"><i data-lucide="sparkles" aria-hidden="true"></i> Prepara tu rutina</a></div>
+      <h1 id="hero-title">Tu siguiente<br><em>movimiento.</em></h1>
+      <p>Entrena con intención.<br>Encuentra tu enfoque y hazlo tuyo.</p>
+      <div class="hero-actions"><a href="#catalog" class="primary-button">Buscar un ejercicio <i data-lucide="arrow-right" aria-hidden="true"></i></a><a href="#home" class="hero-link">Mi entrenamiento <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
       <div class="hero-footnote"><span>20</span><p>movimientos<br>ilustrados</p><span class="hero-footnote-divider"></span><span>07</span><p>grupos<br>musculares</p></div></div>
       <figure class="hero-visual"><div class="hero-image-top"><span>LA FUERZA EMPIEZA AQUÍ</span><span class="hero-index">01 — 20</span></div><picture class="responsive-illustration">${illustrationSource('/images/anatomia/sentadilla-v1.png', '(max-width: 900px) 100vw, 50vw')}<img src="/images/anatomia/sentadilla-v1.png" alt="Sentadilla en posición de pie y de descenso, con músculos de piernas destacados." width="1536" height="1024" fetchpriority="high" /></picture><figcaption class="hero-image-caption"><span><small>CONOCE EL MOVIMIENTO</small><strong>Sentadilla</strong></span><button type="button" class="hero-exercise-open" aria-label="Ver ejercicio destacado: Sentadilla">Ver ejercicio <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></figcaption></figure>
     </section>
@@ -63,7 +63,7 @@ app.innerHTML = `
     <section id="backups" aria-label="Copias de seguridad"></section>
     <aside class="bottom-note"><span class="note-icon"><i data-lucide="leaf" aria-hidden="true"></i></span><div><strong>El mejor entrenamiento empieza con un movimiento.</strong><p>Explora a tu ritmo y encuentra lo que funciona para ti.</p></div><span class="note-number">01 / EXPLORA</span></aside>
   </main>
-  <footer><span class="footer-brand">FitFinder<span>.</span></span><span>Muévete con intención.</span><span>Catálogo local · Explora y aprende</span></footer>`;
+  <footer><span class="footer-brand">FitFinder<span>.</span></span><span>Muévete con intención.</span><span>Explora. Entrena. Evoluciona.</span></footer>`;
 
 document.querySelector<HTMLAnchorElement>('.skip-link')!.addEventListener('click', event => {
   event.preventDefault();
@@ -271,6 +271,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-layout]').forEach(button => 
   grid.classList.toggle('is-list', inList);
   document.querySelectorAll<HTMLButtonElement>('[data-layout]').forEach(control => control.setAttribute('aria-pressed', String(control === button)));
 }));
+document.querySelector<HTMLAnchorElement>('.hero-actions .primary-button')!.addEventListener('click', event => { event.preventDefault(); search.scrollIntoView({ block: 'center' }); search.focus({ preventScroll: true }); });
 search.addEventListener('input', render);
 muscle.addEventListener('change', () => {
   selectedMuscles.clear();
