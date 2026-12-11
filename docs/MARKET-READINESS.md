@@ -184,3 +184,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ### MR3.19 — Cancelación comprensible y recuperable (local)
 
 [Recuperar sin arrancar el reloj](LIVE-CANCELLATION-RECOVERY.md): revisión de series que quedan fuera del historial, conservar/Escape sin escritura, bloqueo de cronómetro pendiente y recuperación de la última sesión cancelada incluso tras recargar. Conserva ID, fecha, series y tiempo activo; vuelve a preparada o pausada y solo archiva tras confirmación. Guardas de permisos/revisión/cuota existentes, sin migración ni publicación. Preparar otra reemplaza la copia cancelada; no es papelera. Prueba guiada y gates profesionales/humanos pendientes.
+
+### MR-S3 — Tipografía local y continuidad visual (local)
+
+[Fuentes propias y modo offline](LOCAL-TYPOGRAPHY.md): mantiene DM Sans/Manrope con binarios oficiales, licencias y hashes verificables; elimina importación remota y permisos Google de la CSP. Integra fuentes en descarga offline y prueba fallback funcional. Ajusta tamaños declarados de ilustraciones móviles para mantener el presupuesto de 1 MB con fuentes reales, sin cambiar originales ni datos. Sin publicar; validación efectiva de cabeceras en producción, prueba guiada y gates humanos siguen pendientes.

@@ -1,5 +1,6 @@
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { fontAssets } from './font-assets.mjs';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -8,6 +9,7 @@ export async function buildOffline(root, responseHeaders) {
   const headers = responseHeaders ?? JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8')).headers;
   const manifest = JSON.parse(await readFile(join(root, '.vite/manifest.json'), 'utf8'));
   const files = new Set(['index.html', 'favicon.svg', 'app-icon.svg', 'app.webmanifest']);
+  for (const file of await fontAssets(root)) files.add(file);
   const visited = new Set();
   function visit(key) {
     if (visited.has(key)) return;

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { readFile, mkdtemp, mkdir, writeFile, rm, cp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import vm from 'node:vm';
@@ -47,10 +47,11 @@ test('maintenance guard blocks active, unreadable and unknown drafts, allowing o
 test('offline build follows static dependencies, excludes PDF and detects changes deterministically',async()=>{
  const root=await mkdtemp(join(tmpdir(),'fitfinder-offline-'));try{
   for(const dir of ['.vite','assets','images/anatomia/responsive'])await mkdir(join(root,dir),{recursive:true});
+  await cp(new URL('../public/fonts',import.meta.url),join(root,'fonts'),{recursive:true});
   const files={'index.html':'<html>app</html>','favicon.svg':'svg','app-icon.svg':'svg','app.webmanifest':'{}','assets/main.js':'app','assets/shared.js':'shared','assets/offline.js':'offline','assets/series.js':'series','assets/live.js':'live','assets/body.js':'body','assets/progress.js':'progress','assets/pdf.js':'pdf','images/anatomia/responsive/test-v1-160.webp':'image'};
   for(const [name,content]of Object.entries(files))await writeFile(join(root,name),content);
   const manifest={'index.html':{file:'assets/main.js',imports:['shared'],dynamicImports:['pdf']},shared:{file:'assets/shared.js'},pdf:{file:'assets/pdf.js'},'src/components/live-workout.ts':{file:'assets/live.js'},'src/components/rep-side-control.ts':{file:'assets/series.js'},'src/components/record-reference.ts':{file:'assets/series.js'},'src/components/exercise-detail.ts':{file:'assets/series.js'},'src/components/body-intelligence.ts':{file:'assets/body.js'},'src/components/progress-center.ts':{file:'assets/progress.js'},'src/components/offline-panel.ts':{file:'assets/offline.js'},'src/components/series-record-editor.ts':{file:'assets/series.js'},'src/components/session-diary.ts':{file:'assets/series.js'},'src/components/backup-panel.ts':{file:'assets/series.js'},'src/components/write-access-dialog.ts':{file:'assets/series.js'},'src/assistant/hybrid.ts':{file:'assets/series.js'}};
-  await writeFile(join(root,'.vite/manifest.json'),JSON.stringify(manifest));const first=await buildOffline(root);assert.ok(first.entries.some(e=>e.url==='/assets/shared.js'));assert.ok(!first.entries.some(e=>e.url.includes('pdf')));assert.equal(first.version,(await buildOffline(root)).version);assert.notEqual(first.version,(await buildOffline(root,[{key:'Content-Security-Policy',value:"default-src 'none'"}])).version);await writeFile(join(root,'assets/live.js'),'changed');assert.notEqual(first.version,(await buildOffline(root)).version);
+  await writeFile(join(root,'.vite/manifest.json'),JSON.stringify(manifest));const first=await buildOffline(root);assert.ok(first.entries.some(e=>e.url==='/assets/shared.js'));assert.equal(first.entries.filter(e=>e.url.endsWith('.woff2')).length,8);assert.ok(first.entries.some(e=>e.url==='/fonts/manrope-OFL.txt'));assert.ok(!first.entries.some(e=>e.url.includes('pdf')));assert.equal(first.version,(await buildOffline(root)).version);assert.notEqual(first.version,(await buildOffline(root,[{key:'Content-Security-Policy',value:"default-src 'none'"}])).version);await writeFile(join(root,'assets/live.js'),'changed');assert.notEqual(first.version,(await buildOffline(root)).version);
   manifest.shared.file='../private.json';await writeFile(join(root,'.vite/manifest.json'),JSON.stringify(manifest));await assert.rejects(()=>buildOffline(root),/Unsafe offline asset/);
  }finally{await rm(root,{recursive:true,force:true});}
 });

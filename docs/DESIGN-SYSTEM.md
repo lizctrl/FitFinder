@@ -59,3 +59,8 @@ VoiceOver está excluido por instrucción de la usuaria. Las pruebas físicas de
 ## Deuda priorizada
 
 P0: comunicación y protección de datos locales, consistencia de confirmaciones y errores de persistencia. P1: probar comprensión del primer entrenamiento y reducir fricción en Mi espacio a partir de observación. P1: revisión profesional del contenido y representación anatómica. P2: consolidar CSS al tocar componentes, sin reescritura masiva. P2: audiovisual profesional accesible, con subtítulos/transcripción y derechos documentados, antes de prometer enseñanza técnica completa.
+
+
+### Tipografía local — MR-S3
+
+DM Sans y Manrope se distribuyen con la app, con pesos variables y fallback de sistema. Fuentes y licencias incluidas en preparación offline; sin importación automática de Google Fonts. [Alcance y validación local](LOCAL-TYPOGRAPHY.md). Sin publicar.

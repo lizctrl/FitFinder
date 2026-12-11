@@ -1,5 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
+import { fontAssets } from './font-assets.mjs';
 import { gzipSync } from 'node:zlib';
 
 // Run after a fresh production build. Gzip is a comparable estimate, not wire traffic.
@@ -52,4 +53,8 @@ for (const name of images) {
 }
 check('Colección WebP completa', total, 2_500_000);
 check('Ilustración WebP más pesada', largest, 120_000);
+const fonts = (await fontAssets(root)).filter(file => file.endsWith('.woff2'));
+let fontBytes = 0;
+for (const file of fonts) fontBytes += (await readFile(join(root, file))).length;
+check('Fuentes WOFF2 locales', fontBytes, 150_000);
 if (failed) process.exitCode = 1;

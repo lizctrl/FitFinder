@@ -83,3 +83,8 @@ Datos sintéticos, sin datos personales. Los identificadores `0000000000000001/2
 - Instalar en pantalla de inicio depende de la plataforma. Se comprobó el manifiesto y el uso en pestaña, no instalación nativa ni dispositivos físicos.
 - Los avisos sonoros y de segundo plano conservan los límites de Live Workout. Un service worker no convierte el temporizador en una alarma garantizada con el teléfono bloqueado.
 - La protección de mantenimiento consulta el estado guardado; no es una transacción distribuida con otras pestañas. Se exige cerrar otras pestañas antes de aplicar la actualización.
+
+
+### Tipografía local — MR-S3
+
+DM Sans y Manrope se distribuyen con la app, con pesos variables y fallback de sistema. Fuentes y licencias incluidas en preparación offline; sin importación automática de Google Fonts. [Alcance y validación local](LOCAL-TYPOGRAPHY.md). Sin publicar.

@@ -38,7 +38,7 @@ La pasarela comprueba Bearer en tiempo constante, origen exacto, JSON, tamaño 8
 
 Las vistas inspeccionadas usan plantillas estáticas y `textContent` para nombres/notas de usuario; esto reduce inyección en esos caminos, pero no sustituye una revisión exhaustiva de todos los sinks HTML. Las dependencias usan lockfile y CI con Node 22, unidad, Chromium/WebKit y presupuestos; no se inspeccionaron secretos del entorno ni se hizo escaneo externo invasivo.
 
-El CSS actual importa Google Fonts (`src/styles/main.css`): puede generar solicitudes a un tercero con datos de conexión. Inventariar alojamiento/fuentes/proveedor y evaluar autoalojar tipografías antes de cerrar la política comercial; fallback de sistema funciona sin fuentes remotas. No se añadió telemetría en esta etapa.
+La auditoría inicial encontró una importación de Google Fonts en `src/styles/main.css`. [MR-S3](LOCAL-TYPOGRAPHY.md) la sustituye localmente por WOFF2 propios con licencias y reduce CSP a fuentes del mismo origen; incorpora esas fuentes al modo offline y conserva fallback. Falta verificar esta entrega en producción tras autorización; inventario de hosting y proveedor opcional, política comercial y demás riesgos siguen abiertos. No se añadió telemetría en esta etapa.
 
 No se ha verificado borrado remoto porque no existe cuenta cloud operativa. Borrar «Mi espacio» borra esa clave, no equivale a borrar rutinas, favoritos, sesión activa, descargas JSON o cache estática. El aviso al usuario debe distinguirlos.
 

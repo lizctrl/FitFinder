@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, rm, cp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomBytes } from 'node:crypto';
@@ -10,6 +10,7 @@ test('resource budget counts static imports and rejects oversized images', async
   const dir = await mkdtemp(join(tmpdir(), 'fitfinder-budget-'));
   try {
     await Promise.all(['assets', '.vite', 'images/anatomia/responsive'].map(path => mkdir(join(dir, path), { recursive: true })));
+    await cp(new URL('../public/fonts', import.meta.url), join(dir, 'fonts'), { recursive: true });
     await writeFile(join(dir, 'index.html'), '<script src="/assets/app.js"></script><link href="/assets/app.css">');
     await writeFile(join(dir, '.vite/manifest.json'), JSON.stringify({
       'index.html': { isEntry: true, file: 'assets/app.js', css: ['assets/app.css'], imports: ['shared'] },

@@ -1,0 +1,878 @@
+[
+  {
+    "browser": "159.0.8154.6",
+    "node": "v25.8.1",
+    "lcpMs": 124,
+    "cls": 7.07865556081136e-05,
+    "domContentLoadedMs": 44.09999996423721,
+    "sampledAtMs": 639.5999999642372,
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "dpr": 1
+    },
+    "decodedResourceBytes": 580021,
+    "resources": [
+      {
+        "path": "/assets/index-BuTNIeGY.js",
+        "bytes": 159458,
+        "durationMs": 8.5
+      },
+      {
+        "path": "/assets/index-BEZzoFbG.css",
+        "bytes": 119513,
+        "durationMs": 7.199999988079071
+      },
+      {
+        "path": "/images/anatomia/responsive/sentadilla-v1-960.webp",
+        "bytes": 29796,
+        "durationMs": 1.4000000357627869
+      },
+      {
+        "path": "/fonts/dm-sans-latin-468d56b6b25b.woff2",
+        "bytes": 36980,
+        "durationMs": 34.69999998807907
+      },
+      {
+        "path": "/fonts/manrope-latin-8bd97e6bbbc1.woff2",
+        "bytes": 24436,
+        "durationMs": 31
+      },
+      {
+        "path": "/images/anatomia/responsive/puente-gluteos-v1-160.webp",
+        "bytes": 1568,
+        "durationMs": 6.599999964237213
+      },
+      {
+        "path": "/images/anatomia/responsive/sentadilla-v1-160.webp",
+        "bytes": 2160,
+        "durationMs": 6.699999988079071
+      },
+      {
+        "path": "/images/anatomia/responsive/flexiones-v1-160.webp",
+        "bytes": 1796,
+        "durationMs": 10.300000011920929
+      },
+      {
+        "path": "/images/anatomia/responsive/remo-mancuerna-v1-160.webp",
+        "bytes": 3318,
+        "durationMs": 11.399999976158142
+      },
+      {
+        "path": "/images/anatomia/responsive/curl-biceps-v1-160.webp",
+        "bytes": 2200,
+        "durationMs": 11.200000047683716
+      },
+      {
+        "path": "/images/anatomia/responsive/plancha-v1-160.webp",
+        "bytes": 1346,
+        "durationMs": 11.400000035762787
+      },
+      {
+        "path": "/images/anatomia/responsive/press-hombros-v1-160.webp",
+        "bytes": 2060,
+        "durationMs": 11.400000035762787
+      },
+      {
+        "path": "/images/anatomia/responsive/sentadilla-v1-480.webp",
+        "bytes": 10106,
+        "durationMs": 12.800000011920929
+      },
+      {
+        "path": "/images/anatomia/responsive/peso-muerto-rumano-v1-480.webp",
+        "bytes": 10054,
+        "durationMs": 15.900000035762787
+      },
+      {
+        "path": "/images/anatomia/responsive/zancadas-v1-480.webp",
+        "bytes": 8990,
+        "durationMs": 16.5
+      },
+      {
+        "path": "/images/anatomia/responsive/puente-gluteos-v1-480.webp",
+        "bytes": 6912,
+        "durationMs": 16.700000047683716
+      },
+      {
+        "path": "/images/anatomia/responsive/hip-thrust-v1-480.webp",
+        "bytes": 11258,
+        "durationMs": 16.80000001192093
+      },
+      {
+        "path": "/images/anatomia/responsive/elevacion-talones-v1-480.webp",
+        "bytes": 10254,
+        "durationMs": 17.700000047683716
+      },
+      {
+        "path": "/images/anatomia/responsive/abduccion-cadera-v1-480.webp",
+        "bytes": 9684,
+        "durationMs": 17.600000023841858
+      },
+      {
+        "path": "/images/anatomia/responsive/flexiones-v1-480.webp",
+        "bytes": 8792,
+        "durationMs": 19.69999998807907
+      },
+      {
+        "path": "/images/anatomia/responsive/press-banca-v1-480.webp",
+        "bytes": 14112,
+        "durationMs": 19.899999976158142
+      },
+      {
+        "path": "/images/anatomia/responsive/aperturas-mancuernas-v1-480.webp",
+        "bytes": 12454,
+        "durationMs": 19.899999976158142
+      },
+      {
+        "path": "/images/anatomia/responsive/remo-mancuerna-v1-480.webp",
+        "bytes": 13750,
+        "durationMs": 20.69999998807907
+      },
+      {
+        "path": "/images/anatomia/responsive/dominadas-v1-480.webp",
+        "bytes": 11534,
+        "durationMs": 20.80000001192093
+      },
+      {
+        "path": "/images/anatomia/responsive/jalon-pecho-v1-480.webp",
+        "bytes": 13004,
+        "durationMs": 20.899999976158142
+      },
+      {
+        "path": "/images/anatomia/responsive/extension-triceps-v1-480.webp",
+        "bytes": 6908,
+        "durationMs": 32.89999997615814
+      },
+      {
+        "path": "/images/anatomia/responsive/press-hombros-v1-480.webp",
+        "bytes": 9226,
+        "durationMs": 33
+      },
+      {
+        "path": "/images/anatomia/responsive/curl-biceps-v1-480.webp",
+        "bytes": 10178,
+        "durationMs": 33.10000002384186
+      },
+      {
+        "path": "/images/anatomia/responsive/elevaciones-laterales-v1-480.webp",
+        "bytes": 9524,
+        "durationMs": 33.39999997615814
+      },
+      {
+        "path": "/images/anatomia/responsive/plancha-v1-480.webp",
+        "bytes": 5682,
+        "durationMs": 33.60000002384186
+      },
+      {
+        "path": "/images/anatomia/responsive/dead-bug-v1-480.webp",
+        "bytes": 6336,
+        "durationMs": 33.39999997615814
+      },
+      {
+        "path": "/images/anatomia/responsive/plancha-lateral-v1-480.webp",
+        "bytes": 6632,
+        "durationMs": 34.09999996423721
+      }
+    ]
+  },
+  {
+    "browser": "159.0.8154.6",
+    "node": "v25.8.1",
+    "lcpMs": 76,
+    "cls": 0.0007363219261169434,
+    "domContentLoadedMs": 19.30000001192093,
+    "sampledAtMs": 587.8000000119209,
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "dpr": 1
+    },
+    "decodedResourceBytes": 580021,
+    "resources": [
+      {
+        "path": "/assets/index-BuTNIeGY.js",
+        "bytes": 159458,
+        "durationMs": 7
+      },
+      {
+        "path": "/assets/index-BEZzoFbG.css",
+        "bytes": 119513,
+        "durationMs": 6.5
+      },
+      {
+        "path": "/images/anatomia/responsive/sentadilla-v1-960.webp",
+        "bytes": 29796,
+        "durationMs": 1.4000000357627869
+      },
+      {
+        "path": "/fonts/dm-sans-latin-468d56b6b25b.woff2",
+        "bytes": 36980,
+        "durationMs": 22.599999964237213
+      },
+      {
+        "path": "/fonts/manrope-latin-8bd97e6bbbc1.woff2",
+        "bytes": 24436,
+        "durationMs": 19.69999998807907
+      },
+      {
+        "path": "/images/anatomia/responsive/sentadilla-v1-160.webp",
+        "bytes": 2160,
+        "durationMs": 8
+      },
+      {
+        "path": "/images/anatomia/responsive/puente-gluteos-v1-160.webp",
+        "bytes": 1568,
+        "durationMs": 8.599999964237213
+      },
+      {
+        "path": "/images/anatomia/responsive/flexiones-v1-160.webp",
+        "bytes": 1796,
+        "durationMs": 8.600000023841858
+      },
+      {
+        "path": "/images/anatomia/responsive/remo-mancuerna-v1-160.webp",
+        "bytes": 3318,
+        "durationMs": 8.900000035762787
+      },
+      {
+        "path": "/images/anatomia/responsive/curl-biceps-v1-160.webp",
+        "bytes": 2200,
+        "durationMs": 11.5
+      },
+      {
+        "path": "/images/anatomia/responsive/press-hombros-v1-160.webp",
+        "bytes": 2060,
+        "durationMs": 12.300000011920929
+      },
+      {
+        "path": "/images/anatomia/responsive/plancha-v1-160.webp",
+        "bytes": 1346,
+        "durationMs": 12.5
+      },
+      {
+        "path": "/images/anatomia/responsive/sentadilla-v1-480.webp",
+        "bytes": 10106,
+        "durationMs": 12.599999964237213
+      },
+      {
+        "path": "/images/anatomia/responsive/peso-muerto-rumano-v1-480.webp",
+        "bytes": 10054,
+        "durationMs": 12.800000011920929
+      },
+      {
+        "path": "/images/anatomia/responsive/zancadas-v1-480.webp",
+        "bytes": 8990,
+        "durationMs": 12.899999976158142
+      },
+      {
+        "path": "/images/anatomia/responsive/elevacion-talones-v1-480.webp",
+        "bytes": 10254,
+        "durationMs": 13.5
+      },
+      {
+        "path": "/images/anatomia/responsive/hip-thrust-v1-480.webp",
+        "bytes": 11258,
+        "durationMs": 15.800000011920929
+      },
+      {
+        "path": "/images/anatomia/responsive/flexiones-v1-480.webp",
+        "bytes": 8792,
+        "durationMs": 15.899999976158142
+      },
+      {
+        "path": "/images/anatomia/responsive/abduccion-cadera-v1-480.webp",
+        "bytes": 9684,
+        "durationMs": 16
+      },
+      {
+        "path": "/images/anatomia/responsive/puente-gluteos-v1-480.webp",
+        "bytes": 6912,
+        "durationMs": 16
+      },
+      {
+        "path": "/images/anatomia/responsive/aperturas-mancuernas-v1-480.webp",
+        "bytes": 12454,
+        "durationMs": 16.30000001192093
+      },
+      {
+        "path": "/images/anatomia/responsive/press-banca-v1-480.webp",
+        "bytes": 14112,
+        "durationMs": 16.399999976158142
+      },
+      {
+        "path": "/images/anatomia/responsive/remo-mancuerna-v1-480.webp",
+        "bytes": 13750,
+        "durationMs": 18
+      },
+      {
+        "path": "/images/anatomia/responsive/dominadas-v1-480.webp",
+        "bytes": 11534,
+        "durationMs": 17.900000035762787
+      },
+      {
+        "path": "/images/anatomia/responsive/jalon-pecho-v1-480.webp",
+        "bytes": 13004,
+        "durationMs": 18
+      },
+      {
+        "path": "/images/anatomia/responsive/curl-biceps-v1-480.webp",
+        "bytes": 10178,
+        "durationMs": 18.100000023841858
+      },
+      {
+        "path": "/images/anatomia/responsive/extension-triceps-v1-480.webp",
+        "bytes": 6908,
+        "durationMs": 18.80000001192093
+      },
+      {
+        "path": "/images/anatomia/responsive/press-hombros-v1-480.webp",
+        "bytes": 9226,
+        "durationMs": 18.80000001192093
+      },
+      {
+        "path": "/images/anatomia/responsive/plancha-v1-480.webp",
+        "bytes": 5682,
+        "durationMs": 20.80000001192093
+      },
+      {
+        "path": "/images/anatomia/responsive/dead-bug-v1-480.webp",
+        "bytes": 6336,
+        "durationMs": 20.899999976158142
+      },
+      {
+        "path": "/images/anatomia/responsive/elevaciones-laterales-v1-480.webp",
+        "bytes": 9524,
+        "durationMs": 21.19999998807907
+      },
+      {
+        "path": "/images/anatomia/responsive/plancha-lateral-v1-480.webp",
+        "bytes": 6632,
+        "durationMs": 21.30000001192093
+      }
+    ]
+  },
+  {
+    "browser": "159.0.8154.6",
+    "node": "v25.8.1",
+    "lcpMs": 76,
+    "cls": 0.0007363219261169434,
+    "domContentLoadedMs": 17.900000035762787,
+    "sampledAtMs": 583.8000000119209,
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "dpr": 1
+    },
+    "decodedResourceBytes": 580021,
+    "resources": [
+      {
+        "path": "/assets/index-BuTNIeGY.js",
+        "bytes": 159458,
+        "durationMs": 6.300000011920929
+      },
+      {
+        "path": "/assets/index-BEZzoFbG.css",
+        "bytes": 119513,
+        "durationMs": 5.199999988079071
+      },
+      {
+        "path": "/images/anatomia/responsive/sentadilla-v1-960.webp",
+        "bytes": 29796,
+        "durationMs": 0.9000000357627869
+      },
+      {
+        "path": "/fonts/dm-sans-latin-468d56b6b25b.woff2",
+        "bytes": 36980,
+        "durationMs": 22.30000001192093
+      },
+      {
+        "path": "/fonts/manrope-latin-8bd97e6bbbc1.woff2",
+        "bytes": 24436,
+        "durationMs": 19.600000023841858
+      },
+      {
+        "path": "/images/anatomia/responsive/sentadilla-v1-160.webp",
+        "bytes": 2160,
+        "durationMs": 4.399999976158142
+      },
+      {
+        "path": "/images/anatomia/responsive/puente-gluteos-v1-160.webp",
+        "bytes": 1568,
+        "durationMs": 4.300000011920929
+      },
+      {
+        "path": "/images/anatomia/responsive/flexiones-v1-160.webp",
+        "bytes": 1796,
+        "durationMs": 4.400000035762787
+      },
+      {
+        "path": "/images/anatomia/responsive/remo-mancuerna-v1-160.webp",
+        "bytes": 3318,
+        "durationMs": 5
+      },
+      {
+        "path": "/images/anatomia/responsive/curl-biceps-v1-160.webp",
+        "bytes": 2200,
+        "durationMs": 13.800000011920929
+      },
+      {
+        "path": "/images/anatomia/responsive/plancha-v1-160.webp",
+        "bytes": 1346,
+        "durationMs": 13.900000035762787
+      },
+      {
+        "path": "/images/anatomia/responsive/press-hombros-v1-160.webp",
+        "bytes": 2060,
+        "durationMs": 14
+      },
+      {
+        "path": "/images/anatomia/responsive/sentadilla-v1-480.webp",
+        "bytes": 10106,
+        "durationMs": 13.899999976158142
+      },
+      {
+        "path": "/images/anatomia/responsive/peso-muerto-rumano-v1-480.webp",
+        "bytes": 10054,
+        "durationMs": 14
+      },
+      {
+        "path": "/images/anatomia/responsive/zancadas-v1-480.webp",
+        "bytes": 8990,
+        "durationMs": 14.199999988079071
+      },
+      {
+        "path": "/images/anatomia/responsive/abduccion-cadera-v1-480.webp",
+        "bytes": 9684,
+        "durationMs": 15.599999964237213
+      },
+      {
+        "path": "/images/anatomia/responsive/elevacion-talones-v1-480.webp",
+        "bytes": 10254,
+        "durationMs": 15.599999964237213
+      },
+      {
+        "path": "/images/anatomia/responsive/hip-thrust-v1-480.webp",
+        "bytes": 11258,
+        "durationMs": 15.699999988079071
+      },
+      {
+        "path": "/images/anatomia/responsive/flexiones-v1-480.webp",
+        "bytes": 8792,
+        "durationMs": 15.799999952316284
+      },
+      {
+        "path": "/images/anatomia/responsive/press-banca-v1-480.webp",
+        "bytes": 14112,
+        "durationMs": 16.099999964237213
+      },
+      {
+        "path": "/images/anatomia/responsive/puente-gluteos-v1-480.webp",
+        "bytes": 6912,
+        "durationMs": 16.099999964237213
+      },
+      {
+        "path": "/images/anatomia/responsive/remo-mancuerna-v1-480.webp",
+        "bytes": 13750,
+        "durationMs": 18.5
+      },
+      {
+        "path": "/images/anatomia/responsive/dominadas-v1-480.webp",
+        "bytes": 11534,
+        "durationMs": 18.600000023841858
+      },
+      {
+        "path": "/images/anatomia/responsive/curl-biceps-v1-480.webp",
+        "bytes": 10178,
+        "durationMs": 18.80000001192093
+      },
+      {
+        "path": "/images/anatomia/responsive/aperturas-mancuernas-v1-480.webp",
+        "bytes": 12454,
+        "durationMs": 20
+      },
+      {
+        "path": "/images/anatomia/responsive/jalon-pecho-v1-480.webp",
+        "bytes": 13004,
+        "durationMs": 20.100000023841858
+      },
+      {
+        "path": "/images/anatomia/responsive/extension-triceps-v1-480.webp",
+        "bytes": 6908,
+        "durationMs": 20.100000023841858
+      },
+      {
+        "path": "/images/anatomia/responsive/press-hombros-v1-480.webp",
+        "bytes": 9226,
+        "durationMs": 22.5
+      },
+      {
+        "path": "/images/anatomia/responsive/elevaciones-laterales-v1-480.webp",
+        "bytes": 9524,
+        "durationMs": 22.600000023841858
+      },
+      {
+        "path": "/images/anatomia/responsive/plancha-v1-480.webp",
+        "bytes": 5682,
+        "durationMs": 22.69999998807907
+      },
+      {
+        "path": "/images/anatomia/responsive/dead-bug-v1-480.webp",
+        "bytes": 6336,
+        "durationMs": 23.19999998807907
+      },
+      {
+        "path": "/images/anatomia/responsive/plancha-lateral-v1-480.webp",
+        "bytes": 6632,
+        "durationMs": 23.30000001192093
+      }
+    ]
+  },
+  {
+    "browser": "159.0.8154.6",
+    "node": "v25.8.1",
+    "lcpMs": 56,
+    "cls": 0,
+    "domContentLoadedMs": 19.600000023841858,
+    "sampledAtMs": 580.5,
+    "viewport": {
+      "width": 390,
+      "height": 664,
+      "dpr": 3
+    },
+    "decodedResourceBytes": 660305,
+    "resources": [
+      {
+        "path": "/assets/index-BuTNIeGY.js",
+        "bytes": 159458,
+        "durationMs": 6.5
+      },
+      {
+        "path": "/assets/index-BEZzoFbG.css",
+        "bytes": 119513,
+        "durationMs": 5.600000023841858
+      },
+      {
+        "path": "/images/anatomia/responsive/sentadilla-v1-960.webp",
+        "bytes": 29796,
+        "durationMs": 1
+      },
+      {
+        "path": "/fonts/dm-sans-latin-468d56b6b25b.woff2",
+        "bytes": 36980,
+        "durationMs": 19
+      },
+      {
+        "path": "/fonts/manrope-latin-8bd97e6bbbc1.woff2",
+        "bytes": 24436,
+        "durationMs": 15.800000011920929
+      },
+      {
+        "path": "/images/anatomia/responsive/sentadilla-v1-480.webp",
+        "bytes": 10106,
+        "durationMs": 3.800000011920929
+      },
+      {
+        "path": "/images/anatomia/responsive/puente-gluteos-v1-480.webp",
+        "bytes": 6912,
+        "durationMs": 3.800000011920929
+      },
+      {
+        "path": "/images/anatomia/responsive/flexiones-v1-480.webp",
+        "bytes": 8792,
+        "durationMs": 4.5
+      },
+      {
+        "path": "/images/anatomia/responsive/remo-mancuerna-v1-480.webp",
+        "bytes": 13750,
+        "durationMs": 5.699999988079071
+      },
+      {
+        "path": "/images/anatomia/responsive/curl-biceps-v1-480.webp",
+        "bytes": 10178,
+        "durationMs": 6.600000023841858
+      },
+      {
+        "path": "/images/anatomia/responsive/plancha-v1-480.webp",
+        "bytes": 5682,
+        "durationMs": 7.300000011920929
+      },
+      {
+        "path": "/images/anatomia/responsive/press-hombros-v1-480.webp",
+        "bytes": 9226,
+        "durationMs": 7.300000011920929
+      },
+      {
+        "path": "/images/anatomia/responsive/zancadas-v1-960.webp",
+        "bytes": 24886,
+        "durationMs": 7.299999952316284
+      },
+      {
+        "path": "/images/anatomia/responsive/peso-muerto-rumano-v1-960.webp",
+        "bytes": 29854,
+        "durationMs": 7.399999976158142
+      },
+      {
+        "path": "/images/anatomia/responsive/elevacion-talones-v1-960.webp",
+        "bytes": 27688,
+        "durationMs": 8
+      },
+      {
+        "path": "/images/anatomia/responsive/puente-gluteos-v1-960.webp",
+        "bytes": 19392,
+        "durationMs": 8.699999988079071
+      },
+      {
+        "path": "/images/anatomia/responsive/hip-thrust-v1-960.webp",
+        "bytes": 33200,
+        "durationMs": 9.199999988079071
+      },
+      {
+        "path": "/images/anatomia/responsive/abduccion-cadera-v1-960.webp",
+        "bytes": 26864,
+        "durationMs": 9.100000023841858
+      },
+      {
+        "path": "/images/anatomia/responsive/flexiones-v1-960.webp",
+        "bytes": 26280,
+        "durationMs": 9.300000011920929
+      },
+      {
+        "path": "/images/anatomia/responsive/press-banca-v1-960.webp",
+        "bytes": 37312,
+        "durationMs": 9.5
+      }
+    ]
+  },
+  {
+    "browser": "159.0.8154.6",
+    "node": "v25.8.1",
+    "lcpMs": 52,
+    "cls": 0,
+    "domContentLoadedMs": 16.899999976158142,
+    "sampledAtMs": 573.8000000119209,
+    "viewport": {
+      "width": 390,
+      "height": 664,
+      "dpr": 3
+    },
+    "decodedResourceBytes": 660305,
+    "resources": [
+      {
+        "path": "/assets/index-BEZzoFbG.css",
+        "bytes": 119513,
+        "durationMs": 4.5
+      },
+      {
+        "path": "/assets/index-BuTNIeGY.js",
+        "bytes": 159458,
+        "durationMs": 5.600000023841858
+      },
+      {
+        "path": "/images/anatomia/responsive/sentadilla-v1-960.webp",
+        "bytes": 29796,
+        "durationMs": 0.800000011920929
+      },
+      {
+        "path": "/fonts/dm-sans-latin-468d56b6b25b.woff2",
+        "bytes": 36980,
+        "durationMs": 14.899999976158142
+      },
+      {
+        "path": "/fonts/manrope-latin-8bd97e6bbbc1.woff2",
+        "bytes": 24436,
+        "durationMs": 12.199999988079071
+      },
+      {
+        "path": "/images/anatomia/responsive/sentadilla-v1-480.webp",
+        "bytes": 10106,
+        "durationMs": 2.600000023841858
+      },
+      {
+        "path": "/images/anatomia/responsive/puente-gluteos-v1-480.webp",
+        "bytes": 6912,
+        "durationMs": 3
+      },
+      {
+        "path": "/images/anatomia/responsive/flexiones-v1-480.webp",
+        "bytes": 8792,
+        "durationMs": 4.100000023841858
+      },
+      {
+        "path": "/images/anatomia/responsive/remo-mancuerna-v1-480.webp",
+        "bytes": 13750,
+        "durationMs": 5
+      },
+      {
+        "path": "/images/anatomia/responsive/curl-biceps-v1-480.webp",
+        "bytes": 10178,
+        "durationMs": 5.399999976158142
+      },
+      {
+        "path": "/images/anatomia/responsive/plancha-v1-480.webp",
+        "bytes": 5682,
+        "durationMs": 6
+      },
+      {
+        "path": "/images/anatomia/responsive/press-hombros-v1-480.webp",
+        "bytes": 9226,
+        "durationMs": 6.800000011920929
+      },
+      {
+        "path": "/images/anatomia/responsive/peso-muerto-rumano-v1-960.webp",
+        "bytes": 29854,
+        "durationMs": 5.899999976158142
+      },
+      {
+        "path": "/images/anatomia/responsive/zancadas-v1-960.webp",
+        "bytes": 24886,
+        "durationMs": 7.5
+      },
+      {
+        "path": "/images/anatomia/responsive/elevacion-talones-v1-960.webp",
+        "bytes": 27688,
+        "durationMs": 7.599999964237213
+      },
+      {
+        "path": "/images/anatomia/responsive/puente-gluteos-v1-960.webp",
+        "bytes": 19392,
+        "durationMs": 7.899999976158142
+      },
+      {
+        "path": "/images/anatomia/responsive/hip-thrust-v1-960.webp",
+        "bytes": 33200,
+        "durationMs": 8.599999964237213
+      },
+      {
+        "path": "/images/anatomia/responsive/abduccion-cadera-v1-960.webp",
+        "bytes": 26864,
+        "durationMs": 8.599999964237213
+      },
+      {
+        "path": "/images/anatomia/responsive/flexiones-v1-960.webp",
+        "bytes": 26280,
+        "durationMs": 10.5
+      },
+      {
+        "path": "/images/anatomia/responsive/press-banca-v1-960.webp",
+        "bytes": 37312,
+        "durationMs": 10.5
+      }
+    ]
+  },
+  {
+    "browser": "159.0.8154.6",
+    "node": "v25.8.1",
+    "lcpMs": 52,
+    "cls": 0,
+    "domContentLoadedMs": 17.30000001192093,
+    "sampledAtMs": 586.8000000119209,
+    "viewport": {
+      "width": 390,
+      "height": 664,
+      "dpr": 3
+    },
+    "decodedResourceBytes": 660305,
+    "resources": [
+      {
+        "path": "/assets/index-BuTNIeGY.js",
+        "bytes": 159458,
+        "durationMs": 5.600000023841858
+      },
+      {
+        "path": "/assets/index-BEZzoFbG.css",
+        "bytes": 119513,
+        "durationMs": 4.5
+      },
+      {
+        "path": "/images/anatomia/responsive/sentadilla-v1-960.webp",
+        "bytes": 29796,
+        "durationMs": 0.9000000357627869
+      },
+      {
+        "path": "/fonts/dm-sans-latin-468d56b6b25b.woff2",
+        "bytes": 36980,
+        "durationMs": 16
+      },
+      {
+        "path": "/fonts/manrope-latin-8bd97e6bbbc1.woff2",
+        "bytes": 24436,
+        "durationMs": 13.399999976158142
+      },
+      {
+        "path": "/images/anatomia/responsive/sentadilla-v1-480.webp",
+        "bytes": 10106,
+        "durationMs": 2.300000011920929
+      },
+      {
+        "path": "/images/anatomia/responsive/puente-gluteos-v1-480.webp",
+        "bytes": 6912,
+        "durationMs": 2.800000011920929
+      },
+      {
+        "path": "/images/anatomia/responsive/flexiones-v1-480.webp",
+        "bytes": 8792,
+        "durationMs": 4
+      },
+      {
+        "path": "/images/anatomia/responsive/remo-mancuerna-v1-480.webp",
+        "bytes": 13750,
+        "durationMs": 5.899999976158142
+      },
+      {
+        "path": "/images/anatomia/responsive/plancha-v1-480.webp",
+        "bytes": 5682,
+        "durationMs": 5.900000035762787
+      },
+      {
+        "path": "/images/anatomia/responsive/curl-biceps-v1-480.webp",
+        "bytes": 10178,
+        "durationMs": 5.900000035762787
+      },
+      {
+        "path": "/images/anatomia/responsive/peso-muerto-rumano-v1-960.webp",
+        "bytes": 29854,
+        "durationMs": 6.600000023841858
+      },
+      {
+        "path": "/images/anatomia/responsive/press-hombros-v1-480.webp",
+        "bytes": 9226,
+        "durationMs": 6.700000047683716
+      },
+      {
+        "path": "/images/anatomia/responsive/zancadas-v1-960.webp",
+        "bytes": 24886,
+        "durationMs": 6.800000011920929
+      },
+      {
+        "path": "/images/anatomia/responsive/puente-gluteos-v1-960.webp",
+        "bytes": 19392,
+        "durationMs": 8.200000047683716
+      },
+      {
+        "path": "/images/anatomia/responsive/elevacion-talones-v1-960.webp",
+        "bytes": 27688,
+        "durationMs": 8.300000011920929
+      },
+      {
+        "path": "/images/anatomia/responsive/hip-thrust-v1-960.webp",
+        "bytes": 33200,
+        "durationMs": 8.600000023841858
+      },
+      {
+        "path": "/images/anatomia/responsive/abduccion-cadera-v1-960.webp",
+        "bytes": 26864,
+        "durationMs": 9
+      },
+      {
+        "path": "/images/anatomia/responsive/flexiones-v1-960.webp",
+        "bytes": 26280,
+        "durationMs": 9.100000023841858
+      },
+      {
+        "path": "/images/anatomia/responsive/press-banca-v1-960.webp",
+        "bytes": 37312,
+        "durationMs": 9.200000047683716
+      }
+    ]
+  }
+]

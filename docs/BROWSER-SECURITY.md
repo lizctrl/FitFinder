@@ -22,7 +22,7 @@ Se conservan las cabeceras de caché y alcance de los workers. No se añade HSTS
 
 ### Compatibilidad deliberada
 
-- Google Fonts conserva los dos orígenes concretos de CSS/fuentes existentes; no se añade un proveedor. La alternativa del dispositivo continúa disponible offline.
+- En la entrega MR-S1 Google Fonts conservaba los dos orígenes externos existentes. MR-S3 los elimina de la CSP y aloja las mismas familias localmente; ver [tipografía local](LOCAL-TYPOGRAPHY.md). La alternativa del dispositivo sigue disponible.
 - Imágenes del mismo origen y formatos `data:`/`blob:` permiten los recursos existentes. No se permite JavaScript desde esos esquemas.
 - Los estilos inline siguen permitidos por `style-src` para los gráficos y estilos dinámicos actuales. Es una excepción de CSS, no de JavaScript; debe revisarse si se cambia el sistema de gráficos.
 - La llamada opcional de IA sigue pasando por `/api/workout` del mismo origen. No se permite conectar directamente desde el navegador a cualquier proveedor. No se prueba ni activa un modelo remoto real.
