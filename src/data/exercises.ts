@@ -129,7 +129,10 @@ export const exercises: Exercise[] = [
     "illustration": {
       "kind": "anatomical",
       "alt": "Ilustración anatómica de hip thrust con barra: cadera baja y extensión de cadera con la espalda alta apoyada en un banco, glúteos destacados en rojo."
-    }
+    },
+    "additionalEquipment": [
+      "Banco"
+    ]
   },
   {
     "id": "ex-07",
@@ -194,7 +197,11 @@ export const exercises: Exercise[] = [
     "illustration": {
       "kind": "anatomical",
       "alt": "Ilustración anatómica de press de banca con barra: brazos extendidos y barra próxima al pecho, con pectorales y tríceps destacados en rojo."
-    }
+    },
+    "additionalEquipment": [
+      "Banco",
+      "Soportes de seguridad"
+    ]
   },
   {
     "id": "ex-10",
@@ -215,7 +222,10 @@ export const exercises: Exercise[] = [
     "illustration": {
       "kind": "anatomical",
       "alt": "Ilustración anatómica de aperturas con mancuernas en banco: pesas sobre el pecho y brazos abiertos con codos ligeramente flexionados, pectorales destacados en rojo."
-    }
+    },
+    "additionalEquipment": [
+      "Banco"
+    ]
   },
   {
     "id": "ex-11",
@@ -237,14 +247,17 @@ export const exercises: Exercise[] = [
     "illustration": {
       "kind": "anatomical",
       "alt": "Ilustración anatómica de remo con mancuerna con apoyo en banco: brazo extendido y peso hacia la cadera, con dorsal ancho y romboides destacados en rojo."
-    }
+    },
+    "additionalEquipment": [
+      "Banco"
+    ]
   },
   {
     "id": "ex-12",
     "name": "Dominadas",
     "muscleGroup": "Espalda",
     "difficulty": "Avanzado",
-    "equipment": "Barra",
+    "equipment": "Barra fija",
     "primaryMuscles": [
       "Dorsal ancho",
       "Bíceps"

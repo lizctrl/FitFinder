@@ -1,4 +1,4 @@
-import { muscleGroups, equipmentOptions, type Exercise, type MuscleGroup, type Equipment } from '../types/exercise';
+import { equipmentLabel, equipmentSummary, usesEquipment, muscleGroups, equipmentOptions, type Exercise, type MuscleGroup, type Equipment } from '../types/exercise';
 import { bodyOutline, muscleViews, bodyDetails } from '../data/muscle-map';
 import { buildBodyAnalytics, type BodySelection, type BodyPeriod } from '../assistant/body-analytics';
 import { localDate } from '../state/training';
@@ -58,7 +58,7 @@ export function createBodyIntelligence(container: HTMLElement, catalogue: readon
     container.querySelector('.body-region-list')!.append(control); return control;
   });
   const equipment = container.querySelector<HTMLSelectElement>('.body-equipment')!;
-  equipment.append(new Option('Todo el equipamiento', ''), ...equipmentOptions.map(value => new Option(value, value)));
+  equipment.append(new Option('Todo el equipamiento', ''), ...equipmentOptions.map(value => new Option(equipmentLabel(value), value)));
   equipment.addEventListener('change', render);
   const title = container.querySelector<HTMLElement>('.body-region-title')!;
   const observation = container.querySelector<HTMLElement>('.body-observation')!; observation.setAttribute('role', 'status');
@@ -109,10 +109,10 @@ export function createBodyIntelligence(container: HTMLElement, catalogue: readon
     const least = [...ranked].reverse()[0];
     observation.textContent = mode === 'explore' ? 'Abre un movimiento para conocer su técnica o llevarlo a tus grupos.' : !data.summary.sessions ? 'Aún no hay actividad registrada en este período. El mapa permanece neutro hasta que registres sesiones.' : `${region.sets ? `${number(region.share * 100)} % de las series registradas · ${region.activeDays} días con este grupo.` : 'Sin series registradas para este grupo en el período.'} Mayor registro: ${ranked.filter(value => value.sets === ranked[0].sets).map(value => value.group).join(', ')}. ${missing.length ? `Sin registros: ${missing.join(', ')}.` : `Menor registro: ${ranked.filter(value => value.sets === least.sets).map(value => value.group).join(', ')}.`} La ausencia de registros no indica ausencia real de entrenamiento.`;
     const list = container.querySelector('.body-exercises')!;
-    const matches = available.filter(exercise => !equipment.value || exercise.equipment === equipment.value).sort((a, b) => (region.exercises.find(value => value.id === b.id)?.records ?? 0) - (region.exercises.find(value => value.id === a.id)?.records ?? 0));
+    const matches = available.filter(exercise => !equipment.value || usesEquipment(exercise, equipment.value)).sort((a, b) => (region.exercises.find(value => value.id === b.id)?.records ?? 0) - (region.exercises.find(value => value.id === a.id)?.records ?? 0));
     list.replaceChildren(...matches.map(exercise => {
       const item = node('li'); const record = region.exercises.find(value => value.id === exercise.id);
-      item.append(node('strong', exercise.name), node('small', `${exercise.equipment} · ${exercise.difficulty}${mode !== 'explore' ? ` · ${record?.records ?? 0} registros en el período` : ''}`));
+      item.append(node('strong', exercise.name), node('small', `${equipmentSummary(exercise)} · ${exercise.difficulty}${mode !== 'explore' ? ` · ${record?.records ?? 0} registros en el período` : ''}`));
       const links = node('div', '', 'body-links');
       const detail = button('Ver ejercicio', () => actions.detail(exercise, detail)); detail.dataset.bodyDetail = exercise.id; detail.setAttribute('aria-label', `Ver ejercicio: ${exercise.name}`);
       const organize = button('Llevar a mis grupos', () => actions.navigate('routines', group, equipment.value as Equipment | '', exercise.id)); organize.setAttribute('aria-label', `Organizar ${exercise.name} en mis grupos`);

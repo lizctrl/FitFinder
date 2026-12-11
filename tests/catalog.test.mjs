@@ -6,7 +6,7 @@ import ts from 'typescript';
 function load(path) {
   const exports = {};
   const code = ts.transpileModule(fs.readFileSync(new URL(path, import.meta.url), 'utf8'), { compilerOptions:{ module:ts.ModuleKind.CommonJS, target:ts.ScriptTarget.ES2022 } }).outputText;
-  vm.runInNewContext(code, { exports });
+  vm.runInNewContext(code, { exports, require: dependency => load(new URL(dependency+'.ts',new URL(path,import.meta.url))) });
   return exports;
 }
 const { exercises } = load('../src/data/exercises.ts');

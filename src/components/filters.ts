@@ -1,8 +1,8 @@
 import { illustrationSource } from './responsive-illustration';
-import { difficulties, equipmentOptions, muscleGroups, type Exercise } from '../types/exercise';
+import { equipmentLabel, difficulties, equipmentOptions, muscleGroups, type Exercise } from '../types/exercise';
 
 function options(items: readonly string[]): string {
-  return items.map(item => `<option value="${item}">${item}</option>`).join('');
+  return items.map(item => `<option value="${item}">${equipmentLabel(item)}</option>`).join('');
 }
 export function filtersMarkup(exercises: readonly Exercise[] = []): string {
   return `<section class="filter-panel" aria-label="Buscar y filtrar ejercicios">
@@ -13,6 +13,7 @@ export function filtersMarkup(exercises: readonly Exercise[] = []): string {
         <div class="select-field"><label for="difficulty">Dificultad</label><select id="difficulty"><option value="">Todos los niveles</option>${options(difficulties)}</select></div>
         <div class="select-field"><label for="equipment">Equipamiento</label><select id="equipment"><option value="">Todo el equipamiento</option>${options(equipmentOptions)}</select></div>
       </div>
+      <p class="filter-equipment-note">El filtro muestra ejercicios que usan ese equipo. Revisa el material completo en la ficha.</p>
     </details>
   </section>
   <div class="categories" role="group" aria-label="Categorías musculares">

@@ -67,3 +67,7 @@ Cada etapa: problema observable → evidencia de fuente/UX → cambio acotado �
 ### MR3.5 — Avisos opcionales en segundo plano (local)
 
 [Avisos de planchas](BACKGROUND-SERIES-ALERTS.md): permiso explícito por visita, worker con alcance separado del modo offline, texto genérico y entrega de mejor esfuerzo solo tras persistir el vencimiento desde la editora. Descarta avisos atrasados tras suspensiones mayores de 5 s. Conserva formatos y confirmación manual. No garantiza alarmas con app cerrada o teléfono bloqueado; Push/nativo y validación física pendientes, sin costos ni publicación. Revisión profesional y observación de usuarios de MR3 siguen pendientes.
+
+### MR3.6 — Equipamiento coherente con la variante (local)
+
+[Material antes de entrenar](EQUIPMENT-READINESS.md): distinguir barra de pesas y fija, declarar banco/soportes adicionales, comprobar el inventario completo en propuestas y mostrarlo antes de iniciar Live. Conserva perfiles anteriores sin inferir equipo, IDs, planes y registros; las opciones nuevas son explícitas. No equivale a revisión profesional ni certificación de montaje. Siguiente deuda técnica: convención de repeticiones por lado/alternancia compatible con historia; revisión humana y observación de usuarios siguen abiertas. Sin publicación.

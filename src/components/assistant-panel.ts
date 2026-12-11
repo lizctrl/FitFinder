@@ -1,6 +1,6 @@
 import { responsiveIllustration } from './responsive-illustration';
 import { findExercises } from '../assistant/orchestrator';
-import { muscleGroups, equipmentOptions, difficulties, type Exercise } from '../types/exercise';
+import { equipmentLabel, muscleGroups, equipmentOptions, difficulties, type Exercise } from '../types/exercise';
 import { weekdays } from '../types/routine';
 import type { RoutinesStore } from '../state/routines';
 import { canWriteData, writeAccessMessage, removeStoredValue, readStoredValue, writeStoredValue } from '../services/storage';
@@ -35,7 +35,7 @@ export function createAssistantPanel(container: HTMLElement, exercises: Exercise
     field.textContent = label;
     const select = document.createElement('select');
     select.name = name;
-    select.append(new Option('Cualquiera', ''), ...values.map(value => new Option(value, value)));
+    select.append(new Option('Cualquiera', ''), ...values.map(value => new Option(name==='equipment'?equipmentLabel(value):value, value)));
     field.append(select);
     search.querySelector('.assistant-filters')!.append(field);
   }

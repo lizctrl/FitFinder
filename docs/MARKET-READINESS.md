@@ -120,3 +120,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ## Avance local MR3.5 — avisos en segundo plano
 
 11 de diciembre de 2026: [avisos opcionales de planchas](BACKGROUND-SERIES-ALERTS.md), sin publicar. Notificación genérica con permiso explícito, guardas de propiedad/frescura y sin alterar datos existentes. No instala el modo offline automáticamente. Entrega condicionada a ejecución de la página: no equivale a alarma garantizada, Web Push o app nativa. Evidencia automatizada distingue APIs simuladas de hardware no validado; MR3 y beta observada continúan abiertos.
+
+## Avance local MR3.6 — material claro
+
+11 de diciembre de 2026: [equipamiento de la variante](EQUIPMENT-READINESS.md), sin publicar. Corrige la confusión barra fija/pesas y la omisión de banco/soportes en propuestas basadas en perfil. El filtro descubre material; no declara que baste por sí solo. Ficha, propuesta y Live muestran los requisitos. No se migran selecciones ni registros y no se alteran planes anteriores. Revisión profesional, conteo unilateral y beta observada pendientes.

@@ -1,0 +1,17 @@
+{
+ "date":"2026-12-11",
+ "stage":"MR3.6",
+ "baseCommit":"7fc5255",
+ "published":false,
+ "unit":{"passed":211,"failed":0,"skipped":0},
+ "browser":{"passed":248,"failed":0,"skipped":0,"retries":0,"projects":["chromium-desktop","webkit-mobile"]},
+ "performance":{"passed":6,"failed":0},
+ "resources":{"initialJsGzipBytes":49421,"initialCssGzipBytes":21435},
+ "offline":{"resources":102,"bytes":2561818,"version":"9ee918a4975d0042"},
+ "migration":false,
+ "newDependencies":false,
+ "providerTransport":"controlled tests only",
+ "physicalIPhone":"not tested",
+ "professionalFitnessReview":"pending",
+ "voiceOver":"not used"
+}

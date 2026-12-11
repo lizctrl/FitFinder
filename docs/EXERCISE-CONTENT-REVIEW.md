@@ -48,3 +48,7 @@ Comprobación automática nueva: preparación sin registro, revisión sin regist
 **MR3 no se cierra:** falta revisión profesional identificada de fichas/imágenes y observación con usuarios. La aplicación aún no soporta duración tipada por serie: no se renombran repeticiones como segundos, no se migra historia y no se infiere volumen de notas. Anotar una duración sirve solo como texto; el usuario debe evitar completar repeticiones ficticias. Antes de beta se necesita modelo temporal compatible en editor, Live, historial, PDF, respaldo y analítica, o una decisión de alcance explícita. Tampoco se resuelve aún el conteo unilateral ni el inventario de equipo secundario. No se inventan resultados de activación ≥80% o comprensión 100%.
 
 Sin VoiceOver. Sin repetir pruebas físicas de teclado, rotación o pinza omitidas por la usuaria. WebKit móvil es emulación, no una prueba física de iPhone. Sin Cloud, servicios de pago, telemetría ni publicación.
+
+## Nota posterior — MR3.6
+
+[Equipamiento de variantes](EQUIPMENT-READINESS.md) resuelve localmente la confusión de barra fija y el inventario secundario de banco/soportes en propuestas, conservando este diagnóstico histórico. No aprueba técnica ni ilustraciones. Duración está implementada desde MR3.2; conteo unilateral y revisión profesional continúan pendientes.

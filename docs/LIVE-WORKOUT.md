@@ -113,3 +113,7 @@ Se utilizaron agentes reales para motor/temporizadores/persistencia, esquema/ana
 ## Avisos de mejor esfuerzo en segundo plano
 
 [MR3.5](BACKGROUND-SERIES-ALERTS.md) añade activación explícita de notificaciones del sistema por visita. Solo para vencimientos recientes y persistidos por la editora, sin completar actividad. El sistema puede suspender o silenciar la app: no hay alarma garantizada con el teléfono bloqueado o la página cerrada. Datos y modo offline conservados; sin publicar.
+
+## Material antes de comenzar
+
+[MR3.6](EQUIPMENT-READINESS.md) enumera el equipo de la sesión preparada y de cada ejercicio/alternativa, incluyendo banco y soportes cuando corresponden a la variante. Los planes e historiales anteriores conservan sus prescripciones e IDs. No se infiere inventario ni se eliminan ejercicios del plan por el perfil. Sin publicar.

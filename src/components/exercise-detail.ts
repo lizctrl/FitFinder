@@ -2,7 +2,7 @@ import { responsiveIllustration } from './responsive-illustration';
 import { createAddToRoutine } from './add-to-routine';
 import type { RoutinesStore } from '../state/routines';
 import { updateFavoriteButton } from './favorite-button';
-import type { Exercise } from '../types/exercise';
+import { equipmentSummary, type Exercise } from '../types/exercise';
 
 /** A single native modal provides focus containment, Escape and an inert background. */
 export function createExerciseDetail(container: HTMLElement, favorites: {
@@ -103,7 +103,7 @@ export function createExerciseDetail(container: HTMLElement, favorites: {
       text('#detail-description', exercise.description);
       text('#detail-muscle', exercise.muscleGroup);
       text('#detail-difficulty', exercise.difficulty);
-      text('#detail-equipment', exercise.equipment);
+      text('#detail-equipment', equipmentSummary(exercise));
       const image = dialog.querySelector<HTMLImageElement>('img')!;
       responsiveIllustration(image, exercise.image, '(max-width: 600px) 100vw, 540px');
       image.alt = exercise.illustration?.alt ?? '';

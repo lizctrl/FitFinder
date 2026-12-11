@@ -57,3 +57,12 @@ test('perfil inválido y método incorrecto no alcanzan el proveedor', async () 
   assert.equal((await invoke(handler, body(), { method: 'DELETE' })).status, 405);
   assert.equal(called, false);
 });
+
+test('gateway comprueba equipo secundario y conserva el perfil legado sin inferir un banco',async()=>{
+ const preferences={goal:'Constancia',level:'Avanzado',days:['Lunes'],minutes:30,equipment:['Mancuernas'],focus:'',precaution:false};
+ let payload;const handler=createWorkoutHandler({env,log(){},fetchImpl:async(_url,options)=>{payload=JSON.parse(options.body);return response({name:'No compatible',items:[{exerciseId:'ex-11',sets:3,reps:12,restSeconds:60}]});}});
+ assert.equal((await invoke(handler,{query:'espalda',preferences})).status,502);
+ const sent=JSON.parse(payload.messages[1].content);assert.ok(!sent.catalogue.some(ex=>ex.id==='ex-11'));assert.deepEqual(preferences.equipment,['Mancuernas']);
+ const full={...preferences,equipment:['Peso corporal','Mancuernas','Barra','Máquina','Banda elástica','Banco','Soportes de seguridad','Barra fija']};
+ const accepted=createWorkoutHandler({env,log(){},fetchImpl:async()=>response({name:'Espalda',items:[{exerciseId:'ex-11',sets:3,reps:12,restSeconds:60}]})});assert.equal((await invoke(accepted,{query:'espalda',preferences:full})).status,200);
+});

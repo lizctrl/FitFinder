@@ -1,5 +1,5 @@
 import { isTimedExercise, validMeasurement } from '../types/training';
-import { difficulties, type Exercise } from '../types/exercise';
+import { hasEquipment, difficulties, type Exercise } from '../types/exercise';
 import { weekdays, routineDateLabel, type RoutineItem, type Weekday } from '../types/routine';
 import { itemBestWorkSet, type Preferences, type Session, type WorkoutProposal } from '../types/training';
 
@@ -18,7 +18,7 @@ export function semanticSearch(query: string, catalogue: readonly Exercise[], pr
   const targets = Object.entries(concepts).filter(([, aliases]) => aliases.some(alias => words.some(word => word.startsWith(alias)))).map(([key]) => key);
   const level = preferences ? difficulties.indexOf(preferences.level) : difficulties.length - 1;
   const noEquipment = /(sin equipo|sin material|peso corporal)/.test(normalize(query));
-  return catalogue.filter(exercise => (!preferences || (preferences.equipment.includes(exercise.equipment) && difficulties.indexOf(exercise.difficulty) <= level)) &&
+  return catalogue.filter(exercise => (!preferences || (hasEquipment(exercise, preferences.equipment) && difficulties.indexOf(exercise.difficulty) <= level)) &&
     (!noEquipment || exercise.equipment === 'Peso corporal'))
     .map(exercise => {
       const text = normalize([exercise.name, exercise.muscleGroup, ...exercise.primaryMuscles].join(' '));

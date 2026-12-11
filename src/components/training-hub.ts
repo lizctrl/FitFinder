@@ -1,5 +1,5 @@
 import { goals, isTimedExercise, type Preferences, type Session, type WorkoutProposal } from '../types/training';
-import { difficulties, equipmentOptions, muscleGroups, type Exercise } from '../types/exercise';
+import { equipmentLabel, equipmentSummary, hasEquipment, difficulties, equipmentOptions, muscleGroups, type Exercise } from '../types/exercise';
 import { weekdays, routineDateLabel, type RoutineItem } from '../types/routine';
 import { weeklySchedule } from '../assistant/training-schedule';
 import { createExerciseHistory } from './exercise-history';
@@ -24,7 +24,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       <p>Se guarda solo al confirmar. Puedes usar el resto de FitFinder sin completar este perfil.</p>
       <form class="hub-profile"><div class="hub-fields"></div>
       <fieldset class="hub-days"><legend>Días disponibles</legend></fieldset>
-      <fieldset class="hub-equipment"><legend>Equipamiento disponible</legend></fieldset>
+      <fieldset class="hub-equipment"><legend>Equipamiento disponible</legend></fieldset><p>Marca también banco y soportes si los tienes. Las propuestas comprueban todo el material de la variante; barra de pesas y barra fija son distintas. Tu selección anterior se conserva.</p>
       <label class="hub-check"><input type="checkbox" name="precaution" /> Tengo una limitación que requiere revisión profesional</label>
       <p>Esta preferencia es opcional. Se guarda como una marca local y bloquea la generación automática. Evita introducir diagnósticos en las búsquedas.</p>
       <label class="hub-check"><input type="checkbox" name="consent" required /> Acepto guardar este perfil en este navegador</label>
@@ -178,7 +178,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     target.append(...values.map(value => {
       const label = document.createElement('label'); label.className = 'hub-check';
       const check = document.createElement('input'); check.type = 'checkbox'; check.name = name; check.value = value;
-      label.append(check, document.createTextNode(value)); return label;
+      label.append(check, document.createTextNode(name==='equipment'?equipmentLabel(value):value)); return label;
     }));
   }
   addChecks(profile.querySelector('.hub-days')!, 'days', weekdays);
@@ -214,7 +214,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       const exercise = catalogue.find(value => value.id === item.exerciseId)!;
       const row = document.createElement('div'); row.className = 'hub-draft-row';
       row.setAttribute('role', 'group'); row.setAttribute('aria-label', `Editar ${exercise.name}`);
-      const title = document.createElement('strong'); title.textContent = exercise.name; title.tabIndex = -1; row.append(title);
+      const title = document.createElement('strong'); title.textContent = exercise.name; title.tabIndex = -1; row.append(title);const material=document.createElement('p');material.className='hub-equipment-note';material.textContent=`Necesitas: ${equipmentSummary(exercise)}`;row.append(material);
       const number = (key: 'sets' | 'reps' | 'durationSeconds' | 'restSeconds', title: string, max: number, min: number) => {
         const label = document.createElement('label'); label.textContent = title;
         const input = document.createElement('input'); input.type = 'number'; input.min = String(min); input.max = String(max); input.step = '1'; input.required = true; input.value = String(item[key] ?? 60);
@@ -280,6 +280,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     const data = new FormData(proposalForm);
     const days = data.getAll('days').map(String) as Preferences['days'];
     if (!days.length || !validateProposal(proposal, catalogue.map(exercise => exercise.id)) || training.data.preferences?.precaution) { generationStatus.textContent = 'Revisa los días, ejercicios y prescripciones antes de guardar.'; return; }
+    if(training.data.preferences&&proposal.items.some(item=>!hasEquipment(catalogue.find(ex=>ex.id===item.exerciseId)!,training.data.preferences!.equipment))){generationStatus.textContent='El material de tu perfil cambió. Prepara otra propuesta o revisa el equipamiento antes de guardar.';return;}
     saving = true;
     const result = routines.saveWorkout(String(data.get('name')), createTrainingPlan(proposal, days));
     saving = false;

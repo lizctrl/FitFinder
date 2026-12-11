@@ -818,3 +818,5 @@ footer { min-height: 80px; color: var(--color-secondary); font-size: 11px; }
 
 /* The local data notice must expose its recovery action as a link. */
 .hub-next .ff-progress-note a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+
+.hub-equipment-note{flex-basis:100%;margin:0;color:var(--color-secondary);font-size:13px}.filter-equipment-note{font-size:12px;color:var(--color-secondary)}
