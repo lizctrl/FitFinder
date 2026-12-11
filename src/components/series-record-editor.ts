@@ -19,7 +19,7 @@ export function createSeriesRecordEditor(host: HTMLElement, onSave: (details: Co
   const save = element('button', 'Guardar cambios de series'); save.type = 'submit'; save.className = 'primary-button';
   const cancel = element('button', 'Cancelar cambios de series'); cancel.type = 'button'; cancel.className = 'secondary-button';
   actions.append(save, cancel); form.append(title, hint, unitLabel, list, add, preview, feedback, actions); host.replaceChildren(form);
-  let unit: 'kg' | 'lb' = 'kg'; let rows: EditorRow[] = [];
+  let timed=false;let unit: 'kg' | 'lb' = 'kg'; let rows: EditorRow[] = [];
   function numberField(label: string, value: number | undefined, min: number, max: number, step: string, required = false) {
     const wrapper = element('label', label); const input = element('input'); input.type = 'number'; input.value = value === undefined ? '' : String(value); input.min = String(min); input.max = String(max); input.step = step; input.required = required; input.inputMode = step === '1' ? 'numeric' : 'decimal'; wrapper.append(input); return { wrapper, input };
   }
@@ -34,14 +34,14 @@ export function createSeriesRecordEditor(host: HTMLElement, onSave: (details: Co
   }
   function updatePreview() {
     const details = collect();
-    preview.textContent = details ? `${details.length} series · ${details.reduce((sum, set) => sum + set.reps, 0)} repeticiones · ${new Intl.NumberFormat('es', { maximumFractionDigits: 2 }).format(details.reduce((sum, set) => sum + set.reps * set.loadKg, 0))} kg·rep de volumen. Calentamientos incluidos; los récords usan series efectivas.` : 'Completa los valores de cada serie antes de guardar.';
+    preview.textContent = details ? `${details.length} series${timed?` · ${details.reduce((sum,set)=>sum+(set.durationSeconds??0),0)} s de isometría`:''} · ${details.reduce((sum, set) => sum + set.reps, 0)} repeticiones · ${new Intl.NumberFormat('es', { maximumFractionDigits: 2 }).format(details.reduce((sum, set) => sum + set.reps * set.loadKg, 0))} kg·rep de volumen. Calentamientos incluidos; los récords usan series efectivas.` : 'Completa los valores de cada serie antes de guardar.';
     add.disabled = rows.length >= 50;
     rows.forEach((row, index) => { row.legend.textContent = `Serie ${index + 1}`; row.remove.disabled = rows.length <= 1; row.removeTitle.textContent = `Quitar serie ${index + 1}`; });
   }
   function appendRow(set: CompletedSet) {
     const row = element('fieldset'); row.className = 'series-editor-row'; const legend = element('legend'); row.append(legend);
     const fields = element('div'); fields.className = 'series-editor-fields';
-    const reps = numberField('Repeticiones realizadas', set.reps || undefined, 1, 100, '1', true);
+    const reps = numberField(timed?'Duración realizada (segundos)':'Repeticiones realizadas', timed?set.durationSeconds:set.reps||undefined, 1, timed?3600:100, '1', true);
     const load = numberField(`Carga realizada (${unit})`, 0, 0, loadFromKg(1000, unit), 'any', true);
     load.input.setAttribute('aria-label', 'Carga realizada');
     let canonicalKg = set.loadKg; let displayed = '';
@@ -56,7 +56,7 @@ export function createSeriesRecordEditor(host: HTMLElement, onSave: (details: Co
     const noteLabel = element('label', 'Nota de la serie (opcional)'); const note = element('textarea'); note.rows = 2; note.maxLength = 300; note.value = set.note ?? ''; noteLabel.append(note); options.append(optionsTitle, effort, noteLabel); row.append(options);
     const removal = element('details'); removal.className = 'series-editor-removal'; const removeTitle = element('summary');
     const remove = element('button', 'Confirmar quitar serie'); remove.type = 'button'; remove.className = 'secondary-button'; removal.append(removeTitle, element('p', 'La serie se quitará solo si guardas estos cambios. Cancelar recupera el registro original.'), remove); row.append(removal);
-    const entry: EditorRow = { element: row, legend, load: load.input, changeUnit: presentLoad, remove, removeTitle, read: () => ({ reps: Number(reps.input.value), loadKg: load.input.value === displayed ? canonicalKg : loadToKg(Number(load.input.value), unit), kind: kind.value as CompletedSet['kind'], ...(rpe.input.value !== '' && { rpe: Number(rpe.input.value) }), ...(rir.input.value !== '' && { rir: Number(rir.input.value) }), ...(note.value !== '' && { note: note.value }) }) };
+    const entry: EditorRow = { element: row, legend, load: load.input, changeUnit: presentLoad, remove, removeTitle, read: () => ({ reps: timed?0:Number(reps.input.value), ...(timed&&{durationSeconds:Number(reps.input.value)}), loadKg: load.input.value === displayed ? canonicalKg : loadToKg(Number(load.input.value), unit), kind: kind.value as CompletedSet['kind'], ...(rpe.input.value !== '' && { rpe: Number(rpe.input.value) }), ...(rir.input.value !== '' && { rir: Number(rir.input.value) }), ...(note.value !== '' && { note: note.value }) }) };
     remove.addEventListener('click', () => { if (rows.length <= 1) return; const index = rows.indexOf(entry); rows.splice(index, 1); row.remove(); updatePreview(); (rows[Math.min(index, rows.length - 1)].element.querySelector('input') as HTMLInputElement).focus(); });
     row.addEventListener('input', event => { (event.target as HTMLElement).removeAttribute('aria-invalid'); feedback.textContent = ''; updatePreview(); }); row.addEventListener('change', updatePreview);
     rows.push(entry); list.append(row); updatePreview(); return reps.input;
@@ -68,8 +68,8 @@ export function createSeriesRecordEditor(host: HTMLElement, onSave: (details: Co
     if (kg.some(value => !Number.isFinite(value) || value < 0 || value > 1000)) { unitSelect.value = unit; feedback.textContent = 'Revisa la carga antes de cambiar de unidad.'; feedback.focus(); return; }
     unit = unitSelect.value as 'kg' | 'lb'; rows.forEach((row, index) => row.changeUnit(kg[index])); updatePreview();
   });
-  add.addEventListener('click', () => { if (rows.length < 50) appendRow({ reps: 0, loadKg: 0, kind: 'work' }).focus(); });
+  add.addEventListener('click', () => { if (rows.length < 50) appendRow({ reps: 0, ...(timed&&{durationSeconds:30}), loadKg: 0, kind: 'work' }).focus(); });
   cancel.addEventListener('click', onCancel);
   form.addEventListener('submit', event => { event.preventDefault(); const details = collect(true); if (details) onSave(details.map(copyCompletedSet)); });
-  return { open(details: readonly CompletedSet[], heading: string) { unit = 'kg'; unitSelect.value = unit; rows = []; list.replaceChildren(); title.textContent = heading; feedback.textContent = ''; for (const set of details) appendRow(copyCompletedSet(set)); updatePreview(); host.hidden = false; title.focus(); } };
+  return { open(details: readonly CompletedSet[], heading: string) { timed=details[0]?.durationSeconds!==undefined;unit = 'kg'; unitSelect.value = unit; rows = []; list.replaceChildren(); title.textContent = heading; feedback.textContent = ''; for (const set of details) appendRow(copyCompletedSet(set)); updatePreview(); host.hidden = false; title.focus(); } };
 }

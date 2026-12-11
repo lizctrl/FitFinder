@@ -22,7 +22,7 @@ test('revisa y repite series exactas sin duplicar historial ni atribuir otro pla
   await expect(form.getByRole('heading', { name: record.name })).toBeVisible();
   await expect(form).toContainText('registros sin desglose');
   await form.getByText('Sentadilla · 2 series', { exact: true }).click();
-  await expect(form).toContainText('8 × 45,359237 kg');
+  await expect(form).toContainText('8 rep × 45,359237 kg');
   expect(await page.evaluate(() => localStorage.getItem('fitfinder.live.v1'))).toBeNull();
   if (process.env.FITFINDER_REPEAT_CAPTURE) { await mkdir('docs/repeat', { recursive: true }); await form.scrollIntoViewIfNeeded(); if (info.project.name === 'webkit-mobile') { await form.getByRole('heading', { name: record.name }).evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' })); await page.screenshot({ path: `docs/repeat/preview-${info.project.name}.png`, animations: 'disabled' }); } else await page.locator('.live-replay').screenshot({ path: `docs/repeat/preview-${info.project.name}.png`, animations: 'disabled' }); }
   await form.getByRole('button', { name: 'Preparar esta sesión', exact: true }).click();

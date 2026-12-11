@@ -1,3 +1,4 @@
+import { setMeasurement } from '../types/training';
 import type { TrainingStore } from '../state/training';
 import type { Exercise } from '../types/exercise';
 import type { Session } from '../types/training';
@@ -40,10 +41,10 @@ export function createLiveReplay(training: TrainingStore, catalogue: Exercise[],
       const detail = node('details'); detail.append(node('summary', `${names.get(item.exerciseId) ?? item.exerciseId} · ${item.sets} series`));
       const sets = item.setDetails ?? Array.from({ length: item.sets }, () => ({ reps: item.reps, loadKg: item.loadKg, kind: 'work' }));
       const list = node('ol');
-      for (const set of sets) list.append(node('li', `${set.kind === 'warmup' ? 'Calentamiento' : 'Efectiva'} · ${set.reps} × ${new Intl.NumberFormat('es', { maximumFractionDigits: 8 }).format(set.loadKg)} kg`));
+      for (const set of sets) list.append(node('li', `${set.kind === 'warmup' ? 'Calentamiento' : 'Efectiva'} · ${setMeasurement(set)} × ${new Intl.NumberFormat('es', { maximumFractionDigits: 8 }).format(set.loadKg)} kg`));
       detail.append(list); preview.append(detail);
     }
-    preview.append(node('p', 'Se copian ejercicios, repeticiones, cargas y tipo de serie. Todas quedan pendientes. Esfuerzo, notas y tiempos empiezan de nuevo; descanso inicial: 60 s, ajustable.'));
+    preview.append(node('p', 'Se copian ejercicios, repeticiones o segundos, cargas y tipo de serie. Todas quedan pendientes. Esfuerzo, notas y relojes de sesión empiezan de nuevo; descanso inicial: 60 s, ajustable.'));
     if (!selected.items.every(item => item.setDetails)) preview.append(node('p', 'Los registros sin desglose se repiten con sus valores iguales en cada serie; no conservan un tipo de serie individual.'));
   }
   function renderList() {

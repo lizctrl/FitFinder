@@ -67,9 +67,12 @@ test('Progress filtra cifras, preserva la base de récords y ofrece gráficos ex
   await comparisonSelect.selectOption({ label: 'Volumen con carga (kg·rep)' });
   await expect(comparisonSelect).toBeFocused();
   await dataRows(comparison, 'comparación de períodos', 2);
-  await expect(comparison.getByRole('table', { name: 'comparación de períodos', exact: true }).locator('tbody tr').first().locator('td').last()).toHaveText(/1[.\u00a0]?500/);
+  const comparisonTable=comparison.getByRole('table',{name:'comparación de períodos',exact:true});
+  const volumeColumn=(await comparisonTable.getByRole('columnheader').allTextContents()).indexOf('Volumen (kg·rep)');
+  expect(volumeColumn).toBeGreaterThanOrEqual(0);
+  await expect(comparisonTable.locator('tbody tr').first().locator('th,td').nth(volumeColumn)).toHaveText(/1[.\u00a0]?500/);
   await progress(page).locator('summary').filter({ hasText: 'Cómo leemos tus datos' }).click();
-  await expect(progress(page).locator('.ff-progress-methodology')).toContainText('158 repeticiones acumuladas.');
+  await expect(progress(page).locator('.ff-progress-methodology')).toContainText('158 repeticiones acumuladas');
   const records = card(page, 'Marcas que cuentan');
   await expect(records).toContainText('Máxima carga anterior al período: 50 kg.');
   await dataRows(records, 'marcas personales de carga', 1);

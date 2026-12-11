@@ -70,7 +70,7 @@ function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
       pdf.text('Ejercicio', 15, tableTop + 5.2);
       pdf.text('Ilustración', 99, tableTop + 5.2, { align: 'center' });
       pdf.text('Series', 147, tableTop + 5.2, { align: 'center' });
-      pdf.text('Repeticiones', 180, tableTop + 5.2, { align: 'center' });
+      pdf.text('Reps / segundos', 180, tableTop + 5.2, { align: 'center' });
 
       pageRows.forEach((row, index) => {
         const y = tableTop + 8 + index * rowHeight;
@@ -107,7 +107,7 @@ function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
         pdf.setTextColor(pink);
         pdf.text(String(row.sets), 147, center + 1.7, { align: 'center' });
         pdf.setTextColor(ink);
-        pdf.text(String(row.reps), 180, center + 1.7, { align: 'center' });
+        pdf.text(row.durationSeconds!==undefined?`${row.durationSeconds} s`:`${row.reps} rep`, 180, center + 1.7, { align: 'center' });
       });
 
       pdf.setFont('helvetica', 'normal');

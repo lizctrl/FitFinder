@@ -9,7 +9,7 @@ const catalogue=[{id:'squat',name:'Sentadilla',muscleGroup:'Piernas'},{id:'hip',
 const session=(id,date='2026-12-10')=>({id,date,name:`Sesión ${id}`,minutes:30,items:[{exerciseId:'squat',sets:3,reps:10,loadKg:20}]});
 test('diario suma el desglose exacto, calentamientos y agregados sin sustituirlos por la carga máxima',()=>{
  const value=session('exact');value.items[0].setDetails=[{reps:10,loadKg:5,kind:'warmup'},{reps:8,loadKg:20.25,kind:'work'},{reps:10,loadKg:15.5,kind:'work'}];value.items.push({exerciseId:'hip',sets:2,reps:12,loadKg:0});
- assert.deepEqual(JSON.parse(JSON.stringify(sessionDigest(value))),{exercises:2,sets:5,reps:52,volumeKg:367});
+ assert.deepEqual(JSON.parse(JSON.stringify(sessionDigest(value))),{exercises:2,holdSeconds:0,sets:5,reps:52,volumeKg:367});
  value.items[0].setDetails[1]={reps:6,loadKg:30,kind:'work'};assert.equal(sessionDigest(value).volumeKg,385);
 });
 test('diario filtra fechas civiles inclusivas, meses y años sin convertir a instantes UTC',()=>{

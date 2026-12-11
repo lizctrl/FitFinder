@@ -1,3 +1,4 @@
+import { validMeasurement, isTimedExercise } from '../types/training';
 import { canWriteData, writeAccessMessage, readStoredValue, writeStoredValue } from '../services/storage';
 import { weekdays, isRoutineDate, routineDateDay, type Routine, type RoutineGroup, type RoutineItem, type RoutineResult, type Weekday } from '../types/routine';
 
@@ -21,10 +22,10 @@ export function readRoutineItems(value: unknown, allowed: ReadonlySet<string>, o
   const items: RoutineItem[] = [];
   const ids = new Set<string>();
   for (const item of value) {
-    if (!record(item) || typeof item.exerciseId !== 'string' || !allowed.has(item.exerciseId) || ids.has(item.exerciseId) || typeof item.sets !== 'number' || !validSets(item.sets) || typeof item.reps !== 'number' || !validReps(item.reps)) { onInvalid(); continue; }
+    if (!record(item) || typeof item.exerciseId !== 'string' || !allowed.has(item.exerciseId) || ids.has(item.exerciseId) || typeof item.sets !== 'number' || !validSets(item.sets) || !validMeasurement(item.reps, item.durationSeconds) || (item.durationSeconds !== undefined && !isTimedExercise(item.exerciseId as string))) { onInvalid(); continue; }
     ids.add(item.exerciseId);
     if (item.restSeconds !== undefined && (typeof item.restSeconds !== 'number' || !validRest(item.restSeconds))) { onInvalid(); continue; }
-    items.push({ exerciseId: item.exerciseId, sets: item.sets, reps: item.reps, ...(item.restSeconds !== undefined && { restSeconds: item.restSeconds as number }) });
+    items.push({ exerciseId: item.exerciseId, sets: item.sets, reps: item.reps as number, ...(item.durationSeconds !== undefined && { durationSeconds: item.durationSeconds as number }), ...(item.restSeconds !== undefined && { restSeconds: item.restSeconds as number }) });
   }
   return items;
 }
@@ -189,7 +190,7 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       const items = findItems(id, groupId);
       const item = items?.find(item => item.exerciseId === exerciseId);
       if (!item || !allowed.has(replacementId) || items?.some(item => item.exerciseId === replacementId)) return fail('El sustituto no es válido o ya está en el grupo.');
-      item.exerciseId = replacementId;
+      item.exerciseId = replacementId; if (isTimedExercise(replacementId)) { item.reps = 0; item.durationSeconds = 30; } else if(item.durationSeconds!==undefined){delete item.durationSeconds;item.reps=12;}
       persist();
       return { ok: true, message: 'Ejercicio sustituido. Revisa su prescripción.' };
     },
@@ -226,28 +227,29 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       persist();
       return { ok: true, message: 'Grupo eliminado.' };
     },
-    add(id: string, exerciseId: string, sets: number, reps: number, groupId?: string): RoutineResult {
+    add(id: string, exerciseId: string, sets: number, reps: number, groupId?: string, durationSeconds?: number): RoutineResult {
       if (!fresh()) return fail(warning);
       const items = findItems(id, groupId);
       if (!items) return fail('Selecciona una rutina válida.');
       if (!allowed.has(exerciseId)) return fail('No encontramos ese ejercicio.');
-      if (!validSets(sets) || !validReps(reps)) return fail('Usa enteros: de 1 a 50 series y de 1 a 100 repeticiones.');
+      if (!validSets(sets) || !validMeasurement(reps, durationSeconds) || (durationSeconds !== undefined && !isTimedExercise(exerciseId))) return fail('Usa enteros: de 1 a 50 series y de 1 a 100 repeticiones.');
       if (items.some(item => item.exerciseId === exerciseId)) return fail('Este ejercicio ya está en esta sección. Puedes editar sus series y repeticiones en Rutinas.');
-      items.push({ exerciseId, sets, reps });
+      items.push({ exerciseId, sets, reps, ...(durationSeconds !== undefined && { durationSeconds }) });
       persist();
       return { ok: true, message: groupId ? 'Ejercicio agregado al grupo.' : 'Ejercicio agregado a tu rutina.' };
     },
-    update(id: string, exerciseId: string, sets: number, reps: number, groupId?: string, restSeconds?: number): RoutineResult {
+    update(id: string, exerciseId: string, sets: number, reps: number, groupId?: string, restSeconds?: number, durationSeconds?: number): RoutineResult {
       if (!fresh()) return fail(warning);
       const item = findItems(id, groupId)?.find(item => item.exerciseId === exerciseId);
       if (!item) return fail('No encontramos ese ejercicio en la rutina.');
-      if (!validSets(sets) || !validReps(reps)) return fail('Usa enteros: de 1 a 50 series y de 1 a 100 repeticiones.');
+      if (!validSets(sets) || !validMeasurement(reps, durationSeconds) || (durationSeconds !== undefined && !isTimedExercise(exerciseId))) return fail('Usa enteros: de 1 a 50 series y de 1 a 100 repeticiones.');
       if (restSeconds !== undefined && !validRest(restSeconds)) return fail('El descanso debe estar entre 0 y 300 segundos.');
       if (restSeconds !== undefined) item.restSeconds = restSeconds;
       item.sets = sets;
       item.reps = reps;
+      delete item.durationSeconds; if (durationSeconds !== undefined) item.durationSeconds = durationSeconds;
       persist();
-      return { ok: true, message: 'Series y repeticiones actualizadas.' };
+      return { ok: true, message: durationSeconds!==undefined?'Series y segundos actualizados.':'Series y repeticiones actualizadas.' };
     },
     moveExercise(id: string, exerciseId: string, direction: -1 | 1, groupId?: string): RoutineResult {
       if (!fresh()) return fail(warning);

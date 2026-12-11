@@ -1,3 +1,4 @@
+import { isTimedExercise } from '../types/training';
 import type { Session } from '../types/training';
 import type { LivePreparation } from '../types/live-workout';
 import { responsiveIllustration } from './responsive-illustration';
@@ -173,7 +174,7 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
       cardHeader.append(label, heading, meta);
       card.append(cardHeader, nameOptions, localStatus);
       function addExercise(exercise: Exercise, group?: RoutineGroup): void {
-        const result = store.add(routine.id, exercise.id, 3, 12, group?.id);
+        const result = store.add(routine.id, exercise.id, 3, isTimedExercise(exercise.id)?0:12, group?.id, isTimedExercise(exercise.id)?30:undefined);
         report(result);
         if (result.ok) render(routine.id, group?.id);
       }
@@ -216,19 +217,20 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
             move.disabled = direction === -1 ? index === 0 : index === items.length - 1;
             order.append(move);
           }
-          const form = document.createElement('form'); form.className = 'routine-prescription'; form.setAttribute('aria-label', `Series y repeticiones de ${exercise.name} en ${routine.name}`);
+          const form = document.createElement('form'); form.className = 'routine-prescription'; form.setAttribute('aria-label', `Series y ${item.durationSeconds!==undefined?'segundos':'repeticiones'} de ${exercise.name} en ${routine.name}`);
           const numberField = (label: string, value: number, max: number, min = 1) => {
             const field = document.createElement('label'); field.textContent = label;
             const number = document.createElement('input'); number.type = 'number'; number.required = true; number.min = String(min); number.max = String(max); number.step = '1'; number.defaultValue = String(value); number.dataset.draftKey = `${title.dataset.routineExerciseId}:${label}`;
             number.setAttribute('aria-label', `${label} de ${exercise.name}`); field.append(number); form.append(field); return number;
           };
-          const sets = numberField('Series', item.sets, 50); const reps = numberField('Repeticiones', item.reps, 100);
+          const sets = numberField('Series', item.sets, 50); const reps = numberField(item.durationSeconds!==undefined?'Duración por serie (segundos)':'Repeticiones', item.durationSeconds??item.reps, item.durationSeconds!==undefined?3600:100);
           const rest = numberField('Descanso (seg)', item.restSeconds ?? 60, 300, 0);
-          const save = document.createElement('button'); save.type = 'submit'; save.className = 'secondary-button'; save.textContent = 'Guardar'; save.setAttribute('aria-label', `Guardar series y repeticiones de ${exercise.name}`); form.append(save);
+          const save = document.createElement('button'); save.type = 'submit'; save.className = 'secondary-button'; save.textContent = 'Guardar'; save.setAttribute('aria-label', `Guardar series y ${item.durationSeconds!==undefined?'segundos':'repeticiones'} de ${exercise.name}`); form.append(save);
           form.addEventListener('submit', event => {
-            event.preventDefault(); const result = store.update(routine.id, exercise.id, sets.valueAsNumber, reps.valueAsNumber, group?.id, rest.valueAsNumber); report(result, localStatus);
+            event.preventDefault(); const result = store.update(routine.id, exercise.id, sets.valueAsNumber, item.durationSeconds!==undefined?0:reps.valueAsNumber, group?.id, rest.valueAsNumber, item.durationSeconds!==undefined?reps.valueAsNumber:undefined); report(result, localStatus);
             if (result.ok) { sets.defaultValue = sets.value; reps.defaultValue = reps.value; rest.defaultValue = rest.value; setMeta(store.list.find(item => item.id === routine.id)!); }
           });
+          if(isTimedExercise(exercise.id)&&item.durationSeconds===undefined){const convert=action('Preparar en segundos (30 s editables)',()=>{report(store.update(routine.id,exercise.id,item.sets,0,group?.id,item.restSeconds,30),localStatus);render(routine.id,group?.id);},'secondary-button');form.append(convert);}
           const remove = action('Quitar', () => { report(store.removeExercise(routine.id, exercise.id, group?.id)); render(routine.id, group?.id); }, 'text-button danger-button');
           remove.setAttribute('aria-label', `Quitar ${exercise.name} de ${routine.name}`);
           row.append(identity, order, form, remove);

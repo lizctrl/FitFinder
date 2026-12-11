@@ -1,3 +1,4 @@
+import { setMeasurement } from '../types/training';
 import { exerciseHistory } from '../assistant/exercise-history';
 import { routineDateLabel } from '../types/routine';
 import type { Exercise } from '../types/exercise';
@@ -138,7 +139,7 @@ export function createExerciseHistory(container: HTMLElement, catalogue: readonl
         const summary = document.createElement('summary'); summary.textContent = 'Series realizadas'; details.append(summary);
         const list = document.createElement('ol');
         for (const set of record.setDetails) {
-          const entry = document.createElement('li'); entry.textContent = `${set.kind === 'warmup' ? 'Calentamiento' : 'Efectiva'}: ${set.reps} rep × ${set.loadKg} kg${set.rpe !== undefined ? ` · RPE ${set.rpe}` : ''}${set.rir !== undefined ? ` · RIR ${set.rir}` : ''}${set.note ? ` · ${set.note}` : ''}`; list.append(entry);
+          const entry = document.createElement('li'); entry.textContent = `${set.kind === 'warmup' ? 'Calentamiento' : 'Efectiva'}: ${setMeasurement(set)} × ${set.loadKg} kg${set.rpe !== undefined ? ` · RPE ${set.rpe}` : ''}${set.rir !== undefined ? ` · RIR ${set.rir}` : ''}${set.note ? ` · ${set.note}` : ''}`; list.append(entry);
         }
         details.append(list); actions.append(details);
       }
@@ -146,7 +147,7 @@ export function createExerciseHistory(container: HTMLElement, catalogue: readonl
         const series = document.createElement('button'); series.type = 'button'; series.className = 'primary-button'; series.textContent = 'Corregir series'; series.dataset.sessionId = record.sessionId;
         series.setAttribute('aria-label', `Corregir series de ${exercise?.name}, ${routineDateLabel(record.date)}, ${record.name}`);
         series.addEventListener('click', () => { void openSeries({ sessionId: record.sessionId, exerciseId: select.value, sets: record.sets, reps: record.reps, loadKg: record.loadKg, mode: 'series', expected: snapshot(record.sessionId, select.value), setDetails: record.setDetails!.map(set => ({ ...set })) }, `${exercise?.name} · ${routineDateLabel(record.date)} · ${record.name}`); });
-        const uniform = document.createElement('details'); uniform.className = 'history-uniform'; const title = document.createElement('summary'); title.textContent = 'Editar con valores iguales'; uniform.append(title, correct); actions.append(series, uniform);
+        const uniform = document.createElement('details'); uniform.className = 'history-uniform'; const title = document.createElement('summary'); title.textContent = 'Editar con valores iguales'; uniform.append(title, correct); actions.append(series); if(!record.setDetails.some(set=>set.durationSeconds!==undefined))actions.append(uniform);
       } else actions.append(correct);
       row.append(actions);
       return row;

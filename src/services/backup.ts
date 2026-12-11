@@ -46,7 +46,7 @@ export function createBackup(favorites: readonly string[], routines: readonly Ro
   return { app: 'fitfinder', version: training ? 2 : 1, exportedAt: new Date().toISOString(), favorites: [...favorites], routines: routines.map(copyRoutine), ...(training ? { training: copyTrainingData(training) } : {}) };
 }
 // IDs are local identities. Comparing content makes repeated imports idempotent.
-const itemSignature = ({ exerciseId, sets, reps, restSeconds }: Routine['items'][number]) => ({ exerciseId, sets, reps, restSeconds: restSeconds ?? 60 });
+const itemSignature = ({ exerciseId, sets, reps, durationSeconds, restSeconds }: Routine['items'][number]) => ({ exerciseId, sets, reps, durationSeconds, restSeconds: restSeconds ?? 60 });
 export const routineSignature = (routine: Routine): string => JSON.stringify({
   name: routine.name,
   isTemplate: routine.isTemplate === true,

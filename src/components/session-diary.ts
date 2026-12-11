@@ -1,3 +1,4 @@
+import { setMeasurement } from '../types/training';
 import { createSessionComparison } from './session-comparison';
 import { createSessionDetailsEditor } from './session-details-editor';
 import type { Session, SessionDetails } from '../types/training';
@@ -64,7 +65,7 @@ export function createSessionDiary(host: HTMLElement, catalogue: Exercise[], his
       const card = node('article', '', 'diary-session'); card.dataset.session = session.id;
       const time = node('time', routineDateLabel(session.date)); time.dateTime = session.date;
       const title = node('h3', session.name); const digest = sessionDigest(session);
-      card.append(time, title, node('p', `${digest.exercises} ${digest.exercises === 1 ? 'ejercicio' : 'ejercicios'} · ${digest.sets} series · ${digest.reps} repeticiones`, 'diary-stats'), node('p', `${number(digest.volumeKg)} kg·rep de volumen · ${session.durationSeconds !== undefined ? `${Math.floor(session.durationSeconds / 60)} min ${session.durationSeconds % 60} s activos` : `${session.minutes} min registrados`}`, 'diary-stats'));
+      card.append(time, title, node('p', `${digest.exercises} ${digest.exercises === 1 ? 'ejercicio' : 'ejercicios'} · ${digest.sets} series · ${digest.reps} repeticiones${digest.holdSeconds?` · ${digest.holdSeconds} s de isometría`:''}`, 'diary-stats'), node('p', `${number(digest.volumeKg)} kg·rep de volumen · ${session.durationSeconds !== undefined ? `${Math.floor(session.durationSeconds / 60)} min ${session.durationSeconds % 60} s activos` : `${session.minutes} min registrados`}`, 'diary-stats'));
       const edit = node('button', 'Corregir datos de sesión', 'secondary-button'); edit.type = 'button'; edit.dataset.editSession = session.id; edit.disabled = !!editor.activeId;
       edit.setAttribute('aria-label', `Corregir datos de ${session.name}, ${routineDateLabel(session.date)}`);
       edit.addEventListener('click', () => { undo.disabled = true; editStatus.textContent = ''; editor.open(session); for (const button of list.querySelectorAll<HTMLButtonElement>('[data-edit-session]')) button.disabled = true; });
@@ -78,7 +79,7 @@ export function createSessionDiary(host: HTMLElement, catalogue: Exercise[], his
       for (const item of session.items) {
         const exercise = node('section', '', 'diary-exercise'); exercise.append(node('h4', names.get(item.exerciseId) ?? item.exerciseId));
         const sets = node('ol');
-        if (item.setDetails) for (const set of item.setDetails) sets.append(node('li', `${set.kind === 'warmup' ? 'Calentamiento' : 'Efectiva'} · ${set.reps} × ${number(set.loadKg)} kg${set.rpe !== undefined ? ` · RPE ${number(set.rpe)}` : ''}${set.rir !== undefined ? ` · RIR ${set.rir}` : ''}${set.note ? ` · ${set.note}` : ''}`));
+        if (item.setDetails) for (const set of item.setDetails) sets.append(node('li', `${set.kind === 'warmup' ? 'Calentamiento' : 'Efectiva'} · ${setMeasurement(set)} × ${number(set.loadKg)} kg${set.rpe !== undefined ? ` · RPE ${number(set.rpe)}` : ''}${set.rir !== undefined ? ` · RIR ${set.rir}` : ''}${set.note ? ` · ${set.note}` : ''}`));
         else exercise.append(node('p', `${item.sets} × ${item.reps} repeticiones · ${number(item.loadKg)} kg por serie. Registro sin desglose individual.`));
         if (item.setDetails) exercise.append(sets);
         if (item.notes) exercise.append(node('p', item.notes, 'diary-note'));

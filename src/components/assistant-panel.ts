@@ -156,7 +156,7 @@ export function createAssistantPanel(container: HTMLElement, exercises: Exercise
     if (!ids.length || ids.some(id => !matchedIds.has(id))) { status.textContent = 'Marca al menos un ejercicio de las propuestas.'; return; }
     const result = store.saveGroup(routine.value, day.value, String(data.get('name')));
     if (!result.ok || !result.groupId) { status.textContent = result.message; return; }
-    for (const id of ids) store.add(routine.value, id, 3, 12, result.groupId);
+    for (const id of ids) store.add(routine.value, id, 3, ['ex-18','ex-20'].includes(id)?0:12, result.groupId, ['ex-18','ex-20'].includes(id)?30:undefined);
     plan.hidden = true;
     matchedIds.clear();
     onChange();

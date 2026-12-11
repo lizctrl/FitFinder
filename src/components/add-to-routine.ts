@@ -1,3 +1,4 @@
+import { isTimedExercise } from '../types/training';
 import type { Exercise } from '../types/exercise';
 import type { RoutinesStore } from '../state/routines';
 
@@ -44,13 +45,13 @@ export function createAddToRoutine(container: HTMLElement, store: RoutinesStore,
       if (!result.ok || !result.routineId) { status.textContent = result.message; return; }
       id = result.routineId; populate(id); name.value = '';
     }
-    const result = store.add(id, current.id, sets.valueAsNumber, reps.valueAsNumber, group.value || undefined);
+    const result = store.add(id, current.id, sets.valueAsNumber, isTimedExercise(current.id)?0:reps.valueAsNumber, group.value || undefined, isTimedExercise(current.id)?reps.valueAsNumber:undefined);
     status.textContent = `${result.message}${store.warning ? ` ${store.warning}` : ''}`;
     onChange();
   });
   return {
     reset(exercise: Exercise): void {
-      current = exercise; populate(select.value); name.value = ''; sets.value = '3'; reps.value = '12'; status.textContent = store.warning;
+      current = exercise; populate(select.value); name.value = ''; sets.value = '3'; reps.value = isTimedExercise(exercise.id)?'30':'12'; reps.max=isTimedExercise(exercise.id)?'3600':'100'; reps.parentElement!.firstChild!.textContent=isTimedExercise(exercise.id)?'Duración por serie (segundos)':'Repeticiones'; status.textContent = store.warning;
     },
   };
 }

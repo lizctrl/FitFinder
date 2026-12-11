@@ -1,6 +1,6 @@
 import { difficulties, equipmentOptions, muscleGroups } from '../types/exercise';
 import { weekdays } from '../types/routine';
-import { goals, validSetDetails, copySessionItem, copyCompletedSet, type CompletedSet, type SessionItem, type Preferences, type Session, type SessionDetails, type TrainingData } from '../types/training';
+import { goals, validItemMeasurement, validSetDetails, copySessionItem, copyCompletedSet, type CompletedSet, type SessionItem, type Preferences, type Session, type SessionDetails, type TrainingData } from '../types/training';
 import { canWriteData, writeAccessMessage, readStoredValue, writeStoredValue, removeStoredValue } from '../services/storage';
 
 export const TRAINING_KEY = 'fitfinder.training.v1';
@@ -25,7 +25,7 @@ export function validSession(value: unknown, allowed: ReadonlySet<string>): valu
   const ids = new Set<string>();
   return value.items.every(item => {
     if (!record(item) || typeof item.exerciseId !== 'string' || !allowed.has(item.exerciseId) || ids.has(item.exerciseId) ||
-      !integer(item.sets, 1, 50) || !integer(item.reps, 1, 100) || typeof item.loadKg !== 'number' || !Number.isFinite(item.loadKg) || item.loadKg < 0 || item.loadKg > 1000 || (item.notes !== undefined && (typeof item.notes !== 'string' || item.notes.length > 1000)) || (item.setDetails !== undefined && !validSetDetails(item.setDetails, item.sets))) return false;
+      !integer(item.sets, 1, 50) || !validItemMeasurement(item as unknown as SessionItem) || typeof item.loadKg !== 'number' || !Number.isFinite(item.loadKg) || item.loadKg < 0 || item.loadKg > 1000 || (item.notes !== undefined && (typeof item.notes !== 'string' || item.notes.length > 1000)) || (item.setDetails !== undefined && !validSetDetails(item.setDetails, item.sets))) return false;
     ids.add(item.exerciseId);
     return true;
   });

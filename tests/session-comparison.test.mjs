@@ -8,7 +8,7 @@ const {compareSessions}=load(new URL('../src/assistant/session-comparison.ts',im
 const a=()=>({id:'a',name:'A',date:'2026-12-09',minutes:30,items:[{exerciseId:'squat',sets:3,reps:10,loadKg:20.25,setDetails:[{reps:10,loadKg:5,kind:'warmup'},{reps:8,loadKg:20.25,kind:'work'},{reps:10,loadKg:15.5,kind:'work'}]}]});
 const b=()=>({id:'b',name:'B',date:'2026-12-09',minutes:40,items:[{exerciseId:'squat',sets:2,reps:12,loadKg:25,setDetails:[{reps:12,loadKg:20,kind:'work'},{reps:10,loadKg:25,kind:'work'}]},{exerciseId:'core',sets:1,reps:30,loadKg:0}]});
 test('comparación usa las series reales y B menos A para totales y ejercicios compartidos',()=>{
- const result=compareSessions(a(),b());assert.equal(result.totalsA.volumeKg,367);assert.equal(result.totalsB.volumeKg,490);assert.deepEqual(JSON.parse(JSON.stringify(result.difference)),{exercises:1,sets:0,reps:24,volumeKg:123,minutes:10});assert.equal(result.exercises[0].difference.maxLoadKg,4.75);assert.equal(result.exercises[0].difference.sets,-1);
+ const result=compareSessions(a(),b());assert.equal(result.totalsA.volumeKg,367);assert.equal(result.totalsB.volumeKg,490);assert.deepEqual(JSON.parse(JSON.stringify(result.difference)),{exercises:1,holdSeconds:0,sets:0,reps:24,volumeKg:123,minutes:10});assert.equal(result.exercises[0].difference.maxLoadKg,4.75);assert.equal(result.exercises[0].difference.sets,-1);
 });
 test('ausencia de ejercicio es null y no un cero ficticio, incluso con volumen cero real',()=>{
  const result=compareSessions(a(),b()),row=result.exercises[1];assert.equal(row.a,null);assert.equal(row.b.volumeKg,0);assert.equal(row.difference,null);assert.equal(row.legacy,true);

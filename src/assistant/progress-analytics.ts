@@ -1,4 +1,4 @@
-import { validSetDetails, copySessionItem, itemRepCount, itemVolumeKg, itemBestWorkSet, type SessionItem } from '../types/training';
+import { validItemMeasurement, itemDurationSeconds, validSetDetails, copySessionItem, itemRepCount, itemVolumeKg, itemBestWorkSet, type SessionItem } from '../types/training';
 import { muscleGroups, type Exercise, type MuscleGroup } from '../types/exercise';
 import { isRoutineDate } from '../types/routine';
 
@@ -12,6 +12,7 @@ export interface ProgressSummary {
   volumeKg: number;
   loadedSets: number;
   zeroLoadSets: number;
+  holdSeconds: number;
 }
 export interface ProgressRange { start: string; end: string; days: number }
 export interface ProgressDay extends ProgressSummary { date: string }
@@ -36,7 +37,7 @@ export interface ProgressAnalytics {
   range: ProgressRange;
   summary: ProgressSummary;
   previous: (ProgressRange & { summary: ProgressSummary }) | null;
-  comparison: Record<'sessions' | 'activeDays' | 'minutes' | 'sets' | 'reps' | 'volumeKg', { current: number; previous: number; delta: number; percent: number | null }> | null;
+  comparison: Record<'sessions' | 'activeDays' | 'minutes' | 'sets' | 'reps' | 'volumeKg' | 'holdSeconds', { current: number; previous: number; delta: number; percent: number | null }> | null;
   activity: ProgressDay[];
   weekly: ProgressDay[];
   monthly: (ProgressSummary & { month: string })[];
@@ -53,7 +54,7 @@ type Item = SessionItem;
 interface Session { id: string; date: string; name: string; minutes: number; items: Item[] }
 const record = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 const integer = (value: unknown, min: number, max: number): value is number => typeof value === 'number' && Number.isInteger(value) && value >= min && value <= max;
-const zero = (): ProgressSummary => ({ sessions: 0, activeDays: 0, minutes: 0, sets: 0, reps: 0, volumeKg: 0, loadedSets: 0, zeroLoadSets: 0 });
+const zero = (): ProgressSummary => ({ sessions: 0, activeDays: 0, minutes: 0, sets: 0, reps: 0, volumeKg: 0, loadedSets: 0, zeroLoadSets: 0, holdSeconds: 0 });
 const dateObject = (date: string) => new Date(`${date}T12:00:00Z`);
 const shift = (date: string, days: number): string => {
   const value = dateObject(date);
@@ -71,7 +72,7 @@ function summarize(sessions: readonly Session[]): ProgressSummary {
     summary.minutes += session.minutes;
     for (const item of session.items) {
       summary.sets += item.sets;
-      summary.reps += itemRepCount(item);
+      summary.reps += itemRepCount(item); summary.holdSeconds += itemDurationSeconds(item);
       summary.volumeKg += itemVolumeKg(item);
       if (item.setDetails) {
         summary.loadedSets += item.setDetails.filter(set => set.loadKg > 0).length;
@@ -109,7 +110,7 @@ export function normalizeProgressSessions(input: readonly unknown[], catalogue: 
     for (const item of value.items) {
       if (!record(item) || typeof item.exerciseId !== 'string') { quality.excludedItems++; continue; }
       if (!allowed.has(item.exerciseId)) { quality.excludedItems++; quality.unknownExerciseItems++; continue; }
-      if (itemIds.has(item.exerciseId) || !integer(item.sets, 1, 50) || !integer(item.reps, 1, 100) || typeof item.loadKg !== 'number' || !Number.isFinite(item.loadKg) || item.loadKg < 0 || item.loadKg > 1000 || (item.notes !== undefined && (typeof item.notes !== 'string' || item.notes.length > 1000)) || (item.setDetails !== undefined && !validSetDetails(item.setDetails, item.sets))) { quality.excludedItems++; continue; }
+      if (itemIds.has(item.exerciseId) || !integer(item.sets, 1, 50) || !validItemMeasurement(item as unknown as SessionItem) || typeof item.loadKg !== 'number' || !Number.isFinite(item.loadKg) || item.loadKg < 0 || item.loadKg > 1000 || (item.notes !== undefined && (typeof item.notes !== 'string' || item.notes.length > 1000)) || (item.setDetails !== undefined && !validSetDetails(item.setDetails, item.sets))) { quality.excludedItems++; continue; }
       itemIds.add(item.exerciseId);
       items.push(copySessionItem(item as unknown as SessionItem));
     }
@@ -136,7 +137,7 @@ export function buildProgressAnalytics(input: readonly unknown[], catalogue: rea
   const previousEnd = shift(start, -1);
   const previousStart = requestedDays === null ? null : shift(start, -requestedDays);
   const previous = requestedDays === null || !previousStart || previousStart < '0001-01-01' ? null : { start: previousStart, end: previousEnd, days: requestedDays, summary: summarize(sessions.filter(session => session.date >= previousStart && session.date <= previousEnd)) };
-  const comparisonKeys = ['sessions', 'activeDays', 'minutes', 'sets', 'reps', 'volumeKg'] as const;
+  const comparisonKeys = ['sessions', 'activeDays', 'minutes', 'sets', 'reps', 'volumeKg', 'holdSeconds'] as const;
   const comparison = previous ? Object.fromEntries(comparisonKeys.map(key => {
     const current = summary[key]; const baseline = previous.summary[key];
     return [key, { current, previous: baseline, delta: cleanNumber(current - baseline), percent: baseline ? cleanNumber((current - baseline) / baseline * 100) : null }];

@@ -1,7 +1,7 @@
 import { canWriteData, writeAccessMessage, readStoredValue, writeStoredValue } from '../services/storage';
 import { isRoutineDate } from '../types/routine';
 import type { LiveExercise, LivePreparation, LiveSet, LiveWorkout, LoadUnit } from '../types/live-workout';
-import type { Session } from '../types/training';
+import { validMeasurement, isTimedExercise, type Session } from '../types/training';
 import { localDate, TRAINING_KEY, validTrainingData, copyTrainingData, type TrainingStore } from './training';
 
 export const LIVE_WORKOUT_KEY = 'fitfinder.live.v1';
@@ -20,7 +20,7 @@ export const loadFromKg = (value: number, unit: LoadUnit): number => unit === 'l
 export const liveElapsedMs = (value: LiveWorkout, now = Date.now()): number => Math.min(MAX_ELAPSED_MS, value.elapsedMs + (value.runningSince === null ? 0 : Math.max(0, now - value.runningSince)));
 export const liveRestRemainingMs = (value: LiveWorkout, now = Date.now()): number => value.rest ? Math.max(0, value.rest.remainingMs - (value.rest.startedAt === null ? 0 : Math.max(0, now - value.rest.startedAt))) : 0;
 function validSet(v: unknown): v is LiveSet {
-  return record(v) && text(v.id, 100) && !!v.id && integer(v.reps, 1, 100) && number(v.loadKg, 0, 1000) &&
+  return record(v) && text(v.id, 100) && !!v.id && validMeasurement(v.reps, v.durationSeconds) && number(v.loadKg, 0, 1000) &&
     (v.kind === 'warmup' || v.kind === 'work') && typeof v.completed === 'boolean' && text(v.notes, 300) &&
     (v.rpe === undefined || number(v.rpe, 1, 10)) && (v.rir === undefined || integer(v.rir, 0, 10));
 }
@@ -40,12 +40,13 @@ export function validLiveWorkout(v: unknown, allowed: ReadonlySet<string>): v is
   return v.exercises.every(ex => {
     if (!record(ex) || typeof ex.exerciseId !== 'string' || !allowed.has(ex.exerciseId) || ids.has(ex.exerciseId) ||
       !integer(ex.restSeconds, 0, 3600) || !text(ex.notes, 1000) || !Array.isArray(ex.sets) || !ex.sets.length || ex.sets.length > 50 || !ex.sets.every(validSet)) return false;
+    if (ex.sets.some(set => set.durationSeconds !== undefined) && (!isTimedExercise(ex.exerciseId) || ex.sets.some(set => set.durationSeconds === undefined))) return false;
     ids.add(ex.exerciseId);
     for (const set of ex.sets) { if (setIds.has(set.id)) return false; setIds.add(set.id); }
     return true;
   });
 }
-const newSet = (reps = 12, loadKg = 0): LiveSet => ({ id: crypto.randomUUID(), reps, loadKg, kind: 'work', completed: false, notes: '' });
+const newSet = (reps = 12, loadKg = 0, durationSeconds?: number): LiveSet => ({ id: crypto.randomUUID(), reps, ...(durationSeconds !== undefined && { durationSeconds }), loadKg, kind: 'work', completed: false, notes: '' });
 export function createLiveWorkout(allowedIds: readonly string[], clock: () => number = Date.now) {
   const allowed = new Set(allowedIds);
   let data: LiveWorkout | null = null;
@@ -104,8 +105,8 @@ export function createLiveWorkout(allowedIds: readonly string[], clock: () => nu
     get isActive(): boolean { return !!data && active(data); },
     prepare(value: LivePreparation): boolean {
       if (!readable || !fresh() || (data && active(data)) || !value || !text(value.name, 60) || !value.name.trim() || !Array.isArray(value.items) || !value.items.length || value.items.length > allowed.size ||
-        !value.items.every(item => record(item) && typeof item.exerciseId === 'string' && allowed.has(item.exerciseId) && integer(item.sets, 1, 50) && integer(item.reps, 1, 100) && (item.restSeconds === undefined || integer(item.restSeconds, 0, 3600)))) return false;
-      return prepareExercises(value.name, value.source ?? '', value.unit ?? 'kg', value.items.map(item => ({ exerciseId: item.exerciseId, restSeconds: item.restSeconds ?? 60, notes: '', sets: Array.from({ length: item.sets }, () => newSet(item.reps)) })));
+        !value.items.every(item => record(item) && typeof item.exerciseId === 'string' && allowed.has(item.exerciseId) && integer(item.sets, 1, 50) && validMeasurement(item.reps, item.durationSeconds) && (item.durationSeconds === undefined || isTimedExercise(item.exerciseId)) && (item.restSeconds === undefined || integer(item.restSeconds, 0, 3600)))) return false;
+      return prepareExercises(value.name, value.source ?? '', value.unit ?? 'kg', value.items.map(item => ({ exerciseId: item.exerciseId, restSeconds: item.restSeconds ?? 60, notes: '', sets: Array.from({ length: item.sets }, () => newSet(item.reps, 0, item.durationSeconds)) })));
     },
     repeat(session: Session, training: TrainingStore): boolean {
       // Re-read history before copying: a stale preview must never silently use old values.
@@ -120,7 +121,7 @@ export function createLiveWorkout(allowedIds: readonly string[], clock: () => nu
       }
       return prepareExercises(session.name, `history:${session.id}`, 'kg', session.items.map(item => ({
         exerciseId: item.exerciseId, restSeconds: 60, notes: '',
-        sets: (item.setDetails ?? Array.from({ length: item.sets }, () => ({ reps: item.reps, loadKg: item.loadKg, kind: 'work' as const }))).map(set => ({ ...newSet(set.reps, set.loadKg), kind: set.kind })),
+        sets: (item.setDetails ?? Array.from({ length: item.sets }, () => ({ reps: item.reps, loadKg: item.loadKg, kind: 'work' as const }))).map(set => ({ ...newSet(set.reps, set.loadKg, 'durationSeconds' in set ? set.durationSeconds : undefined), kind: set.kind })),
       })));
     },
     start(): boolean { return mutate(v => { if (v.status !== 'prepared') return false; v.status = 'running'; v.startedAt = clock(); v.runningSince = clock(); v.date = localDate(new Date(clock())); return true; }); },
@@ -131,13 +132,14 @@ export function createLiveWorkout(allowedIds: readonly string[], clock: () => nu
     setUnit(unit: LoadUnit): boolean { return mutate(v => { v.unit = unit; return true; }); },
     setNotes(notes: string): boolean { return mutate(v => { v.notes = notes; return true; }); },
     updateExercise(exerciseId: string, patch: Partial<Pick<LiveExercise, 'notes' | 'restSeconds'>>): boolean { return mutate(v => { const ex = v.exercises.find(ex => ex.exerciseId === exerciseId); if (!ex) return false; if (patch.notes !== undefined) ex.notes = patch.notes; if (patch.restSeconds !== undefined) ex.restSeconds = patch.restSeconds; return true; }); },
-    updateSet(exerciseId: string, setId: string, patch: Partial<Omit<LiveSet, 'id'>>): boolean { return mutate(v => { const set = v.exercises.find(ex => ex.exerciseId === exerciseId)?.sets.find(set => set.id === setId); if (!set) return false; for (const key of ['reps', 'loadKg', 'kind', 'completed', 'rpe', 'rir', 'notes'] as const) if (key in patch) Object.assign(set, { [key]: patch[key] }); return true; }); },
+    updateSet(exerciseId: string, setId: string, patch: Partial<Omit<LiveSet, 'id'>>): boolean { return mutate(v => { const set = v.exercises.find(ex => ex.exerciseId === exerciseId)?.sets.find(set => set.id === setId); if (!set) return false; for (const key of ['durationSeconds', 'reps', 'loadKg', 'kind', 'completed', 'rpe', 'rir', 'notes'] as const) if (key in patch) Object.assign(set, { [key]: patch[key] }); return true; }); },
+    useDuration(exerciseId: string): boolean { return mutate(v => { const ex = v.exercises.find(ex => ex.exerciseId === exerciseId); if (!ex || !isTimedExercise(exerciseId) || ex.sets.some(set => set.completed)) return false; ex.sets = ex.sets.map(set => ({ ...set, reps: 0, durationSeconds: 30 })); return true; }); },
     completeSet(exerciseId: string, setId: string): boolean { return mutate(v => { if (v.status !== 'running') return false; const ex = v.exercises.find(ex => ex.exerciseId === exerciseId); const set = ex?.sets.find(set => set.id === setId); if (!ex || !set || set.completed) return false; set.completed = true; v.rest = { remainingMs: ex.restSeconds * 1000, startedAt: clock() }; return true; }); },
-    addExercise(exerciseId: string): boolean { return mutate(v => { if (!allowed.has(exerciseId) || v.exercises.some(ex => ex.exerciseId === exerciseId)) return false; v.exercises.push({ exerciseId, restSeconds: 60, notes: '', sets: [newSet()] }); return true; }); },
+    addExercise(exerciseId: string): boolean { return mutate(v => { if (!allowed.has(exerciseId) || v.exercises.some(ex => ex.exerciseId === exerciseId)) return false; v.exercises.push({ exerciseId, restSeconds: 60, notes: '', sets: [isTimedExercise(exerciseId) ? newSet(0, 0, 30) : newSet()] }); return true; }); },
     removeExercise(exerciseId: string): boolean { return mutate(v => { if (v.exercises.length <= 1 || !v.exercises.some(ex => ex.exerciseId === exerciseId)) return false; v.exercises = v.exercises.filter(ex => ex.exerciseId !== exerciseId); return true; }); },
     moveExercise(exerciseId: string, direction: -1 | 1): boolean { return mutate(v => { const index = v.exercises.findIndex(ex => ex.exerciseId === exerciseId); const target = index + direction; if (index < 0 || target < 0 || target >= v.exercises.length) return false; [v.exercises[index], v.exercises[target]] = [v.exercises[target], v.exercises[index]]; return true; }); },
-    replaceExercise(exerciseId: string, replacement: string): boolean { return mutate(v => { const ex = v.exercises.find(ex => ex.exerciseId === exerciseId); if (!ex || !allowed.has(replacement) || v.exercises.some(ex => ex.exerciseId === replacement) || ex.sets.some(set => set.completed)) return false; ex.exerciseId = replacement; ex.sets = ex.sets.map(set => ({ ...set, loadKg: 0 })); return true; }); },
-    addSet(exerciseId: string): boolean { return mutate(v => { const ex = v.exercises.find(ex => ex.exerciseId === exerciseId); if (!ex || ex.sets.length >= 50) return false; const prev = ex.sets.at(-1); ex.sets.push(newSet(prev?.reps, prev?.loadKg)); return true; }); },
+    replaceExercise(exerciseId: string, replacement: string): boolean { return mutate(v => { const ex = v.exercises.find(ex => ex.exerciseId === exerciseId); if (!ex || !allowed.has(replacement) || v.exercises.some(ex => ex.exerciseId === replacement) || ex.sets.some(set => set.completed)) return false; ex.exerciseId = replacement; ex.sets = ex.sets.map(set => isTimedExercise(replacement) ? {...set,reps:0,loadKg:0,durationSeconds:30} : {...set,reps:set.durationSeconds!==undefined?12:set.reps,loadKg:0,durationSeconds:undefined}); return true; }); },
+    addSet(exerciseId: string): boolean { return mutate(v => { const ex = v.exercises.find(ex => ex.exerciseId === exerciseId); if (!ex || ex.sets.length >= 50) return false; const prev = ex.sets.at(-1); ex.sets.push(newSet(prev?.reps, prev?.loadKg, prev?.durationSeconds)); return true; }); },
     removeSet(exerciseId: string, setId: string): boolean { return mutate(v => { const ex = v.exercises.find(ex => ex.exerciseId === exerciseId); if (!ex || ex.sets.length <= 1 || !ex.sets.some(set => set.id === setId)) return false; ex.sets = ex.sets.filter(set => set.id !== setId); return true; }); },
     startRest(seconds: number): boolean { return mutate(v => { if (v.status !== 'running' || !integer(seconds, 0, 3600)) return false; v.rest = { remainingMs: seconds * 1000, startedAt: clock() }; return true; }); },
     pauseRest(): boolean { return mutate(v => { if (!v.rest) return false; v.rest.remainingMs = liveRestRemainingMs(v, clock()); v.rest.startedAt = null; return true; }); },
@@ -176,7 +178,7 @@ export function completedLiveSession(value: LiveWorkout, now = Date.now()): Sess
     const completed = ex.sets.filter(set => set.completed);
     if (!completed.length) return [];
     return [{ exerciseId: ex.exerciseId, ...(ex.notes ? { notes: ex.notes } : {}), sets: completed.length, reps: completed[0].reps, loadKg: Math.max(...completed.map(set => set.loadKg)),
-      setDetails: completed.map(set => ({ reps: set.reps, loadKg: set.loadKg, kind: set.kind, ...(set.rpe !== undefined ? { rpe: set.rpe } : {}), ...(set.rir !== undefined ? { rir: set.rir } : {}), ...(set.notes ? { note: set.notes } : {}) })) }];
+      setDetails: completed.map(set => ({ reps: set.reps, ...(set.durationSeconds !== undefined && { durationSeconds: set.durationSeconds }), loadKg: set.loadKg, kind: set.kind, ...(set.rpe !== undefined ? { rpe: set.rpe } : {}), ...(set.rir !== undefined ? { rir: set.rir } : {}), ...(set.notes ? { note: set.notes } : {}) })) }];
   });
   if (!items.length) return null;
   return { id: value.id, ...(value.source ? { source: value.source } : {}), date: value.date, name: value.name, minutes: Math.max(1, Math.min(300, Math.round(liveElapsedMs(value, now) / 60000))), durationSeconds: Math.min(18000, Math.floor(liveElapsedMs(value, now) / 1000)), ...(value.notes ? { notes: value.notes } : {}), items };

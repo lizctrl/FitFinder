@@ -3,6 +3,7 @@ import type { RoutineItem } from './routine';
 export type LiveStatus = 'prepared' | 'running' | 'paused' | 'interrupted' | 'completed' | 'cancelled';
 export type LoadUnit = 'kg' | 'lb';
 export interface LiveSet {
+  durationSeconds?: number;
   id: string;
   reps: number;
   loadKg: number;

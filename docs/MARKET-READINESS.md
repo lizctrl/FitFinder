@@ -104,3 +104,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ## Avance local MR3.1 — 11 de diciembre de 2026
 
 [Contenido y primera sesión](EXERCISE-CONTENT-REVIEW.md): inspección editorial de las 20 fichas, aclaraciones de equipo/recorrido, guía inicial conectada a Live y respaldo, y limitación temporal visible. No publicado. Revisión profesional, duración tipada por serie y validación observada de activación pendientes; no declarar MR3 ni beta cerradas.
+
+## Avance local MR3.2 — segundos por serie
+
+11 de diciembre de 2026: [duración de planchas](DURATION-PER-SET.md), sin publicación. Tiempo explícito por serie en planes, Live, corrección/deshacer, respaldo, PDF y analítica separada. No convierte historia anterior ni genera volumen/récords de carga a partir de segundos. No cierra revisión profesional ni validación de usuarios de MR3.

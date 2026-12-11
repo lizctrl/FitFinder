@@ -12,6 +12,8 @@ export interface Preferences {
   precaution: boolean;
 }
 export interface CompletedSet {
+  /** Timed sets have reps=0; absent means legacy/repetition measurement. */
+  durationSeconds?: number;
   reps: number;
   loadKg: number;
   kind: 'warmup' | 'work';
@@ -31,18 +33,18 @@ export interface SessionItem {
 export function validSetDetails(value: unknown, sets: number): value is CompletedSet[] {
   return Array.isArray(value) && value.length === sets && value.length > 0 && value.length <= 50 && value.every(set => {
     if (!set || typeof set !== 'object' || Array.isArray(set)) return false;
-    return Number.isInteger(set.reps) && set.reps >= 1 && set.reps <= 100 && typeof set.loadKg === 'number' && Number.isFinite(set.loadKg) && set.loadKg >= 0 && set.loadKg <= 1000 &&
+    return validMeasurement(set.reps, set.durationSeconds) && typeof set.loadKg === 'number' && Number.isFinite(set.loadKg) && set.loadKg >= 0 && set.loadKg <= 1000 &&
       (set.kind === 'warmup' || set.kind === 'work') && (set.rpe === undefined || (typeof set.rpe === 'number' && Number.isFinite(set.rpe) && set.rpe >= 1 && set.rpe <= 10)) &&
       (set.rir === undefined || (Number.isInteger(set.rir) && set.rir >= 0 && set.rir <= 10)) && (set.note === undefined || (typeof set.note === 'string' && set.note.length <= 300));
   });
 }
-export const copyCompletedSet = (set: CompletedSet): CompletedSet => ({ reps: set.reps, loadKg: set.loadKg, kind: set.kind, ...(set.rpe !== undefined && { rpe: set.rpe }), ...(set.rir !== undefined && { rir: set.rir }), ...(set.note !== undefined && { note: set.note }) });
+export const copyCompletedSet = (set: CompletedSet): CompletedSet => ({ reps: set.reps, loadKg: set.loadKg, kind: set.kind, ...(set.durationSeconds !== undefined && { durationSeconds: set.durationSeconds }), ...(set.rpe !== undefined && { rpe: set.rpe }), ...(set.rir !== undefined && { rir: set.rir }), ...(set.note !== undefined && { note: set.note }) });
 export const copySessionItem = (item: SessionItem): SessionItem => ({ exerciseId: item.exerciseId, sets: item.sets, reps: item.reps, loadKg: item.loadKg, ...(item.notes !== undefined && { notes: item.notes }), ...(item.setDetails && { setDetails: item.setDetails.map(copyCompletedSet) }) });
 export const itemRepCount = (item: SessionItem): number => item.setDetails ? item.setDetails.reduce((sum, set) => sum + set.reps, 0) : item.sets * item.reps;
-export const itemVolumeKg = (item: SessionItem): number => item.setDetails ? item.setDetails.reduce((sum, set) => sum + set.reps * set.loadKg, 0) : item.sets * item.reps * item.loadKg;
+export const itemVolumeKg = (item: SessionItem): number => item.setDetails ? item.setDetails.reduce((sum, set) => sum + (set.durationSeconds === undefined ? set.reps * set.loadKg : 0), 0) : item.sets * item.reps * item.loadKg;
 export const itemBestWorkSet = (item: SessionItem): { loadKg: number; reps: number; sets: number } => {
   if (!item.setDetails) return { loadKg: item.loadKg, reps: item.reps, sets: item.sets };
-  const work = item.setDetails.filter(set => set.kind === 'work');
+  const work = item.setDetails.filter(set => set.kind === 'work' && set.durationSeconds === undefined);
   const best = work.reduce<CompletedSet | undefined>((best, set) => !best || set.loadKg > best.loadKg ? set : best, undefined);
   return best ? { loadKg: best.loadKg, reps: best.reps, sets: work.filter(set => set.loadKg === best.loadKg && set.reps === best.reps).length } : { loadKg: 0, reps: 0, sets: 0 };
 };
@@ -67,3 +69,19 @@ export interface WorkoutProposal {
   items: RoutineItem[];
   source: 'local' | 'provider';
 }
+
+/** Duration is entered explicitly, never inferred from exercise ID or old reps. */
+export const isTimedExercise = (id: string): boolean => id === 'ex-18' || id === 'ex-20';
+export function validMeasurement(reps: unknown, seconds: unknown): boolean {
+  return seconds === undefined ? typeof reps === 'number' && Number.isInteger(reps) && reps >= 1 && reps <= 100
+    : reps === 0 && typeof seconds === 'number' && Number.isInteger(seconds) && seconds >= 1 && seconds <= 3600;
+}
+export function validItemMeasurement(item: { exerciseId: string; reps: unknown; sets: number; setDetails?: CompletedSet[] }): boolean {
+  if (!item.setDetails) return validMeasurement(item.reps, undefined);
+  if (!validSetDetails(item.setDetails, item.sets)) return false;
+  const timed = item.setDetails[0].durationSeconds !== undefined;
+  return timed ? isTimedExercise(item.exerciseId) && item.reps === 0 && item.setDetails.every(set => set.durationSeconds !== undefined)
+    : validMeasurement(item.reps, undefined) && item.setDetails.every(set => set.durationSeconds === undefined);
+}
+export const itemDurationSeconds = (item: SessionItem): number => item.setDetails?.reduce((sum, set) => sum + (set.durationSeconds ?? 0), 0) ?? 0;
+export const setMeasurement = (set: { reps: number; durationSeconds?: number }): string => set.durationSeconds === undefined ? `${set.reps} rep` : `${set.durationSeconds} s`;

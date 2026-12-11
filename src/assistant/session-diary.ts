@@ -1,9 +1,10 @@
-import { itemRepCount, itemVolumeKg, type Session } from '../types/training';
+import { itemDurationSeconds, itemRepCount, itemVolumeKg, type Session } from '../types/training';
 import type { Exercise } from '../types/exercise';
 
 export function sessionDigest(session: Session) {
   return {
     exercises: session.items.length,
+    holdSeconds: session.items.reduce((n,item)=>n+itemDurationSeconds(item),0),
     sets: session.items.reduce((n, item) => n + item.sets, 0),
     reps: session.items.reduce((n, item) => n + itemRepCount(item), 0),
     volumeKg: session.items.reduce((n, item) => n + itemVolumeKg(item), 0),

@@ -1,5 +1,7 @@
 # Contenido y primera sesión — MR3.1
 
+Nota posterior: [MR3.2](DURATION-PER-SET.md) implementa el registro explícito de segundos. Este documento conserva el diagnóstico de MR3.1; su pendiente de duración se resolvió con ese alcance, sin cerrar la revisión profesional.
+
 11 de diciembre de 2026. Entrega local; sin publicación. Revisión editorial y de coherencia funcional, **no aprobación de técnica, anatomía ni programa por un profesional de fitness**. No hay participantes observados ni resultados de activación medidos.
 
 ## Hallazgos y cambios operativos

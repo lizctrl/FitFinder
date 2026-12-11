@@ -377,7 +377,7 @@ export const exercises: Exercise[] = [
       "Recto abdominal",
       "Transverso abdominal"
     ],
-    "description": "Posición isométrica. El registro no admite segundos por serie; no los introduzcas como repeticiones.",
+    "description": "Posición isométrica: registra la duración de cada serie en segundos.",
     "instructions": [
       "Apoya los antebrazos con los codos bajo los hombros.",
       "Extiende las piernas y mantén el cuerpo alineado.",
@@ -419,7 +419,7 @@ export const exercises: Exercise[] = [
     "primaryMuscles": [
       "Oblicuos"
     ],
-    "description": "Posición isométrica lateral. El registro no admite segundos por serie; no los introduzcas como repeticiones.",
+    "description": "Posición isométrica lateral: registra segundos por serie y anota el lado realizado.",
     "instructions": [
       "Apoya un antebrazo bajo el hombro y coloca los pies de lado.",
       "Eleva la cadera manteniendo el cuerpo alineado.",

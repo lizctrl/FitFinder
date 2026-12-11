@@ -1,4 +1,5 @@
 export interface RoutineItem {
+  durationSeconds?: number;
   exerciseId: string;
   sets: number;
   reps: number;

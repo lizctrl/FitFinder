@@ -97,3 +97,7 @@ Se utilizaron agentes reales para motor/temporizadores/persistencia, esquema/ana
 - localStorage no ofrece atomicidad entre el historial y el borrador ni bloqueo distribuido entre pestañas. Se verifican versiones y se recuperan escrituras parciales; para uso simultáneo debe mantenerse una sola pestaña de entrenamiento.
 - El respaldo activo es un segundo archivo, separado del integral. Los borradores no se mezclan automáticamente.
 - La clasificación muscular sigue siendo la del catálogo y requiere revisión anatómica profesional; no se prescriben aumentos de carga.
+
+## Extensión local: segundos por serie
+
+[MR3.2 — duración de planchas](DURATION-PER-SET.md) añade tiempo explícito por serie, conservación de historia anterior, corrección/deshacer y respaldos. Entrada manual; no cronómetro por serie. Sin publicar.

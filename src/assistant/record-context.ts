@@ -7,6 +7,7 @@ export interface RecordReference {
   name: string;
   sets: number;
   reps: number;
+  durationSeconds?: number;
   loadKg: number;
   detailed?: boolean;
 }
@@ -25,7 +26,7 @@ export function recordContext(sessions: readonly Session[], exerciseId: string, 
       if (item.setDetails) {
         const work = item.setDetails.filter(set => set.kind === 'work');
         const last = work.at(-1);
-        return last ? [{ sessionId: session.id, date: session.date, name: session.name, sets: work.length, reps: last.reps, loadKg: last.loadKg, detailed: true }] : [];
+        return last ? [{ sessionId: session.id, date: session.date, name: session.name, sets: work.length, reps: last.reps, ...(last.durationSeconds !== undefined && { durationSeconds: last.durationSeconds }), loadKg: last.loadKg, detailed: true }] : [];
       }
       return [{ sessionId: session.id, date: session.date, name: session.name, sets: item.sets, reps: item.reps, loadKg: item.loadKg }];
     }).slice(0, 3);

@@ -59,7 +59,7 @@ export function createSessionComparison(host: HTMLElement, catalogue: Exercise[]
       const track = node('div', '', 'session-compare-bar'); track.setAttribute('aria-hidden', 'true'); const bar = node('span'); bar.style.width = `${max ? totals.volumeKg / max * 100 : 0}%`; track.append(bar); card.append(track); cards.append(card);
     }
     result.append(cards, node('p', 'Escala de volumen relativa a estas dos sesiones. Incluye calentamientos; no es una medida de esfuerzo ni un récord personal.'));
-    const totalLabels = { exercises: 'Ejercicios', sets: 'Series', reps: 'Repeticiones', volumeKg: 'Volumen (kg·rep)', minutes: 'Minutos registrados' };
+    const totalLabels = { holdSeconds:'Isometría (segundos)', exercises: 'Ejercicios', sets: 'Series', reps: 'Repeticiones', volumeKg: 'Volumen (kg·rep)', minutes: 'Minutos registrados' };
     result.append(table('Totales de las dos sesiones', (Object.keys(totalLabels) as (keyof typeof totalLabels)[]).map(key => ({ name: totalLabels[key], a: comparison.totalsA[key], b: comparison.totalsB[key], delta: comparison.difference[key] }))));
     result.append(node('p', 'Las duraciones se comparan en los minutos registrados. Las series distintas, los calentamientos y los ejercicios presentes pueden cambiar el volumen total.'));
     result.append(node('p', 'La carga máxima registrada incluye calentamientos y no representa un récord de series efectivas.'));
@@ -68,9 +68,9 @@ export function createSessionComparison(host: HTMLElement, catalogue: Exercise[]
       detail.append(node('summary', `${name} · ${exercise.a && exercise.b ? 'En ambas sesiones' : exercise.a ? 'Solo en A' : 'Solo en B'}`));
       let built = false;
       detail.addEventListener('toggle', () => { if (!detail.open || built) return; built = true;
-        const labels = { sets: 'Series', reps: 'Repeticiones', volumeKg: 'Volumen (kg·rep)', maxLoadKg: 'Carga máxima registrada (kg)' };
+        const labels = { holdSeconds:'Isometría (segundos)', sets: 'Series', reps: 'Repeticiones', volumeKg: 'Volumen (kg·rep)', maxLoadKg: 'Carga máxima registrada (kg)' };
         detail.append(table(`Comparación de ${name}`, (Object.keys(labels) as (keyof typeof labels)[]).map(key => ({ name: labels[key], a: exercise.a?.[key] ?? null, b: exercise.b?.[key] ?? null, delta: exercise.difference?.[key] ?? null }))));
-        if (!exercise.difference) detail.append(node('p', 'No se calcula diferencia: este ejercicio no está en las dos sesiones. La ausencia no se considera cero.'));
+        if (!exercise.difference) detail.append(node('p', exercise.measurementChanged?'No se calcula diferencia: un registro usa repeticiones y el otro segundos. No se convierte el registro anterior.':'No se calcula diferencia: este ejercicio no está en las dos sesiones. La ausencia no se considera cero.'));
         if (exercise.legacy) detail.append(node('p', 'Hay un registro sin desglose: se utilizan sus series, repeticiones y carga agregadas. No se infiere el tipo de serie.'));
       }); result.append(detail);
     }

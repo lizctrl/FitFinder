@@ -12,7 +12,6 @@ import { createRoutines } from './state/routines';
 import { createRoutinesView } from './components/routines-view';
 import { createFavorites } from './state/favorites';
 import { exercises } from './data/exercises';
-import { createExerciseDetail } from './components/exercise-detail';
 import { exerciseCard } from './components/exercise-card';
 import { filtersMarkup } from './components/filters';
 import { filterExercises } from './filter-exercises';
@@ -83,7 +82,27 @@ const training = createTraining(exercises.map(exercise => exercise.id));
 const viewFromHash = (): string => location.hash === '#live-workout' ? 'live' : location.hash === '#assistant' ? 'assistant' : location.hash === '#backups' ? 'home' : location.hash === '#home' ? 'home' : location.hash === '#routines' ? 'routines' : location.hash === '#favorites' ? 'favorites' : 'exercises';
 let currentView = viewFromHash();
 let detailChanged = false;
-const detail = createExerciseDetail(app, {
+type DetailPanel = ReturnType<typeof import('./components/exercise-detail')['createExerciseDetail']>;
+let detailPanel: DetailPanel | undefined;
+let detailLoading: Promise<DetailPanel> | undefined;
+let detailRequest = 0;
+const detail = {
+  get isOpen() { return detailPanel?.isOpen ?? false; },
+  close() { detailRequest++; detailPanel?.close(); },
+  open(exercise: typeof exercises[number], opener: HTMLButtonElement) {
+    const request = ++detailRequest;
+    void loadDetail().then(panel => { if(request === detailRequest && opener.isConnected)panel.open(exercise,opener); }).catch(() => {
+      if(request!==detailRequest)return;
+      const feedback=document.querySelector<HTMLParagraphElement>('#save-warning')!;
+      feedback.textContent='No se pudo cargar el detalle. Revisa la conexión y recarga para volver a intentarlo.';feedback.hidden=false;
+      if(opener.isConnected)opener.focus();
+    });
+  },
+};
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!detail.isOpen)detailRequest++;});
+function loadDetail(): Promise<DetailPanel> {
+  return detailLoading ??= import('./components/exercise-detail').then(({createExerciseDetail}) => {
+detailPanel = createExerciseDetail(app!, {
   has: favorites.has,
   toggle: toggleFavorite,
   warning: () => favorites.warning,
@@ -111,6 +130,9 @@ const detail = createExerciseDetail(app, {
 }, routines, () => {
   showWarning();
 });
+return detailPanel!;
+  }).catch(error => { detailLoading=undefined;throw error; });
+}
 const highlightedExercise = document.querySelector<HTMLButtonElement>('.hero-exercise-open')!;
 highlightedExercise.addEventListener('click', () => detail.open(exercises[0], highlightedExercise));
 const routineSection = document.querySelector<HTMLElement>('#routines')!;
