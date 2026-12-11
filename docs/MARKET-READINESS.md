@@ -176,3 +176,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ### MR3.17 — Corregir reloj activo antes de guardar (local)
 
 [Recuperar una duración equivocada](LIVE-DURATION-CORRECTION.md): corregir minutos/segundos con sesión pausada o interrumpida antes de finalizar, sin alterar fecha, inicio, descanso ni series. Resuelve el bloqueo de relojes superiores a cinco horas cuando no representan actividad real, conservando el límite del formato y el respaldo para entrenamientos realmente más largos. Borrador explícito, aplicar/conservar y guardado final separados. Sin migración ni publicación; prueba guiada pendiente y gates humanos/profesionales abiertos.
+
+### MR3.18 — Sustitución revisada y reversible en Live (local)
+
+[Revisar antes de sustituir](LIVE-EXERCISE-REPLACEMENT.md): técnica y material accesibles antes de confirmar, listado de valores nuevos y opción conservar/Escape sin escritura. Reinicia esfuerzo y notas ajenos, conserva series/tipo/descanso y permite deshacer un paso ligado a sesión/revisión. Bloquea completadas y cronómetro propio pendiente. Sin migraciones ni publicación; historial y planes conservados. Prueba guiada y revisión profesional siguen pendientes.

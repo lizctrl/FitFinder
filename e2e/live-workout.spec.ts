@@ -143,6 +143,7 @@ test('gestiona catálogo real, sustitución, orden, series y cancelación confir
   await live(page).getByText('Gestionar este ejercicio', { exact: true }).click();
   await live(page).getByLabel('Alternativa del mismo grupo muscular', { exact: true }).selectOption('ex-02');
   await live(page).getByRole('button', { name: 'Sustituir ejercicio', exact: true }).click();
+  await live(page).getByRole('button', { name: 'Confirmar sustitución', exact: true }).click();
   await expect(live(page).locator('.live-exercise')).toHaveAttribute('data-exercise-id', 'ex-02');
   await live(page).getByText('＋ Agregar ejercicio', { exact: true }).click();
   await live(page).getByLabel('Ejercicio para agregar', { exact: true }).selectOption('ex-01');
