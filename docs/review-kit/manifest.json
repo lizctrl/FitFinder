@@ -51,7 +51,7 @@
     "scripts/build-review-kit.mjs": "5de470d467147b3b68a4ca8ee321535ee4b2e641deadca81c8796adb3d4e7ae0",
     "src/components/exercise-detail.ts": "f00b517983fc604a1cb0d2104010f6b6bbd553581f06a189e6d108afaea66bd5",
     "src/components/live-review-coverage.ts": "5b33f84a143ae3c5ed8c2525abbc18a0d255aadb477f546b31404b6947451aa8",
-    "src/components/live-workout.ts": "c9cbf54c143aa2e94ade4e372282c658669c273b1a6b05ef7c3f91cc54dde7a0",
+    "src/components/live-workout.ts": "f7c83dc0df445e15635bf0c98523b43e85b59e26f91564e8766f76c50e5dd727",
     "src/components/training-hub.ts": "ce13128b84701db9b849f8c63da293b33feca146b67299a4fff48b0b6850d17e",
     "src/data/exercises.ts": "d2137229a588e2a5b2566bb3afaa8fc785f9cc3b2c197e9d2d7f01b30d971b69",
     "src/state/live-workout.ts": "baa1836f422a369e03b8117922f322b3f585746c5fc976d7a5674e023df8afa7",
@@ -60,7 +60,7 @@
     "src/types/exercise.ts": "930c497a61d0895b527cb2910078cc1a8fb26bb2b0959842f995820410a4c1bc",
     "src/types/training.ts": "57dfec2b3957432f8547c1ce600758c58bc425136fe5892f290ebbe0323f62c2"
   },
-  "fingerprint": "a2ec582f2d5c0ec72aef105403a9486352b7a8e50e6596b07e97f3186d624bb5",
+  "fingerprint": "43269bd2a2f5f2b9f6803e18a34829778fb93edc3a66621cf6b879335fbe6743",
   "exerciseIds": [
     "ex-01",
     "ex-02",
@@ -84,7 +84,7 @@
     "ex-20"
   ],
   "artifacts": {
-    "index.html": "df5e16401655a3aa6d82a185ace9db4d417af29c6c42ab39c171aaf671463292",
+    "index.html": "d0d40d3a5dddfb4580a3223ec1fbade5ab2d9e70a69bf0b7508225b66a1ac8b0",
     "revision.csv": "ba4b66eef1956b5fd05dc32bbca2c805e55c65263c04cbfc991738ffa89d7227",
     "observacion.csv": "c6402c119bea48c44489b0726a53de52d01afe1a31e26638346f34b1fedd4586"
   }

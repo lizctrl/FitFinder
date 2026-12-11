@@ -27,3 +27,5 @@
 .live-picker{display:grid;gap:12px}.live-picker p{margin:0;overflow-wrap:anywhere}.live-chosen{display:flex;flex-wrap:wrap;gap:8px}.live-chosen:empty{display:none}.live-chosen button{font-size:.85rem;text-align:left}.live-picker label:has(input:checked){color:var(--color-text)}
 
 .live-body .live-choices label{display:flex}
+
+.live-choice{display:grid;gap:8px;align-content:start;padding:12px;border:1px solid var(--color-line);border-radius:10px;min-width:0}.live-choice label{overflow-wrap:anywhere}.live-choice button{font-size:.8rem;text-align:left;width:100%}.live-choice:has(input:checked){border-color:var(--color-accent)}

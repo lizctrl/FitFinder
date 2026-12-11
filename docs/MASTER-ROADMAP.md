@@ -95,3 +95,7 @@ Cada etapa: problema observable → evidencia de fuente/UX → cambio acotado �
 ### MR3.12 — Contenido contrastado y notas de ilustración (local)
 
 [Inventario de las 20 fichas](EXERCISE-CONTENT-REVIEW-MR3.12.md): inspección editorial/visual completa y contraste de aspectos concretos con fuentes primarias, sin declarar revisión profesional. Once fichas aclaran conteo, variantes o recorrido; dos imágenes reciben notas visibles sobre montaje/inclinación. Identidad, clasificación, material y músculos anteriores conservados; no se reinterpretan registros. Propuestas bajo demanda con módulo incluido en descarga offline para conservar el presupuesto. Las 140 áreas profesionales siguen pendientes; próximo gate: dictamen profesional y observación consentida. Sin publicar.
+
+### MR3.13 — Técnica accesible antes de preparar (local)
+
+[Consulta desde la selección](TECHNIQUE-BEFORE-PREPARING.md): cada ejercicio permite abrir su ficha antes de preparar Live, conservando filtro, selección y foco. Reutiliza contenido y descarga offline; no altera modelos ni historia. Revisión profesional y observación consentida siguen pendientes y son el próximo gate comercial. Sin publicación.

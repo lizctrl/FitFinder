@@ -148,3 +148,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ## Avance local MR3.12 — Revisión editorial y visual del catálogo
 
 [Resultados y fuentes](EXERCISE-CONTENT-REVIEW-MR3.12.md): 20 fichas inspeccionadas, 11 con aclaraciones, notas en dos ilustraciones y conservación del contrato de identidad/categorías/equipo. No hay imágenes regeneradas ni dictámenes humanos. Se distinguen fuentes de técnica consultadas de observaciones visuales y convenciones propias de conteo. Mantener abierto MR3: contenido profesional y primera sesión observada aún pendientes. Sin publicación.
+
+### MR3.13 — Técnica accesible antes de preparar (local)
+
+[Consulta desde la selección](TECHNIQUE-BEFORE-PREPARING.md): cada ejercicio permite abrir su ficha antes de preparar Live, conservando filtro, selección y foco. Reutiliza contenido y descarga offline; no altera modelos ni historia. Revisión profesional y observación consentida siguen pendientes y son el próximo gate comercial. Sin publicación.
