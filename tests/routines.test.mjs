@@ -8,7 +8,7 @@ const compile = path => ts.transpileModule(fs.readFileSync(new URL(path, import.
 function setup(raw = null, blocked = false) {
   let value = raw;
   const service = { exports: {} };
-  const window = { localStorage: { getItem() { return value; }, setItem(_key, next) { if (blocked) throw Error('quota'); value = next; } } };
+  const window = { localStorage: { getItem(key) { return key === 'fitfinder.routines.v1' ? value : null; }, setItem(_key, next) { if (blocked) throw Error('quota'); value = next; } } };
   vm.runInNewContext(compile('../src/services/storage.ts'), { exports: service.exports, window });
   const types = { exports: {} };
   vm.runInNewContext(compile('../src/types/routine.ts'), { exports: types.exports });
@@ -173,18 +173,22 @@ test('fechas civiles de grupos: persistencia, años bisiestos, día y eliminaci�
   assert.equal(env.create().list[0].groups[0].scheduledDate, undefined);
 });
 
-test('fechas dañadas se reparan sin perder ejercicios y plantillas no heredan citas', () => {
+test('fechas dañadas permiten consulta sin perder ejercicios y bloquean sobrescritura; plantillas válidas no heredan citas', () => {
   const env = setup(JSON.stringify([{ id: 'r', name: 'Plan', items: [], groups: [{ id: 'g', day: 'Lunes', name: 'A', scheduledDate: '2026-11-03', items: [{ exerciseId: 'ex-01', sets: 3, reps: 12 }] }] }]));
   const store = env.create();
   assert.ok(store.warning);
   assert.equal(store.list[0].groups[0].scheduledDate, undefined);
   assert.equal(store.list[0].groups[0].items.length, 1);
-  assert.equal(store.saveGroup('r', 'Lunes', 'A', 'g', '2026-11-02').ok, true);
-  const copy = store.duplicate('r').routineId;
-  assert.equal(store.list.find(routine => routine.id === copy).groups[0].scheduledDate, '2026-11-02');
-  const template = store.saveTemplate('r').routineId;
-  assert.equal(store.list.find(routine => routine.id === template).groups[0].scheduledDate, undefined);
-  assert.equal(store.saveGroup(template, 'Lunes', 'A', 'g', '2026-11-02').ok, false);
-  const plan = store.duplicate(template).routineId;
-  assert.equal(store.list.find(routine => routine.id === plan).groups[0].scheduledDate, undefined);
+  const original = env.raw();
+  assert.equal(store.saveGroup('r', 'Lunes', 'A', 'g', '2026-11-02').ok, false);
+  assert.equal(env.raw(), original);
+  const validEnv = setup(JSON.stringify([{ id: 'r', name: 'Plan', items: [], groups: [{ id: 'g', day: 'Lunes', name: 'A', scheduledDate: '2026-11-02', items: [{ exerciseId: 'ex-01', sets: 3, reps: 12 }] }] }]));
+  const valid = validEnv.create();
+  const copy = valid.duplicate('r').routineId;
+  assert.equal(valid.list.find(routine => routine.id === copy).groups[0].scheduledDate, '2026-11-02');
+  const template = valid.saveTemplate('r').routineId;
+  assert.equal(valid.list.find(routine => routine.id === template).groups[0].scheduledDate, undefined);
+  assert.equal(valid.saveGroup(template, 'Lunes', 'A', 'g', '2026-11-02').ok, false);
+  const plan = valid.duplicate(template).routineId;
+  assert.equal(valid.list.find(routine => routine.id === plan).groups[0].scheduledDate, undefined);
 });

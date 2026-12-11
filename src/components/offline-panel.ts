@@ -29,7 +29,7 @@ export function createOfflinePanel(container: HTMLElement) {
   function refresh(){
     const protectedSession=blocksOfflineMaintenance();
     container.querySelector('.offline-connection')!.textContent=navigator.onLine?'Conexión disponible según el navegador.':'Sin conexión detectada.';
-    container.querySelector('.offline-protection')!.textContent=protectedSession?'Hay una sesión activa o sus datos están protegidos. Termínala o cancélala antes de actualizar o eliminar la descarga.':'Las actualizaciones se aplican solo cuando las confirmas. Se recargará esta pestaña; guarda cualquier formulario que estés editando.';
+    container.querySelector('.offline-protection')!.textContent=protectedSession?'Hay una sesión activa, una restauración pendiente o datos protegidos. Resuelve su guardado antes de actualizar o eliminar la descarga.':'Las actualizaciones se aplican solo cuando las confirmas. Se recargará esta pestaña; guarda cualquier formulario que estés editando.';
     prepare.disabled=busy||!supported||!navigator.onLine;check.disabled=busy||!supported||!navigator.onLine||!registration;
     update.hidden=!registration?.waiting;update.disabled=busy||protectedSession;
     remove.disabled=busy||!supported||protectedSession||!registration;
@@ -82,7 +82,7 @@ export function createOfflinePanel(container: HTMLElement) {
       const value=await message(waiting,'STATUS');
       if(!value.ready)throw Error('incomplete');
       if(value.windows>1){status.textContent='Cierra las otras pestañas de FitFinder antes de actualizar. No se recargó ninguna sesión.';return;}
-      if(blocksOfflineMaintenance()){status.textContent='La sesión activa se conserva. Actualiza cuando termines.';return;}
+      if(blocksOfflineMaintenance()){status.textContent='Los datos protegidos se conservan. Resuelve el guardado antes de actualizar.';return;}
       const activated=await message(waiting,'ACTIVATE');if(activated.error)throw Error(activated.error);
       await new Promise<void>((resolve,reject)=>{
         const timeout=window.setTimeout(()=>{waiting.removeEventListener('statechange',changed);reject(Error('activate timeout'));},15000);

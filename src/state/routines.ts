@@ -49,7 +49,8 @@ export function createRoutines(validExerciseIds: readonly string[]) {
   const stored = readStoredValue(ROUTINES_KEY);
   let routines: Routine[] = [];
   let warning = '';
-  if (!stored.ok) warning = 'No pudimos leer tus rutinas. Puedes trabajar en esta sesión; comprueba que el navegador permita guardar datos.';
+  let readable = stored.ok;
+  if (!stored.ok) warning = 'No pudimos leer tus rutinas. Se conservan los originales; descárgalos en Datos y respaldo para revisión.';
   else if (stored.value !== null) {
     let repaired = false;
     if (!Array.isArray(stored.value)) repaired = true;
@@ -64,10 +65,21 @@ export function createRoutines(validExerciseIds: readonly string[]) {
         routines.push({ id: value.id, name: value.name.trim(), items, ...(groups && { groups }), ...(value.isTemplate === true && { isTemplate: true as const }) });
       }
     }
-    if (repaired) warning = 'Se omitieron datos de rutinas no válidos al cargar. Revisa tus rutinas antes de continuar.';
+    if (repaired) readable = false;
+    if (repaired) warning = 'Hay datos de rutinas no válidos. La edición está protegida; descarga los originales en Datos y respaldo.';
   }
+  let persistedSnapshot = stored.ok ? JSON.stringify(stored.value) : undefined;
+  const fresh = (): boolean => {
+    if (!readable) return false;
+    const latest = readStoredValue(ROUTINES_KEY);
+    if (latest.ok && JSON.stringify(latest.value) === persistedSnapshot) return true;
+    warning = 'Las rutinas guardadas cambiaron o no se pudieron leer. No se aplicó esta acción. Respalda los datos de esta visita antes de recargar.';
+    return false;
+  };
   const persist = (): void => {
-    warning = writeStoredValue(ROUTINES_KEY, routines) ? '' : 'No se pudieron guardar las rutinas. Los cambios funcionan en esta sesión, pero podrían perderse al recargar.';
+    const saved = writeStoredValue(ROUTINES_KEY, routines);
+    if (saved) persistedSnapshot = JSON.stringify(routines);
+    warning = saved ? '' : 'No se pudieron guardar las rutinas. Los cambios funcionan en esta sesión, pero podrían perderse al recargar.';
   };
   const fail = (message: string): RoutineResult => ({ ok: false, message });
   const findRoutine = (id: string) => routines.find(routine => routine.id === id);
@@ -76,14 +88,22 @@ export function createRoutines(validExerciseIds: readonly string[]) {
     return groupId === undefined ? routine?.items : routine?.groups?.find(group => group.id === groupId)?.items;
   };
   return {
+    get readable(): boolean { return readable; },
+    get persistedSnapshot(): string | undefined { return persistedSnapshot; },
+    isCurrent: fresh,
+    acceptRestored(value: readonly Routine[]): void { routines = value.map(copyRoutine); persistedSnapshot = JSON.stringify(value); warning = ''; },
     get list(): Routine[] { return routines.map(copyRoutine); },
     get warning(): string { return warning; },
     appendImported(incoming: readonly Routine[]): boolean {
+      if (!fresh()) return false;
+      if (routines.length + incoming.length > 100) return false;
       routines.push(...incoming.map(routine => ({ ...copyRoutine(routine), id: crypto.randomUUID() })));
       persist();
       return !warning;
     },
     create(name: string): RoutineResult {
+      if (!fresh()) return fail(warning);
+      if (routines.length >= 100) return fail('Se admite un máximo de 100 rutinas.');
       if (!validName(name)) return fail('Escribe un nombre de entre 1 y 60 caracteres.');
       const routine: Routine = { id: crypto.randomUUID(), name: name.trim(), items: [] };
       routines.push(routine);
@@ -91,6 +111,8 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       return { ok: true, message: 'Rutina creada.', routineId: routine.id };
     },
     duplicate(id: string): RoutineResult {
+      if (!fresh()) return fail(warning);
+      if (routines.length >= 100) return fail('Se admite un máximo de 100 rutinas.');
       const original = routines.find(routine => routine.id === id);
       if (!original) return fail('No encontramos esa rutina.');
       const names = new Set(routines.map(routine => routine.name.normalize('NFC').toLocaleLowerCase('es')));
@@ -109,6 +131,8 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       return { ok: true, message: 'Rutina duplicada con los cambios guardados. Puedes editar la copia sin cambiar la original.', routineId: copy.id };
     },
     saveTemplate(id: string): RoutineResult {
+      if (!fresh()) return fail(warning);
+      if (routines.length >= 100) return fail('Se admite un máximo de 100 rutinas.');
       const original = findRoutine(id);
       if (!original) return fail('No encontramos esa rutina.');
       const template: Routine = { ...copyRoutine(original), id: crypto.randomUUID(), name: `Plantilla · ${original.name}`.slice(0, 60), isTemplate: true };
@@ -118,6 +142,7 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       return { ok: true, message: 'Plantilla guardada. Puedes crear nuevas rutinas desde ella.', routineId: template.id };
     },
     rename(id: string, name: string): RoutineResult {
+      if (!fresh()) return fail(warning);
       const routine = routines.find(item => item.id === id);
       if (!routine) return fail('No encontramos esa rutina.');
       if (!validName(name)) return fail('Escribe un nombre de entre 1 y 60 caracteres.');
@@ -126,12 +151,15 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       return { ok: true, message: 'Nombre actualizado.' };
     },
     remove(id: string): RoutineResult {
+      if (!fresh()) return fail(warning);
       if (!routines.some(item => item.id === id)) return fail('No encontramos esa rutina.');
       routines = routines.filter(item => item.id !== id);
       persist();
       return { ok: true, message: 'Rutina eliminada.' };
     },
     restore(snapshot: Routine, index: number): RoutineResult {
+      if (!fresh()) return fail(warning);
+      if (routines.length >= 100) return fail('Se admite un máximo de 100 rutinas.');
       if (!snapshot.id || routines.some(routine => routine.id === snapshot.id)) return fail('No se puede restaurar: ya existe una rutina con ese identificador.');
       if (!validName(snapshot.name) || !Number.isInteger(index) || index < 0) return fail('No se puede restaurar esa rutina.');
       let invalid = false;
@@ -144,6 +172,8 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       return { ok: true, message: 'Rutina restaurada.', routineId: snapshot.id };
     },
     saveWorkout(name: string, groups: { day: Weekday; name: string; items: RoutineItem[] }[]): RoutineResult {
+      if (!fresh()) return fail(warning);
+      if (routines.length >= 100) return fail('Se admite un máximo de 100 rutinas.');
       if (!validName(name) || !groups.length || groups.length > 7) return fail('Revisa el nombre y los días del plan.');
       let invalid = false;
       const prepared = readRoutineGroups(groups.map(group => ({ ...group, id: crypto.randomUUID() })), allowed, () => { invalid = true; });
@@ -154,6 +184,7 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       return { ok: true, message: 'Plan guardado.', routineId: routine.id };
     },
     replaceExercise(id: string, exerciseId: string, replacementId: string, groupId?: string): RoutineResult {
+      if (!fresh()) return fail(warning);
       const items = findItems(id, groupId);
       const item = items?.find(item => item.exerciseId === exerciseId);
       if (!item || !allowed.has(replacementId) || items?.some(item => item.exerciseId === replacementId)) return fail('El sustituto no es válido o ya está en el grupo.');
@@ -162,6 +193,7 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       return { ok: true, message: 'Ejercicio sustituido. Revisa su prescripción.' };
     },
     saveGroup(id: string, day: string, name: string, groupId?: string, scheduledDate?: string): RoutineResult {
+      if (!fresh()) return fail(warning);
       const routine = findRoutine(id);
       if (!routine) return fail('Selecciona una rutina válida.');
       if (!isWeekday(day) || !validName(name)) return fail('Elige un día y escribe un nombre de entre 1 y 60 caracteres.');
@@ -184,6 +216,7 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       return { ok: true, message: 'Grupo guardado.', groupId };
     },
     removeGroup(id: string, groupId: string): RoutineResult {
+      if (!fresh()) return fail(warning);
       const routine = findRoutine(id);
       const index = routine?.groups?.findIndex(group => group.id === groupId) ?? -1;
       if (!routine?.groups || index < 0) return fail('No encontramos ese grupo.');
@@ -193,6 +226,7 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       return { ok: true, message: 'Grupo eliminado.' };
     },
     add(id: string, exerciseId: string, sets: number, reps: number, groupId?: string): RoutineResult {
+      if (!fresh()) return fail(warning);
       const items = findItems(id, groupId);
       if (!items) return fail('Selecciona una rutina válida.');
       if (!allowed.has(exerciseId)) return fail('No encontramos ese ejercicio.');
@@ -203,6 +237,7 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       return { ok: true, message: groupId ? 'Ejercicio agregado al grupo.' : 'Ejercicio agregado a tu rutina.' };
     },
     update(id: string, exerciseId: string, sets: number, reps: number, groupId?: string, restSeconds?: number): RoutineResult {
+      if (!fresh()) return fail(warning);
       const item = findItems(id, groupId)?.find(item => item.exerciseId === exerciseId);
       if (!item) return fail('No encontramos ese ejercicio en la rutina.');
       if (!validSets(sets) || !validReps(reps)) return fail('Usa enteros: de 1 a 50 series y de 1 a 100 repeticiones.');
@@ -214,6 +249,7 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       return { ok: true, message: 'Series y repeticiones actualizadas.' };
     },
     moveExercise(id: string, exerciseId: string, direction: -1 | 1, groupId?: string): RoutineResult {
+      if (!fresh()) return fail(warning);
       const items = findItems(id, groupId);
       if (!items) return fail('No encontramos esa rutina.');
       if (direction !== -1 && direction !== 1) return fail('La dirección de movimiento no es válida.');
@@ -226,6 +262,7 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       return { ok: true, message: `Orden actualizado. Posición ${target + 1} de ${items.length}.` };
     },
     moveBetweenGroups(id: string, exerciseId: string, fromGroupId?: string, toGroupId?: string): RoutineResult {
+      if (!fresh()) return fail(warning);
       const source = findItems(id, fromGroupId);
       const target = findItems(id, toGroupId);
       const index = source?.findIndex(item => item.exerciseId === exerciseId) ?? -1;
@@ -237,6 +274,7 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       return { ok: true, message: 'Ejercicio movido.' };
     },
     removeExercise(id: string, exerciseId: string, groupId?: string): RoutineResult {
+      if (!fresh()) return fail(warning);
       const items = findItems(id, groupId);
       const index = items?.findIndex(item => item.exerciseId === exerciseId) ?? -1;
       if (!items || index < 0) return fail('No encontramos ese ejercicio en la rutina.');

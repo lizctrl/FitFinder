@@ -349,7 +349,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     if (!file) return;
     const importStatus = container.querySelector<HTMLElement>('.hub-import-status')!;
     input.removeAttribute('aria-invalid');
-    if (file.size > 1024 * 1024) { input.setAttribute('aria-invalid', 'true'); importStatus.textContent = 'El archivo debe ocupar hasta 1 MB.'; input.value = ''; return; }
+    if (file.size > 16 * 1024 * 1024) { input.setAttribute('aria-invalid', 'true'); importStatus.textContent = 'El archivo debe ocupar hasta 16 MB. Para historiales mayores usa el respaldo integral por partes.'; input.value = ''; return; }
     try {
       if (!training.importData(JSON.parse(await file.text()))) { importStatus.textContent = training.warning || 'No pudimos importar ese archivo. Revisa su formato y contenido.'; input.value = ''; return; }
       fillProfile(); refresh(); importStatus.textContent = training.warning || 'Datos importados.';

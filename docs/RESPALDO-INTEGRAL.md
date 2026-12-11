@@ -62,3 +62,8 @@ El archivo contiene información personal y no está cifrado: debe conservarse e
 No hay sincronización, reemplazo automático de correcciones ni fusión campo por campo. Si una copia trae una corrección diferente con el mismo identificador, prevalece el registro actual y la vista previa avisa de la diferencia.
 
 localStorage no ofrece una transacción entre las tres colecciones. Ante un fallo de escritura, puede quedar persistencia parcial; la app avisa, conserva el estado en memoria y permite descargarlo antes de cerrar. La prevalidación evita cambios ante archivos o capacidades inválidos, pero no garantiza atomicidad frente a cuotas o bloqueos posteriores del navegador.
+
+
+## Evolución local MR2 (sin publicar)
+
+[Data Portability](DATA-PORTABILITY.md) sustituye el contrato antiguo de persistencia parcial y límite de 1 MB para la etapa local actual: journal duradero y recuperación del conjunto completo; 16 MiB por archivo, conjuntos de hasta 128 partes/64 MiB; originales protegidos. Este documento conserva la entrega v2 histórica y sus capturas. Los datos y archivos v1/v2 continúan compatibles.

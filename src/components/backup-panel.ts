@@ -3,12 +3,35 @@ import type { FavoritesStore } from '../state/favorites';
 import type { RoutinesStore } from '../state/routines';
 import { createBackup, parseBackup, newBackupRoutines, previewTrainingImport, MAX_BACKUP_BYTES, type Backup } from '../services/backup';
 
+import { backupFiles, parseBackupFiles } from '../services/backup-parts';
+import { restoreBackup } from '../services/restore-backup';
+import { recoverStoredTransaction, hasPendingRestore, RESTORE_KEY } from '../services/storage';
+
 export function createBackupPanel(container: HTMLElement, favorites: FavoritesStore, routines: RoutinesStore, validIds: string[], onChange: () => void, training: TrainingStore) {
   container.innerHTML = `<details class="backup-panel"><summary><span>Tu progreso, contigo</span><span class="backup-summary-action">Copias de seguridad <span aria-hidden="true">＋</span></span></summary>
-    <div class="backup-content"><p>¿Estás entrenando? <a href="#live-workout">Abre Live Workout</a> para proteger una sesión en curso con su propia copia.</p><p>Tu entrenamiento, en una sola copia: favoritos, rutinas, agenda, perfil y sesiones realizadas.</p><p class="backup-hint" id="backup-hint">La copia incluye los cambios guardados. Las series o nombres que aún estás editando no se incluyen. JSON: hasta 1 MB, 100 rutinas y 1000 sesiones. Incluye el perfil si lo guardaste; conserva el archivo en un lugar privado. No incluye búsquedas del asistente.</p>
-    <div class="backup-actions"><button type="button" class="secondary-button" id="backup-export">Descargar respaldo ↓</button><label class="backup-file-label" for="backup-file">Seleccionar respaldo<input id="backup-file" aria-describedby="backup-hint backup-status" type="file" accept=".json,application/json" /></label></div>
-    <p class="backup-status" id="backup-status" role="status" aria-live="polite"></p>
+    <div class="backup-content"><p>¿Estás entrenando? <a href="#live-workout">Abre Live Workout</a> para proteger una sesión en curso con su propia copia.</p><p>Tu entrenamiento, en una sola copia: favoritos, rutinas, agenda, perfil y sesiones realizadas.</p><p class="backup-hint" id="backup-hint">La copia incluye los cambios guardados. Las series o nombres que aún estás editando no se incluyen. JSON: hasta 16 MB por archivo (máximo 128 partes y 64 MB por conjunto), 100 rutinas y 1000 sesiones. Incluye el perfil si lo guardaste; conserva el archivo en un lugar privado. Para copias grandes, descarga cada parte y selecciónalas todas juntas al restaurar. No incluye búsquedas del asistente.</p>
+    <div class="backup-actions"><button type="button" class="secondary-button" id="backup-export">Descargar respaldo ↓</button><label class="backup-file-label" for="backup-file">Seleccionar respaldo<input id="backup-file" aria-describedby="backup-hint backup-status" type="file" multiple accept=".json,application/json" /></label></div>
+    <div class="backup-parts" aria-label="Partes del respaldo"></div><p class="backup-recovery" role="status"></p><button type="button" class="secondary-button backup-retry" hidden>Reintentar guardado</button><details><summary>Conservar datos originales para recuperación</summary><p>Descarga las claves originales, incluso si no se pueden leer. Este archivo privado permite revisión técnica; no se importa como respaldo normal. No incluye la sesión activa.</p><button type="button" class="secondary-button backup-raw">Descargar originales</button></details><p class="backup-status" id="backup-status" role="status" aria-live="polite"></p>
     <section class="backup-preview" aria-labelledby="backup-preview-title" hidden><h3 id="backup-preview-title" tabindex="-1">Revisa tu respaldo</h3><p class="backup-counts"></p><p>Se añadirán los favoritos que falten y las rutinas diferentes. Tus datos actuales se conservarán; las rutinas idénticas se omitirán. Las sesiones con el mismo identificador no se reemplazan.</p><p class="backup-training-counts"></p><ul class="backup-routine-names"></ul><div class="backup-actions"><button type="button" id="backup-confirm" class="primary-button">Añadir respaldo</button><button type="button" id="backup-cancel" class="secondary-button">Cancelar</button></div></section></div></details>`;
+  const urls: string[] = [];
+  const download = (text: string, name: string): void => {
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    const link = document.createElement('a'); link.href = url; link.download = name;
+    document.body.append(link); link.click(); link.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const recovery = (): void => {
+    const pending = hasPendingRestore();
+    container.querySelector<HTMLElement>('.backup-recovery')!.textContent = pending ? 'Hay una restauración pendiente. Conserva el archivo original. Reintenta el guardado; si los datos cambiaron, descarga los originales para revisión.' : '';
+    container.querySelector<HTMLButtonElement>('.backup-retry')!.hidden = !pending;
+  };
+  container.querySelector('.backup-retry')!.addEventListener('click', () => { recoverStoredTransaction(); recovery(); });
+  container.querySelector('.backup-raw')!.addEventListener('click', () => {
+    try {
+      const keys = Object.fromEntries(['fitfinder.favorites.v1', 'fitfinder.routines.v1', 'fitfinder.training.v1', RESTORE_KEY].map(key => [key, window.localStorage.getItem(key)]));
+      download(JSON.stringify({ app: 'fitfinder-recovery', version: 1, exportedAt: new Date().toISOString(), keys }), 'fitfinder-originales-recuperacion.json');
+    } catch { status.textContent = 'No se pudo acceder a los originales. Conserva esta página y tus archivos previos.'; }
+  });
+  recovery();
   const fileInput = container.querySelector<HTMLInputElement>('#backup-file')!;
   const preview = container.querySelector<HTMLElement>('.backup-preview')!;
   const status = container.querySelector<HTMLElement>('.backup-status')!;
@@ -33,15 +56,16 @@ export function createBackupPanel(container: HTMLElement, favorites: FavoritesSt
   };
   fileInput.addEventListener('change', async () => {
     const token = ++selection;
-    const file = fileInput.files?.[0];
+    const files = [...(fileInput.files ?? [])];
     pending = null; preview.hidden = true; status.textContent = ''; fileInput.removeAttribute('aria-invalid');
-    if (!file) return;
-    if (file.size > MAX_BACKUP_BYTES) { fileInput.setAttribute('aria-invalid', 'true'); status.textContent = 'Selecciona un archivo de hasta 1 MB.'; fileInput.value = ''; return; }
+    if (!files.length) return;
+    if (files.reduce((sum, file) => sum + file.size, 0) > 64 * 1024 * 1024 || files.length > 128 || files.some(file => file.size > MAX_BACKUP_BYTES)) { fileInput.setAttribute('aria-invalid', 'true'); status.textContent = 'Selecciona hasta 128 archivos de hasta 16 MB cada uno, hasta 64 MB en total.'; fileInput.value = ''; return; }
     status.textContent = 'Leyendo respaldo…';
     try {
-      const text = await file.text();
+      const texts: string[] = [];
+      for (const file of files) { texts.push(await file.text()); if (token !== selection) return; }
       if (token !== selection) return;
-      const result = parseBackup(text, validIds);
+      const result = parseBackupFiles(texts, validIds);
       if (!result.ok) { fileInput.setAttribute('aria-invalid', 'true'); status.textContent = result.message; fileInput.value = ''; return; }
       pending = result.data; counts(pending); preview.hidden = false; status.textContent = 'Archivo válido. Revisa el resumen antes de añadirlo.';
       container.querySelector<HTMLHeadingElement>('#backup-preview-title')!.focus();
@@ -53,34 +77,29 @@ export function createBackupPanel(container: HTMLElement, favorites: FavoritesSt
   container.querySelector('#backup-cancel')!.addEventListener('click', () => { ++selection; clear(); status.textContent = 'Importación cancelada. Tus datos no cambiaron.'; fileInput.focus(); });
   confirm.addEventListener('click', () => {
     if (!pending) return;
-    // Recompute against current state so edits made after selecting the file are retained.
-    const incoming = newBackupRoutines(routines.list, pending.routines);
-    if (routines.list.length + incoming.length > 100) { status.textContent = 'Se superaría el límite de 100 rutinas. No se añadió ningún dato.'; return; }
-    if (pending.training && !training.canImportData(pending.training)) {
-      status.textContent = 'No se puede añadir el entrenamiento: los datos actuales están protegidos o se superaría el límite de 1000 sesiones. No se añadió ningún dato.'; counts(pending); return;
-    }
-    const trainingPreview = pending.training ? previewTrainingImport(training.data, pending.training) : null;
-    if (pending.training && !training.importData(pending.training)) { status.textContent = training.warning || 'No se pudo añadir el entrenamiento. No se añadió ningún dato.'; return; }
-    const favoriteCount = pending.favorites.filter(id => !favorites.has(id)).length;
-    const favoritesSaved = favorites.merge(pending.favorites);
-    const routinesSaved = routines.appendImported(incoming);
+    const result = restoreBackup(pending, favorites, routines, training);
+    status.textContent = result.message;
+    recovery();
+    if (!result.ok) return;
     clear(); onChange();
-    status.textContent = favoritesSaved && routinesSaved && (!trainingPreview || !training.warning) ? `Respaldo añadido: ${quantity(favoriteCount, 'favorito')} y ${quantity(incoming.length, 'rutina')}${trainingPreview ? ` y ${quantity(trainingPreview.added, 'sesión', 'sesiones')}` : ''}.` : 'Respaldo añadido a esta sesión, pero no se pudieron guardar todos los datos. Descarga una copia antes de cerrar la página.';
     fileInput.focus();
   });
   container.querySelector('#backup-export')!.addEventListener('click', () => {
-    let url: string | undefined;
     try {
-      if (!training.readable) { status.textContent = 'No se pudo leer el entrenamiento guardado. Se bloqueó la copia integral para no exportar un historial vacío por error. Tus datos originales se conservan.'; return; }
+      if (!training.readable || !routines.readable || !favorites.readable) { status.textContent = 'Se bloqueó la copia integral: hay datos guardados que no se pudieron leer completos. Descarga los originales para recuperación; no se exportará una colección vacía por error.'; return; }
       const data = createBackup(favorites.list, routines.list, training.data);
-      const text = JSON.stringify(data, null, 2);
-      const validation = parseBackup(text, validIds);
-      if (!validation.ok) { status.textContent = `No se pudo crear un respaldo compatible: ${validation.message}`; return; }
-      url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-      const link = document.createElement('a'); link.href = url; link.download = `fitfinder-respaldo-${data.exportedAt.slice(0, 10)}.json`;
-      document.body.append(link); link.click(); link.remove();
-      status.textContent = 'Descarga del respaldo integral iniciada. Incluye perfil y sesiones; conserva el archivo en un lugar privado.';
-      const objectUrl = url; window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-    } catch { if (url) URL.revokeObjectURL(url); status.textContent = 'No pudimos iniciar la descarga. Inténtalo de nuevo.'; }
+      const validation = parseBackup(JSON.stringify(data), validIds, false);
+      if (!validation.ok) { status.textContent = `No se pudo preparar una copia compatible: ${validation.message} Descarga los originales.`; return; }
+      const files = backupFiles(data);
+      urls.splice(0).forEach(url => URL.revokeObjectURL(url));
+      const links = container.querySelector<HTMLElement>('.backup-parts')!; links.replaceChildren();
+      if (files.length === 1) download(files[0].text, `fitfinder-respaldo-${data.exportedAt.slice(0, 10)}.json`);
+      else files.forEach((file, index) => {
+        const link = document.createElement('a'); link.className = 'secondary-button';
+        link.href = URL.createObjectURL(new Blob([file.text], { type: 'application/json' })); urls.push(link.href);
+        link.download = file.name; link.textContent = `Descargar parte ${index + 1} de ${files.length}`; links.append(link);
+      });
+      status.textContent = files.length === 1 ? 'Descarga del respaldo integral iniciada. Incluye perfil y sesiones; conserva el archivo en un lugar privado.' : `Respaldo preparado en ${files.length} partes, sin truncar datos. Descarga cada enlace y conserva todos los archivos juntos en un lugar privado.`;
+    } catch { status.textContent = 'No pudimos preparar la copia completa. No se truncaron datos; conserva esta visita y descarga los originales para recuperación.'; }
   });
 }

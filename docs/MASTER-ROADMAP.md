@@ -40,9 +40,11 @@ Problema S1: perfil/registro/importación/borrado podían reemplazar historia m�
 
 Aceptación: todas las mutaciones de training comprueban el disco antes de mutar; conflicto no cambia disco ni borrador; cuotas conservan recuperación; UI explica conflicto real; recarga muestra valor nuevo; Progress/Body/Live/corrección siguen pasando; sin dependencia/costo nuevo. Evidencia y límites en Market Readiness. No es transacción atómica ni arregla rutinas/favoritos.
 
-### MR2 — Integridad y portabilidad completas (siguiente propuesta)
+### MR2 — Integridad y portabilidad recuperables (implementación local)
 
-Cerrar S2/S3/S8 antes de ampliar beta: diseñar migración transaccional recuperable para rutinas/favoritos/training, considerar IndexedDB y alternativa para navegadores bloqueados; no migrar destruyendo originales. Respaldos grandes deben restaurarse sin truncar; probar cuotas por paso, cierre/recarga durante migración, corrupción y conflictos, con fixture de 1000 sesiones detalladas. Inventario de versiones y rollback comprobado. Decidir alcance antes de escribir una nueva capa.
+Entrega local y evidencia en [Data Portability](DATA-PORTABILITY.md): guardas de rutinas/favoritos, commit duradero y recuperación de importación, archivos grandes/partes y conservación de originales. Reduce S2/S3/S8; no cierra carreras exactamente simultáneas ni corrupción arbitraria. La migración IndexedDB no se hizo; se eligió journal compatible y se documentó su límite. Antes de prometer garantías fuertes o ampliar beta, cerrar la exclusión de escritores y validar cuotas/dispositivos reales.
+
+Criterios originales de evaluación: diseñar migración transaccional recuperable para rutinas/favoritos/training, considerar IndexedDB y alternativa para navegadores bloqueados; no migrar destruyendo originales. Respaldos grandes deben restaurarse sin truncar; probar cuotas por paso, cierre/recarga durante migración, corrupción y conflictos, con fixture de 1000 sesiones detalladas. Inventario de versiones y rollback comprobado. Decidir alcance antes de escribir una nueva capa.
 
 ### MR3 — Una primera sesión comprensible
 

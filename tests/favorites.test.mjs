@@ -8,7 +8,7 @@ const compile = path => ts.transpileModule(fs.readFileSync(new URL(path, import.
 function setup(raw = null, mode = '') {
   let value = raw;
   const storage = {
-    getItem() { if (mode === 'read') throw new Error('blocked'); return value; },
+    getItem(key) { if (mode === 'read') throw new Error('blocked'); return key === 'fitfinder.favorites.v1' ? value : null; },
     setItem(_key, next) { if (mode === 'write') throw new Error('quota'); value = next; },
   };
   const window = mode === 'access' ? Object.defineProperty({}, 'localStorage', { get() { throw new Error('blocked'); } }) : { localStorage: storage };
@@ -43,9 +43,9 @@ for (const raw of ['{broken', '{}', '42', '"text"']) {
     const state = env.create();
     assert.equal(state.size, 0);
     assert.ok(state.warning);
-    state.toggle('ex-02');
-    assert.equal(env.raw(), '["ex-02"]');
-    assert.equal(state.warning, '');
+    assert.equal(state.toggle('ex-02'), false);
+    assert.equal(env.raw(), raw);
+    assert.equal(state.readable, false);
   });
 }
 for (const mode of ['access', 'read', 'write']) {
@@ -53,7 +53,7 @@ for (const mode of ['access', 'read', 'write']) {
     const state = setup(null, mode).create();
     if (mode !== 'write') assert.ok(state.warning);
     const saved = state.toggle('ex-01');
-    assert.equal(state.has('ex-01'), true);
-    if (mode !== 'read') { assert.equal(saved, false); assert.ok(state.warning); }
+    assert.equal(state.has('ex-01'), mode === 'write');
+    assert.equal(saved, false); assert.ok(state.warning);
   });
 }

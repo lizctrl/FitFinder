@@ -3,7 +3,7 @@ import type { TrainingData } from '../types/training';
 import type { Routine } from '../types/routine';
 import { copyRoutine, readRoutineGroups, readRoutineItems } from '../state/routines';
 
-export const MAX_BACKUP_BYTES = 1024 * 1024;
+export const MAX_BACKUP_BYTES = 16 * 1024 * 1024;
 export interface Backup {
   app: 'fitfinder';
   version: 1 | 2;
@@ -16,9 +16,9 @@ export type BackupResult = { ok: true; data: Backup } | { ok: false; message: st
 const record = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 
 /** All-or-nothing validation: a malformed file never partially changes the app. */
-export function parseBackup(text: string, validIds: readonly string[]): BackupResult {
+export function parseBackup(text: string, validIds: readonly string[], checkSize = true): BackupResult {
   const fail = (message: string): BackupResult => ({ ok: false, message });
-  if (new TextEncoder().encode(text).length > MAX_BACKUP_BYTES) return fail('El respaldo supera el límite de 1 MB.');
+  if (checkSize && new TextEncoder().encode(text).length > MAX_BACKUP_BYTES) return fail('El respaldo supera el límite de 16 MB.');
   let data: unknown;
   try { data = JSON.parse(text) as unknown; } catch { return fail('El archivo no contiene un JSON válido.'); }
   if (!record(data) || data.app !== 'fitfinder' || (data.version !== 1 && data.version !== 2)) return fail('Selecciona un respaldo de FitFinder versión 1 o 2.');

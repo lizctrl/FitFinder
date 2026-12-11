@@ -1,7 +1,7 @@
 import { difficulties, equipmentOptions, muscleGroups } from '../types/exercise';
 import { weekdays } from '../types/routine';
 import { goals, validSetDetails, copySessionItem, copyCompletedSet, type CompletedSet, type SessionItem, type Preferences, type Session, type SessionDetails, type TrainingData } from '../types/training';
-import { readStoredValue, writeStoredValue } from '../services/storage';
+import { readStoredValue, writeStoredValue, removeStoredValue } from '../services/storage';
 
 export const TRAINING_KEY = 'fitfinder.training.v1';
 const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
@@ -89,6 +89,12 @@ export function createTraining(allowedIds: readonly string[]) {
     return data.sessions.length + value.sessions.filter(session => !data.sessions.some(existing => existing.id === session.id)).length <= 1000;
   };
   return {
+    get persistedSnapshot(): string | undefined { return persistedSnapshot; },
+    isCurrent: () => !unreadable && fresh(),
+    acceptRestored(value: TrainingData): void {
+      data = copyTrainingData(value); unreadable = false; warning = '';
+      persistedSnapshot = JSON.stringify(value);
+    },
     get readable(): boolean { return !unreadable; },
     canImportData: canImport,
     get data(): TrainingData { return structuredClone(data); },
@@ -131,8 +137,7 @@ export function createTraining(allowedIds: readonly string[]) {
     },
     forget(): boolean {
       if (!fresh(true)) return false;
-      try { window.localStorage.removeItem(TRAINING_KEY); }
-      catch { warning = 'No se pudieron borrar los datos guardados.'; return false; }
+      if (!removeStoredValue(TRAINING_KEY)) { warning = 'No se pudieron borrar los datos guardados.'; return false; }
       data = { version: 1, preferences: null, sessions: [] };
       persistedSnapshot = 'null';
       unreadable = false;

@@ -5,22 +5,43 @@ export function createFavorites(validIds: readonly string[]) {
   const allowed = new Set(validIds);
   const stored = readStoredValue(FAVORITES_KEY);
   let warning = '';
+  let readable = stored.ok;
   let ids = new Set<string>();
   if (!stored.ok) {
-    warning = 'No pudimos leer tus favoritos. Puedes usarlos durante esta sesión; comprueba que el navegador permita guardar datos.';
+    warning = 'No pudimos leer tus favoritos. Se conservan los originales; descárgalos en Datos y respaldo para revisión.';
   } else if (stored.value !== null) {
     if (Array.isArray(stored.value)) {
       ids = new Set(stored.value.filter((id): id is string => typeof id === 'string' && allowed.has(id)));
-      if (ids.size !== stored.value.length) warning = 'Se omitieron favoritos duplicados o no válidos al cargar tus datos.';
+      if (ids.size !== stored.value.length) readable = false;
+      if (ids.size !== stored.value.length) warning = 'Hay favoritos duplicados o no válidos. La edición está protegida; descarga los originales en Datos y respaldo.';
     } else {
-      warning = 'Los favoritos guardados no tienen un formato válido. Empieza una nueva selección para volver a guardarlos.';
+      readable = false;
+      warning = 'Los favoritos guardados no tienen un formato válido. Se conservan los originales; descárgalos en Datos y respaldo para revisión.';
     }
   }
+  let persistedSnapshot = stored.ok ? JSON.stringify(stored.value) : undefined;
+  const fresh = (): boolean => {
+    if (!readable) return false;
+    const latest = readStoredValue(FAVORITES_KEY);
+    if (latest.ok && JSON.stringify(latest.value) === persistedSnapshot) return true;
+    warning = 'Los favoritos guardados cambiaron o no se pudieron leer. No se aplicó esta acción. Respalda los datos de esta visita antes de recargar.';
+    return false;
+  };
+  const persist = (): boolean => {
+    const saved = writeStoredValue(FAVORITES_KEY, [...ids]);
+    if (saved) persistedSnapshot = JSON.stringify([...ids]);
+    return saved;
+  };
   return {
+    get readable(): boolean { return readable; },
+    get persistedSnapshot(): string | undefined { return persistedSnapshot; },
+    isCurrent: fresh,
+    acceptRestored(value: readonly string[]): void { ids = new Set(value); persistedSnapshot = JSON.stringify(value); warning = ''; },
     get list(): string[] { return [...ids]; },
     merge(incoming: readonly string[]): boolean {
+      if (!fresh()) return false;
       incoming.filter(id => allowed.has(id)).forEach(id => ids.add(id));
-      const saved = writeStoredValue(FAVORITES_KEY, [...ids]);
+      const saved = persist();
       warning = saved ? '' : 'No se pudieron guardar los favoritos importados. Permanecen disponibles solo en esta sesión.';
       return saved;
     },
@@ -28,9 +49,9 @@ export function createFavorites(validIds: readonly string[]) {
     get size(): number { return ids.size; },
     get warning(): string { return warning; },
     toggle(id: string): boolean {
-      if (!allowed.has(id)) return false;
+      if (!allowed.has(id) || !fresh()) return false;
       if (ids.has(id)) ids.delete(id); else ids.add(id);
-      const saved = writeStoredValue(FAVORITES_KEY, [...ids]);
+      const saved = persist();
       warning = saved ? '' : 'No se pudieron guardar los cambios. Tus favoritos funcionan en esta sesión, pero podrían perderse al recargar.';
       return saved;
     },

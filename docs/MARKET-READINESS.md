@@ -90,3 +90,8 @@ Las capturas de conflicto son del formulario completo en E2E aislado; se ocultar
 Código: `src/state/training.ts`, `src/services/storage.ts`, `src/components/training-hub.ts`, `src/components/backup-panel.ts`, `src/styles/premium.css`. Pruebas: `tests/training.test.mjs`, `e2e/data-safety.spec.ts`. Estrategia: los nueve documentos enlazados al inicio. Integración documental: README, ETAPAS, EVOLUCION-2026-12, COMPARAR-SESIONES; evidencia en `docs/market/` y acta histórica de publicación en `docs/releases/comparison-production.json`.
 
 MR1 queda **validado localmente y preparado para publicar mediante autorización posterior**. No transforma el producto en comercialmente listo ni cierra S2–S8. La próxima etapa propuesta es MR2: integridad y portabilidad completas; beta y revisión profesional mantienen sus puertas explícitas.
+
+
+## Actualización MR2 — local, sin publicar
+
+La siguiente etapa autorizada implementa [integridad y portabilidad recuperables](DATA-PORTABILITY.md): guardas de favoritos/rutinas, restauración con journal duradero, recuperación offline, archivos por partes y originales protegidos. Conserva schema v1/v2 y correcciones existentes. Reduce S2/S3/S8 sin prometer exclusión atómica entre procesos ni aumentar cuota del navegador; todavía no hay aceptación comercial. La evidencia final de esta etapa se mantiene en `docs/portability/validation-summary.json`; los resultados MR1 anteriores son históricos.

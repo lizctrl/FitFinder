@@ -1,6 +1,7 @@
-import { readStoredValue } from '../services/storage';
+import { readStoredValue, hasPendingRestore } from '../services/storage';
 /** Unknown/unreadable drafts block destructive maintenance, not training. */
 export function blocksOfflineMaintenance(): boolean {
+  if (hasPendingRestore()) return true;
   const stored = readStoredValue('fitfinder.live.v1');
   if (!stored.ok) return true;
   if (stored.value === null) return false;

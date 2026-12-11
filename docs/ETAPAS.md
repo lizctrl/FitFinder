@@ -159,3 +159,8 @@ Comparación explícita de dos entrenamientos desde el diario, búsqueda y veint
 ## Market Readiness MR1 — etapa local
 
 Nueva dirección integral: [diagnóstico comercial](MARKET-READINESS.md), [estrategia](PRODUCT-STRATEGY.md) y [roadmap maestro vigente](MASTER-ROADMAP.md). Se conservan estas entregas como archivo histórico. Protección uniforme del perfil/historial ante pestañas obsoletas, comunicación local y recuperación; benchmark de once referencias, riesgos, diseño, IA, beta y negocio. 151 pruebas de unidad, 154 E2E sin retries y seis cargas aprobadas; compilación, presupuestos, auditoría npm y revisión visual correctos. Capturas y límites en Market Readiness. No publicado; sin contratación ni costos externos.
+
+
+## MR2 — Integridad y portabilidad recuperables — local
+
+[Entrega y límites](DATA-PORTABILITY.md): snapshots en rutinas/favoritos, restauración confirmada mediante journal duradero, reintento y recuperación tras recarga sin red, originales ante corrupción y multipart para historiales grandes. Conserva datos y respaldos v1/v2. 165 pruebas de unidad, 166 E2E sin retries, dos verificaciones enfocadas de doce recorridos y seis cargas aprobadas. Compilación, presupuestos y revisión visual correctos. Sin publicación. Resultados finales y capturas en la entrega; concurrencia estricta entre procesos y cuota física no se declaran resueltas.

@@ -6,7 +6,7 @@ import { createTraining } from './state/training';
 import { createAssistantPanel } from './components/assistant-panel';
 import { createIcons, Dumbbell, ArrowUpRight, Search, LayoutGrid, Focus, SlidersHorizontal, RotateCcw, MoveUpRight, Leaf, Heart, House, Layers, Sparkles, ArrowRight, List, Settings2 } from 'lucide';
 import { isSearchShortcut } from './keyboard';
-import { createBackupPanel } from './components/backup-panel';
+import { recoverStoredTransaction } from './services/storage';
 import { createRoutines } from './state/routines';
 import { createRoutinesView } from './components/routines-view';
 import { createFavorites } from './state/favorites';
@@ -74,6 +74,7 @@ document.querySelector<HTMLAnchorElement>('.skip-link')!.addEventListener('click
   content.scrollIntoView({ block: 'start' });
 });
 
+recoverStoredTransaction();
 const favorites = createFavorites(exercises.map(exercise => exercise.id));
 const routines = createRoutines(exercises.map(exercise => exercise.id));
 const training = createTraining(exercises.map(exercise => exercise.id));
@@ -125,7 +126,23 @@ const categories = document.querySelectorAll<HTMLButtonElement>('[data-group]');
 const selectedMuscles = new Set<MuscleGroup>();
 const muscleMap = createMuscleMap(exercises, toggleMuscle);
 document.querySelector('#muscle-map-container')!.append(muscleMap.panel);
-createBackupPanel(document.querySelector<HTMLElement>('#backups')!, favorites, routines, exercises.map(exercise => exercise.id), render, training);
+const transfer = document.createElement('div');
+document.querySelector('#backups')!.append(transfer);
+transfer.innerHTML = '<details class="backup-panel"><summary><span>Tu progreso, contigo</span><span class="backup-summary-action">Copias de seguridad</span></summary><p role="status">Abre para gestionar tus respaldos.</p></details>';
+let backupLoading = false;
+const openBackup = () => {
+  if (backupLoading || !transfer.querySelector('details')?.open) return;
+  backupLoading = true;
+  transfer.querySelector('p')!.textContent = 'Cargando respaldos…';
+  void import('./components/backup-panel').then(({ createBackupPanel }) => {
+    const open = transfer.querySelector('details')!.open;
+    const focused = transfer.contains(document.activeElement);
+    createBackupPanel(transfer, favorites, routines, exercises.map(exercise => exercise.id), render, training);
+    transfer.querySelector('details')!.open = open;
+    if (focused) transfer.querySelector<HTMLElement>('summary')!.focus();
+  }).catch(() => { backupLoading = false; transfer.querySelector('p')!.textContent = 'No pudimos abrir los respaldos. Cierra y vuelve a abrir para reintentar.'; });
+};
+transfer.querySelector('details')!.addEventListener('toggle', openBackup);
 
 const hub = createTrainingHub(document.querySelector<HTMLElement>('#home')!, exercises, training, routines, () => favorites.size, render, {
   detail: (exercise, opener) => detail.open(exercise, opener),
@@ -275,7 +292,7 @@ function toggleFavorite(exercise: typeof exercises[number]): void {
   const focused = document.activeElement;
   const index = focused instanceof HTMLButtonElement ? [...grid.querySelectorAll('[data-favorite-id]')].indexOf(focused) : -1;
   favorites.toggle(exercise.id);
-  document.querySelector('#favorite-feedback')!.textContent = `${exercise.name}: ${favorites.has(exercise.id) ? 'guardado en' : 'eliminado de'} favoritos.`;
+  document.querySelector('#favorite-feedback')!.textContent = favorites.warning || `${exercise.name}: ${favorites.has(exercise.id) ? 'guardado en' : 'eliminado de'} favoritos.`;
   if (detail.isOpen) {
     detailChanged = true;
     showWarning();
