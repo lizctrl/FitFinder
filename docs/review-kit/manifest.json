@@ -4,9 +4,10 @@
   "sources": {
     "docs/BETA-LAUNCH-PLAN.md": "6599559f606f20f96b3be75cf201b70e9d622e4dfaa153d7ccc4c63d3a35b493",
     "docs/DURATION-PER-SET.md": "dcf082a834cdfe5461887e55041ac861326bc594648ef4cc93e559001bfc5b37",
+    "docs/EXERCISE-CONTENT-REVIEW-MR3.12.md": "07308a290727403cf4a32df83d6c19c909c334c2d62faaa0ed5d7c8371f54711",
     "docs/LOAD-MODE-ANALYTICS.md": "65bd1588655676705131cd4d16c0ed3381b34284fba4d197d6476c9da5c01de5",
     "docs/REPETITIONS-BY-SIDE.md": "bcbcebba8ff780a4afe300f8e666ec3033350ee7ba2419afea8824d578b6b494",
-    "docs/review-kit/README.md": "756c54804e145f8b2eb72e618b276a55afb7a89b4116b3691febc4e4a49ab470",
+    "docs/review-kit/README.md": "895e5114b32cd9ed6ff23def909f5f5b88d69de1a1214f4391b4cd640f9c02a0",
     "public/images/anatomia/abduccion-cadera-v1.png": "f3f31004a868c2b0916cc03bfd01fa14ec97a9466c1c34eb753cb69371f60953",
     "public/images/anatomia/aperturas-mancuernas-v1.png": "98856621caca59375caf3fa65466ef14f74546e1b10192a40e017699d753f1df",
     "public/images/anatomia/curl-biceps-v1.png": "54522d7bc9b4178b6e86451e4f13554facb5b24fbe78d308c4acc1aa56a30023",
@@ -47,18 +48,19 @@
     "public/images/anatomia/responsive/zancadas-v1-480.webp": "f3af672bfbbb03781f34d5595f91bd6fe0693ef506f948372f16b226491c29d0",
     "public/images/anatomia/sentadilla-v1.png": "8322f8af5aad5e50a6416257b52e365b6e44671c99abe90ed368ed235ae38fa9",
     "public/images/anatomia/zancadas-v1.png": "6816253a867fe4a7a55e24860a3ba0a552a97560d314f61b950e1343bb45ddd8",
-    "scripts/build-review-kit.mjs": "08f7357dbf1b8a44ec3dd9ed665572b98a2c8cc9352ac3a0a9c667bb58213c32",
+    "scripts/build-review-kit.mjs": "5de470d467147b3b68a4ca8ee321535ee4b2e641deadca81c8796adb3d4e7ae0",
+    "src/components/exercise-detail.ts": "f00b517983fc604a1cb0d2104010f6b6bbd553581f06a189e6d108afaea66bd5",
     "src/components/live-review-coverage.ts": "5b33f84a143ae3c5ed8c2525abbc18a0d255aadb477f546b31404b6947451aa8",
     "src/components/live-workout.ts": "c9cbf54c143aa2e94ade4e372282c658669c273b1a6b05ef7c3f91cc54dde7a0",
-    "src/components/training-hub.ts": "44b0a08564e65601a413219c0a4d4136adf2d14495889df3a33cad5826b62419",
-    "src/data/exercises.ts": "5e7e43a9bf4db7f369f28f232ee76d0fb882e65e03b0c1bfffad325ee0a9f81c",
+    "src/components/training-hub.ts": "ce13128b84701db9b849f8c63da293b33feca146b67299a4fff48b0b6850d17e",
+    "src/data/exercises.ts": "d2137229a588e2a5b2566bb3afaa8fc785f9cc3b2c197e9d2d7f01b30d971b69",
     "src/state/live-workout.ts": "baa1836f422a369e03b8117922f322b3f585746c5fc976d7a5674e023df8afa7",
     "src/state/routines.ts": "7a9d8df60d0ca1d9d66ff2baa0d60982dd19eebdee77f6949e34768e30cf1bcd",
     "src/state/training.ts": "21a00333c59bf8437859bb7f7d7006f8d101ad262c1a929b47035407acebfc5c",
-    "src/types/exercise.ts": "db49d9f5fef3d0d89c0e3a710e7c39f624cc0bda115df5da75d9878197fe9720",
+    "src/types/exercise.ts": "930c497a61d0895b527cb2910078cc1a8fb26bb2b0959842f995820410a4c1bc",
     "src/types/training.ts": "57dfec2b3957432f8547c1ce600758c58bc425136fe5892f290ebbe0323f62c2"
   },
-  "fingerprint": "f58d5ac263158aae844f0825105869845c0a5d10caf3b76b699684a378eb226d",
+  "fingerprint": "a2ec582f2d5c0ec72aef105403a9486352b7a8e50e6596b07e97f3186d624bb5",
   "exerciseIds": [
     "ex-01",
     "ex-02",
@@ -82,7 +84,7 @@
     "ex-20"
   ],
   "artifacts": {
-    "index.html": "8a8c5089ec2a6c72276f6fc617cdc2f4b37b48f9feea5d0804c0e3cad15c4248",
+    "index.html": "df5e16401655a3aa6d82a185ace9db4d417af29c6c42ab39c171aaf671463292",
     "revision.csv": "ba4b66eef1956b5fd05dc32bbca2c805e55c65263c04cbfc991738ffa89d7227",
     "observacion.csv": "c6402c119bea48c44489b0726a53de52d01afe1a31e26638346f34b1fedd4586"
   }

@@ -91,3 +91,7 @@ Cada etapa: problema observable → evidencia de fuente/UX → cambio acotado �
 ### MR3.11 — Entrada directa a la primera sesión (local)
 
 [Primera sesión simplificada](FIRST-SESSION-SIMPLIFIED.md): Mi espacio prioriza preparar antes de registrar cuando no hay historial, sin exigir plan ni perfil. Live permite buscar por nombre/grupo y revisar/quitar selecciones conservadas al filtrar; planes guardados y registro posterior siguen accesibles. Sin migraciones, cambios de prescripción ni publicación. Mejora comprobable del circuito, no validación con usuarios: siguen pendientes revisión profesional y observación consentida de MR3.
+
+### MR3.12 — Contenido contrastado y notas de ilustración (local)
+
+[Inventario de las 20 fichas](EXERCISE-CONTENT-REVIEW-MR3.12.md): inspección editorial/visual completa y contraste de aspectos concretos con fuentes primarias, sin declarar revisión profesional. Once fichas aclaran conteo, variantes o recorrido; dos imágenes reciben notas visibles sobre montaje/inclinación. Identidad, clasificación, material y músculos anteriores conservados; no se reinterpretan registros. Propuestas bajo demanda con módulo incluido en descarga offline para conservar el presupuesto. Las 140 áreas profesionales siguen pendientes; próximo gate: dictamen profesional y observación consentida. Sin publicar.

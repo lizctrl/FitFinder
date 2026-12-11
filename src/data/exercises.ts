@@ -37,7 +37,7 @@ export const exercises: Exercise[] = [
     "instructions": [
       "Sostén las mancuernas delante de los muslos.",
       "Lleva la cadera atrás con las rodillas ligeramente flexionadas.",
-      "Baja las pesas cerca de las piernas y vuelve a erguirte."
+      "Baja las pesas cerca de las piernas solo mientras mantengas la espalda estable; vuelve a erguirte sin buscar tocar el suelo."
     ],
     "image": "/images/anatomia/peso-muerto-rumano-v1.png",
     "illustration": {
@@ -59,7 +59,8 @@ export const exercises: Exercise[] = [
     "instructions": [
       "Da un paso hacia delante desde una postura erguida.",
       "Flexiona ambas rodillas con el tronco estable.",
-      "Empuja con la pierna delantera para regresar y alterna lados."
+      "Empuja con la pierna delantera para volver a la postura inicial con control.",
+      "Cuenta un avance y regreso como una repetición de la pierna que avanza. Elige el conteo por lado al registrar."
     ],
     "image": "/images/anatomia/zancadas-v1.png",
     "illustration": {
@@ -147,7 +148,8 @@ export const exercises: Exercise[] = [
     "instructions": [
       "Coloca una banda por encima de las rodillas.",
       "Separa una pierna hacia el lado sin inclinar el tronco.",
-      "Regresa despacio y repite con el otro lado."
+      "Regresa despacio antes de repetir con la pierna que vayas a registrar.",
+      "Una separación y regreso cuenta como una repetición de la pierna que se mueve. Elige el conteo por lado al registrar."
     ],
     "image": "/images/anatomia/abduccion-cadera-v1.png",
     "illustration": {
@@ -187,7 +189,7 @@ export const exercises: Exercise[] = [
       "Pectoral mayor",
       "Tríceps"
     ],
-    "description": "Un empuje horizontal para desarrollar fuerza en el pecho.",
+    "description": "Empuje horizontal con barra sobre un banco estable.",
     "instructions": [
       "Usa un banco estable, soportes de seguridad y ayuda competente; apoya los pies en el suelo.",
       "Baja la barra hacia el pecho con control y ayuda de un observador.",
@@ -196,7 +198,8 @@ export const exercises: Exercise[] = [
     "image": "/images/anatomia/press-banca-v1.png",
     "illustration": {
       "kind": "anatomical",
-      "alt": "Ilustración anatómica de press de banca con barra: brazos extendidos y barra próxima al pecho, con pectorales y tríceps destacados en rojo."
+      "alt": "Ilustración orientativa de press de banca con barra, con pectorales y tríceps en rojo. No muestra soportes de seguridad ni observador.",
+      "note": "El dibujo omite los soportes de seguridad y al observador. No muestra un montaje completo."
     },
     "additionalEquipment": [
       "Banco",
@@ -221,7 +224,8 @@ export const exercises: Exercise[] = [
     "image": "/images/anatomia/aperturas-mancuernas-v1.png",
     "illustration": {
       "kind": "anatomical",
-      "alt": "Ilustración anatómica de aperturas con mancuernas en banco: pesas sobre el pecho y brazos abiertos con codos ligeramente flexionados, pectorales destacados en rojo."
+      "alt": "Ilustración de aperturas con mancuernas en banco inclinado: pesas sobre el pecho y brazos abiertos con codos ligeramente flexionados, pectorales en rojo.",
+      "note": "La imagen muestra un banco inclinado. Anota la inclinación utilizada al comparar registros."
     },
     "additionalEquipment": [
       "Banco"
@@ -241,7 +245,8 @@ export const exercises: Exercise[] = [
     "instructions": [
       "Apoya una mano en un banco estable y mantén la espalda estable.",
       "Lleva la mancuerna hacia la cadera con el codo cerca del cuerpo.",
-      "Extiende el brazo lentamente y cambia de lado."
+      "Extiende el brazo lentamente hasta volver a la posición inicial.",
+      "Un tirón y regreso cuenta como una repetición del brazo que mueve la mancuerna. Elige el conteo por lado al registrar."
     ],
     "image": "/images/anatomia/remo-mancuerna-v1.png",
     "illustration": {
@@ -286,7 +291,7 @@ export const exercises: Exercise[] = [
     "description": "Una opción de tirón vertical con resistencia ajustable.",
     "instructions": [
       "Ajusta el asiento y fija las piernas bajo los apoyos.",
-      "Lleva la barra hacia la parte superior del pecho.",
+      "Acerca la barra por delante hacia la parte alta del pecho, sin balancear el tronco.",
       "Devuelve la barra lentamente sin soltar la tensión."
     ],
     "image": "/images/anatomia/jalon-pecho-v1.png",
@@ -304,11 +309,11 @@ export const exercises: Exercise[] = [
     "primaryMuscles": [
       "Bíceps"
     ],
-    "description": "Flexiona los codos para trabajar la parte frontal de los brazos.",
+    "description": "Flexión simultánea de ambos codos con mancuernas, como muestra la ilustración.",
     "instructions": [
       "Sostén las pesas a los lados con las palmas hacia delante.",
       "Flexiona los codos sin balancear el cuerpo.",
-      "Baja las pesas lentamente."
+      "Baja ambas pesas lentamente. Una subida y bajada de ambos brazos a la vez cuenta como una repetición de esta variante."
     ],
     "image": "/images/anatomia/curl-biceps-v1.png",
     "illustration": {
@@ -347,7 +352,7 @@ export const exercises: Exercise[] = [
       "Deltoides",
       "Tríceps"
     ],
-    "description": "Un empuje vertical para trabajar los hombros.",
+    "description": "Empuje vertical con mancuernas en la variante de pie mostrada en la ilustración.",
     "instructions": [
       "Coloca las pesas a la altura de los hombros.",
       "Empuja hacia arriba manteniendo el abdomen activo.",
@@ -414,8 +419,9 @@ export const exercises: Exercise[] = [
     "description": "Practica el control del tronco moviendo extremidades opuestas.",
     "instructions": [
       "Túmbate boca arriba con brazos elevados y rodillas a 90 grados.",
-      "Extiende un brazo y la pierna contraria sin arquear la zona lumbar.",
-      "Vuelve al centro y alterna los lados."
+      "Extiende un brazo y la pierna contraria solo hasta donde puedas mantener el tronco estable, sin arquear la zona lumbar.",
+      "Vuelve al centro con control antes de alternar los lados.",
+      "Una extensión y regreso de brazo y pierna opuestos cuenta como una repetición, no dos. Anota si identificas el lado por el brazo o por la pierna."
     ],
     "image": "/images/anatomia/dead-bug-v1.png",
     "illustration": {
@@ -436,7 +442,7 @@ export const exercises: Exercise[] = [
     "instructions": [
       "Apoya un antebrazo bajo el hombro y coloca los pies de lado.",
       "Eleva la cadera manteniendo el cuerpo alineado.",
-      "Mantén la postura respirando y repite del otro lado."
+      "Mantén la postura respirando. Registra cada lado por separado en segundos y anota cuál hiciste; no se duplican tiempos automáticamente."
     ],
     "image": "/images/anatomia/plancha-lateral-v1.png",
     "illustration": {

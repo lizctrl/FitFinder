@@ -15,7 +15,7 @@ export interface Exercise {
   primaryMuscles: string[];
   instructions: string[];
   image: string;
-  illustration?: { kind: 'anatomical'; alt: string };
+  illustration?: { kind: 'anatomical'; alt: string; note?: string };
 }
 export interface ExerciseFilters {
   query: string;

@@ -60,3 +60,7 @@ Sin VoiceOver. Sin repetir pruebas físicas de teclado, rotación o pinza omitid
 ## MR3.10 — Paquete vigente para revisión profesional
 
 El [paquete generado](review-kit/README.md) reproduce el catálogo actual y sus convenciones con huella de fuentes y siete áreas por ejercicio. Sustituye la recopilación manual como material de trabajo, no los dictámenes profesionales pendientes. Ninguna ficha ha recibido aprobación humana en esta etapa.
+
+## MR3.12 — Revisión editorial/visual posterior
+
+El [inventario actualizado de las 20 fichas](EXERCISE-CONTENT-REVIEW-MR3.12.md) registra las aclaraciones, fuentes y pendientes actuales. Este documento conserva el diagnóstico histórico de MR3.1; sus notas sobre segundos, material o lados no sustituyen las implementaciones posteriores. La revisión editorial nueva tampoco acredita aprobación profesional.

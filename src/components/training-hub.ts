@@ -12,7 +12,6 @@ import type { TrainingStore } from '../state/training';
 import { localDate } from '../state/training';
 import type { RoutinesStore } from '../state/routines';
 import { analyzeProgress, coachMessage, createTrainingPlan, estimateMinutes, findAlternatives, reviewRecovery, validateProposal } from '../assistant/workout-agents';
-import { generateWorkout } from '../assistant/hybrid';
 
 export function createTrainingHub(container: HTMLElement, catalogue: Exercise[], training: TrainingStore, routines: RoutinesStore, favoriteCount: () => number, onChange: () => void, bodyNavigation: Pick<BodyActions, 'navigate' | 'detail'>, repeatSession: (id: string) => void) {
   container.innerHTML = `<div class="section-heading"><div><span class="eyebrow muted">TU ENTRENAMIENTO, CON CONTEXTO</span><h1 id="hub-title" tabindex="-1">Cada sesión cuenta<span>.</span></h1><p class="section-subtitle">Tu plan, tu actividad y tu siguiente paso. Todo en un mismo lugar.</p></div></div>
@@ -266,6 +265,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     const data = new FormData(generate);
     submit.disabled = true; proposalForm.hidden = true; generationStatus.textContent = 'Preparando una propuesta del catálogo…';
     try {
+      const { generateWorkout } = await import('../assistant/hybrid');
       const result = await generateWorkout(String(data.get('query') ?? ''), catalogue, training.data.preferences, { enabled: data.has('remote'), token: String(data.get('token') ?? '') });
       proposal = result.proposal;
       if (!proposal.items.length) { generationStatus.textContent = result.message.includes('profesional') ? result.message : 'No hay ejercicios compatibles. Prueba otro criterio o revisa tu perfil.'; return; }

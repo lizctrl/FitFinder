@@ -38,3 +38,5 @@ Sin observaciones: todos los resultados son **desconocidos**. Aplicar umbrales p
 MR3 permanece abierto. Próximo paso: asignar profesional y responsables, aprobar protocolo/privacidad y autorizar observación. No avanzar a monetización, Cloud o expansión social por haber generado el paquete.
 
 Actualización local MR3.11: se regeneró la referencia técnica para incluir la interfaz de preparación de Live y Mi espacio en la huella. Las 140 áreas profesionales permanecen pendientes; los formularios de observación siguen vacíos. Los resultados históricos de VALIDATION.md corresponden a MR3.10; la evidencia de la mejora posterior está en [primera sesión simplificada](../FIRST-SESSION-SIMPLIFIED.md).
+
+Actualización local MR3.12: se inspeccionaron las 20 fichas e ilustraciones y se añadieron aclaraciones en 11. El paquete incluye las notas específicas de imagen y vigila también el componente de ficha y el [inventario con fuentes](../EXERCISE-CONTENT-REVIEW-MR3.12.md). No cambia ninguna de las 140 decisiones profesionales pendientes ni crea observaciones humanas. La semántica de registros previos se conserva.

@@ -1,0 +1,245 @@
+[
+  {
+    "id": "ex-01",
+    "name": "Sentadilla",
+    "muscleGroup": "Piernas",
+    "difficulty": "Principiante",
+    "equipment": "Peso corporal",
+    "primaryMuscles": [
+      "Cuádriceps",
+      "Glúteos"
+    ],
+    "image": "/images/anatomia/sentadilla-v1.png"
+  },
+  {
+    "id": "ex-02",
+    "name": "Peso muerto rumano",
+    "muscleGroup": "Piernas",
+    "difficulty": "Intermedio",
+    "equipment": "Mancuernas",
+    "primaryMuscles": [
+      "Isquiotibiales",
+      "Glúteos"
+    ],
+    "image": "/images/anatomia/peso-muerto-rumano-v1.png"
+  },
+  {
+    "id": "ex-03",
+    "name": "Zancadas",
+    "muscleGroup": "Piernas",
+    "difficulty": "Principiante",
+    "equipment": "Peso corporal",
+    "primaryMuscles": [
+      "Cuádriceps",
+      "Glúteos"
+    ],
+    "image": "/images/anatomia/zancadas-v1.png"
+  },
+  {
+    "id": "ex-04",
+    "name": "Elevación de talones",
+    "muscleGroup": "Piernas",
+    "difficulty": "Principiante",
+    "equipment": "Peso corporal",
+    "primaryMuscles": [
+      "Gemelos",
+      "Sóleo"
+    ],
+    "image": "/images/anatomia/elevacion-talones-v1.png"
+  },
+  {
+    "id": "ex-05",
+    "name": "Puente de glúteos",
+    "muscleGroup": "Glúteos",
+    "difficulty": "Principiante",
+    "equipment": "Peso corporal",
+    "primaryMuscles": [
+      "Glúteo mayor"
+    ],
+    "image": "/images/anatomia/puente-gluteos-v1.png"
+  },
+  {
+    "id": "ex-06",
+    "name": "Hip thrust",
+    "muscleGroup": "Glúteos",
+    "difficulty": "Intermedio",
+    "equipment": "Barra",
+    "additionalEquipment": [
+      "Banco"
+    ],
+    "primaryMuscles": [
+      "Glúteo mayor"
+    ],
+    "image": "/images/anatomia/hip-thrust-v1.png"
+  },
+  {
+    "id": "ex-07",
+    "name": "Abducción de cadera",
+    "muscleGroup": "Glúteos",
+    "difficulty": "Principiante",
+    "equipment": "Banda elástica",
+    "primaryMuscles": [
+      "Glúteo medio"
+    ],
+    "image": "/images/anatomia/abduccion-cadera-v1.png"
+  },
+  {
+    "id": "ex-08",
+    "name": "Flexiones",
+    "muscleGroup": "Pecho",
+    "difficulty": "Principiante",
+    "equipment": "Peso corporal",
+    "primaryMuscles": [
+      "Pectoral mayor",
+      "Tríceps"
+    ],
+    "image": "/images/anatomia/flexiones-v1.png"
+  },
+  {
+    "id": "ex-09",
+    "name": "Press de banca",
+    "muscleGroup": "Pecho",
+    "difficulty": "Intermedio",
+    "equipment": "Barra",
+    "additionalEquipment": [
+      "Banco",
+      "Soportes de seguridad"
+    ],
+    "primaryMuscles": [
+      "Pectoral mayor",
+      "Tríceps"
+    ],
+    "image": "/images/anatomia/press-banca-v1.png"
+  },
+  {
+    "id": "ex-10",
+    "name": "Aperturas con mancuernas",
+    "muscleGroup": "Pecho",
+    "difficulty": "Intermedio",
+    "equipment": "Mancuernas",
+    "additionalEquipment": [
+      "Banco"
+    ],
+    "primaryMuscles": [
+      "Pectoral mayor"
+    ],
+    "image": "/images/anatomia/aperturas-mancuernas-v1.png"
+  },
+  {
+    "id": "ex-11",
+    "name": "Remo con mancuerna",
+    "muscleGroup": "Espalda",
+    "difficulty": "Principiante",
+    "equipment": "Mancuernas",
+    "additionalEquipment": [
+      "Banco"
+    ],
+    "primaryMuscles": [
+      "Dorsal ancho",
+      "Romboides"
+    ],
+    "image": "/images/anatomia/remo-mancuerna-v1.png"
+  },
+  {
+    "id": "ex-12",
+    "name": "Dominadas",
+    "muscleGroup": "Espalda",
+    "difficulty": "Avanzado",
+    "equipment": "Barra fija",
+    "primaryMuscles": [
+      "Dorsal ancho",
+      "Bíceps"
+    ],
+    "image": "/images/anatomia/dominadas-v1.png"
+  },
+  {
+    "id": "ex-13",
+    "name": "Jalón al pecho",
+    "muscleGroup": "Espalda",
+    "difficulty": "Principiante",
+    "equipment": "Máquina",
+    "primaryMuscles": [
+      "Dorsal ancho"
+    ],
+    "image": "/images/anatomia/jalon-pecho-v1.png"
+  },
+  {
+    "id": "ex-14",
+    "name": "Curl de bíceps",
+    "muscleGroup": "Brazos",
+    "difficulty": "Principiante",
+    "equipment": "Mancuernas",
+    "primaryMuscles": [
+      "Bíceps"
+    ],
+    "image": "/images/anatomia/curl-biceps-v1.png"
+  },
+  {
+    "id": "ex-15",
+    "name": "Extensión de tríceps",
+    "muscleGroup": "Brazos",
+    "difficulty": "Intermedio",
+    "equipment": "Mancuernas",
+    "primaryMuscles": [
+      "Tríceps"
+    ],
+    "image": "/images/anatomia/extension-triceps-v1.png"
+  },
+  {
+    "id": "ex-16",
+    "name": "Press de hombros",
+    "muscleGroup": "Hombros",
+    "difficulty": "Intermedio",
+    "equipment": "Mancuernas",
+    "primaryMuscles": [
+      "Deltoides",
+      "Tríceps"
+    ],
+    "image": "/images/anatomia/press-hombros-v1.png"
+  },
+  {
+    "id": "ex-17",
+    "name": "Elevaciones laterales",
+    "muscleGroup": "Hombros",
+    "difficulty": "Principiante",
+    "equipment": "Mancuernas",
+    "primaryMuscles": [
+      "Deltoides lateral"
+    ],
+    "image": "/images/anatomia/elevaciones-laterales-v1.png"
+  },
+  {
+    "id": "ex-18",
+    "name": "Plancha",
+    "muscleGroup": "Core",
+    "difficulty": "Principiante",
+    "equipment": "Peso corporal",
+    "primaryMuscles": [
+      "Recto abdominal",
+      "Transverso abdominal"
+    ],
+    "image": "/images/anatomia/plancha-v1.png"
+  },
+  {
+    "id": "ex-19",
+    "name": "Dead bug",
+    "muscleGroup": "Core",
+    "difficulty": "Principiante",
+    "equipment": "Peso corporal",
+    "primaryMuscles": [
+      "Transverso abdominal"
+    ],
+    "image": "/images/anatomia/dead-bug-v1.png"
+  },
+  {
+    "id": "ex-20",
+    "name": "Plancha lateral",
+    "muscleGroup": "Core",
+    "difficulty": "Intermedio",
+    "equipment": "Peso corporal",
+    "primaryMuscles": [
+      "Oblicuos"
+    ],
+    "image": "/images/anatomia/plancha-lateral-v1.png"
+  }
+]

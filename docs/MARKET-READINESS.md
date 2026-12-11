@@ -144,3 +144,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ## Avance local MR3.11 — Primera sesión más directa
 
 [Entrega y evidencia](FIRST-SESSION-SIMPLIFIED.md): acceso principal de preparación para quien aún no tiene registros, búsqueda/selección explícita de ejercicios y conservación de planes e historia anteriores. No requiere cuenta, rutina ni perfil. Se mantienen pendientes la aprobación profesional y la observación real; el recorrido de QA no acredita activación ni retorno. Sin publicación.
+
+## Avance local MR3.12 — Revisión editorial y visual del catálogo
+
+[Resultados y fuentes](EXERCISE-CONTENT-REVIEW-MR3.12.md): 20 fichas inspeccionadas, 11 con aclaraciones, notas en dos ilustraciones y conservación del contrato de identidad/categorías/equipo. No hay imágenes regeneradas ni dictámenes humanos. Se distinguen fuentes de técnica consultadas de observaciones visuales y convenciones propias de conteo. Mantener abierto MR3: contenido profesional y primera sesión observada aún pendientes. Sin publicación.
