@@ -79,3 +79,7 @@ Cada etapa: problema observable → evidencia de fuente/UX → cambio acotado �
 ### MR3.8 — Gráfica y marcas por modalidad (local)
 
 [Analítica de carga por modalidad](LOAD-MODE-ANALYTICS.md) resuelve en Progress el pendiente de MR3.7: cuatro vistas independientes, máxima diaria y récords/base histórica propios, sin atribuir lado a agregados anteriores ni duplicar kg. Totales de actividad separados del alcance del filtro, estados vacíos y corrección/deshacer conservados. No son comparaciones de fuerza o asimetría. Revisión profesional y observación de usuarios continúan pendientes; sin publicación.
+
+### MR3.9 — Cierre comprensible de la sesión (local)
+
+[Revisión antes de guardar](LIVE-SESSION-REVIEW.md): inclusión/exclusión por ejercicio y serie, vuelta a pendientes por identidad y foco, confirmación desactivada sin series realizadas y explicación del reloj. Conserva sesión parcial, modelos y guardado existente. Sin publicación. Después de este cierre operativo, priorizar la revisión profesional y la observación del circuito de MR3; no afirmar que tests y capturas sustituyen esa validación ni expandir por contador de funcionalidades.

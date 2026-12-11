@@ -132,3 +132,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ## Avance local MR3.8 — evolución y marcas por modalidad
 
 11 de diciembre de 2026: [cargas y récords separados](LOAD-MODE-ANALYTICS.md), sin publicar. El selector filtra solo cargas/marcas; conserva totales, registro histórico y datos sin lado. Base previa del período, corrección/deshacer, vacío y accesibilidad comprobados. No se estima fuerza ni se declara beta validada. Sin migraciones, servicios o dependencias nuevas.
+
+## Avance local MR3.9 — revisión de cierre
+
+11 de diciembre de 2026: [cierre de sesión comprensible](LIVE-SESSION-REVIEW.md), sin publicar. Explicita qué series y ejercicios quedan fuera, permite volver a revisarlos y evita intentar guardar cero series. No completa automáticamente ni altera el modelo. Es una mejora verificable de la primera sesión; revisión profesional y observación de usuarios siguen abiertas y prioritarias.

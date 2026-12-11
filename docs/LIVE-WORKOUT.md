@@ -125,3 +125,7 @@ Se utilizaron agentes reales para motor/temporizadores/persistencia, esquema/ana
 ## Consulta de marcas por modalidad
 
 [MR3.8](LOAD-MODE-ANALYTICS.md) incorpora gráfica y récords independientes en Progress. El resumen lateral de Live remite a ese centro; no mezcla modalidades ni calcula otra versión de las marcas. Los registros realizados se conservan. Sin publicar.
+
+## Revisión explícita del cierre
+
+[MR3.9](LIVE-SESSION-REVIEW.md) muestra todas las series configuradas y cuáles se incluirán, con acceso a la primera pendiente por ejercicio. La confirmación se desactiva si no hay ninguna completada. Conserva cierre parcial, reloj y guardado existentes; no marca actividad automáticamente. La vista finalizada resume ese cierre, mientras las correcciones posteriores se consultan en historial. Sin publicar.
