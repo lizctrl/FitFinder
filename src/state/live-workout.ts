@@ -175,7 +175,15 @@ export function createLiveWorkout(allowedIds: readonly string[], clock: () => nu
     pause(): boolean { return mutate(v => { if (v.status !== 'running') return false; freeze(v); v.status = 'paused'; return true; }); },
     interrupt(): boolean { return mutate(v => { if (v.status !== 'running') return false; freeze(v); v.status = 'interrupted'; return true; }); },
     resume(): boolean { return mutate(v => { if (!['paused', 'interrupted'].includes(v.status)) return false; v.status = 'running'; v.runningSince = clock(); if (v.rest && v.rest.remainingMs) v.rest.startedAt = clock(); return true; }); },
-    cancel(): boolean { return mutate(v => { freeze(v); v.status = 'cancelled'; v.finishedAt = clock(); v.rest = null; delete v.setTimer; return true; }); },
+    restoreCancelled(): boolean {
+      if (!readable || data?.status !== 'cancelled' || !fresh()) return false;
+      const draft = copyLiveWorkout(data);
+      draft.status = draft.startedAt === null ? 'prepared' : 'paused';
+      draft.finishedAt = null; draft.runningSince = null;
+      if (!validLiveWorkout(draft, allowed)) return false;
+      data = draft; recovery = null; persist(); return true;
+    },
+    cancel(): boolean { return mutate(v => { if (v.setTimer) { warning = 'Aplica o descarta el cronómetro antes de cancelar el entrenamiento.'; return false; } freeze(v); v.status = 'cancelled'; v.finishedAt = clock(); v.rest = null; delete v.setTimer; return true; }); },
     correctElapsedSeconds(seconds: number): boolean { return mutate(v => {
       if (!['paused', 'interrupted'].includes(v.status) || v.setTimer || !integer(seconds, 0, 18000)) return false;
       v.elapsedMs = seconds * 1000; return true;

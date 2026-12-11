@@ -59,3 +59,12 @@ test('el plazo inicial cancela solo una solicitud no concedida; no deja permisos
  const timeout=[...env.timers.values()][0];timeout();await flush();assert.equal(env.access.writeState(),'readonly');assert.equal(ready,true);assert.equal(env.storage.canWriteData(),false);void env.requests[0].grant({});await flush();assert.equal(env.storage.canWriteData(),false);
  env.access.requestWriteAccess();void env.requests[1].grant({});await flush();assert.equal(env.storage.canWriteData(),true);assert.equal(env.timers.size,0);env.access.releaseWriteAccess();
 });
+
+test('recuperar Live cancelado no escribe sin propiedad ni sobre un original ilegible', () => {
+ const env=setup();let owned=true;env.storage.configureWriteAccess(()=>owned,()=> 'Solo consulta');
+ const core=env.load('../src/state/live-workout.ts');const live=core.createLiveWorkout(['ex-01']);
+ live.prepare({name:'Recuperable',items:[{exerciseId:'ex-01',sets:1,reps:8}]});live.cancel();
+ const disk=env.disk.get('fitfinder.live.v1'),before=JSON.stringify(live.data);owned=false;
+ assert.equal(live.restoreCancelled(),false);assert.equal(JSON.stringify(live.data),before);assert.equal(env.disk.get('fitfinder.live.v1'),disk);
+ owned=true;env.disk.set('fitfinder.live.v1','{corrupt');const unreadable=core.createLiveWorkout(['ex-01']);assert.equal(unreadable.restoreCancelled(),false);assert.equal(env.disk.get('fitfinder.live.v1'),'{corrupt');
+});

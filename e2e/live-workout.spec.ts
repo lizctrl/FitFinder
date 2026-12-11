@@ -168,7 +168,7 @@ test('gestiona catálogo real, sustitución, orden, series y cancelación confir
   await live(page).getByText('Cancelar entrenamiento', { exact: true }).click();
   expect((await state(page)).status).toBe('running');
   await live(page).getByRole('button', { name: 'Confirmar cancelación', exact: true }).click();
-  await expect(live(page)).toContainText('Entrenamiento cancelado. No se añadió al historial.');
+  await expect(live(page)).toContainText('No se añadió al historial.');
   expect(await history(page)).toBeNull();
   await page.reload(); await expect(live(page)).toContainText('Entrenamiento cancelado');
 });

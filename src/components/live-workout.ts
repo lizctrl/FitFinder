@@ -1,3 +1,4 @@
+import { createLiveCancellation } from './live-cancellation';
 import { createLiveExerciseReplacement } from './live-exercise-replacement';
 import { createLiveDurationCorrection } from './live-duration-correction';
 import { createLiveSetRemoval } from './live-set-removal';
@@ -79,7 +80,11 @@ export function createLiveWorkoutPanel(host:HTMLElement,catalogue:Exercise[],tra
   if(!store.readable){body.append(node('p','Los datos originales están protegidos. No iniciaremos otra sesión sobre un entrenamiento ilegible.'));return;}
   if(!data||['completed','cancelled'].includes(data.status)) {
    if(data?.status==='completed'){summary();body.append(node('p','Sesión completada. Puedes consultar y corregir el registro en Mi espacio.','live-success'));}
-   else if(data?.status==='cancelled')body.append(node('p','Entrenamiento cancelado. No se añadió al historial.'));
+   else if(data?.status==='cancelled'){
+    const recovery=node('section','','live-recovery');recovery.setAttribute('aria-label','Recuperar entrenamiento cancelado');
+    const completed=data.exercises.reduce((sum,ex)=>sum+ex.sets.filter(set=>set.completed).length,0);
+    recovery.append(node('h2',data.name),node('p',`Entrenamiento cancelado: ${completed} ${completed === 1 ? 'serie completada conservada' : 'series completadas conservadas'}. No se añadió al historial. Puedes recuperarlo sin iniciar el reloj; preparar o repetir otra sesión reemplaza esta copia local.`),button('Recuperar entrenamiento cancelado',()=>{const ok=store.restoreCancelled();if(ok){selected=0;review=false;}result(ok,'Entrenamiento recuperado sin iniciar el reloj. Revisa tus series antes de continuar.');if(ok){const title=host.querySelector<HTMLElement>('#live-title');title?.focus();title?.scrollIntoView({block:'center'});}}));body.append(recovery);
+   }
    const setup=node('form','','live-setup');setup.setAttribute('aria-label','Preparar entrenamiento en vivo');const title=node('h2','Tu próximo entrenamiento');setup.append(title);
    if(!training.data.sessions.length){
     const guide=node('section','','live-first-session');guide.setAttribute('aria-labelledby','first-session-title');
@@ -147,7 +152,7 @@ export function createLiveWorkoutPanel(host:HTMLElement,catalogue:Exercise[],tra
   const sessionNote=field('Nota del entrenamiento',data.notes,'text',i=>act(()=>store.setNotes(i.value)));sessionNote.querySelector('input')!.maxLength=1000;body.append(sessionNote);
   const finish=node('div','','live-finish');finish.append(button('Revisar y finalizar',()=>{if(store.data?.setTimer){const timer=store.data.setTimer!;selected=store.data!.exercises.findIndex(ex=>ex.exerciseId===timer.exerciseId);message='Usa el tiempo medido o descarta el cronómetro antes de revisar y finalizar.';render();const target=body.querySelector<HTMLElement>('[data-set-clock]');target?.focus();target?.scrollIntoView({block:'center'});return;}const invalid=Array.from(body.querySelectorAll<HTMLInputElement>('input')).find(input=>!input.closest('[data-countdown-config]')&&(!input.checkValidity()||input.getAttribute('aria-invalid')==='true'));if(invalid){feedback.textContent='Revisa los valores antes de finalizar.';invalid.focus();return;}review=true;render();host.querySelector<HTMLElement>('.live-summary h2')?.focus();},true));body.append(finish);
   if(review){summary();const confirm=node('div','','live-actions live-confirm');const save=button('Confirmar y guardar sesión',()=>{const correction=body.querySelector<HTMLElement>('.live-duration-correction[data-pending]');if(correction){feedback.textContent='Aplica el tiempo corregido o conserva el tiempo actual antes de guardar.';if(correction instanceof HTMLDetailsElement)correction.open=true;const input=correction.querySelector<HTMLInputElement>('input');input?.focus();input?.scrollIntoView({block:'center'});return;}const ok=store.finish(training);if(ok){review=false;onChange();}result(ok,training.warning||'Sesión guardada una sola vez. Tu progreso está actualizado.');},true);save.disabled=!data.exercises.some(ex=>ex.sets.some(set=>set.completed));save.setAttribute('aria-describedby','live-coverage-count live-coverage-note');confirm.append(save,button('Seguir entrenando',()=>{review=false;render();}));body.append(confirm);}
-  const cancel=node('details','','live-cancel');cancel.append(node('summary','Cancelar entrenamiento'),node('p','No se guardará en el historial. La sesión cancelada se conservará localmente hasta preparar otra.'),button('Confirmar cancelación',()=>act(()=>store.cancel(),'Entrenamiento cancelado.')));body.append(cancel);
+  body.append(createLiveCancellation(store,()=>act(()=>store.cancel(),'Entrenamiento cancelado. Puedes recuperarlo antes de preparar otra sesión.')));
   body.append(node('p','Los relojes se recalculan con marcas temporales. En segundo plano los avisos pueden demorarse; no hay notificaciones garantizadas ni recarga offline completa.','live-save-note'));
   clock();restoreControls(focusKey,openDetails);
  }

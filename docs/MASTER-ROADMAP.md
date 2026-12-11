@@ -127,3 +127,7 @@ Cada etapa: problema observable → evidencia de fuente/UX → cambio acotado �
 ### MR3.18 — Sustitución revisada y reversible en Live (local)
 
 [Revisar antes de sustituir](LIVE-EXERCISE-REPLACEMENT.md): técnica y material accesibles antes de confirmar, listado de valores nuevos y opción conservar/Escape sin escritura. Reinicia esfuerzo y notas ajenos, conserva series/tipo/descanso y permite deshacer un paso ligado a sesión/revisión. Bloquea completadas y cronómetro propio pendiente. Sin migraciones ni publicación; historial y planes conservados. Prueba guiada y revisión profesional siguen pendientes.
+
+### MR3.19 — Cancelación comprensible y recuperable (local)
+
+[Recuperar sin arrancar el reloj](LIVE-CANCELLATION-RECOVERY.md): revisión de series que quedan fuera del historial, conservar/Escape sin escritura, bloqueo de cronómetro pendiente y recuperación de la última sesión cancelada incluso tras recargar. Conserva ID, fecha, series y tiempo activo; vuelve a preparada o pausada y solo archiva tras confirmación. Guardas de permisos/revisión/cuota existentes, sin migración ni publicación. Preparar otra reemplaza la copia cancelada; no es papelera. Prueba guiada y gates profesionales/humanos pendientes.
