@@ -62,3 +62,7 @@ Los controles de modalidad y las referencias de registros se cargan cuando se us
 Continúan pendientes revisión profesional identificada de contenido/imágenes, semántica profesional de ciclos alternos, análisis de cargas por modalidad y observación de usuarios. No equivale a aprobación fitness, detección de técnica ni beta validada. No se repiten teclado virtual, rotación o pinza físicos omitidos por la usuaria. WebKit iPhone es emulación.
 
 [Validación y capturas](rep-sides/VALIDATION.md).
+
+## Extensión posterior — MR3.8
+
+[Cargas y récords por modalidad](LOAD-MODE-ANALYTICS.md) resuelve el pendiente de gráfica y marcas en Progress. Esta página conserva el alcance histórico de MR3.7; la nueva vista consulta cada modalidad por separado sin cambiar los registros ni calcular equivalencias entre lados.

@@ -318,3 +318,5 @@
 .hub-reference-actions .secondary-button { min-height: var(--control-height); }
 .hub-record-reference:has(details[open]) .hub-reference-actions { grid-column: 1 / -1; }
 @media (forced-colors: active) { .hub-record-reference { border-color: CanvasText; } }
+
+.ff-progress-load-mode{display:grid;gap:8px;max-width:440px;margin-top:24px;font-weight:600}.ff-progress-mode-note{font-size:12px;color:var(--color-secondary);line-height:1.7;max-width:760px}

@@ -1,3 +1,4 @@
+import { loadModes, loadModeLabel, type LoadMode } from '../assistant/progress-analytics';
 import type { MuscleGroup } from '../types/exercise';
 import { buildProgressAnalytics, type ProgressAnalytics, type ProgressPeriod, type ExerciseProgress } from '../assistant/progress-analytics';
 import { localDate } from '../state/training';
@@ -48,7 +49,7 @@ export function createProgressCenter(container: HTMLElement, catalogue: readonly
   let period: ProgressPeriod = '30';
   let sessions: readonly Session[] = [];
   let storageWarning = '';
-  let selectedExercise = '';
+  let selectedExercise = '';let loadMode:LoadMode='unspecified';
   let loadOffset = 0; let recordOffset = 0; let volumeOffset = 0; let heatmapOffset = 0;
   let selectedDay = '';
   let comparisonMetric: 'sessions' | 'sets' | 'volumeKg' = 'sessions';
@@ -114,7 +115,7 @@ export function createProgressCenter(container: HTMLElement, catalogue: readonly
     target.append(dataTable(title, ['Fecha', unit, 'Detalle'], points.map(point => [routineDateLabel(point.date), number(point.value, 2), point.context ?? 'Registro diario'])));
   }
   function render(focusKey?: string) {
-    data = buildProgressAnalytics(sessions, catalogue, period, localDate());
+    data = buildProgressAnalytics(sessions, catalogue, period, localDate(),loadMode);
     const exerciseOptions = data.exercises.slice().sort((a, b) => a.name.localeCompare(b.name, 'es'));
     if (!exerciseOptions.some(exercise => exercise.id === selectedExercise)) selectedExercise = data.exercises.slice().sort((a, b) => b.records - a.records || b.volumeKg - a.volumeKg)[0]?.id ?? '';
     const exercise = exerciseOptions.find(exercise => exercise.id === selectedExercise);
@@ -138,9 +139,12 @@ export function createProgressCenter(container: HTMLElement, catalogue: readonly
       stats.append(tile);
     }
     content.append(stats);
+    const modeField=element('label','Modalidad de carga y récords','ff-progress-load-mode');const modeSelect=element('select');modeSelect.setAttribute('aria-label','Modalidad de carga y récords');modeSelect.dataset.progressFocus='load-mode';modeSelect.append(...loadModes.map(mode=>new Option(loadModeLabel(mode),mode)));modeSelect.value=loadMode;
+    modeSelect.addEventListener('change',()=>{loadMode=modeSelect.value as LoadMode;loadOffset=recordOffset=0;selectedPoints.clear();render('load-mode');});modeField.append(modeSelect);content.append(modeField,element('p',`Cargas y récords: ${loadModeLabel(loadMode)}. Los totales de actividad incluyen todas las modalidades. No convertimos registros anteriores ni duplicamos la carga en kg.`,'ff-progress-mode-note'));
+
     const methodology = element('details', '', 'ff-progress-methodology'); methodology.append(element('summary', 'Cómo leemos tus datos'));
     methodology.append(element('p', 'Repeticiones acumuladas = suma de las repeticiones realizadas. Volumen con carga = suma de repeticiones × kg de cada serie completada; 0 kg no estima el peso corporal. La distribución usa solo el grupo principal del catálogo. Las mejores cargas no son una estimación de fuerza ni de 1RM. La agenda no se cuenta como actividad completada.'));
-    methodology.append(element('p', `${number(data.summary.loadedSets)} series con carga positiva · ${number(data.summary.zeroLoadSets)} series con 0 kg · ${number(data.summary.reps)} repeticiones acumuladas · ${number(data.summary.holdSeconds)} s de isometría. Los segundos registrados no generan repeticiones, volumen ni récords de carga. Los registros anteriores no se convierten. El conteo por cada lado suma ambos lados; izquierdo/derecho suma solo ese lado. Las cargas por lado no se mezclan en la gráfica ni los récords convencionales.`));
+    methodology.append(element('p', `${number(data.summary.loadedSets)} series con carga positiva · ${number(data.summary.zeroLoadSets)} series con 0 kg · ${number(data.summary.reps)} repeticiones acumuladas · ${number(data.summary.holdSeconds)} s de isometría. Los segundos registrados no generan repeticiones, volumen ni récords de carga. Los registros anteriores no se convierten. El conteo por cada lado suma ambos lados; izquierdo/derecho suma solo ese lado. La gráfica y los récords de carga se separan por la modalidad seleccionada. Cada modalidad tiene su propia base histórica; no equivale a fuerza estimada ni a una comparación entre lados.`));
     if (data.quality.excludedSessions || data.quality.excludedItems) methodology.append(element('p', `Datos omitidos de todo el historial recibido, incluso fuera del filtro: ${data.quality.excludedSessions} sesiones y ${data.quality.excludedItems} ejercicios inválidos o desconocidos. No se modificaron los datos guardados.`));
     content.append(methodology);
     const grid = element('div', '', 'ff-progress-grid'); content.append(grid);
@@ -148,7 +152,7 @@ export function createProgressCenter(container: HTMLElement, catalogue: readonly
       const state = card('Un nuevo punto de partida', 'No hay entrenamientos registrados en este período. Prueba otro filtro o registra tu próxima sesión.', true);
       grid.append(state);
       if (data.previous?.summary.sessions) renderComparison(grid);
-      return;
+      if(focusKey==='load-mode')modeSelect.focus({preventScroll:true}); return;
     }
     renderLoad(grid, exercise, exerciseOptions);
     renderVolume(grid);
@@ -172,10 +176,11 @@ export function createProgressCenter(container: HTMLElement, catalogue: readonly
     select.dataset.progressFocus = 'exercise'; select.disabled = !options.length;
     select.append(...(options.length ? options.map(exercise => new Option(exercise.name, exercise.id)) : [new Option('Sin registros en este período', '')])); select.value = selectedExercise;
     select.addEventListener('change', () => { selectedExercise = select.value; loadOffset = recordOffset = 0; render('exercise'); }); label.append(select); node.append(label);
+    node.append(element('p',loadModeLabel(loadMode),'ff-progress-note'));
     const all = exercise?.loadSeries ?? []; loadOffset = Math.min(loadOffset, Math.max(0, Math.ceil(all.length / 20) - 1) * 20);
     const end = all.length - loadOffset; const points = all.slice(Math.max(0, end - 20), end);
-    node.append(element('p', exercise ? `${exercise.name} · ${exercise.records} registros en el período${all.length > 20 ? ' · Ventana de hasta 20 fechas, consulta las anteriores.' : ''}` : 'Elige un período con sesiones realizadas.', 'ff-progress-note'));
-    chartLine(node, 'carga por ejercicio', points.map(point => ({ date: point.date, value: point.maxLoadKg, context: `${point.records} ${point.records === 1 ? 'registro' : 'registros'} ese día` })), 'kg');
+    node.append(element('p', exercise ? `${exercise.name} · ${exercise.records} registros totales del ejercicio en el período${all.length > 20 ? ' · Ventana de hasta 20 fechas, consulta las anteriores.' : ''}` : 'Elige un período con sesiones realizadas.', 'ff-progress-note'));
+    chartLine(node, 'carga por ejercicio', points.map(point => ({ date: point.date, value: point.maxLoadKg, context: `${point.records} ${point.records === 1 ? 'registro compatible' : 'registros compatibles'} ese día` })), 'kg');
     node.append(pageControls('Carga', loadOffset, all.length, 20, value => { loadOffset = value; })); grid.append(node);
   }
   function renderVolume(grid: HTMLElement) {
@@ -237,7 +242,7 @@ export function createProgressCenter(container: HTMLElement, catalogue: readonly
     const node = card('La constancia deja huella', 'Cada casilla representa sesiones guardadas, no toda tu actividad física.', true);
     const summary = element('p', `${data.streak.currentDays} ${data.streak.currentDays === 1 ? "día" : "días"} de racha actual · ${data.streak.longestDays} ${data.streak.longestDays === 1 ? "día" : "días"} de mayor racha en este período. La racha actual puede terminar hoy o ayer.`, 'ff-progress-detail'); node.append(summary);
     const monthly = data.monthly.slice(-6);
-    node.append(element('p', `Frecuencia: ${number(data.summary.sessions / Math.max(1, data.range.days) * 7, 1)} sesiones por 7 días del período · ${number(data.summary.reps)} repeticiones acumuladas · ${number(data.summary.holdSeconds)} s de isometría. Los segundos registrados no generan repeticiones, volumen ni récords de carga. Los registros anteriores no se convierten. El conteo por cada lado suma ambos lados; izquierdo/derecho suma solo ese lado. Las cargas por lado no se mezclan en la gráfica ni los récords convencionales.`, 'ff-progress-note'));
+    node.append(element('p', `Frecuencia: ${number(data.summary.sessions / Math.max(1, data.range.days) * 7, 1)} sesiones por 7 días del período · ${number(data.summary.reps)} repeticiones acumuladas · ${number(data.summary.holdSeconds)} s de isometría. Los segundos registrados no generan repeticiones, volumen ni récords de carga. Los registros anteriores no se convierten. El conteo por cada lado suma ambos lados; izquierdo/derecho suma solo ese lado. La gráfica y los récords de carga se separan por la modalidad seleccionada. Cada modalidad tiene su propia base histórica; no equivale a fuerza estimada ni a una comparación entre lados.`, 'ff-progress-note'));
     if (monthly.length) node.append(dataTable('frecuencia mensual', ['Mes', 'Entrenamientos', 'Días activos'], data.monthly.map(month => [month.month, month.sessions, month.activeDays])));
     const totalDays = data.range.days; heatmapOffset = Math.min(heatmapOffset, Math.max(0, Math.ceil(totalDays / 84) - 1) * 84);
     const windowEnd = shiftDate(data.range.end, -heatmapOffset);
@@ -285,14 +290,15 @@ export function createProgressCenter(container: HTMLElement, catalogue: readonly
   function renderRecords(grid: HTMLElement, exercise: ExerciseProgress | undefined) {
     const node = card('Marcas que cuentan', 'Nuevas máximas cargas positivas registradas para el ejercicio elegido. No son una estimación de fuerza.', true);
     if (exercise?.personalRecordBaselineKg) node.append(element('p', `Máxima carga anterior al período: ${number(exercise.personalRecordBaselineKg, 2)} kg.`, 'ff-progress-note'));
+    node.append(element('p',loadModeLabel(loadMode),'ff-progress-note'));
     const all = exercise?.personalRecords ?? []; recordOffset = Math.min(recordOffset, Math.max(0, Math.ceil(all.length / 20) - 1) * 20);
     const end = all.length - recordOffset; const visible = all.slice(Math.max(0, end - 20), end);
     if (all.length > 20) node.append(element('p', 'Ventana de hasta 20 marcas. Consulta las anteriores con los controles.', 'ff-progress-note'));
-    chartLine(node, 'marcas personales de carga', visible.map(record => ({ date: record.date, value: record.loadKg, context: `${record.sets} series × ${record.reps} repeticiones` })), 'kg', true);
+    chartLine(node, 'marcas personales de carga', visible.map(record => ({ date: record.date, value: record.loadKg, context: `${record.sets} series × ${record.reps} repeticiones${loadMode==='each'?' por cada lado':loadMode==='left'?' izquierdas':loadMode==='right'?' derechas':''}` })), 'kg', true);
     node.append(pageControls('Marcas', recordOffset, all.length, 20, value => { recordOffset = value; }));
     const records = element('ul', '', 'ff-progress-records');
     for (const record of data.personalRecords.slice().reverse().slice(0, 6)) {
-      const item = element('li'); item.append(element('strong', `${record.exerciseName} · ${number(record.loadKg, 2)} kg`), element('span', `${routineDateLabel(record.date)} · ${record.sets} × ${record.reps}`)); records.append(item);
+      const item = element('li'); item.append(element('strong', `${record.exerciseName} · ${number(record.loadKg, 2)} kg`), element('span', `${routineDateLabel(record.date)} · ${record.sets} × ${record.reps} · ${loadModeLabel(loadMode)}`)); records.append(item);
     }
     if (records.childElementCount) { node.append(element('h4', 'Últimas seis marcas · Todos los ejercicios'), records); } grid.append(node);
   }

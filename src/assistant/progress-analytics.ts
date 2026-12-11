@@ -1,3 +1,7 @@
+import type { RepSide } from '../types/training';
+export type LoadMode = 'unspecified' | RepSide;
+export const loadModes: readonly LoadMode[] = ['unspecified','each','left','right'];
+export const loadModeLabel = (mode:LoadMode): string => ({unspecified:'Sin lado especificado',each:'Por cada lado (ambos iguales)',left:'Solo lado izquierdo',right:'Solo lado derecho'})[mode];
 import { validItemMeasurement, itemDurationSeconds, validSetDetails, copySessionItem, itemRepCount, itemVolumeKg, itemBestWorkSet, type SessionItem } from '../types/training';
 import { muscleGroups, type Exercise, type MuscleGroup } from '../types/exercise';
 import { isRoutineDate } from '../types/routine';
@@ -33,6 +37,7 @@ export interface ExerciseProgress {
   personalRecordCount: number;
 }
 export interface ProgressAnalytics {
+  loadMode: LoadMode;
   period: ProgressPeriod;
   range: ProgressRange;
   summary: ProgressSummary;
@@ -123,8 +128,10 @@ export function normalizeProgressSessions(input: readonly unknown[], catalogue: 
 }
 
 /** Only completed-session records enter analytics; plans and future dates never do. */
-export function buildProgressAnalytics(input: readonly unknown[], catalogue: readonly Exercise[], period: ProgressPeriod, referenceDate: string): ProgressAnalytics {
+export function buildProgressAnalytics(input: readonly unknown[], catalogue: readonly Exercise[], period: ProgressPeriod, referenceDate: string, loadMode: LoadMode = 'unspecified'): ProgressAnalytics {
   if (!isRoutineDate(referenceDate)) throw new Error('La fecha de referencia no es válida.');
+  if(!loadModes.includes(loadMode))throw new Error('La modalidad de carga no es válida.');
+  const bestWorkSet=(item:SessionItem)=>itemBestWorkSet(item,loadMode==='unspecified'?undefined:loadMode);
   if (!['7', '30', '90', 'all'].includes(period)) throw new Error('El período no es válido.');
   const { sessions, quality } = normalizeProgressSessions(input, catalogue, referenceDate);
   const allowed = new Map(catalogue.map(exercise => [exercise.id, exercise]));
@@ -169,7 +176,7 @@ export function buildProgressAnalytics(input: readonly unknown[], catalogue: rea
     const personalRecords: PersonalRecord[] = [];
     const loadSeries: LoadPoint[] = [];
     for (const [date, values] of daily) {
-      const effective = values.map(value => itemBestWorkSet(value.item)).filter(value => value.sets > 0);
+      const effective = values.map(value => bestWorkSet(value.item)).filter(value => value.sets > 0);
       if (!effective.length) continue;
       const best = effective.reduce((best, value) => value.loadKg > best.loadKg ? value : best);
       if (date >= start) loadSeries.push({ date, maxLoadKg: best.loadKg, records: effective.length });
@@ -179,7 +186,7 @@ export function buildProgressAnalytics(input: readonly unknown[], catalogue: rea
         else personalRecords.push({ date, loadKg: high, sets: best.sets, reps: best.reps });
       }
     }
-    exercises.push({ id, name: exercise.name, muscleGroup: exercise.muscleGroup, records: current.length, sets: current.reduce((sum, record) => sum + record.item.sets, 0), reps: current.reduce((sum, record) => sum + itemRepCount(record.item), 0), volumeKg: cleanNumber(current.reduce((sum, record) => sum + itemVolumeKg(record.item), 0)), maxLoadKg: current.some(record => itemBestWorkSet(record.item).sets > 0) ? Math.max(...current.map(record => itemBestWorkSet(record.item)).filter(value => value.sets > 0).map(value => value.loadKg)) : null, loadSeries, personalRecords, personalRecordBaselineKg: baseline, personalRecordCount: personalRecords.length });
+    exercises.push({ id, name: exercise.name, muscleGroup: exercise.muscleGroup, records: current.length, sets: current.reduce((sum, record) => sum + record.item.sets, 0), reps: current.reduce((sum, record) => sum + itemRepCount(record.item), 0), volumeKg: cleanNumber(current.reduce((sum, record) => sum + itemVolumeKg(record.item), 0)), maxLoadKg: current.some(record => bestWorkSet(record.item).sets > 0) ? Math.max(...current.map(record => bestWorkSet(record.item)).filter(value => value.sets > 0).map(value => value.loadKg)) : null, loadSeries, personalRecords, personalRecordBaselineKg: baseline, personalRecordCount: personalRecords.length });
   }
   exercises.sort((a, b) => b.records - a.records || a.name.localeCompare(b.name, 'es'));
   const muscles = muscleGroups.map(group => {
@@ -195,5 +202,5 @@ export function buildProgressAnalytics(input: readonly unknown[], catalogue: rea
     longestDays = Math.max(longestDays, consecutive); last = day.date;
   }
   const currentDays = last && (last === referenceDate || last === shift(referenceDate, -1)) ? consecutive : 0;
-  return { period, range, summary, previous, comparison, activity, weekly, monthly, heatmap, heatmapRange, exercises, muscles, personalRecords, streak: { currentDays, longestDays, lastActiveDate: last }, quality };
+  return { loadMode, period, range, summary, previous, comparison, activity, weekly, monthly, heatmap, heatmapRange, exercises, muscles, personalRecords, streak: { currentDays, longestDays, lastActiveDate: last }, quality };
 }

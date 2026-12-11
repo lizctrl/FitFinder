@@ -121,3 +121,7 @@ Se utilizaron agentes reales para motor/temporizadores/persistencia, esquema/ana
 ## Repeticiones por lado
 
 [MR3.7](REPETITIONS-BY-SIDE.md) permite declarar ambos lados iguales, solo izquierdo o solo derecho en las cuatro variantes incluidas. Ausencia de modalidad conserva el conteo anterior. Series y cargas no se duplican; solo las repeticiones de `each` suman ambos lados. Completar/confirmar, recuperación y repetición conservan esa declaración. Récords convencionales no mezclan modalidades. Sin publicar.
+
+## Consulta de marcas por modalidad
+
+[MR3.8](LOAD-MODE-ANALYTICS.md) incorpora gráfica y récords independientes en Progress. El resumen lateral de Live remite a ese centro; no mezcla modalidades ni calcula otra versión de las marcas. Los registros realizados se conservan. Sin publicar.

@@ -44,9 +44,9 @@ export const copyCompletedSet = (set: CompletedSet): CompletedSet => ({ reps: se
 export const copySessionItem = (item: SessionItem): SessionItem => ({ exerciseId: item.exerciseId, sets: item.sets, reps: item.reps, loadKg: item.loadKg, ...(item.notes !== undefined && { notes: item.notes }), ...(item.setDetails && { setDetails: item.setDetails.map(copyCompletedSet) }) });
 export const itemRepCount = (item: SessionItem): number => item.setDetails ? item.setDetails.reduce((sum, set) => sum + setRepCount(set), 0) : item.sets * item.reps;
 export const itemVolumeKg = (item: SessionItem): number => item.setDetails ? item.setDetails.reduce((sum, set) => sum + (set.durationSeconds === undefined ? setRepCount(set) * set.loadKg : 0), 0) : item.sets * item.reps * item.loadKg;
-export const itemBestWorkSet = (item: SessionItem): { loadKg: number; reps: number; sets: number } => {
-  if (!item.setDetails) return { loadKg: item.loadKg, reps: item.reps, sets: item.sets };
-  const work = item.setDetails.filter(set => set.kind === 'work' && set.durationSeconds === undefined && set.repSide === undefined);
+export const itemBestWorkSet = (item: SessionItem, side?: RepSide): { loadKg: number; reps: number; sets: number } => {
+  if (!item.setDetails) return side===undefined?{ loadKg: item.loadKg, reps: item.reps, sets: item.sets }:{loadKg:0,reps:0,sets:0};
+  const work = item.setDetails.filter(set => set.kind === 'work' && set.durationSeconds === undefined && set.repSide === side);
   const best = work.reduce<CompletedSet | undefined>((best, set) => !best || set.loadKg > best.loadKg ? set : best, undefined);
   return best ? { loadKg: best.loadKg, reps: best.reps, sets: work.filter(set => set.loadKg === best.loadKg && set.reps === best.reps).length } : { loadKg: 0, reps: 0, sets: 0 };
 };

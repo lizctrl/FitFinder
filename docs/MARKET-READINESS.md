@@ -128,3 +128,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ## Avance local MR3.7 — conteo por lado
 
 11 de diciembre de 2026: [repeticiones por lado explícitas](REPETITIONS-BY-SIDE.md), sin publicar. Cierra el dato operativo de modalidad para las cuatro variantes descritas, conservando registros sin lado y el formato temporal. Cálculos, corrección/deshacer y portabilidad probados; no se adivinan lados de notas. Récords/gráfica por modalidad y validación profesional/observada pendientes. No se declara MR3 ni la beta terminadas.
+
+## Avance local MR3.8 — evolución y marcas por modalidad
+
+11 de diciembre de 2026: [cargas y récords separados](LOAD-MODE-ANALYTICS.md), sin publicar. El selector filtra solo cargas/marcas; conserva totales, registro histórico y datos sin lado. Base previa del período, corrección/deshacer, vacío y accesibilidad comprobados. No se estima fuerza ni se declara beta validada. Sin migraciones, servicios o dependencias nuevas.

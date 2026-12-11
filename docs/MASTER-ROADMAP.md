@@ -75,3 +75,7 @@ Cada etapa: problema observable → evidencia de fuente/UX → cambio acotado �
 ### MR3.7 — Repeticiones por lado explícitas (local)
 
 [Conteo por lado](REPETITIONS-BY-SIDE.md): selección por cada lado, izquierdo o derecho en las cuatro variantes unilaterales/alternas descritas. Plan, propuesta, Live, registro manual, corrección/cancelación/deshacer, PDF y respaldos conservan la modalidad. Sin inferir ni duplicar historia anterior. Totales/volumen respetan la modalidad declarada; diferencias y referencias no mezclan modalidades. Gráfica y récords convencionales excluyen registros laterales hasta separar su análisis. Pendientes revisión profesional de ciclos alternos/contenido e investigación con usuarios; MR3 sigue abierto. Sin publicar.
+
+### MR3.8 — Gráfica y marcas por modalidad (local)
+
+[Analítica de carga por modalidad](LOAD-MODE-ANALYTICS.md) resuelve en Progress el pendiente de MR3.7: cuatro vistas independientes, máxima diaria y récords/base histórica propios, sin atribuir lado a agregados anteriores ni duplicar kg. Totales de actividad separados del alcance del filtro, estados vacíos y corrección/deshacer conservados. No son comparaciones de fuerza o asimetría. Revisión profesional y observación de usuarios continúan pendientes; sin publicación.
