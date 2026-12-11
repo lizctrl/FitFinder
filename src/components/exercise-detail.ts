@@ -25,7 +25,7 @@ export function createExerciseDetail(container: HTMLElement, favorites: {
       <div class="detail-quick-actions"><button type="button" class="detail-quick-add primary-button">Añadir a mi rutina <span aria-hidden="true">＋</span></button><button type="button" class="detail-favorite secondary-button"></button></div><p class="detail-save-status" role="status" aria-live="polite"></p>
       <section class="detail-section" aria-labelledby="detail-muscles-title"><h3 id="detail-muscles-title">Músculos principales</h3><ul class="muscle-tags"></ul></section>
       <section class="detail-section" aria-labelledby="detail-steps-title"><h3 id="detail-steps-title">Cómo hacerlo</h3><ol class="detail-steps"></ol></section>
-      <p class="detail-footnote">Empieza por conocer el movimiento. Elige un ritmo y una carga que puedas controlar.</p>
+      <p class="detail-footnote">Guía orientativa e ilustración generada con IA, sin revisión profesional acreditada. No sustituye aprender la técnica con un profesional.</p>
     </div>`;
   const addToRoutine = createAddToRoutine(dialog.querySelector('.detail-content')!, routines, onRoutineChange);
   container.append(dialog);

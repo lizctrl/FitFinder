@@ -100,3 +100,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ## Actualización MR2.1 — local, sin publicar
 
 [Una pestaña editora](WRITE-ACCESS.md) añade exclusión nativa con Web Locks para instancias actualizadas del mismo origen, consulta/respaldo sin propiedad, traspaso explícito y bloqueo seguro sin API. Snapshots preservados para datos antiguos; Live y journal operan bajo propiedad. El riesgo de escritores simultáneos participantes queda controlado; no se afirma compatibilidad segura con código antiguo que ignore el protocolo ni sincronización cloud. Cerrar pestañas antiguas es una puerta de transición antes de publicación.
+
+## Avance local MR3.1 — 11 de diciembre de 2026
+
+[Contenido y primera sesión](EXERCISE-CONTENT-REVIEW.md): inspección editorial de las 20 fichas, aclaraciones de equipo/recorrido, guía inicial conectada a Live y respaldo, y limitación temporal visible. No publicado. Revisión profesional, duración tipada por serie y validación observada de activación pendientes; no declarar MR3 ni beta cerradas.

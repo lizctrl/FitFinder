@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-11",
+  "stage": "MR3.1",
+  "published": false,
+  "scope": "Revisión editorial y claridad de primera sesión; sin revisión profesional ni validación de usuarios",
+  "unit": {
+    "passed": 175,
+    "failed": 0
+  },
+  "browser": {
+    "status": "passed",
+    "projects": [
+      "chromium-desktop",
+      "webkit-mobile"
+    ],
+    "physicalIPhone": false,
+    "voiceOverUsed": false,
+    "passed": 188,
+    "failed": 0,
+    "retries": 0,
+    "seconds": 96
+  },
+  "performance": {
+    "passed": 6,
+    "failed": 0,
+    "seconds": 7.7
+  },
+  "resources": {
+    "initialJsGzip": 49781,
+    "initialJsBudget": 50000,
+    "initialCssGzip": 21418,
+    "initialCssBudget": 22000,
+    "offlineAssets": 101,
+    "offlineBytes": 2535788,
+    "offlineVersion": "6ce5bf9b039f0840"
+  },
+  "manual": [
+    "Navegador integrado: guía a 390 px",
+    "Navegador integrado: 320 px sin desbordamiento horizontal (documento 305 px)",
+    "Selección con Espacio y preparación con Enter; foco retorna al título",
+    "Estado preparado: reloj 00:00, series sin completar"
+  ],
+  "limits": [
+    "Aprobación profesional de técnica e imágenes pendiente",
+    "Duración tipada por serie pendiente",
+    "Conteo unilateral y equipo secundario pendientes",
+    "Sin pruebas físicas omitidas por la usuaria",
+    "Sin métricas de activación observadas"
+  ],
+  "captures": [
+    "mobile-integrated.jpg",
+    "prepared-integrated.jpg",
+    "start-chromium-desktop.png",
+    "start-webkit-mobile.png"
+  ]
+}

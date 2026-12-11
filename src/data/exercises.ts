@@ -186,7 +186,7 @@ export const exercises: Exercise[] = [
     ],
     "description": "Un empuje horizontal para desarrollar fuerza en el pecho.",
     "instructions": [
-      "Túmbate en el banco con los pies firmes en el suelo.",
+      "Usa un banco estable, soportes de seguridad y ayuda competente; apoya los pies en el suelo.",
       "Baja la barra hacia el pecho con control y ayuda de un observador.",
       "Empuja hacia arriba manteniendo los hombros estables."
     ],
@@ -205,9 +205,9 @@ export const exercises: Exercise[] = [
     "primaryMuscles": [
       "Pectoral mayor"
     ],
-    "description": "Trabaja el pecho con un arco amplio y controlado.",
+    "description": "Trabaja el pecho con un recorrido cómodo y controlado.",
     "instructions": [
-      "Túmbate en un banco con las pesas sobre el pecho.",
+      "Túmbate en un banco estable con las pesas sobre el pecho.",
       "Abre los brazos con los codos ligeramente flexionados.",
       "Junta las pesas de nuevo sin golpear entre sí."
     ],
@@ -229,7 +229,7 @@ export const exercises: Exercise[] = [
     ],
     "description": "Un tirón unilateral para fortalecer la espalda.",
     "instructions": [
-      "Apoya una mano en un banco y mantén la espalda estable.",
+      "Apoya una mano en un banco estable y mantén la espalda estable.",
       "Lleva la mancuerna hacia la cadera con el codo cerca del cuerpo.",
       "Extiende el brazo lentamente y cambia de lado."
     ],
@@ -249,7 +249,7 @@ export const exercises: Exercise[] = [
       "Dorsal ancho",
       "Bíceps"
     ],
-    "description": "Eleva tu cuerpo con un tirón vertical.",
+    "description": "Eleva tu cuerpo con un tirón vertical en barra fija, no una barra de pesas.",
     "instructions": [
       "Sujeta una barra fija y estable con las palmas hacia delante.",
       "Tira del cuerpo hacia arriba sin balancearte.",
@@ -377,7 +377,7 @@ export const exercises: Exercise[] = [
       "Recto abdominal",
       "Transverso abdominal"
     ],
-    "description": "Estabilidad del tronco con una posición isométrica.",
+    "description": "Posición isométrica. El registro no admite segundos por serie; no los introduzcas como repeticiones.",
     "instructions": [
       "Apoya los antebrazos con los codos bajo los hombros.",
       "Extiende las piernas y mantén el cuerpo alineado.",
@@ -419,7 +419,7 @@ export const exercises: Exercise[] = [
     "primaryMuscles": [
       "Oblicuos"
     ],
-    "description": "Desarrolla estabilidad lateral del tronco.",
+    "description": "Posición isométrica lateral. El registro no admite segundos por serie; no los introduzcas como repeticiones.",
     "instructions": [
       "Apoya un antebrazo bajo el hombro y coloca los pies de lado.",
       "Eleva la cadera manteniendo el cuerpo alineado.",

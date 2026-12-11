@@ -52,6 +52,8 @@ Criterios originales de evaluación: diseñar migración transaccional recuperab
 
 ### MR3 — Una primera sesión comprensible
 
+Avance local MR3.1 (11 de diciembre): [revisión editorial y primera sesión](EXERCISE-CONTENT-REVIEW.md). Guía operativa, valores precargados explícitos y límites visibles de isométricos; no equivale a revisión profesional ni cierra MR3. Persisten modelo temporal, conteo unilateral y observación de usuarios.
+
 Con profesional designado, revisar los 20 ejercicios y una ruta mínima. Resolver la semántica de isométricos (Plancha/Plancha lateral): el modelo actual solo tiene repeticiones/carga, sin duración por serie; no presentar repeticiones como segundos ni inventar volumen comparable. Migración, PDF, editor y analítica deben preservar datos anteriores y distinguir unidades. Observar preparar→Live→guardar→repetir, comprender plan vs realizado y datos locales, teclado/320 px/foco. Conservar funciones en vez de ocultarlas indiscriminadamente. Aceptación propuesta ≥80% activación sin ayuda y 100% comprensión de persistencia; no resultados actuales. Sin VoiceOver; exclusiones físicas documentadas.
 
 ### MR4 — Beta y continuidad comercial
