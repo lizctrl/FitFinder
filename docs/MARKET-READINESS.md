@@ -152,3 +152,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ### MR3.13 — Técnica accesible antes de preparar (local)
 
 [Consulta desde la selección](TECHNIQUE-BEFORE-PREPARING.md): cada ejercicio permite abrir su ficha antes de preparar Live, conservando filtro, selección y foco. Reutiliza contenido y descarga offline; no altera modelos ni historia. Revisión profesional y observación consentida siguen pendientes y son el próximo gate comercial. Sin publicación.
+
+### MR3.14 — Referencias compatibles y copia íntegra (local)
+
+[Últimos valores](PENDING-VALUES-INTEGRITY.md): filtra compatibilidad antes del límite de tres referencias, aclara última serie efectiva y copia pendientes en una sola revisión sin modificar completadas. Conserva historia, modalidades y guardas; mejora lectura móvil evitando que el descanso fijo tape el contenido. Prueba guiada pendiente por decisión de la usuaria; revisión profesional y observación siguen abiertas. Sin publicación.

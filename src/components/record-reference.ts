@@ -13,7 +13,7 @@ export function createRecordReference(row: HTMLElement, exerciseId: string, name
   const actions = document.createElement('div'); actions.className = 'hub-reference-actions'; actions.append(copy, undo);
   panel.append(caption, details, actions, status); row.append(panel);
   const timed=!!row.querySelector('input[name="durationSeconds"]');
-  const compatible=()=>recordContext(sessions(),exerciseId,date(),allowed).filter(r=>(r.durationSeconds!==undefined)===timed&&(r.repSide??'')===(row.dataset.repSide??''));
+  const compatible=()=>recordContext(sessions(),exerciseId,date(),allowed,r=>(r.durationSeconds!==undefined)===timed&&(r.repSide??'')===(row.dataset.repSide??''));
   const fields = ['sets', timed?'durationSeconds':'reps', 'loadKg'].map(key => row.querySelector<HTMLInputElement>(`input[name="${key}"]`)!);
   let previous: string[] | undefined;
   function invalidate() { previous = undefined; undo.hidden = true; status.textContent = ''; }

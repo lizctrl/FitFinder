@@ -40,3 +40,8 @@ test('fechas civiles respetan febrero bisiesto y cambio de año', () => {
   assert.equal(context([session('2024-02-29')], '2024-03-01')[0].date, '2024-02-29');
   assert.equal(context([session('2025-12-31')], '2026-01-01')[0].date, '2025-12-31');
 });
+
+test('filtra compatibilidad antes de limitar tres referencias y conserva el orden de fechas civiles',()=>{
+ const sessions=[session('2026-12-08',80),session('2026-12-07',70),session('2026-12-06',60),session('2026-12-05',15),session('2026-12-04',10)];const before=JSON.stringify(sessions);
+ const refs=recordContext(sessions,'ex-01','2026-12-09',['ex-01'],r=>r.loadKg<20);assert.equal(refs.map(r=>r.date).join(','),'2026-12-05,2026-12-04');assert.equal(JSON.stringify(sessions),before);
+});

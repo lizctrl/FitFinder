@@ -230,3 +230,13 @@ test('repeat no interpreta un aviso previo de cuota como permiso para copiar his
  const preview=training.data.sessions[0];const changed=JSON.parse(env.storage.get('fitfinder.training.v1'));changed.sessions[0].name='Otra pestaña';env.storage.set('fitfinder.training.v1',JSON.stringify(changed));
  const live=env.create();assert.equal(live.repeat(preview,training),false);assert.equal(live.data,null);assert.match(live.warning,/historial guardado cambió/);assert.equal(env.storage.get('fitfinder.live.v1'),undefined);
 });
+
+test('live: copiar valores pendientes usa una revisión y conserva completadas y metadatos',()=>{
+ const env=setup(),live=env.create();live.prepare({name:'Copia',items:[{exerciseId:'ex-1',sets:3,reps:12}]});live.start();const [a,b,c]=live.data.exercises[0].sets;live.updateSet('ex-1',a.id,{reps:5,loadKg:9});live.completeSet('ex-1',a.id);live.updateSet('ex-1',b.id,{kind:'warmup',notes:'Conservar',rpe:6});const before=live.data;
+ assert.equal(live.copyPendingValues('ex-1',{reps:8,loadKg:12.5}),true);const after=live.data;assert.equal(after.revision,before.revision+1);assert.deepEqual(plain(after.exercises[0].sets[0]),plain(before.exercises[0].sets[0]));for(const set of after.exercises[0].sets.slice(1)){assert.equal(set.reps,8);assert.equal(set.loadKg,12.5);assert.equal(set.completed,false);}assert.equal(after.exercises[0].sets[1].kind,'warmup');assert.equal(after.exercises[0].sets[1].notes,'Conservar');assert.equal(after.exercises[0].sets[1].rpe,6);assert.equal(after.rest.startedAt,before.rest.startedAt);
+ const snapshot=JSON.stringify(live.data);for(const values of [{reps:0,loadKg:1},{reps:8,loadKg:Infinity},{reps:0,durationSeconds:30,loadKg:0},{reps:8,loadKg:1,repSide:'left'}])assert.equal(live.copyPendingValues('ex-1',values),false);assert.equal(JSON.stringify(live.data),snapshot);
+});
+test('live: copia con cuota mantiene todas las pendientes en memoria y ninguna parcialmente en disco; conflicto no copia',()=>{
+ const env=setup(),live=env.create();live.prepare(plan());const before=env.storage.get('fitfinder.live.v1');env.block('fitfinder.live.v1');assert.equal(live.copyPendingValues('ex-1',{reps:7,loadKg:14}),true);assert.equal(env.storage.get('fitfinder.live.v1'),before);assert.ok(live.warning);assert.ok(live.data.exercises[0].sets.every(s=>s.reps===7&&s.loadKg===14));
+ const other=setup(),first=other.create();first.prepare(plan());const stale=other.create();first.updateSet('ex-1',first.data.exercises[0].sets[0].id,{reps:9});const disk=other.storage.get('fitfinder.live.v1'),memory=JSON.stringify(stale.data);assert.equal(stale.copyPendingValues('ex-1',{reps:6,loadKg:5}),false);assert.equal(other.storage.get('fitfinder.live.v1'),disk);assert.equal(JSON.stringify(stale.data),memory);
+});
