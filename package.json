@@ -11,7 +11,9 @@
     "dev:ai": "node --env-file-if-exists=.env server/dev.mjs",
     "test:e2e": "npm run build && playwright test",
     "check:resources": "node scripts/check-resource-budget.mjs",
-    "test:performance": "npm run build && playwright test --config=playwright.performance.config.ts"
+    "test:performance": "npm run build && playwright test --config=playwright.performance.config.ts",
+    "review:build": "node scripts/build-review-kit.mjs",
+    "review:check": "node scripts/build-review-kit.mjs --check"
   },
   "dependencies": {
     "jspdf": "^4.2.1",

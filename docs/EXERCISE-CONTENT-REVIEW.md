@@ -56,3 +56,7 @@ Sin VoiceOver. Sin repetir pruebas físicas de teclado, rotación o pinza omitid
 ## Nota posterior — MR3.7
 
 [Conteo por lado](REPETITIONS-BY-SIDE.md) añade una declaración explícita en Zancadas, Abducción, Remo y Dead bug, sin reinterpretar datos existentes. Resuelve el soporte operativo de modalidad; la definición profesional de ciclo alterno, revisión de técnica/imágenes y observación de usuarios siguen abiertas.
+
+## MR3.10 — Paquete vigente para revisión profesional
+
+El [paquete generado](review-kit/README.md) reproduce el catálogo actual y sus convenciones con huella de fuentes y siete áreas por ejercicio. Sustituye la recopilación manual como material de trabajo, no los dictámenes profesionales pendientes. Ninguna ficha ha recibido aprobación humana en esta etapa.

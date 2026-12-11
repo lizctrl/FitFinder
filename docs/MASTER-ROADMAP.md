@@ -83,3 +83,7 @@ Cada etapa: problema observable → evidencia de fuente/UX → cambio acotado �
 ### MR3.9 — Cierre comprensible de la sesión (local)
 
 [Revisión antes de guardar](LIVE-SESSION-REVIEW.md): inclusión/exclusión por ejercicio y serie, vuelta a pendientes por identidad y foco, confirmación desactivada sin series realizadas y explicación del reloj. Conserva sesión parcial, modelos y guardado existente. Sin publicación. Después de este cierre operativo, priorizar la revisión profesional y la observación del circuito de MR3; no afirmar que tests y capturas sustituyen esa validación ni expandir por contador de funcionalidades.
+
+### MR3.10 — Revisión humana preparada (local)
+
+[Paquete de revisión](review-kit/README.md): 20 fichas e ilustraciones portables, matriz de 140 áreas pendientes, protocolo de primera sesión y plantilla de observación sin resultados inventados. Generación reproducible y control SHA-256 de fuentes/artefactos; no toca datos personales ni el bundle. Responsable profesional, privacidad/soporte, consentimiento y observación real siguen pendientes: MR3 permanece abierto. Prioridad siguiente: asignarlos y autorizar la validación humana; sin publicación.

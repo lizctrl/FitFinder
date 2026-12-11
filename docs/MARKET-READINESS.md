@@ -136,3 +136,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ## Avance local MR3.9 — revisión de cierre
 
 11 de diciembre de 2026: [cierre de sesión comprensible](LIVE-SESSION-REVIEW.md), sin publicar. Explicita qué series y ejercicios quedan fuera, permite volver a revisarlos y evita intentar guardar cero series. No completa automáticamente ni altera el modelo. Es una mejora verificable de la primera sesión; revisión profesional y observación de usuarios siguen abiertas y prioritarias.
+
+## Avance local MR3.10 — Validación preparada, no realizada
+
+[Paquete profesional y de observación](review-kit/README.md): 20 fichas portables, 140 áreas pendientes, protocolo y plantillas vacías, con comprobación de vigencia. No se alteran datos ni producto en producción. El gate comercial MR3 sigue abierto hasta obtener revisión profesional y evidencia observada del circuito; las comprobaciones automáticas no acreditan ese resultado.

@@ -64,3 +64,7 @@ Los umbrales son decisiones iniciales del equipo, no cifras observadas ni están
 Clasificar pérdida/corrupción o exposición de datos como crítica; detener expansión y documentar reproducción, versión afectada y recuperación. No solicitar el JSON personal completo por defecto: preferir reproducción sintética y datos mínimos redactados. Definir un canal de contacto operado por una persona antes de invitar participantes; hoy no se acredita soporte contratado.
 
 Cada entrega conserva commit, resultados de pruebas, capturas, limitaciones y decisión de publicación. Nunca anunciar una mejora local como publicada. La salida de beta exige ausencia de bloqueos críticos abiertos, resultados del circuito repetido, revisión de contenido firmada, límites de datos aceptados por usuarios y plan comercial/privacy/soporte viable. Véanse [seguridad](SECURITY-PRIVACY.md), [roadmap](MASTER-ROADMAP.md) y [modelo de negocio](BUSINESS-MODEL.md).
+
+## Preparación local MR3.10
+
+El [paquete de revisión y observación](review-kit/README.md) convierte los gates anteriores en 20 fichas actuales, 140 áreas profesionales pendientes y formularios vacíos para el circuito. `npm run review:check` verifica vigencia técnica, no aprobación humana. Sin participantes, responsables asignados ni métricas obtenidas; conservar copias de resultados fuera del repositorio público. No se han enviado invitaciones ni publicado cambios.
