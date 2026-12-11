@@ -111,3 +111,7 @@ Cada etapa: problema observable → evidencia de fuente/UX → cambio acotado �
 ### MR3.16 — Deshacer última eliminación en Live (local)
 
 [Recuperación inmediata](LIVE-REMOVAL-UNDO.md): restaura la última serie o ejercicio eliminado con IDs, orden y valores originales; conserva reloj e historial. Un paso en memoria, ligado a sesión/revisión, invalidado por otro guardado o recarga; no sobrescribe ediciones posteriores ni otras pestañas. Mantiene confirmaciones y explica límites. Sin migraciones ni publicación; prueba guiada pendiente y gates profesionales/humanos abiertos.
+
+### MR-S1 — Protección del navegador (local, sin publicar)
+
+[Cabeceras verificadas localmente](BROWSER-SECURITY.md): CSP activa y controles de marcos, referencia, tipos y permisos, compartidos por configuración Vercel y preview de pruebas. Versión offline incluye cabeceras para renovar respuestas almacenadas al actualizar. No cambia datos ni esquemas; sin reportes remotos. S6 tiene mitigación local, no cierre de producción: pendiente verificar cabeceras efectivas y transición offline después de una publicación autorizada. Prueba guiada y gates profesionales/humanos siguen pendientes.

@@ -4,7 +4,8 @@ import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /** Explicit offline scope: app screens and WebP illustrations; no PDF or remote data. */
-export async function buildOffline(root) {
+export async function buildOffline(root, responseHeaders) {
+  const headers = responseHeaders ?? JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8')).headers;
   const manifest = JSON.parse(await readFile(join(root, '.vite/manifest.json'), 'utf8'));
   const files = new Set(['index.html', 'favicon.svg', 'app-icon.svg', 'app.webmanifest']);
   const visited = new Set();
@@ -28,7 +29,7 @@ export async function buildOffline(root) {
   const bytes = entries.reduce((sum, entry) => sum + entry.bytes, 0);
   if (bytes > 4_000_000) throw Error('Offline download exceeds 4 MB');
   const template = await readFile(new URL('../src/offline/worker.js', import.meta.url), 'utf8');
-  const version = createHash('sha256').update(JSON.stringify(entries)).update(template).digest('hex').slice(0, 16);
+  const version = createHash('sha256').update(JSON.stringify(entries)).update(template).update(JSON.stringify(headers)).digest('hex').slice(0, 16);
   await writeFile(join(root, 'sw.js'), `const BUILD = ${JSON.stringify({ version, entries, bytes })};\n${template}`);
   console.log(`Offline: ${entries.length} recursos, ${bytes} bytes, versión ${version}`);
   return { version, entries, bytes };

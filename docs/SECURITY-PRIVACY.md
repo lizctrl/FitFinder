@@ -71,3 +71,7 @@ Métricas operativas propuestas, no medidas actuales: 0 pérdidas de sesiones re
 ## MR3.5 — Notificaciones locales opcionales
 
 El worker de `/series-alerts/` muestra avisos genéricos: no recibe ni guarda ejercicios, sesiones, cargas, nombres o respaldos. No hay suscripción Push, endpoint externo ni envío a un backend. La preferencia de activación dura la visita; el permiso del navegador y el registro del worker pueden persistir y se administran en sus ajustes. El modo offline sigue separado y explícito. Solo la editora puede confirmar el vencimiento; vigencia y propiedad se verifican de nuevo antes del intento de entrega. El aviso no es evidencia de ejercicio realizado ni entrega garantizada. Alcance, límites y evidencia en [MR3.5](BACKGROUND-SERIES-ALERTS.md).
+
+### MR-S1 — Protección del navegador (local, sin publicar)
+
+[Cabeceras verificadas localmente](BROWSER-SECURITY.md): CSP activa y controles de marcos, referencia, tipos y permisos, compartidos por configuración Vercel y preview de pruebas. Versión offline incluye cabeceras para renovar respuestas almacenadas al actualizar. No cambia datos ni esquemas; sin reportes remotos. S6 tiene mitigación local, no cierre de producción: pendiente verificar cabeceras efectivas y transición offline después de una publicación autorizada. Prueba guiada y gates profesionales/humanos siguen pendientes.
