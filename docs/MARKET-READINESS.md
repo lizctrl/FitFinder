@@ -116,3 +116,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ## Avance local MR3.4 — cuenta atrás y aviso
 
 11 de diciembre de 2026: [cuenta atrás de planchas](SET-COUNTDOWN.md), sin publicar. Objetivo por ejecución, pausa y recuperación, final visual, sonido/vibración opcionales y marcador de aviso bajo exclusión de escritor. No completa series ni modifica valores manuales al vencer. Conserva cronómetros, registros y respaldos anteriores. Sin garantía de alarma del sistema ni revisión profesional implícita.
+
+## Avance local MR3.5 — avisos en segundo plano
+
+11 de diciembre de 2026: [avisos opcionales de planchas](BACKGROUND-SERIES-ALERTS.md), sin publicar. Notificación genérica con permiso explícito, guardas de propiedad/frescura y sin alterar datos existentes. No instala el modo offline automáticamente. Entrega condicionada a ejecución de la página: no equivale a alarma garantizada, Web Push o app nativa. Evidencia automatizada distingue APIs simuladas de hardware no validado; MR3 y beta observada continúan abiertos.

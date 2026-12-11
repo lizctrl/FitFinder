@@ -63,3 +63,7 @@ Ejecutar cohortes y escenarios de BETA-LAUNCH-PLAN solo tras autorización de in
 ## Control de cambios
 
 Cada etapa: problema observable → evidencia de fuente/UX → cambio acotado → pruebas/capturas → limitaciones → commit local limpio. Publicación siempre por instrucción expresa nueva. No usar el número de pruebas o módulos como indicador de éxito comercial. Gates y riesgos se revisan al cierre; no marcar pendientes externos como hechos terminados.
+
+### MR3.5 — Avisos opcionales en segundo plano (local)
+
+[Avisos de planchas](BACKGROUND-SERIES-ALERTS.md): permiso explícito por visita, worker con alcance separado del modo offline, texto genérico y entrega de mejor esfuerzo solo tras persistir el vencimiento desde la editora. Descarta avisos atrasados tras suspensiones mayores de 5 s. Conserva formatos y confirmación manual. No garantiza alarmas con app cerrada o teléfono bloqueado; Push/nativo y validación física pendientes, sin costos ni publicación. Revisión profesional y observación de usuarios de MR3 siguen pendientes.

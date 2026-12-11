@@ -109,3 +109,7 @@ Se utilizaron agentes reales para motor/temporizadores/persistencia, esquema/ana
 ## Cuenta atrás local y aviso de serie
 
 [MR3.4](SET-COUNTDOWN.md) añade objetivo de cuenta atrás, aviso visual y sonido/vibración opcionales para planchas. Conserva la entrada manual, el cronómetro, la confirmación de actividad y los datos anteriores. Sin publicación ni alarmas garantizadas fuera de la aplicación.
+
+## Avisos de mejor esfuerzo en segundo plano
+
+[MR3.5](BACKGROUND-SERIES-ALERTS.md) añade activación explícita de notificaciones del sistema por visita. Solo para vencimientos recientes y persistidos por la editora, sin completar actividad. El sistema puede suspender o silenciar la app: no hay alarma garantizada con el teléfono bloqueado o la página cerrada. Datos y modo offline conservados; sin publicar.

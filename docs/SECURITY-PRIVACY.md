@@ -67,3 +67,7 @@ Métricas operativas propuestas, no medidas actuales: 0 pérdidas de sesiones re
 ## Actualización MR2.1 — exclusión nativa local
 
 [Write Access](WRITE-ACCESS.md) cierra la carrera de snapshots entre instancias actualizadas con una editora nativa por origen. El adaptador deniega por defecto; stores rechazan antes de mutar memoria. Sin API/contexto seguro: consulta y respaldo, sin escritura. S2/S3 ya no dependen solo de snapshots en estos participantes. Persisten versiones antiguas no cooperativas, cuotas, corrupción y pérdida del dispositivo; la transición exige cerrar instancias anteriores. No es una barrera contra scripts del mismo origen ni aislamiento de cuentas.
+
+## MR3.5 — Notificaciones locales opcionales
+
+El worker de `/series-alerts/` muestra avisos genéricos: no recibe ni guarda ejercicios, sesiones, cargas, nombres o respaldos. No hay suscripción Push, endpoint externo ni envío a un backend. La preferencia de activación dura la visita; el permiso del navegador y el registro del worker pueden persistir y se administran en sus ajustes. El modo offline sigue separado y explícito. Solo la editora puede confirmar el vencimiento; vigencia y propiedad se verifican de nuevo antes del intento de entrega. El aviso no es evidencia de ejercicio realizado ni entrega garantizada. Alcance, límites y evidencia en [MR3.5](BACKGROUND-SERIES-ALERTS.md).

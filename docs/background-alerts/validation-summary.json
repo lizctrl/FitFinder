@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-11",
+  "stage": "MR3.5",
+  "published": false,
+  "baseCommit": "65195f1",
+  "unit": {"passed": 206, "failed": 0},
+  "browser": {"passed": 238, "failed": 0, "skipped": 0, "retries": 0, "projects": ["chromium-desktop", "webkit-mobile"]},
+  "performance": {"passed": 6, "failed": 0},
+  "resources": {"initialJsGzipBytes": 49001, "initialCssGzipBytes": 21418},
+  "offline": {"resources": 102, "bytes": 2560226, "version": "9e79b38d36876552"},
+  "notificationPermissionInIntegrationTests": "simulated",
+  "realNarrowScopeWorkerRegistration": "verified in Chromium",
+  "nativeSystemDelivery": "not verified",
+  "physicalIPhone": "not verified",
+  "voiceOver": "not used",
+  "dataMigration": false,
+  "newDependencies": false
+}
