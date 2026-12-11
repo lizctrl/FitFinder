@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-10",
+  "stage": "Diario de entrenamientos",
+  "status": "local-ready",
+  "baseCommit": "04a27f9",
+  "unit": {
+    "passed": 136,
+    "failed": 0
+  },
+  "e2e": {
+    "passed": 120,
+    "failed": 0,
+    "retries": 0,
+    "seconds": 50.0
+  },
+  "targeted": {
+    "passed": 8,
+    "failed": 0
+  },
+  "loadLab": {
+    "passed": 6,
+    "seconds": 6.8
+  },
+  "initialGzip": {
+    "js": 49321,
+    "css": 21132
+  },
+  "offline": {
+    "resources": 98,
+    "bytes": 2498201,
+    "version": "188d06c8c3e86b1f"
+  },
+  "limitations": [
+    "WebKit móvil emulado; sin pruebas físicas ni VoiceOver.",
+    "Filtros de sesiones completas durante la visita.",
+    "Sin nuevas escrituras ni sincronización."
+  ]
+}

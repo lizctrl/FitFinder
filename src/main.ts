@@ -155,7 +155,7 @@ const hub = createTrainingHub(document.querySelector<HTMLElement>('#home')!, exe
     if (location.hash === hash) { syncView(); apply(); }
     else { window.addEventListener('hashchange', apply, { once: true }); location.hash = hash; }
   },
-});
+}, async id => { location.hash = 'live-workout'; await loadLive(); livePanel?.openReplay(id); });
 
 let livePanel: ReturnType<typeof import('./components/live-workout')['createLiveWorkoutPanel']> | undefined;
 let liveLoading: Promise<void> | undefined;

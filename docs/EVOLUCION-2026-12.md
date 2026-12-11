@@ -241,3 +241,8 @@ Live Workout `fa9a1ad`, Offline Ready `17bb9a6` y Corrección por serie `08e8bdf
 ### Repetir un entrenamiento — 10 de diciembre de 2026
 
 [Repetir un entrenamiento](REPETIR-ENTRENAMIENTO.md) conecta el historial realizado con Live Workout: revisión del desglose, búsqueda y paginación, copia explícita de cargas y series individuales sin esfuerzo/notas antiguos ni series completadas. Reinicia fecha, identificadores y relojes, conserva el original y evita atribuir la repetición a un grupo de agenda. Rechaza borradores activos y vistas previas obsoletas. 132 pruebas, 112 E2E, seis cargas y cuatro capturas; etapa local preparada para publicar. La publicación anterior de las tres etapas está verificada en `08e8bdf`, CI #23 y Vercel Ready.
+
+
+### Diario de entrenamientos — 10 de diciembre de 2026
+
+Repetir entrenamiento publicado y verificado en `04a27f9`, CI #24, Vercel Ready y 22 pruebas de producción correctas. [Diario de entrenamientos](DIARIO-ENTRENAMIENTOS.md) añade consulta por sesión completa a Mi espacio, filtros inclusivos de fecha y búsqueda sin acentos, detalle diferido y navegación al registro exacto para corregir/deshacer o revisar antes de repetir. Usa los cálculos y almacenamiento existentes. 136 pruebas, 120 E2E y seis cargas aprobadas; uso offline, mil sesiones, teclado/alto contraste/320 px y cuatro capturas. Etapa local lista para publicar; producción permanece en `04a27f9`.

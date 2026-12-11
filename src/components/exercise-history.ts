@@ -162,6 +162,11 @@ export function createExerciseHistory(container: HTMLElement, catalogue: readonl
   older.addEventListener('click', () => paginate(1, older));
   select.addEventListener('change', () => { closeEditor(); status.textContent = ''; offset = 0; display(); });
   return {
+    openRecord(sessionId: string): void {
+      const rows = exerciseHistory(sessions, select.value); const index = rows.findIndex(row => row.sessionId === sessionId);
+      if (index < 0) return;
+      closeEditor(); offset = Math.floor(index / pageSize) * pageSize; display(); focusRecord(sessionId);
+    },
     render(value: readonly Session[]): void {
       sessions = value;
       const exists = (record: Correction) => sessions.some(session => session.id === record.sessionId && session.items.some(item => item.exerciseId === record.exerciseId));

@@ -13,7 +13,7 @@ import type { RoutinesStore } from '../state/routines';
 import { analyzeProgress, coachMessage, createTrainingPlan, estimateMinutes, findAlternatives, reviewRecovery, validateProposal } from '../assistant/workout-agents';
 import { generateWorkout } from '../assistant/hybrid';
 
-export function createTrainingHub(container: HTMLElement, catalogue: Exercise[], training: TrainingStore, routines: RoutinesStore, favoriteCount: () => number, onChange: () => void, bodyNavigation: Pick<BodyActions, 'navigate' | 'detail'>) {
+export function createTrainingHub(container: HTMLElement, catalogue: Exercise[], training: TrainingStore, routines: RoutinesStore, favoriteCount: () => number, onChange: () => void, bodyNavigation: Pick<BodyActions, 'navigate' | 'detail'>, repeatSession: (id: string) => void) {
   container.innerHTML = `<div class="section-heading"><div><span class="eyebrow muted">TU ENTRENAMIENTO, CON CONTEXTO</span><h1 id="hub-title" tabindex="-1">Cada sesión cuenta<span>.</span></h1><p class="section-subtitle">Tu plan, tu actividad y tu siguiente paso. Todo en un mismo lugar.</p></div></div>
     <div class="hub-metrics" aria-label="Resumen de actividad"></div>
     <p class="hub-feedback" role="status" aria-live="polite"></p>
@@ -71,6 +71,21 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
   jump('Ver mi semana', '.hub-week');
   jump('Registrar sesión', '.hub-log', true);
   shortcuts.querySelector('button:last-child')!.className = 'primary-button';
+  const diary = document.createElement('details'); diary.className = 'hub-card session-diary';
+  diary.innerHTML = '<summary>Diario de entrenamientos</summary><div class="diary-content"></div>';
+  container.querySelector('.hub-progress')!.closest('section')!.before(diary);
+  jump('Ver mi diario', '.session-diary', true);
+  let diaryPanel: ReturnType<typeof import('./session-diary')['createSessionDiary']> | undefined;
+  let diaryLoading = false;
+  diary.addEventListener('toggle', () => {
+    if (!diary.open || diaryLoading) return;
+    if (diaryPanel) { diaryPanel.render(training.data.sessions, training.warning); return; }
+    diaryLoading = true;
+    void import('./session-diary').then(({ createSessionDiary }) => {
+      diaryPanel = createSessionDiary(diary.querySelector('.diary-content')!, catalogue, openHistory, repeatSession);
+      diaryPanel.render(training.data.sessions, training.warning);
+    }).catch(() => { diary.querySelector('.diary-content')!.textContent = 'No pudimos abrir el diario. Cierra y vuelve a abrir este panel para reintentar.'; }).finally(() => { diaryLoading = false; });
+  });
   const progressHost = document.createElement('section');
   progressHost.className = 'ff-progress-loading';
   progressHost.setAttribute('aria-label', 'FitFinder Progress');
@@ -82,12 +97,13 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
   let bodyCenter: { render(values: readonly Session[], warning?: string): void; select(group: MuscleGroup, period?: ProgressPeriod): void } | undefined;
   let bodyLoading = false;
   let pendingBodyGroup: MuscleGroup | undefined;
-  function openHistory(exerciseId?: string) {
+  function openHistory(exerciseId?: string, sessionId?: string) {
     const target = container.querySelector<HTMLElement>('.hub-progress')!;
     const select = target.querySelector<HTMLSelectElement>('select')!;
     if (exerciseId && [...select.options].some(option => option.value === exerciseId)) { select.value = exerciseId; select.dispatchEvent(new Event('change')); }
     target.scrollIntoView({ block: 'start' });
-    if (!select.parentElement!.hidden) select.focus({ preventScroll: true });
+    if (sessionId) history.openRecord(sessionId);
+    else if (!select.parentElement!.hidden) select.focus({ preventScroll: true });
     else { const heading = target.closest('section')!.querySelector('h2')!; heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
   }
   function refreshBody() {
@@ -367,6 +383,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       row.textContent = `${day} · ${routineDateLabel(date)} · ${groups.length ? groups.map(group => `${group.routineName} / ${group.name}${group.scheduledDate ? '' : ' (sin fecha, plan semanal)'}`).join(' · ') : 'Sin sesión planificada'}`; return row;
     }));
     history.render(training.data.sessions);
+    if (diary.open) diaryPanel?.render(training.data.sessions, training.warning);
     recordReferences.forEach(reference => reference.refresh());
     const previous = workoutSelect.value;
     sessionChoices = routines.list.filter(routine => !routine.isTemplate).flatMap(routine => [

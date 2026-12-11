@@ -8,7 +8,7 @@ const node = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '') => {
 };
 
 /** Read-only preview; preparing is always an explicit, separate action. */
-export function createLiveReplay(training: TrainingStore, catalogue: Exercise[], prepare: (session: Session) => void) {
+export function createLiveReplay(training: TrainingStore, catalogue: Exercise[], prepare: (session: Session) => void, initialId?: string) {
   const root = node('details'); root.className = 'live-replay';
   root.append(node('summary', 'Repetir un entrenamiento'));
   const sessions = training.data.sessions.slice().sort((a, b) => b.date.localeCompare(a.date));
@@ -62,6 +62,9 @@ export function createLiveReplay(training: TrainingStore, catalogue: Exercise[],
   next.addEventListener('click', () => { page++; renderList(); if (next.disabled) previous.focus(); });
   select.addEventListener('change', showPreview);
   form.addEventListener('submit', event => { event.preventDefault(); if (selected) prepare(selected); });
-  form.append(label, count, selectLabel, navigation, preview, submit); root.append(form); renderList();
+  form.append(label, count, selectLabel, navigation, preview, submit); root.append(form);
+  if (initialId) { const index = sessions.findIndex(session => session.id === initialId); if (index >= 0) { page = Math.floor(index / 20); root.open = true; } }
+  renderList();
+  if (initialId && [...select.options].some(option => option.value === initialId)) { select.value = initialId; showPreview(); select.focus(); }
   return root;
 }

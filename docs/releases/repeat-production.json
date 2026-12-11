@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-10",
+  "timezone": "America/Costa_Rica",
+  "commit": "04a27f9a5bc3680eb146bd8726960b4e1a008f16",
+  "url": "https://fit-finder-coral.vercel.app/#live-workout",
+  "actions": {
+    "url": "https://github.com/lizctrl/FitFinder/actions/runs/48707006484",
+    "status": "Success",
+    "durationSeconds": 263
+  },
+  "vercel": {
+    "url": "https://vercel.com/virtual-buddy/fit-finder/DS7VxbSbNsdHBREA7r7YiExVy6gm",
+    "status": "Ready",
+    "environment": "Production",
+    "current": true,
+    "buildSeconds": 51
+  },
+  "productionTests": {
+    "startTime": "2026-12-11T03:37:34.792Z",
+    "duration": 31724.522999999997,
+    "expected": 22,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "projects": [
+    "Chromium desktop",
+    "WebKit mobile emulated"
+  ],
+  "voiceOver": false,
+  "personalDataChanged": false
+}

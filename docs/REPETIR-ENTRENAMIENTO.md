@@ -1,6 +1,6 @@
 # FitFinder — Repetir un entrenamiento
 
-Etapa completada localmente el 10 de diciembre de 2026 sobre `08e8bdf`. Preparada para publicación; producción conserva la entrega anterior. El acta de esa publicación también queda incorporada en esta entrega.
+Publicada y verificada en `04a27f9`: GitHub Actions #24 aprobado (4 min 23 s), Vercel Production Ready/Current y 22/22 pruebas de producción aprobadas. [Acta](releases/repeat-production.json). Las mediciones y capturas siguientes documentan la entrega local original.
 
 ## Experiencia
 
