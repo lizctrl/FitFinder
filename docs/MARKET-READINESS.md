@@ -172,3 +172,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ### MR-S2 — Auditoría de dependencias como control obligatorio (local)
 
 [Política e informe](DEPENDENCY-SECURITY.md): consulta oficial sin alertas conocidas; comando con desarrollo incluido y umbral moderado, preparado tras `npm ci` en Actions y antes del build de Vercel. Registro inaccesible falla sin aprobar; no cambia versiones, lockfile, datos o frontend. Aporta un control de S7, no auditoría independiente ni cierre de incidentes. Ejecución remota pendiente de publicación autorizada; prueba guiada y gates humanos pendientes.
+
+### MR3.17 — Corregir reloj activo antes de guardar (local)
+
+[Recuperar una duración equivocada](LIVE-DURATION-CORRECTION.md): corregir minutos/segundos con sesión pausada o interrumpida antes de finalizar, sin alterar fecha, inicio, descanso ni series. Resuelve el bloqueo de relojes superiores a cinco horas cuando no representan actividad real, conservando el límite del formato y el respaldo para entrenamientos realmente más largos. Borrador explícito, aplicar/conservar y guardado final separados. Sin migración ni publicación; prueba guiada pendiente y gates humanos/profesionales abiertos.

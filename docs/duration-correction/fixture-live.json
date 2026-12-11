@@ -1,0 +1,71 @@
+{
+  "app": "fitfinder-live",
+  "version": 1,
+  "exportedAt": "2026-12-11T23:16:22.902Z",
+  "workout": {
+    "version": 1,
+    "id": "qa-duration-clock",
+    "revision": 0,
+    "name": "QA · reloj olvidado",
+    "source": "manual",
+    "date": "2026-12-11",
+    "status": "paused",
+    "unit": "kg",
+    "preparedAt": 1797009382902,
+    "startedAt": 1797009382902,
+    "runningSince": null,
+    "elapsedMs": 21600000,
+    "finishedAt": null,
+    "notes": "Prueba técnica sintética; no representa actividad física real",
+    "rest": null,
+    "exercises": [
+      {
+        "exerciseId": "ex-01",
+        "restSeconds": 60,
+        "notes": "Conservar series",
+        "sets": [
+          {
+            "id": "qa-clock-1",
+            "reps": 8,
+            "loadKg": 7,
+            "kind": "work",
+            "completed": true,
+            "notes": "Datos sintéticos de QA"
+          },
+          {
+            "id": "qa-clock-2",
+            "reps": 8,
+            "loadKg": 7,
+            "kind": "work",
+            "completed": false,
+            "notes": "Datos sintéticos de QA"
+          },
+          {
+            "id": "qa-clock-3",
+            "reps": 8,
+            "loadKg": 7,
+            "kind": "work",
+            "completed": false,
+            "notes": "Datos sintéticos de QA"
+          }
+        ]
+      },
+      {
+        "exerciseId": "ex-18",
+        "restSeconds": 60,
+        "notes": "El tiempo por serie se conserva",
+        "sets": [
+          {
+            "id": "qa-clock-plank",
+            "reps": 0,
+            "durationSeconds": 45,
+            "loadKg": 0,
+            "kind": "work",
+            "completed": true,
+            "notes": "Isometría sintética"
+          }
+        ]
+      }
+    ]
+  }
+}

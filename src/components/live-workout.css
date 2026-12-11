@@ -33,3 +33,5 @@
 @media(max-width:600px),(max-height:600px){.live-rest{position:static}}
 
 .live-set-removal section{display:grid;gap:12px;padding:16px;border:1px solid var(--color-line);border-radius:10px}.live-set-removal section p{overflow-wrap:anywhere}
+
+.live-duration-correction{border:1px solid var(--color-line);border-radius:12px;padding:16px}.live-duration-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:16px}.live-duration-correction>button{margin:4px;max-width:100%}

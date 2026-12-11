@@ -163,6 +163,10 @@ export function createLiveWorkout(allowedIds: readonly string[], clock: () => nu
     interrupt(): boolean { return mutate(v => { if (v.status !== 'running') return false; freeze(v); v.status = 'interrupted'; return true; }); },
     resume(): boolean { return mutate(v => { if (!['paused', 'interrupted'].includes(v.status)) return false; v.status = 'running'; v.runningSince = clock(); if (v.rest && v.rest.remainingMs) v.rest.startedAt = clock(); return true; }); },
     cancel(): boolean { return mutate(v => { freeze(v); v.status = 'cancelled'; v.finishedAt = clock(); v.rest = null; delete v.setTimer; return true; }); },
+    correctElapsedSeconds(seconds: number): boolean { return mutate(v => {
+      if (!['paused', 'interrupted'].includes(v.status) || v.setTimer || !integer(seconds, 0, 18000)) return false;
+      v.elapsedMs = seconds * 1000; return true;
+    }); },
     setUnit(unit: LoadUnit): boolean { return mutate(v => { v.unit = unit; return true; }); },
     setNotes(notes: string): boolean { return mutate(v => { v.notes = notes; return true; }); },
     updateExercise(exerciseId: string, patch: Partial<Pick<LiveExercise, 'notes' | 'restSeconds'>>): boolean { return mutate(v => { const ex = v.exercises.find(ex => ex.exerciseId === exerciseId); if (!ex) return false; if (patch.notes !== undefined) ex.notes = patch.notes; if (patch.restSeconds !== undefined) ex.restSeconds = patch.restSeconds; return true; }); },
