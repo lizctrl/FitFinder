@@ -19,7 +19,8 @@ export const loadToKg = (value: number, unit: LoadUnit): number => unit === 'lb'
 export const loadFromKg = (value: number, unit: LoadUnit): number => unit === 'lb' ? value / 0.45359237 : value;
 export const liveElapsedMs = (value: LiveWorkout, now = Date.now()): number => Math.min(MAX_ELAPSED_MS, value.elapsedMs + (value.runningSince === null ? 0 : Math.max(0, now - value.runningSince)));
 export const liveRestRemainingMs = (value: LiveWorkout, now = Date.now()): number => value.rest ? Math.max(0, value.rest.remainingMs - (value.rest.startedAt === null ? 0 : Math.max(0, now - value.rest.startedAt))) : 0;
-export const liveSetElapsedMs = (value: LiveWorkout, now = Date.now()): number => value.setTimer ? Math.min(3600000, value.setTimer.elapsedMs + (value.setTimer.runningSince === null ? 0 : Math.max(0, now - value.setTimer.runningSince))) : 0;
+export const liveSetElapsedMs = (value: LiveWorkout, now = Date.now()): number => value.setTimer ? Math.min((value.setTimer.targetSeconds ?? 3600)*1000, value.setTimer.elapsedMs + (value.setTimer.runningSince === null ? 0 : Math.max(0, now - value.setTimer.runningSince))) : 0;
+export const liveSetRemainingMs = (value: LiveWorkout, now = Date.now()): number => value.setTimer?.targetSeconds === undefined ? 0 : Math.max(0,value.setTimer.targetSeconds*1000-liveSetElapsedMs(value,now));
 export function freezeLiveSetTimer(value: LiveWorkout, now = Date.now()): void {
   if (value.setTimer) { value.setTimer.elapsedMs = liveSetElapsedMs(value, now); value.setTimer.runningSince = null; }
 }
@@ -55,6 +56,10 @@ export function validLiveWorkout(v: unknown, allowed: ReadonlySet<string>): v is
   if (!record(timer) || !text(timer.exerciseId,100) || !text(timer.setId,100) || !integer(timer.elapsedMs,0,3600000) || !optionalTime(timer.runningSince) ||
     !['running','paused','interrupted'].includes(String(v.status)) || (timer.runningSince !== null && v.status !== 'running') ||
     (timer.runningSince !== null && v.rest !== null)) return false;
+  if (timer.targetSeconds === undefined) {
+    if (timer.alarmId !== undefined || timer.noticeHandled !== undefined) return false;
+  } else if (!integer(timer.targetSeconds,1,3600) || !text(timer.alarmId,100) || !timer.alarmId || timer.elapsedMs > timer.targetSeconds*1000 ||
+    (timer.noticeHandled !== undefined && (timer.noticeHandled !== true || timer.runningSince !== null || timer.elapsedMs !== timer.targetSeconds*1000))) return false;
   const exercise = (v.exercises as LiveExercise[]).find(ex => ex.exerciseId === timer.exerciseId);
   const set = exercise?.sets.find(set => set.id === timer.setId);
   return !!set && set.durationSeconds !== undefined && !set.completed;
@@ -155,14 +160,19 @@ export function createLiveWorkout(allowedIds: readonly string[], clock: () => nu
     replaceExercise(exerciseId: string, replacement: string): boolean { return mutate(v => { const ex = v.exercises.find(ex => ex.exerciseId === exerciseId); if (!ex || v.setTimer?.exerciseId===exerciseId || !allowed.has(replacement) || v.exercises.some(ex => ex.exerciseId === replacement) || ex.sets.some(set => set.completed)) return false; ex.exerciseId = replacement; ex.sets = ex.sets.map(set => isTimedExercise(replacement) ? {...set,reps:0,loadKg:0,durationSeconds:30} : {...set,reps:set.durationSeconds!==undefined?12:set.reps,loadKg:0,durationSeconds:undefined}); return true; }); },
     addSet(exerciseId: string): boolean { return mutate(v => { const ex = v.exercises.find(ex => ex.exerciseId === exerciseId); if (!ex || ex.sets.length >= 50) return false; const prev = ex.sets.at(-1); ex.sets.push(newSet(prev?.reps, prev?.loadKg, prev?.durationSeconds)); return true; }); },
     removeSet(exerciseId: string, setId: string): boolean { return mutate(v => { const ex = v.exercises.find(ex => ex.exerciseId === exerciseId); if (!ex || v.setTimer?.setId===setId || ex.sets.length <= 1 || !ex.sets.some(set => set.id === setId)) return false; ex.sets = ex.sets.filter(set => set.id !== setId); return true; }); },
-    startSetTimer(exerciseId: string, setId: string): boolean { return mutate(v => {
+    startSetTimer(exerciseId: string, setId: string, targetSeconds?: number): boolean { return mutate(v => {
       const set=v.exercises.find(ex=>ex.exerciseId===exerciseId)?.sets.find(set=>set.id===setId);
-      if(v.status!=='running'||v.setTimer||!set||set.completed||set.durationSeconds===undefined)return false;
-      v.rest=null;v.setTimer={exerciseId,setId,elapsedMs:0,runningSince:clock()};return true;
+      if(v.status!=='running'||v.setTimer||!set||set.completed||set.durationSeconds===undefined||(targetSeconds!==undefined&&!integer(targetSeconds,1,3600)))return false;
+      v.rest=null;v.setTimer={exerciseId,setId,elapsedMs:0,runningSince:clock(),...(targetSeconds!==undefined&&{targetSeconds,alarmId:crypto.randomUUID()})};return true;
     }); },
     pauseSetTimer(): boolean { return mutate(v => { if(!v.setTimer||v.setTimer.runningSince===null)return false;freezeLiveSetTimer(v,clock());return true; }); },
-    resumeSetTimer(): boolean { return mutate(v => { if(v.status!=='running'||!v.setTimer||v.setTimer.runningSince!==null)return false;v.rest=null;v.setTimer.runningSince=clock();return true; }); },
-    resetSetTimer(): boolean { return mutate(v => { if(!v.setTimer)return false;v.setTimer.elapsedMs=0;v.setTimer.runningSince=null;return true; }); },
+    resumeSetTimer(): boolean { return mutate(v => { if(v.status!=='running'||!v.setTimer||v.setTimer.runningSince!==null||(v.setTimer.targetSeconds!==undefined&&liveSetRemainingMs(v,clock())===0))return false;v.rest=null;v.setTimer.runningSince=clock();return true; }); },
+    resetSetTimer(): boolean { return mutate(v => { if(!v.setTimer)return false;v.setTimer.elapsedMs=0;v.setTimer.runningSince=null;delete v.setTimer.noticeHandled;if(v.setTimer.targetSeconds!==undefined)v.setTimer.alarmId=crypto.randomUUID();return true; }); },
+    settleSetCountdown(): 'unchanged' | 'saved' | 'unsaved' {
+      if(!data?.setTimer||data.setTimer.targetSeconds===undefined||data.setTimer.noticeHandled||data.setTimer.runningSince===null||data.status!=='running'||liveSetRemainingMs(data,clock())>0)return 'unchanged';
+      const changed=mutate(v=>{freezeLiveSetTimer(v,clock());v.setTimer!.noticeHandled=true;return true;});
+      return !changed?'unchanged':warning?'unsaved':'saved';
+    },
     discardSetTimer(): boolean { return mutate(v => { if(!v.setTimer)return false;delete v.setTimer;return true; }); },
     applySetTimer(): boolean { return mutate(v => {
       if(!v.setTimer)return false;const seconds=Math.floor(liveSetElapsedMs(v,clock())/1000);
@@ -171,6 +181,7 @@ export function createLiveWorkout(allowedIds: readonly string[], clock: () => nu
       if(!set||set.completed||set.durationSeconds===undefined)return false;set.durationSeconds=seconds;delete v.setTimer;return true;
     }); },
     setElapsedMs(now=clock()): number { return data?liveSetElapsedMs(data,now):0; },
+    setRemainingMs(now=clock()): number { return data?liveSetRemainingMs(data,now):0; },
     startRest(seconds: number): boolean { return mutate(v => { if (v.setTimer || v.status !== 'running' || !integer(seconds, 0, 3600)) return false; v.rest = { remainingMs: seconds * 1000, startedAt: clock() }; return true; }); },
     pauseRest(): boolean { return mutate(v => { if (!v.rest) return false; v.rest.remainingMs = liveRestRemainingMs(v, clock()); v.rest.startedAt = null; return true; }); },
     resumeRest(): boolean { return mutate(v => { if (v.setTimer || !v.rest || v.status !== 'running') return false; v.rest.startedAt = clock(); return true; }); },

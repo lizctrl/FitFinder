@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-11",
+  "stage": "MR3.4",
+  "published": false,
+  "unit": {
+    "passed": 201,
+    "failed": 0,
+    "skipped": 0,
+    "command": "npm test"
+  },
+  "browser": {
+    "passed": 228,
+    "failed": 0,
+    "retries": 0,
+    "skipped": 0,
+    "seconds": 114,
+    "command": "npx playwright test",
+    "projects": [
+      "chromium-desktop",
+      "webkit-mobile"
+    ],
+    "keyboard": {
+      "chromium": "Tab",
+      "webkit": "Option-Tab"
+    },
+    "physicalIPhone": false,
+    "voiceOverUsed": false
+  },
+  "performance": {
+    "passed": 6,
+    "failed": 0,
+    "seconds": 7.6,
+    "command": "npx playwright test --config=playwright.performance.config.ts"
+  },
+  "build": {
+    "typescript": "passed",
+    "vite": "passed",
+    "command": "npm run build"
+  },
+  "resources": {
+    "command": "npm run check:resources",
+    "initialJsGzip": 49001,
+    "initialJsBudget": 50000,
+    "initialCssGzip": 21418,
+    "initialCssBudget": 22000,
+    "offlineAssets": 102,
+    "offlineBytes": 2556024,
+    "offlineVersion": "d131dd47f3d206ed"
+  },
+  "visual": {
+    "integratedBrowser": true,
+    "minimumWidth": 320,
+    "contentWidth": 305,
+    "targetSeconds": 5,
+    "manualSecondsBeforeApply": 30,
+    "recordedSecondsAfterApply": 5,
+    "completedSetsAfterApply": 0,
+    "focusedButtonBottom": 415.8125,
+    "footerTop": 588
+  },
+  "audioValidation": {
+    "automated": "API attempts instrumented; blocked audio simulated",
+    "hardwareSoundHeard": false,
+    "physicalVibrationVerified": false,
+    "integratedVisualExpiryObserved": true
+  },
+  "limitations": [
+    "Sin alarmas garantizadas de sistema o segundo plano",
+    "Sonido/vibración dependen del navegador y dispositivo",
+    "Recuperación requiere revisión; no reemite alarmas vencidas",
+    "No conversión de datos antiguos ni registro automático",
+    "Sin pruebas físicas previamente omitidas",
+    "Revisión profesional y validación observada pendientes"
+  ],
+  "files": [
+    "docs/LIVE-WORKOUT.md",
+    "docs/MARKET-READINESS.md",
+    "docs/MASTER-ROADMAP.md",
+    "docs/SET-COUNTDOWN.md",
+    "docs/SET-TIMER.md",
+    "docs/countdown/VALIDATION.md",
+    "docs/countdown/desktop-integrated.jpg",
+    "docs/countdown/ended-chromium-desktop.png",
+    "docs/countdown/ended-webkit-mobile.png",
+    "docs/countdown/mobile-integrated.jpg",
+    "docs/countdown/offline-chromium-desktop.png",
+    "docs/countdown/offline-webkit-mobile.png",
+    "docs/countdown/paused-chromium-desktop.png",
+    "docs/countdown/paused-webkit-mobile.png",
+    "docs/countdown/validation-summary.json",
+    "e2e/countdown.spec.ts",
+    "src/components/live-set-timer.ts",
+    "src/components/live-workout.css",
+    "src/components/live-workout.ts",
+    "src/components/series-alert.ts",
+    "src/state/live-workout.ts",
+    "src/types/live-workout.ts",
+    "tests/countdown.test.mjs",
+    "tests/series-alert.test.mjs"
+  ]
+}

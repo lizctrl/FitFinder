@@ -24,6 +24,9 @@ export interface LiveRest {
   startedAt: number | null;
 }
 export interface LiveSetTimer {
+  targetSeconds?: number;
+  alarmId?: string;
+  noticeHandled?: true;
   exerciseId: string;
   setId: string;
   elapsedMs: number;

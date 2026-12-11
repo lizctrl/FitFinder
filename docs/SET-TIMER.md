@@ -1,5 +1,7 @@
 # Cronómetro por serie de plancha — MR3.3
 
+Ampliación posterior: [MR3.4](SET-COUNTDOWN.md) añade cuenta atrás y aviso opcional. Este documento conserva el alcance del cronómetro ascendente.
+
 11 de diciembre de 2026. Entrega local, sin publicar. Amplía [segundos por serie](DURATION-PER-SET.md); no cambia su significado ni interpreta datos anteriores como tiempo.
 
 ## Recorrido

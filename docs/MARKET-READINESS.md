@@ -112,3 +112,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ## Avance local MR3.3 — cronómetro de planchas
 
 11 de diciembre de 2026: [cronómetro por serie](SET-TIMER.md), sin publicar. Una medición pendiente por entrenamiento, pausa/continuación, aplicación explícita de segundos, recuperación pausada y copia activa detenida. No modifica valores manuales ni historia al iniciar; conserva formatos anteriores y guardas entre pestañas. No cierra revisión profesional ni beta observada.
+
+## Avance local MR3.4 — cuenta atrás y aviso
+
+11 de diciembre de 2026: [cuenta atrás de planchas](SET-COUNTDOWN.md), sin publicar. Objetivo por ejecución, pausa y recuperación, final visual, sonido/vibración opcionales y marcador de aviso bajo exclusión de escritor. No completa series ni modifica valores manuales al vencer. Conserva cronómetros, registros y respaldos anteriores. Sin garantía de alarma del sistema ni revisión profesional implícita.

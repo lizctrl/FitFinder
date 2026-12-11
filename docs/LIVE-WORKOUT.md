@@ -105,3 +105,7 @@ Se utilizaron agentes reales para motor/temporizadores/persistencia, esquema/ana
 ## Cronómetro local por serie
 
 [MR3.3 — cronómetro de planchas](SET-TIMER.md) permite medir y aplicar explícitamente segundos a una serie. Conserva la entrada manual y los registros anteriores. Recupera la medición pausada para revisión; no completa series ni agrega historia automáticamente. Sin publicar.
+
+## Cuenta atrás local y aviso de serie
+
+[MR3.4](SET-COUNTDOWN.md) añade objetivo de cuenta atrás, aviso visual y sonido/vibración opcionales para planchas. Conserva la entrada manual, el cronómetro, la confirmación de actividad y los datos anteriores. Sin publicación ni alarmas garantizadas fuera de la aplicación.
