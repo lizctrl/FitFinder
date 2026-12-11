@@ -156,3 +156,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ### MR3.14 — Referencias compatibles y copia íntegra (local)
 
 [Últimos valores](PENDING-VALUES-INTEGRITY.md): filtra compatibilidad antes del límite de tres referencias, aclara última serie efectiva y copia pendientes en una sola revisión sin modificar completadas. Conserva historia, modalidades y guardas; mejora lectura móvil evitando que el descanso fijo tape el contenido. Prueba guiada pendiente por decisión de la usuaria; revisión profesional y observación siguen abiertas. Sin publicación.
+
+### MR3.15 — Protección antes de quitar series (local)
+
+[Confirmación en Live](LIVE-REMOVAL-PROTECTION.md): revisar valores vigentes y estado antes de eliminar una serie, conservar/Escape sin escritura, bloqueo de última serie y cronómetro pendiente. Eliminar ejercicio explica completadas y pendientes y permite conservarlo. No cambia esquemas ni historia, no incorpora deshacer de eliminación. Prueba guiada pendiente; revisión profesional y gates humanos abiertos. Sin publicación.

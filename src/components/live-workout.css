@@ -31,3 +31,5 @@
 .live-choice{display:grid;gap:8px;align-content:start;padding:12px;border:1px solid var(--color-line);border-radius:10px;min-width:0}.live-choice label{overflow-wrap:anywhere}.live-choice button{font-size:.8rem;text-align:left;width:100%}.live-choice:has(input:checked){border-color:var(--color-accent)}
 
 @media(max-width:600px),(max-height:600px){.live-rest{position:static}}
+
+.live-set-removal section{display:grid;gap:12px;padding:16px;border:1px solid var(--color-line);border-radius:10px}.live-set-removal section p{overflow-wrap:anywhere}

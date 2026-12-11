@@ -48,10 +48,11 @@
     "public/images/anatomia/responsive/zancadas-v1-480.webp": "f3af672bfbbb03781f34d5595f91bd6fe0693ef506f948372f16b226491c29d0",
     "public/images/anatomia/sentadilla-v1.png": "8322f8af5aad5e50a6416257b52e365b6e44671c99abe90ed368ed235ae38fa9",
     "public/images/anatomia/zancadas-v1.png": "6816253a867fe4a7a55e24860a3ba0a552a97560d314f61b950e1343bb45ddd8",
-    "scripts/build-review-kit.mjs": "5de470d467147b3b68a4ca8ee321535ee4b2e641deadca81c8796adb3d4e7ae0",
+    "scripts/build-review-kit.mjs": "27aff16912903a8e2bde33a4b31f8834f4703f75d91c977010b3aed575a6d9a2",
     "src/components/exercise-detail.ts": "f00b517983fc604a1cb0d2104010f6b6bbd553581f06a189e6d108afaea66bd5",
     "src/components/live-review-coverage.ts": "5b33f84a143ae3c5ed8c2525abbc18a0d255aadb477f546b31404b6947451aa8",
-    "src/components/live-workout.ts": "e65d32f3f3cbcd3e668364157913a6c9bb4249bd718cd4e1f83f7b1c28201c79",
+    "src/components/live-set-removal.ts": "43e045a329209ca35f5479ed3396aa0055c6b9a7f9957decc3713acf1722a538",
+    "src/components/live-workout.ts": "2cfe29a73ced6e2aa4ed10a99f485eaf60e62a6a29834b977a6a3247f78c05e2",
     "src/components/training-hub.ts": "ce13128b84701db9b849f8c63da293b33feca146b67299a4fff48b0b6850d17e",
     "src/data/exercises.ts": "d2137229a588e2a5b2566bb3afaa8fc785f9cc3b2c197e9d2d7f01b30d971b69",
     "src/state/live-workout.ts": "8fae3112e1f5d059cc94fcdd42583c9a5cd7285b0f275f3778ca023896b4ca00",
@@ -60,7 +61,7 @@
     "src/types/exercise.ts": "930c497a61d0895b527cb2910078cc1a8fb26bb2b0959842f995820410a4c1bc",
     "src/types/training.ts": "57dfec2b3957432f8547c1ce600758c58bc425136fe5892f290ebbe0323f62c2"
   },
-  "fingerprint": "9de3244d1fcaa25959f96913527e2682f55861662e552e8554813cecfd0eabfb",
+  "fingerprint": "9c1390a55263322435b14e87f73b9a4a92396e77b24a5c7b89d3c8b94d5374c3",
   "exerciseIds": [
     "ex-01",
     "ex-02",
@@ -84,7 +85,7 @@
     "ex-20"
   ],
   "artifacts": {
-    "index.html": "2cef71bc9ed916b0955c2da4ebf9538049feec5b636961094adab7b8ae4d237c",
+    "index.html": "aeba06d14ef7248eb2e21c32b372087b4731e7ed33a490133cf8dfc7fe81fe88",
     "revision.csv": "ba4b66eef1956b5fd05dc32bbca2c805e55c65263c04cbfc991738ffa89d7227",
     "observacion.csv": "c6402c119bea48c44489b0726a53de52d01afe1a31e26638346f34b1fedd4586"
   }

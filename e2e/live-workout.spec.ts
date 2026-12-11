@@ -155,6 +155,7 @@ test('gestiona catálogo real, sustitución, orden, series y cancelación confir
   await expect(live(page).locator('.live-set')).toHaveCount(2);
   await row(page, 1).getByText('Tipo, esfuerzo y notas', { exact: true }).click();
   await row(page, 1).getByRole('button', { name: 'Quitar serie', exact: true }).click();
+  await row(page, 1).getByRole('button', { name: 'Confirmar quitar serie', exact: true }).click();
   await expect(live(page).locator('.live-set')).toHaveCount(1);
   await live(page).getByRole('button', { name: 'Técnica e instrucciones', exact: true }).click();
   await expect(page.getByRole('dialog')).toBeVisible();await page.locator('.detail-favorite').click(); await page.keyboard.press('Escape');await expect(page.locator('#favorite-count')).toHaveText('1');await expect(live(page).getByRole('button',{name:'Técnica e instrucciones',exact:true})).toBeFocused();
