@@ -1,0 +1,92 @@
+# FitFinder — preparación comercial
+
+Auditoría del **10 de diciembre de 2026**, zona America/Costa_Rica. Base publicada `d7f8062`; esta etapa se desarrolla localmente y no autoriza publicación ni costos. Documento rector del diagnóstico; [estrategia](PRODUCT-STRATEGY.md), [roadmap](MASTER-ROADMAP.md), [benchmark](COMPETITIVE-BENCHMARK.md), [diseño](DESIGN-SYSTEM.md), [seguridad](SECURITY-PRIVACY.md), [IA](AI-ARCHITECTURE.md), [beta](BETA-LAUNCH-PLAN.md) y [negocio](BUSINESS-MODEL.md) son sus decisiones vinculadas.
+
+## Dictamen
+
+**Producto web funcional en fase de consolidación; no listo para lanzamiento comercial internacional.** Cuenta con recorrido operativo de fuerza, recursos visuales propios y amplia analítica local. Faltan validación con usuarios, revisión profesional del contenido, garantías suficientes de recuperación/continuidad, privacidad y soporte comercial. Estar publicado y pasar pruebas no demuestra retención, seguridad integral ni disposición a pagar.
+
+La siguiente prioridad elegida es **MR1: confianza en el entrenamiento**. Se resuelve una sobrescritura reproducible del historial desde pestañas obsoletas y se explican alcance local y recuperación. No añade otra sección funcional ni promete Cloud.
+
+## Método y alcance real
+
+Inspección de configuración, árbol de código, stores, componentes, motor local, gateway, respaldos, worker, pruebas y documentación histórica; revisión de la app publicada en navegador integrado (Explorar y Mi espacio, sin escrituras), más revisión local y E2E sintéticos de la etapa. Tres agentes reales aportaron investigación comercial, seguridad/IA y UX/accesibilidad/fitness; no constituyen revisiones profesionales humanas ni auditoría legal.
+
+El análisis estático identifica implementaciones y riesgos; las pruebas ejercitan escenarios determinados. No se auditó cada posible combinación de datos, todos los dispositivos, el proveedor real de IA, infraestructura privada ni mercado mediante entrevistas. No se usa VoiceOver; teclado físico iPhone/rotación/pinza omitidos previamente permanecen sin validar. Nunca presentar WebKit emulado como teléfono físico.
+
+## Inventario verificable
+
+| Área | Realmente disponible | Incompleto / riesgo y evidencia |
+| --- | --- | --- |
+| Biblioteca/anatomía | 20 ejercicios, filtros/favoritos, instrucciones, ilustraciones responsive, atlas frontal/posterior 7 grupos | Sin biblioteca profesional audiovisual ni revisión fitness/anatomía firmada. El modelo de series solo registra repeticiones/carga: no representa segundos de isométricos como Plancha; requiere evolución semántica antes de vender cobertura completa. `src/data/exercises.ts`, `docs/ILUSTRACIONES-ANATOMICAS.md` |
+| Planificación | Rutinas, grupos por día, agenda mensual, arrastre/alternativa, PDF ilustrado | Modelo flexible, aún no programa revisado. Concurrencia en rutinas pendiente. `src/state/routines.ts`, `docs/AGENDA-MENSUAL.md` |
+| Mi espacio | Perfil optativo, propuesta editable, registro real, agenda conectada | Reglas deterministas; primera sesión/longitud del espacio no validadas con usuarios. `src/components/training-hub.ts` |
+| Entrenamiento | Live por serie, kg/lb, descanso, pausa/interrupción, resumen, confirmación, recuperación | Avisos en fondo no garantizados; finalizar depende del almacenamiento. `src/state/live-workout.ts`, `docs/LIVE-WORKOUT.md` |
+| Historial | Diario, corrección agregada/por serie/metadatos, cancelar, undo de visita, repetir y comparar | Undo no permanente; datos de visita pueden perderse al cerrar. `docs/DIARIO-ENTRENAMIENTOS.md`, `DATOS-DE-SESION.md`, `COMPARAR-SESIONES.md` |
+| Progress/Body | Series/reps/volumen/cargas/PR, filtros, heatmap, distribución de actividad y comparación real | No biometría ni recuperación fisiológica; catálogo/grupo principal limita interpretación. `src/assistant/progress-analytics.ts`, `body-analytics.ts` |
+| Portabilidad | JSON integral v2 + v1, validación/preview, sesiones activas aparte | Texto sin cifrar; 1 MB; persistencia multiclave no atómica. `src/services/backup.ts`, `docs/RESPALDO-INTEGRAL.md` |
+| Offline/PWA | Descarga opt-in estática, integridad/reparación, apertura offline, protección de actualizaciones | Cache no respalda datos; PDF/IA remota necesitan red. Manifest no prueba app nativa/instalación física. `src/offline/worker.js`, `docs/OFFLINE-READY.md` |
+| Cloud/cuentas | No implementadas | No auth individual, sincronización, recuperación de cuenta ni servidor de datos de entrenamiento |
+| IA | Motor local + endpoint opcional validado, confirmación humana | No Coach autónomo ni proveedor real evaluado; token compartido solo pruebas. `server/workout.mjs`, `docs/AI-ARCHITECTURE.md` |
+| Calidad/seguridad | TS, CI, tests, presupuestos, validación de datos, recursos diferidos | Sin auditoría WCAG/penetración integral, riesgo de concurrencia y operación. Ver `SECURITY-PRIVACY.md` |
+| Negocio | Web publicada e identidad Signature | Sin cohorte, funnel, métricas de campo, pagos, soporte comercial o revisión legal acreditados |
+
+## Arquitectura y datos
+
+Vite/TypeScript sin framework UI, estado por stores y render imperativo; componentes pesados/analítica/PDF diferidos. `localStorage` es fuente de verdad por origen/navegador; copias defensivas/validadores protegen contratos, pero no hay transacciones, lock compartido ni sync. IndexedDB transaccional es una opción de MR2, no trabajo ya realizado. Modelo incluye detalle de sets y compatibilidad agregada, fechas civiles y kg canónicos; no convertir datos agregados en exactitud inventada.
+
+La pasarela de IA es opcional y separada; no almacena historia en Cloud. Dependencias pequeñas, lockfile y Node 22 en CI. Los presupuestos iniciales dejan poco margen: nuevas superficies deberán diferirse/reutilizarse. No aumentar límites para esconder crecimiento.
+
+## Evidencia publicada e histórica
+
+[Producción](https://fit-finder-coral.vercel.app/) inspeccionada en navegador integrado: catálogo completo y Mi espacio vacío muestran biblioteca y circuito de acciones; no se introdujeron fixtures ni modificaron datos reales. Base de publicación previa: [Actions #27 correcto](https://github.com/lizctrl/FitFinder/actions/runs/48715065922), [Vercel Ready](https://vercel.com/virtual-buddy/fit-finder/DJubchuAd52KUXCzeiG2tq1JauJN), 18/18 recorridos aislados de producción en la verificación anterior. [Acta conservada](releases/comparison-production.json). Esta auditoría no repite una publicación ni atribuye MR1 a producción.
+
+[ETAPAS](ETAPAS.md) es archivo histórico; sus descripciones no equivalen a aceptación comercial. Se corrige el estado de Comparar sesiones, ya publicado. MASTER-ROADMAP pasa a gobernar prioridades nuevas, evitando nueve planes duplicados.
+
+## MR1 — entrega local
+
+- Reutiliza comparación con el último snapshot persistido antes de **guardar perfil, registrar, importar y borrar**; correcciones usan la misma guarda. Bloquea si otra pestaña cambió el disco o la lectura falla, antes de mutar el borrador.
+- Conserva memoria si falla la cuota y permite exportar esa visita (campos sin confirmar excluidos); ante conflicto no recarga ni fusiona automáticamente, explica exportar antes de recargar. Una copia de visita puede ser antigua: no sustituir con ella datos nuevos sin revisar.
+- Formularios y respaldo integral muestran el motivo real; guardan entradas/selección para revisión. El respaldo se rechaza antes de añadir favoritos/rutinas si training detecta conflicto.
+- Junto al siguiente paso se indica almacenamiento por navegador y enlace a respaldo; sección de privacidad explica falta de cuenta/sync y riesgo al borrar navegador.
+
+Límite preciso: snapshot previo no es compare-and-swap atómico; carreras simultáneas estrictas y mutaciones de rutinas/favoritos siguen pendientes. El borrado explícito de JSON corrupto original se conserva comparando el texto ilegible observado; si cambió o el acceso está bloqueado, se rechaza. No se cambia schema, catálogo, cálculos ni proveedor. Ver pruebas y capturas al cierre de esta etapa.
+
+## Puertas y próximos compromisos
+
+P0: cerrar S2/S3/S8 y demostrar restauración completa; profesional fitness designado revisa contenido; observación del circuito y canal de incidencias antes de ampliar beta. P1: mejorar fricción con evidencia y cerrar accesibilidad verificable. Antes de cobrar continuidad, Cloud/auth/propiedad/recuperación operativas y costo autorizado; definir aviso/soporte y mercados con asesoría pertinente. No invitar, contratar, publicar ni habilitar IA pagada desde este plan.
+
+Métricas actuales de mercado: **desconocidas**. Métricas propuestas y umbrales en BETA-LAUNCH-PLAN; pérdida silenciosa bloquea expansión incluso con tests verdes. El objetivo comercial es uso repetido y confianza, no un contador de funcionalidades.
+
+## Validación final de MR1
+
+Compilación local final, sin publicación ni cambios a datos personales de producción. [Resumen reproducible](market/validation-summary.json).
+
+| Comprobación | Resultado final | Límite de interpretación |
+| --- | --- | --- |
+| `npm test` | **151/151**, cero fallos/skips | Validación de contratos/cálculos; no eficacia fitness |
+| `npx playwright test` | **154/154**, sin retries; 1,1 min | Chromium escritorio y WebKit iPhone 13 emulado, datos aislados |
+| Nuevos recorridos de datos | **16/16** dentro de la suite | Perfil/registro/importar/borrar/backup obsoletos, recuperación exportable, teclado/320 px/alto contraste y JSON corrupto |
+| Carga local | **6/6**, 7,2 s | Laboratorio aislado, no métricas de campo ni iPhone físico |
+| TS/Vite/offline | Aprobado | 98 recursos estáticos, 2.514.539 bytes; versión `47520c3a26c8d8bc` |
+| Presupuesto inicial gzip | JS **49.834 / 50.000**; CSS **21.147 / 22.000** bytes | Solo 166 bytes de margen JS: diferir/reorganizar antes de crecer, no elevar límite sin decisión |
+| `npm audit` producción y completo | **0 vulnerabilidades conocidas reportadas** | Avisos disponibles en npm al consultar; no certificación de seguridad |
+| Documentación/diff | 9 documentos estratégicos, enlaces locales correctos, `git diff --check` limpio | Riesgos externos y humanos siguen abiertos |
+
+Las primeras ejecuciones nuevas revelaron carreras en el **test** al alternar un panel que la navegación ya abre y al recargar la misma URL en WebKit. Se corrigieron esperas/navegación, sin ocultar fallos mediante retries. La revisión adicional añadió conservación del borrado explícito de JSON corrupto y aclaró que exportar excluye campos no confirmados. La suite final anterior es posterior a esos cambios.
+
+### Capturas reales y revisión visual
+
+Datos **sintéticos QA**, origen local `127.0.0.1:5196`, sin fixtures en el navegador compartido de producción. Las dos vistas de Mi espacio se revisaron en navegador integrado con viewport solicitado 1440×1000 y 390×844. Se comprobó el enlace por teclado y se restituyó el viewport. No se retocaron esas capturas.
+
+![Mi espacio: alcance local y acceso a respaldo](market/home-desktop.jpg)
+
+[Mi espacio móvil](market/home-mobile.jpg) · [Conflicto de registro en Chromium](market/protected-chromium-desktop.png) · [Conflicto de registro en WebKit móvil emulado](market/protected-webkit-mobile.png).
+
+Las capturas de conflicto son del formulario completo en E2E aislado; se ocultaron únicamente `.site-header,.skip-link` durante la captura para evitar solapamiento de elementos fijos. No representan pantalla completa ni teléfono físico. Se revisaron mensaje, entradas preservadas y acciones. Los números QA no son estadísticas de uso real.
+
+### Archivos de la etapa
+
+Código: `src/state/training.ts`, `src/services/storage.ts`, `src/components/training-hub.ts`, `src/components/backup-panel.ts`, `src/styles/premium.css`. Pruebas: `tests/training.test.mjs`, `e2e/data-safety.spec.ts`. Estrategia: los nueve documentos enlazados al inicio. Integración documental: README, ETAPAS, EVOLUCION-2026-12, COMPARAR-SESIONES; evidencia en `docs/market/` y acta histórica de publicación en `docs/releases/comparison-production.json`.
+
+MR1 queda **validado localmente y preparado para publicar mediante autorización posterior**. No transforma el producto en comercialmente listo ni cierra S2–S8. La próxima etapa propuesta es MR2: integridad y portabilidad completas; beta y revisión profesional mantienen sus puertas explícitas.

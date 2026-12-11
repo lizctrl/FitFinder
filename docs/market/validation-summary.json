@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-10",
+  "timezone": "America/Costa_Rica",
+  "baseline": "d7f8062",
+  "publication": "not requested; local only",
+  "unit": {
+    "passed": 151,
+    "failed": 0,
+    "skipped": 0
+  },
+  "e2e": {
+    "passed": 154,
+    "failed": 0,
+    "retries": 0,
+    "newDataSafetyChecks": 16,
+    "projects": [
+      "Chromium desktop",
+      "WebKit iPhone 13 emulated"
+    ]
+  },
+  "loadLab": {
+    "passed": 6,
+    "samples": [
+      {
+        "project": "desktop-lab",
+        "run": 1,
+        "lcpMs": 148,
+        "cls": 0,
+        "domContentLoadedMs": 41.30000001192093,
+        "sampledAtMs": 630.3000000119209,
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "dpr": 1
+        },
+        "decodedResourceBytes": 516800,
+        "resources": 30
+      },
+      {
+        "project": "desktop-lab",
+        "run": 2,
+        "lcpMs": 112,
+        "cls": 0,
+        "domContentLoadedMs": 26.600000023841858,
+        "sampledAtMs": 605.3000000119209,
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "dpr": 1
+        },
+        "decodedResourceBytes": 516800,
+        "resources": 30
+      },
+      {
+        "project": "desktop-lab",
+        "run": 3,
+        "lcpMs": 96,
+        "cls": 0,
+        "domContentLoadedMs": 29.5,
+        "sampledAtMs": 600.3999999761581,
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "dpr": 1
+        },
+        "decodedResourceBytes": 516800,
+        "resources": 30
+      },
+      {
+        "project": "mobile-lab",
+        "run": 1,
+        "lcpMs": 72,
+        "cls": 0,
+        "domContentLoadedMs": 28.099999994039536,
+        "sampledAtMs": 585.8000000119209,
+        "viewport": {
+          "width": 390,
+          "height": 664,
+          "dpr": 3
+        },
+        "decodedResourceBytes": 964338,
+        "resources": 18
+      },
+      {
+        "project": "mobile-lab",
+        "run": 2,
+        "lcpMs": 64,
+        "cls": 0,
+        "domContentLoadedMs": 23.299999982118607,
+        "sampledAtMs": 583.9000000059605,
+        "viewport": {
+          "width": 390,
+          "height": 664,
+          "dpr": 3
+        },
+        "decodedResourceBytes": 964338,
+        "resources": 18
+      },
+      {
+        "project": "mobile-lab",
+        "run": 3,
+        "lcpMs": 92,
+        "cls": 0,
+        "domContentLoadedMs": 39.20000001788139,
+        "sampledAtMs": 606.7000000178814,
+        "viewport": {
+          "width": 390,
+          "height": 664,
+          "dpr": 3
+        },
+        "decodedResourceBytes": 964338,
+        "resources": 18
+      }
+    ],
+    "fieldMetrics": false
+  },
+  "resources": [
+    "OK JS inicial gzip: 49,834 / 50,000 bytes",
+    "OK CSS inicial gzip: 21,147 / 22,000 bytes",
+    "OK Chunk JS gzip body-intelligence-DJ9MOSFE.js: 4,667 / 160,000 bytes",
+    "OK Chunk JS gzip html2canvas.esm-QH1iLAAe.js: 47,707 / 160,000 bytes",
+    "OK Chunk JS gzip index-C4KeymN7.js: 49,834 / 160,000 bytes",
+    "OK Chunk JS gzip index.es-B51YeznK.js: 53,458 / 160,000 bytes",
+    "OK Chunk JS gzip live-workout--mYbYdaF.js: 3,685 / 160,000 bytes",
+    "OK Chunk JS gzip live-workout-zHlNateU.js: 10,362 / 160,000 bytes",
+    "OK Chunk JS gzip offline-panel-44hJzIWi.js: 3,011 / 160,000 bytes",
+    "OK Chunk JS gzip progress-analytics-yuKJw574.js: 2,360 / 160,000 bytes",
+    "OK Chunk JS gzip progress-center-UqGrvuZa.js: 7,966 / 160,000 bytes",
+    "OK Chunk JS gzip purify.es-C5sFdLyp.js: 12,383 / 160,000 bytes",
+    "OK Chunk JS gzip routine-pdf-BnnslWyV.js: 128,963 / 160,000 bytes",
+    "OK Chunk JS gzip series-record-editor-DRXcjiHq.js: 2,356 / 160,000 bytes",
+    "OK Chunk JS gzip session-diary-DftOaunF.js: 6,009 / 160,000 bytes",
+    "OK Colección WebP completa: 2,113,872 / 2,500,000 bytes",
+    "OK Ilustración WebP más pesada: 96,728 / 120,000 bytes"
+  ],
+  "offlineBuild": "Offline: 98 recursos, 2514539 bytes, versión 47520c3a26c8d8bc",
+  "npmAudit": {
+    "productionKnownVulnerabilities": 0,
+    "allKnownVulnerabilities": 0
+  },
+  "physicalIPhoneTests": false,
+  "voiceOverUsed": false,
+  "externalCosts": false,
+  "productionDataModified": false
+}

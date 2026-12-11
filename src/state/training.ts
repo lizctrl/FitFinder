@@ -57,6 +57,15 @@ export function createTraining(allowedIds: readonly string[]) {
     if (saved) persistedSnapshot = JSON.stringify(data);
     warning = saved ? '' : 'Los cambios de perfil y sesiones funcionan en esta sesión. No se pudieron guardar en el navegador.';
   };
+  // Compare the last observed disk value, not the in-memory draft: quota failures
+  // must remain recoverable without permitting a stale tab to replace newer data.
+  const fresh = (eraseUnreadable = false): boolean => {
+    const latest = readStoredValue(TRAINING_KEY);
+    if (latest.ok && JSON.stringify(latest.value) === persistedSnapshot) return true;
+    if (eraseUnreadable && unreadable && !stored.ok && stored.raw !== undefined && !latest.ok && latest.raw === stored.raw) return true;
+    warning = 'El historial guardado cambió o no se pudo leer. No se aplicó esta acción. Exporta los datos de esta visita; los campos sin confirmar no se incluyen. Recarga después para revisar los datos de las otras pestañas.';
+    return false;
+  };
   function applyRecord(sessionId: string, exerciseId: string, values: Pick<SessionItem, 'sets' | 'reps' | 'loadKg' | 'setDetails'>, expected?: SessionItem): boolean {
     if (unreadable) return false;
     const index = data.sessions.findIndex(session => session.id === sessionId);
@@ -72,10 +81,7 @@ export function createTraining(allowedIds: readonly string[]) {
     delete item.setDetails;
     if (values.setDetails !== undefined) item.setDetails = values.setDetails.map(copyCompletedSet);
     if (!validSession(updated, allowed)) return false;
-    const latest = readStoredValue(TRAINING_KEY);
-    if (!latest.ok || JSON.stringify(latest.value) !== persistedSnapshot) {
-      warning = 'El historial guardado cambió o no se pudo leer. Recarga antes de corregir para conservar los datos de las otras pestañas.'; return false;
-    }
+    if (!fresh()) return false;
     data.sessions[index] = updated; persist(); return true;
   }
   const canImport = (value: unknown): value is TrainingData => {
@@ -88,13 +94,13 @@ export function createTraining(allowedIds: readonly string[]) {
     get data(): TrainingData { return structuredClone(data); },
     get warning(): string { return warning; },
     savePreferences(value: unknown): boolean {
-      if (unreadable || !validPreferences(value)) return false;
+      if (unreadable || !validPreferences(value) || !fresh()) return false;
       data.preferences = copyPreferences(value);
       persist();
       return true;
     },
     logWorkout(value: unknown): boolean {
-      if (unreadable || !validSession(value, allowed) || data.sessions.length >= 1000 || data.sessions.some(session => session.id === value.id)) return false;
+      if (unreadable || !validSession(value, allowed) || data.sessions.length >= 1000 || data.sessions.some(session => session.id === value.id) || !fresh()) return false;
       data.sessions.push(copySession(value));
       persist();
       return true;
@@ -120,13 +126,11 @@ export function createTraining(allowedIds: readonly string[]) {
       if (values.notes !== undefined) updated.notes = values.notes;
       if (values.durationSeconds !== undefined) updated.durationSeconds = values.durationSeconds;
       if (!validSession(updated, allowed)) return false;
-      const latest = readStoredValue(TRAINING_KEY);
-      if (!latest.ok || JSON.stringify(latest.value) !== persistedSnapshot) {
-        warning = 'El historial guardado cambió o no se pudo leer. Recarga antes de corregir para conservar los datos de las otras pestañas.'; return false;
-      }
+      if (!fresh()) return false;
       data.sessions[index] = copySession(updated); persist(); return true;
     },
     forget(): boolean {
+      if (!fresh(true)) return false;
       try { window.localStorage.removeItem(TRAINING_KEY); }
       catch { warning = 'No se pudieron borrar los datos guardados.'; return false; }
       data = { version: 1, preferences: null, sessions: [] };
@@ -136,7 +140,7 @@ export function createTraining(allowedIds: readonly string[]) {
       return true;
     },
     importData(value: unknown): boolean {
-      if (!canImport(value)) return false;
+      if (!canImport(value) || !fresh()) return false;
       const missing = value.sessions.filter(session => !data.sessions.some(existing => existing.id === session.id));
       data = { version: 1, preferences: data.preferences ?? (value.preferences ? copyPreferences(value.preferences) : null), sessions: [...data.sessions, ...missing.map(copySession)] };
       persist();

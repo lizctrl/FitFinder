@@ -151,6 +151,11 @@ Consulta de sesiones completas en Mi espacio, búsqueda sin acentos y fechas inc
 Nombre, fecha realizada, duración y notas desde el diario, con guardado explícito, cancelación y deshacer de la última corrección de la visita. Conserva series, cargas, origen y otros registros; mantiene segundos exactos al no cambiar minutos. Recalcula la actividad y se integra con respaldo y repetición. Rechaza editores/deshacer obsoletos y cambios consecutivos de otras pestañas; respaldo accesible ante fallos de persistencia. 141 pruebas, 130 E2E y seis cargas aprobadas; cuatro capturas, teclado/320 px/alto contraste y uso offline. [Entrega y límites](DATOS-DE-SESION.md). Publicado en `89c9e38`: CI #26 aprobado, Vercel Ready y 18/18 pruebas de producción aprobadas. [Acta](releases/session-edit-production.json).
 
 
-## Comparar sesiones — completado localmente
+## Comparar sesiones — publicado y verificado
 
-Comparación explícita de dos entrenamientos desde el diario, búsqueda y veinte opciones por página. Tarjetas de volumen y tablas de totales/ejercicios con diferencias B − A; ausencia diferenciada de cero y avisos sobre agregados y calentamientos. Se actualiza tras corregir/deshacer y funciona sin red después de preparar la descarga. Sin escrituras ni nuevas dependencias. 146 pruebas, 138 E2E y seis cargas aprobadas; ocho recorridos específicos finales y cuatro capturas. [Entrega y límites](COMPARAR-SESIONES.md). Preparado para publicar sobre `89c9e38`.
+Comparación explícita de dos entrenamientos desde el diario, búsqueda y veinte opciones por página. Tarjetas de volumen y tablas de totales/ejercicios con diferencias B − A; ausencia diferenciada de cero y avisos sobre agregados y calentamientos. Se actualiza tras corregir/deshacer y funciona sin red después de preparar la descarga. Sin escrituras ni nuevas dependencias. 146 pruebas, 138 E2E y seis cargas aprobadas; ocho recorridos específicos finales y cuatro capturas. [Entrega y límites](COMPARAR-SESIONES.md). Publicado en `d7f8062`: CI #27 aprobado, Vercel Ready y 18/18 pruebas de producción aprobadas. [Acta](releases/comparison-production.json).
+
+
+## Market Readiness MR1 — etapa local
+
+Nueva dirección integral: [diagnóstico comercial](MARKET-READINESS.md), [estrategia](PRODUCT-STRATEGY.md) y [roadmap maestro vigente](MASTER-ROADMAP.md). Se conservan estas entregas como archivo histórico. Protección uniforme del perfil/historial ante pestañas obsoletas, comunicación local y recuperación; benchmark de once referencias, riesgos, diseño, IA, beta y negocio. 151 pruebas de unidad, 154 E2E sin retries y seis cargas aprobadas; compilación, presupuestos, auditoría npm y revisión visual correctos. Capturas y límites en Market Readiness. No publicado; sin contratación ni costos externos.

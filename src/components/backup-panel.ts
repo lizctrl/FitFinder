@@ -60,7 +60,7 @@ export function createBackupPanel(container: HTMLElement, favorites: FavoritesSt
       status.textContent = 'No se puede añadir el entrenamiento: los datos actuales están protegidos o se superaría el límite de 1000 sesiones. No se añadió ningún dato.'; counts(pending); return;
     }
     const trainingPreview = pending.training ? previewTrainingImport(training.data, pending.training) : null;
-    if (pending.training && !training.importData(pending.training)) { status.textContent = 'No se pudo añadir el entrenamiento. No se añadió ningún dato.'; return; }
+    if (pending.training && !training.importData(pending.training)) { status.textContent = training.warning || 'No se pudo añadir el entrenamiento. No se añadió ningún dato.'; return; }
     const favoriteCount = pending.favorites.filter(id => !favorites.has(id)).length;
     const favoritesSaved = favorites.merge(pending.favorites);
     const routinesSaved = routines.appendImported(incoming);

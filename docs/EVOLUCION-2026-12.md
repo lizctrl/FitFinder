@@ -1,5 +1,7 @@
 # Evolución de FitFinder
 
+> Archivo histórico. El estado y las prioridades comerciales vigentes se mantienen en [Market Readiness](MARKET-READINESS.md) y [Master Roadmap](MASTER-ROADMAP.md); varias capacidades de esta revisión inicial evolucionaron posteriormente.
+
 Revisión del código y validación local del 9 de diciembre de 2026.
 
 ## Diagnóstico y alcance

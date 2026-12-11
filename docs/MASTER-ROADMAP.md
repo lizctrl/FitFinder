@@ -1,0 +1,57 @@
+# Roadmap maestro — preparación comercial
+
+10 de diciembre de 2026. Sustituye la cola de funcionalidades aisladas; [ETAPAS](ETAPAS.md) conserva entregas históricas. No autoriza publicación, contratación ni gasto. Estado real y evidencias en [Market Readiness](MARKET-READINESS.md).
+
+## Orden de inversión
+
+- **G0 / ahora:** integridad, recuperación y alcance de datos comprensible; cerrar riesgos de la experiencia existente.
+- **G1 / beta privada:** contenido revisado, circuito principal observado, onboarding ligero, accesibilidad y operación de incidentes. Los participantes no están reclutados.
+- **G2 / comercial:** continuidad/Cloud segura, recuperación, privacidad y soporte según lo prometido; pruebas de retención y precio antes de cobro.
+- **G3 / expansión:** integraciones, comunidad y B2B solamente tras consolidar G0–G2.
+
+Escala relativa de impacto/esfuerzo/riesgo: alto (A), medio (M), bajo (B). Costo incluye operación/contenido humano, no es cotización. P0 bloquea expansión; P1 habilita beta; P2 comercial; P3 posterior. No convertir el orden en fechas o compromisos de inversión.
+
+| Área | Estado auditado | Impacto / esfuerzo / riesgo / costo | Dependencias | Prioridad y alcance |
+| --- | --- | --- | --- | --- | --- |
+| 1. Signature Experience | Publicada; identidad y tokens, deuda CSS | A / M / M / B | Observación de tareas, presupuestos | P1: claridad del ciclo; pulir lo existente, sin otro rediseño masivo |
+| 2. Live Workout | Operativo con series, pausas, recuperación y resumen | A / M / A / B | Guardado fiable, pruebas móviles | P0: consolidar finalizar/recuperar; imprescindible beta |
+| 3. Cloud | Sin cuentas/sync operativo | A / A / A / M–A recurrente | Modelo datos, auth/propiedad, conflictos, privacidad, proveedor autorizado | P2: requisito antes de vender continuidad; diseñar después de integridad local, no simular backend |
+| 4. Onboarding/personalización | Perfil opcional y reglas; sin onboarding validado | A / M / M / B | Segmento, contenido revisado | P1: primera sesión y límites claros, sin cuestionario obligatorio |
+| 5. Goals/récords | PRs/cargas en Progress; no ciclo completo de objetivos | M / M / M / B | Cálculos/procedencia, observación | P2: no duplicar PR; metas solo si aportan retorno |
+| 6. Programs | Plantillas/propuestas, no programas firmados | A / A / A / M–A humano | Profesional fitness, versionado y revisión | P1: revisar ruta mínima antes beta; ampliar después |
+| 7. Audiovisual | Ilustraciones IA, sin vídeo profesional | A / A / A / A humano/derechos | Técnica, licencias, subtítulos, presupuesto | P1: revisar imágenes/instrucciones; biblioteca profesional P2 |
+| 8. Body Intelligence | Atlas original, actividad real por grupo principal | M / M / M / M humano | Revisión anatómica/terminología | P1: verificar alcance; no biometría/recuperación ficticia |
+| 9. AI Coach | Reglas + gateway opcional; sin herramientas autónomas | M / A / A / A variable | Cloud, presupuesto, evaluación fitness, permisos | P3: conservar local; no abrir proveedor público ni writes autónomos |
+| 10. Offline | Opt-in estático + datos locales | A / M / A / B | Integridad de assets/datos, actualización segura | P0–P1: restauración y límites; no prometer alarmas de fondo |
+| 11. PWA/móvil | Manifest/SW; sin apps nativas ni instalación física acreditada | A / A / M / M–A | Ciclo móvil observado y permisos de pruebas | P1 web responsive; P2 instalación; nativo P3 si evidencia |
+| 12. Seguridad/privacidad/accesibilidad | Controles parciales, riesgos S1–S8 | A / A / A / M humano | Inventario, pruebas, revisión especializada | P0: integridad; P1 beta; puerta de cualquier venta |
+| 13. Beta privada | Plan actual, sin cohorte validada | A / M / M / M tiempo | G0, contenido, soporte/consentimiento | P1: validar antes de monetizar |
+| 14. Pro/monetización | No pagos ni derechos de plan | M / A / A / M–A | Retorno, precio, Cloud/soporte, contratos | P2: investigación primero, no integrar cobro ahora |
+| 15. Integraciones | Sin integración deportiva operativa | M / A / A / M–A | API autorizada, privacidad, datos/unidades | P3 |
+| 16. Comunidad | No red social | B inicial / A / A / A moderación | Masa crítica, seguridad/moderación | P3 |
+| 17. Coach Pro | No multiusuario ni B2B operativo | M / A / A / A | Cloud/roles, consentimiento, soporte | P3: validar problema B2B separado |
+| 18. Marketing/crecimiento | Sitio público; no funnel medido | A / M / M / B→A | Propuesta y beta verificadas | P1 investigación/distribución manual; pauta P3 |
+
+## Etapas con criterios de aceptación
+
+### MR1 — Confianza en el entrenamiento (esta entrega local)
+
+Problema S1: perfil/registro/importación/borrado podían reemplazar historia más reciente desde una pestaña antigua. Unificar snapshot previo y mensajes de conflicto; conservar memoria y archivo de recuperación, sin recargar automáticamente. Mostrar alcance local y acceso a respaldo junto al siguiente paso.
+
+Aceptación: todas las mutaciones de training comprueban el disco antes de mutar; conflicto no cambia disco ni borrador; cuotas conservan recuperación; UI explica conflicto real; recarga muestra valor nuevo; Progress/Body/Live/corrección siguen pasando; sin dependencia/costo nuevo. Evidencia y límites en Market Readiness. No es transacción atómica ni arregla rutinas/favoritos.
+
+### MR2 — Integridad y portabilidad completas (siguiente propuesta)
+
+Cerrar S2/S3/S8 antes de ampliar beta: diseñar migración transaccional recuperable para rutinas/favoritos/training, considerar IndexedDB y alternativa para navegadores bloqueados; no migrar destruyendo originales. Respaldos grandes deben restaurarse sin truncar; probar cuotas por paso, cierre/recarga durante migración, corrupción y conflictos, con fixture de 1000 sesiones detalladas. Inventario de versiones y rollback comprobado. Decidir alcance antes de escribir una nueva capa.
+
+### MR3 — Una primera sesión comprensible
+
+Con profesional designado, revisar los 20 ejercicios y una ruta mínima. Resolver la semántica de isométricos (Plancha/Plancha lateral): el modelo actual solo tiene repeticiones/carga, sin duración por serie; no presentar repeticiones como segundos ni inventar volumen comparable. Migración, PDF, editor y analítica deben preservar datos anteriores y distinguir unidades. Observar preparar→Live→guardar→repetir, comprender plan vs realizado y datos locales, teclado/320 px/foco. Conservar funciones en vez de ocultarlas indiscriminadamente. Aceptación propuesta ≥80% activación sin ayuda y 100% comprensión de persistencia; no resultados actuales. Sin VoiceOver; exclusiones físicas documentadas.
+
+### MR4 — Beta y continuidad comercial
+
+Ejecutar cohortes y escenarios de BETA-LAUNCH-PLAN solo tras autorización de invitaciones. Si hay retorno, especificar Cloud: auth y ownership, versionado/idempotencia, offline outbox/conflicto, exportar/borrar, recuperación y costos autorizados. Antes de pago: auditoría seguridad, política/soporte, revisión fitness y prueba de valor/precio. Sin evidencia, iterar MR3 en lugar de construir expansión.
+
+## Control de cambios
+
+Cada etapa: problema observable → evidencia de fuente/UX → cambio acotado → pruebas/capturas → limitaciones → commit local limpio. Publicación siempre por instrucción expresa nueva. No usar el número de pruebas o módulos como indicador de éxito comercial. Gates y riesgos se revisan al cierre; no marcar pendientes externos como hechos terminados.

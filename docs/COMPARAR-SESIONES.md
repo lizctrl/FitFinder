@@ -58,3 +58,6 @@ Las capturas largas del panel ocultan temporalmente la cabecera/navegación fija
 `src/assistant/session-comparison.ts`, `src/components/session-comparison.ts/css`, integración en `session-diary.ts`, `tests/session-comparison.test.mjs` y `e2e/session-comparison.spec.ts`, más documentación y cuatro capturas.
 
 Reproducir con `npm test`, `npm run build`, `npm run check:resources`, `npx playwright test` y `npx playwright test --config=playwright.performance.config.ts`. `FITFINDER_COMPARE_CAPTURE=1` regenera las capturas al ejecutar los flujos de esta etapa.
+
+
+Actualización de publicación: `d7f8062` verificado en producción, GitHub Actions #27 correcto y Vercel Ready; 18/18 recorridos aislados sin reintentos. [Acta](releases/comparison-production.json). El resto describe la entrega y validación locales históricas.

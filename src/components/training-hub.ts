@@ -18,7 +18,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     <div class="hub-metrics" aria-label="Resumen de actividad"></div>
     <p class="hub-feedback" role="status" aria-live="polite"></p>
     <div class="hub-shortcuts" aria-label="Accesos a tu entrenamiento"><a class="secondary-button" href="#routines">Abrir mi plan ↗</a></div>
-    <section class="hub-card hub-next"><span class="eyebrow muted">HOY ES UN BUEN DÍA</span><h2>Tu siguiente paso</h2><p class="hub-coach"></p><p class="hub-today"></p></section>
+    <section class="hub-card hub-next"><span class="eyebrow muted">HOY ES UN BUEN DÍA</span><h2>Tu siguiente paso</h2><p class="hub-coach"></p><p class="hub-today"></p><p class="ff-progress-note">Tus datos se guardan en este navegador. <a href="#backups">Protege tu progreso con un respaldo</a>.</p></section>
     <section class="hub-week" aria-label="Distribución semanal guardada"></section>
     <details class="hub-card"><summary><span class="hub-section-number" aria-hidden="true">03</span><span>Tu perfil de entrenamiento<small>Tu punto de partida · Opcional</small></span></summary>
       <p>Se guarda solo al confirmar. Puedes usar el resto de FitFinder sin completar este perfil.</p>
@@ -49,7 +49,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       <div class="hub-log-items"></div><div class="hub-log-actions"><button type="submit" class="primary-button">Confirmar registro</button><p class="hub-log-status" role="status" tabindex="-1"></p></div></form></details>
     <section class="hub-card"><h2>Tu progreso registrado</h2><div class="hub-progress"></div></section>
     <details class="hub-card"><summary>Privacidad y datos de entrenamiento</summary>
-      <p>Puedes exportar perfil y sesiones solos aquí, o incluirlos en la copia integral de Datos y respaldo. Importar añade sesiones nuevas y conserva el perfil existente.</p>
+      <p>Tu perfil y tu historial se guardan en este navegador, sin cuenta ni sincronización entre dispositivos. Borrar los datos del navegador puede eliminarlos. Descarga un respaldo antes de cambiar de dispositivo o recargar si hay cambios sin guardar.</p><p>Puedes exportar perfil y sesiones solos aquí, o incluirlos en la copia integral de Datos y respaldo. Importar añade sesiones nuevas y conserva el perfil existente.</p>
       <button type="button" class="secondary-button hub-export">Exportar perfil y sesiones</button>
       <label>Importar perfil y sesiones<input class="hub-import" aria-describedby="hub-import-status" type="file" accept=".json,application/json" /></label><p class="hub-import-status" id="hub-import-status" role="status"></p>
       <details><summary>Borrar perfil y sesiones</summary><p>Esta acción borra el perfil y el registro de sesiones de este navegador.</p>
@@ -198,7 +198,8 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
   profile.addEventListener('submit', event => {
     event.preventDefault(); const data = new FormData(profile);
     const preferences = { goal: data.get('goal'), level: data.get('level'), focus: data.get('focus'), minutes: Number(data.get('minutes')), days: data.getAll('days'), equipment: data.getAll('equipment'), precaution: data.has('precaution') };
-    if (!data.has('consent') || !training.savePreferences(preferences)) { feedback.textContent = 'Elige al menos un día y un equipo y revisa los datos del perfil.'; return; }
+    if (!data.has('consent')) { feedback.textContent = 'Confirma si deseas guardar el perfil en este navegador.'; return; }
+    if (!training.savePreferences(preferences)) { feedback.textContent = training.warning || 'Elige al menos un día y un equipo y revisa los datos del perfil.'; return; }
     feedback.textContent = training.warning || 'Perfil guardado en este navegador.';
     refresh();
   });
@@ -332,7 +333,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       loadKg: row.querySelector<HTMLInputElement>('input[name="loadKg"]')!.valueAsNumber,
     }));
     const session: Session = { id: crypto.randomUUID(), date: date.value, name: choice.name.slice(0, 60), minutes: Number(field(log, 'minutes').value), items };
-    if (!training.logWorkout(session)) { logStatus.textContent = 'Marca al menos un ejercicio completado y revisa fecha, duración y valores.'; logStatus.focus(); return; }
+    if (!training.logWorkout(session)) { logStatus.textContent = training.warning || 'Marca al menos un ejercicio completado y revisa fecha, duración y valores.'; logStatus.focus(); return; }
     logStatus.textContent = training.warning || 'Entrenamiento registrado.';
     logStatus.focus();
     renderLog(); refresh();
@@ -350,7 +351,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     input.removeAttribute('aria-invalid');
     if (file.size > 1024 * 1024) { input.setAttribute('aria-invalid', 'true'); importStatus.textContent = 'El archivo debe ocupar hasta 1 MB.'; input.value = ''; return; }
     try {
-      if (!training.importData(JSON.parse(await file.text()))) throw new Error('Datos inválidos');
+      if (!training.importData(JSON.parse(await file.text()))) { importStatus.textContent = training.warning || 'No pudimos importar ese archivo. Revisa su formato y contenido.'; input.value = ''; return; }
       fillProfile(); refresh(); importStatus.textContent = training.warning || 'Datos importados.';
     } catch { input.setAttribute('aria-invalid', 'true'); importStatus.textContent = 'No pudimos importar ese archivo. Revisa su formato y contenido.'; }
     input.value = '';

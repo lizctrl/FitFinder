@@ -1,5 +1,9 @@
 # FitFinder
 
+## Preparación comercial
+
+La estrategia vigente y la siguiente prioridad se concentran en [Market Readiness](docs/MARKET-READINESS.md) y [Master Roadmap](docs/MASTER-ROADMAP.md). Las etapas anteriores conservan su evidencia histórica; no significan aceptación comercial. Esta etapa local refuerza la confianza del guardado y no está publicada.
+
 **[Ver FitFinder publicado](https://fit-finder-coral.vercel.app/)**
 
 Descubre ejercicios y construye rutinas a tu medida. Aplicación de portafolio desarrollada con **TypeScript y Vite**, sin framework de UI, con almacenamiento local y pasarela de IA opcional en servidor. Las cuentas y la sincronización permanecen pendientes.

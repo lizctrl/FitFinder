@@ -815,3 +815,6 @@ footer { min-height: 80px; color: var(--color-secondary); font-size: 11px; }
 
 /* Detailed records keep uniform editing as an explicit secondary choice. */
 .history-uniform>summary{cursor:pointer;min-height:44px;padding-block:12px}.history-uniform button{margin-block:12px}
+
+/* The local data notice must expose its recovery action as a link. */
+.hub-next .ff-progress-note a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }

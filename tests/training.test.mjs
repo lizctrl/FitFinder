@@ -24,7 +24,7 @@ function setup(blocked = false, fetchImpl = () => { throw Error('unexpected netw
   const state = load(new URL('../src/state/training.ts', import.meta.url));
   const routines = load(new URL('../src/state/routines.ts', import.meta.url)).createRoutines(exercises.map(exercise => exercise.id));
   const agents = load(new URL('../src/assistant/workout-agents.ts', import.meta.url));
-  return { state, agents, routines, exercises, hybrid: load(new URL('../src/assistant/hybrid.ts', import.meta.url)), create: () => state.createTraining(exercises.map(exercise => exercise.id)) };
+  return { storage, state, agents, routines, exercises, hybrid: load(new URL('../src/assistant/hybrid.ts', import.meta.url)), create: () => state.createTraining(exercises.map(exercise => exercise.id)) };
 }
 const preferences = () => ({ goal: 'Constancia', level: 'Principiante', days: ['Lunes', 'Miércoles'], minutes: 20, equipment: ['Peso corporal'], focus: 'Core', precaution: false });
 const session = () => ({ id: randomUUID(), date: '2026-01-01', name: 'Core', minutes: 20, items: [{ exerciseId: 'ex-18', sets: 3, reps: 12, loadKg: 0 }] });
@@ -250,4 +250,63 @@ test('correcciones sucesivas con cuota bloqueada conservan el desglose en memori
  const store=setup(true).create();const entry=session();store.logWorkout(entry);
  assert.equal(store.updateDetailedRecord(entry.id,'ex-18',[{kind:'work',reps:8,loadKg:.0001}]),true);const original=store.data.sessions[0].items[0];
  assert.equal(store.updateDetailedRecord(entry.id,'ex-18',[{kind:'warmup',reps:7,loadKg:0,note:'Sin carga'}],original),true);assert.ok(store.warning);assert.equal(store.data.sessions.length,1);assert.equal(store.data.sessions[0].items[0].setDetails[0].note,'Sin carga');
+});
+
+
+test('perfil, registro, importación y borrado rechazan pestañas obsoletas sin perder datos ni borradores', () => {
+  for (const action of ['profile', 'log', 'import', 'forget']) {
+    const env = setup(), stale = env.create(), current = env.create(), entry = session();
+    assert.equal(current.logWorkout(entry), true);
+    const beforeDisk = env.storage.get(env.state.TRAINING_KEY), beforeDraft = JSON.stringify(stale.data);
+    const result = action === 'profile' ? stale.savePreferences(preferences()) : action === 'log' ? stale.logWorkout(session()) : action === 'import' ? stale.importData({ version: 1, preferences: preferences(), sessions: [session()] }) : stale.forget();
+    assert.equal(result, false, action);
+    assert.match(stale.warning, /historial guardado cambió/);
+    assert.equal(env.storage.get(env.state.TRAINING_KEY), beforeDisk);
+    assert.equal(JSON.stringify(stale.data), beforeDraft);
+    const reloaded = env.create();
+    assert.equal(reloaded.savePreferences(preferences()), true);
+    assert.equal(reloaded.data.sessions[0].id, entry.id);
+  }
+});
+test('cambio remoto tras fallo de cuota conserva el borrador en memoria y el disco remoto', () => {
+  const env = setup(true), stale = env.create(), entry = session();
+  assert.equal(stale.logWorkout(entry), true);
+  const remote = { version: 1, preferences: null, sessions: [session()] };
+  env.storage.set(env.state.TRAINING_KEY, JSON.stringify(remote));
+  assert.equal(stale.savePreferences(preferences()), false);
+  assert.equal(stale.data.sessions[0].id, entry.id);
+  assert.equal(JSON.parse(env.storage.get(env.state.TRAINING_KEY)).sessions[0].id, remote.sessions[0].id);
+  assert.match(stale.warning, /Exporta los datos/);
+});
+test('lectura inválida posterior bloquea todas las escrituras incluso el borrado', () => {
+  const env = setup(), store = env.create(); store.logWorkout(session());
+  env.storage.set(env.state.TRAINING_KEY, '{incompleto');
+  const before = JSON.stringify(store.data);
+  assert.equal(store.savePreferences(preferences()), false);
+  assert.equal(store.logWorkout(session()), false);
+  assert.equal(store.importData({version: 1, preferences: null, sessions: []}), false);
+  assert.equal(store.forget(), false);
+  assert.equal(env.storage.get(env.state.TRAINING_KEY), '{incompleto');
+  assert.equal(JSON.stringify(store.data), before);
+});
+
+test('borrado remoto no permite resucitar perfil ni sesiones desde una pestaña antigua', () => {
+  for (const action of ['profile', 'log', 'import', 'forget']) {
+    const env = setup(), first = env.create(); first.logWorkout(session());
+    const stale = env.create(); assert.equal(first.forget(), true);
+    const before = JSON.stringify(stale.data);
+    const result = action === 'profile' ? stale.savePreferences(preferences()) : action === 'log' ? stale.logWorkout(session()) : action === 'import' ? stale.importData({version: 1, preferences: null, sessions: [session()]}) : stale.forget();
+    assert.equal(result, false); assert.equal(env.storage.has(env.state.TRAINING_KEY), false);
+    assert.equal(JSON.stringify(stale.data), before);
+  }
+});
+
+test('borrado explícito permite limpiar JSON corrupto original pero rechaza cambios posteriores', () => {
+  const env = setup(); env.storage.set(env.state.TRAINING_KEY, '{roto');
+  const original = env.create(); assert.equal(original.readable, false);
+  assert.equal(original.forget(), true); assert.equal(original.readable, true);
+  assert.equal(env.storage.has(env.state.TRAINING_KEY), false);
+  env.storage.set(env.state.TRAINING_KEY, '{roto'); const stale = env.create();
+  env.storage.set(env.state.TRAINING_KEY, '{otro'); assert.equal(stale.forget(), false);
+  assert.equal(env.storage.get(env.state.TRAINING_KEY), '{otro');
 });
