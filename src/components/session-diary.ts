@@ -1,3 +1,4 @@
+import { createSessionComparison } from './session-comparison';
 import { createSessionDetailsEditor } from './session-details-editor';
 import type { Session, SessionDetails } from '../types/training';
 import type { Exercise } from '../types/exercise';
@@ -26,6 +27,11 @@ export function createSessionDiary(host: HTMLElement, catalogue: Exercise[], his
   const backup = node('a', 'Respaldar los cambios de esta visita', 'secondary-button'); backup.href = '#backups'; backup.hidden = true;
   const undo = node('button', 'Deshacer cambios de sesión', 'secondary-button'); undo.type = 'button'; undo.hidden = true;
   host.replaceChildren(form, warning, editStatus, backup, undo, editorHost, status, list, pagination);
+  const comparisonHost = node('div'); status.before(comparisonHost);
+  const comparison = createSessionComparison(comparisonHost, catalogue, id => {
+    const trigger = [...list.querySelectorAll<HTMLButtonElement>('[data-compare-session]')].find(button => button.dataset.compareSession === id);
+    (trigger?.getClientRects().length ? trigger : query).focus();
+  });
   let lastChange: { previous: Session; expected: Session } | undefined;
   const editor = createSessionDetailsEditor(editorHost, (values, previous) => {
     const result = correct(previous.id, values, previous); editStatus.textContent = result.message;
@@ -78,6 +84,7 @@ export function createSessionDiary(host: HTMLElement, catalogue: Exercise[], his
         if (item.notes) exercise.append(node('p', item.notes, 'diary-note'));
         const correct = node('button', `Historial y corrección · ${names.get(item.exerciseId) ?? item.exerciseId}`, 'secondary-button'); correct.type = 'button'; correct.addEventListener('click', () => history(item.exerciseId, session.id)); exercise.append(correct); details.append(exercise);
       }
+      const compare = node('button', 'Comparar con otra sesión', 'secondary-button'); compare.type = 'button'; compare.dataset.compareSession = session.id; compare.addEventListener('click', () => comparison.open(session.id)); details.append(compare);
       const replay = node('button', 'Revisar para repetir', 'primary-button'); replay.type = 'button'; replay.addEventListener('click', () => repeat(session.id)); details.append(replay);
       details.append(node('p', 'Volumen: repeticiones × carga de cada serie, incluidos calentamientos. La fecha no indica una hora de realización.', 'diary-footnote'));
       }
@@ -94,5 +101,5 @@ export function createSessionDiary(host: HTMLElement, catalogue: Exercise[], his
   clear.addEventListener('click', () => { form.reset(); to.setCustomValidity(''); filters = { query: '', from: '', to: '' }; offset = 0; selected = undefined; display(); query.focus(); });
   newer.addEventListener('click', () => { offset -= 10; selected = undefined; display(); if (newer.disabled) { status.tabIndex = -1; status.focus(); } });
   older.addEventListener('click', () => { offset += 10; selected = undefined; display(); if (older.disabled) { status.tabIndex = -1; status.focus(); } });
-  return { render(value: readonly Session[], message = '') { sessions = value; warning.textContent = message; if (editor.activeId && !sessions.some(session => session.id === editor.activeId)) { editor.close(); undo.disabled = false; } if (lastChange && !sessions.some(session => session.id === lastChange!.previous.id)) { lastChange = undefined; undo.hidden = true; } if (!sessions.length) { backup.hidden = true; editStatus.textContent = ''; } display(); } };
+  return { render(value: readonly Session[], message = '') { sessions = value; warning.textContent = message; comparison.render(value); if (editor.activeId && !sessions.some(session => session.id === editor.activeId)) { editor.close(); undo.disabled = false; } if (lastChange && !sessions.some(session => session.id === lastChange!.previous.id)) { lastChange = undefined; undo.hidden = true; } if (!sessions.length) { backup.hidden = true; editStatus.textContent = ''; } display(); } };
 }

@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-10",
+  "stage": "Comparar sesiones",
+  "status": "local-ready",
+  "baseCommit": "89c9e38",
+  "unit": {
+    "passed": 146,
+    "failed": 0
+  },
+  "e2e": {
+    "passed": 138,
+    "failed": 0,
+    "retries": 0
+  },
+  "finalTargeted": {
+    "passed": 8,
+    "failed": 0,
+    "seconds": 5.8
+  },
+  "loadLab": {
+    "passed": 6,
+    "seconds": 6.6
+  },
+  "initialGzip": {
+    "js": 49537,
+    "css": 21132
+  },
+  "offline": {
+    "resources": 98,
+    "bytes": 2513820,
+    "version": "9d8e0194ade2aed8"
+  },
+  "limitations": [
+    "WebKit móvil emulado; sin pruebas físicas ni VoiceOver.",
+    "Comparación descriptiva de dos sesiones; selección durante la visita.",
+    "Duración comparada en minutos registrados; sin inferir precisión ausente.",
+    "Sin nuevas escrituras, sincronización o recomendaciones de carga."
+  ]
+}

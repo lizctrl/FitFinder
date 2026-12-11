@@ -251,3 +251,8 @@ Repetir entrenamiento publicado y verificado en `04a27f9`, CI #24, Vercel Ready 
 ### Datos de sesión — 10 de diciembre de 2026
 
 Diario publicado y verificado en `1a8bb9d`, CI #25, Vercel Ready y 14 pruebas de producción correctas. [Corregir datos de sesión](DATOS-DE-SESION.md) completa el diario con nombre, fecha realizada, duración y notas, guardado explícito, cancelar y deshacer. Conserva el desglose individual y los segundos cuando no cambian minutos; rechaza instantáneas obsoletas y cambios consecutivos de otras pestañas. Actualiza actividad, respaldos y repetición, sin modificar planes ni sesiones activas. 141 pruebas, 130 E2E y seis cargas aprobadas, cuatro capturas y uso offline/teclado/alto contraste. Etapa local lista para publicar; producción permanece en `1a8bb9d`.
+
+
+### Comparar sesiones — 10 de diciembre de 2026
+
+Corregir datos de sesión publicado y verificado en `89c9e38`, CI #26, Vercel Ready y 18 pruebas de producción correctas. [Comparar sesiones](COMPARAR-SESIONES.md) añade al diario la selección explícita de A/B, volumen visual, tablas de totales y ejercicios y diferencias descriptivas, sin equiparar ausencia con cero ni atribuir récords efectivos a calentamientos. Reutiliza los cálculos existentes; se actualiza tras corregir/deshacer y funciona offline tras preparar la descarga. 146 pruebas, 138 E2E, seis cargas y cuatro capturas; ocho flujos específicos finales. Etapa local preparada para publicación; producción permanece en `89c9e38`.

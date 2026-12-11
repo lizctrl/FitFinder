@@ -1,6 +1,6 @@
 # FitFinder — Corregir datos de sesión
 
-Etapa completada localmente el 10 de diciembre de 2026 sobre `1a8bb9d`. Lista para publicar; producción continúa en Diario de entrenamientos.
+Publicada y verificada en `89c9e38`: GitHub Actions #26 aprobado (3 min 58 s), Vercel Production Ready/Current y 18/18 pruebas de producción aprobadas. [Acta](releases/session-edit-production.json). Las mediciones y capturas siguientes documentan la entrega local original.
 
 ## Experiencia
 
