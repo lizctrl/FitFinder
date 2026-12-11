@@ -82,7 +82,11 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     if (diaryPanel) { diaryPanel.render(training.data.sessions, training.warning); return; }
     diaryLoading = true;
     void import('./session-diary').then(({ createSessionDiary }) => {
-      diaryPanel = createSessionDiary(diary.querySelector('.diary-content')!, catalogue, openHistory, repeatSession);
+      diaryPanel = createSessionDiary(diary.querySelector('.diary-content')!, catalogue, openHistory, repeatSession, (id, values, expected) => {
+        const ok = training.updateSessionDetails(id, values, expected);
+        if (ok) { refresh(); onChange(); }
+        return { ok, message: training.warning || (ok ? 'Datos de la sesión actualizados.' : 'No pudimos corregir esta sesión. Revisa los valores.'), persisted: ok && !training.warning };
+      });
       diaryPanel.render(training.data.sessions, training.warning);
     }).catch(() => { diary.querySelector('.diary-content')!.textContent = 'No pudimos abrir el diario. Cierra y vuelve a abrir este panel para reintentar.'; }).finally(() => { diaryLoading = false; });
   });

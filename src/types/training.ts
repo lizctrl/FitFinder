@@ -56,6 +56,7 @@ export interface Session {
   durationSeconds?: number;
   notes?: string;
 }
+export type SessionDetails = Pick<Session, 'name' | 'date' | 'minutes' | 'notes' | 'durationSeconds'>;
 export interface TrainingData {
   version: 1;
   preferences: Preferences | null;

@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-10",
+  "stage": "Corregir datos de sesión",
+  "status": "local-ready",
+  "baseCommit": "1a8bb9d",
+  "unit": {
+    "passed": 141,
+    "failed": 0
+  },
+  "e2e": {
+    "passed": 130,
+    "failed": 0,
+    "retries": 0,
+    "seconds": 56.3
+  },
+  "newFlows": 10,
+  "loadLab": {
+    "passed": 6,
+    "seconds": 6.4
+  },
+  "initialGzip": {
+    "js": 49535,
+    "css": 21132
+  },
+  "offline": {
+    "resources": 98,
+    "bytes": 2504320,
+    "version": "a8fc325843b33b9a"
+  },
+  "screenshots": [
+    "editor-chromium-desktop.png",
+    "editor-webkit-mobile.png",
+    "contrast-chromium-desktop.png",
+    "contrast-webkit-mobile.png"
+  ],
+  "limitations": [
+    "WebKit móvil emulado; sin pruebas físicas ni VoiceOver.",
+    "Deshacer y borradores duran durante la visita.",
+    "Sin transacciones atómicas entre pestañas ni sincronización.",
+    "El estado de Live Workout es independiente del historial corregido."
+  ]
+}

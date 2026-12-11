@@ -246,3 +246,8 @@ Live Workout `fa9a1ad`, Offline Ready `17bb9a6` y Corrección por serie `08e8bdf
 ### Diario de entrenamientos — 10 de diciembre de 2026
 
 Repetir entrenamiento publicado y verificado en `04a27f9`, CI #24, Vercel Ready y 22 pruebas de producción correctas. [Diario de entrenamientos](DIARIO-ENTRENAMIENTOS.md) añade consulta por sesión completa a Mi espacio, filtros inclusivos de fecha y búsqueda sin acentos, detalle diferido y navegación al registro exacto para corregir/deshacer o revisar antes de repetir. Usa los cálculos y almacenamiento existentes. 136 pruebas, 120 E2E y seis cargas aprobadas; uso offline, mil sesiones, teclado/alto contraste/320 px y cuatro capturas. Etapa local lista para publicar; producción permanece en `04a27f9`.
+
+
+### Datos de sesión — 10 de diciembre de 2026
+
+Diario publicado y verificado en `1a8bb9d`, CI #25, Vercel Ready y 14 pruebas de producción correctas. [Corregir datos de sesión](DATOS-DE-SESION.md) completa el diario con nombre, fecha realizada, duración y notas, guardado explícito, cancelar y deshacer. Conserva el desglose individual y los segundos cuando no cambian minutos; rechaza instantáneas obsoletas y cambios consecutivos de otras pestañas. Actualiza actividad, respaldos y repetición, sin modificar planes ni sesiones activas. 141 pruebas, 130 E2E y seis cargas aprobadas, cuatro capturas y uso offline/teclado/alto contraste. Etapa local lista para publicar; producción permanece en `1a8bb9d`.

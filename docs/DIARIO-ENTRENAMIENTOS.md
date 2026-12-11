@@ -1,6 +1,6 @@
 # FitFinder — Diario de entrenamientos
 
-Etapa completada localmente el 10 de diciembre de 2026 sobre `04a27f9`. Lista para publicar; esta entrega no modifica producción.
+Publicada y verificada en `1a8bb9d`: GitHub Actions #25 aprobado (4 min 31 s), Vercel Production Ready/Current y 14/14 pruebas de producción aprobadas. [Acta](releases/diary-production.json). Las mediciones y capturas siguientes documentan la entrega local original.
 
 ## Experiencia
 

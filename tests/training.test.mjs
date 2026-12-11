@@ -29,6 +29,30 @@ function setup(blocked = false, fetchImpl = () => { throw Error('unexpected netw
 const preferences = () => ({ goal: 'Constancia', level: 'Principiante', days: ['Lunes', 'Miércoles'], minutes: 20, equipment: ['Peso corporal'], focus: 'Core', precaution: false });
 const session = () => ({ id: randomUUID(), date: '2026-01-01', name: 'Core', minutes: 20, items: [{ exerciseId: 'ex-18', sets: 3, reps: 12, loadKg: 0 }] });
 
+test('metadatos de sesión conservan series, origen, identificador, otras sesiones y copias independientes', () => {
+  const env=setup(),store=env.create(),entry=session();entry.source='plan/grupo';entry.notes='Original';entry.durationSeconds=1201;entry.items[0].setDetails=Array.from({length:3},()=>({reps:12,loadKg:0,kind:'work',rpe:7,note:'Serie'}));store.logWorkout(entry);store.logWorkout({...session(),name:'Otra'});
+  const previous=store.data.sessions[0],other=JSON.stringify(store.data.sessions[1]);
+  assert.equal(store.updateSessionDetails(entry.id,{name:'Sesión corregida',date:'2026-02-28',minutes:35,durationSeconds:2100,notes:'Nueva'},previous),true);
+  const current=store.data.sessions[0];assert.equal(current.id,entry.id);assert.equal(current.source,'plan/grupo');assert.equal(JSON.stringify(current.items),JSON.stringify(previous.items));assert.equal(JSON.stringify(store.data.sessions[1]),other);assert.equal(env.create().data.sessions[0].notes,'Nueva');assert.equal(JSON.stringify(store.data),JSON.stringify(env.create().data));
+  assert.equal(store.updateSessionDetails(entry.id,previous,current),true);assert.equal(JSON.stringify(store.data.sessions[0]),JSON.stringify(previous));
+  previous.items[0].setDetails[0].reps=99;assert.equal(store.data.sessions[0].items[0].setDetails[0].reps,12);
+});
+test('metadatos inválidos no escriben: fecha imposible/futura, nombre, duración y notas',()=>{
+ const store=setup().create(),entry=session();store.logWorkout(entry);const previous=store.data.sessions[0],before=JSON.stringify(store.data);
+ for(const patch of [{name:' '},{name:'a'.repeat(61)},{date:'2026-02-30'},{date:'9999-12-31'},{minutes:0},{minutes:301},{minutes:1.5},{durationSeconds:18001},{durationSeconds:NaN},{notes:'x'.repeat(2001)}])assert.equal(store.updateSessionDetails(entry.id,{...previous,...patch},previous),false);
+ assert.equal(store.updateSessionDetails(entry.id,undefined,previous),false);assert.equal(JSON.stringify(store.data),before);
+});
+test('deshacer metadatos rechaza series corregidas después de guardar y respeta otras pestañas',()=>{
+ const env=setup(),store=env.create(),entry=session();store.logWorkout(entry);const old=store.data.sessions[0];store.updateSessionDetails(entry.id,{...old,name:'Nuevo'},old);const expected=store.data.sessions[0];store.updateRecord(entry.id,'ex-18',4,10,5);assert.equal(store.updateSessionDetails(entry.id,old,expected),false);assert.equal(store.data.sessions[0].items[0].sets,4);
+ const second=env.create(),remote=second.data.sessions[0];second.updateSessionDetails(entry.id,{...remote,notes:'Otra pestaña'},remote);const stale=store.data.sessions[0];assert.equal(store.updateSessionDetails(entry.id,{...stale,name:'Obsoleto'},stale),false);assert.match(store.warning,/historial guardado cambió/);assert.equal(env.create().data.sessions[0].notes,'Otra pestaña');
+});
+test('metadatos y deshacer funcionan en memoria con aviso ante cuota bloqueada',()=>{
+ const store=setup(true).create(),entry=session();store.logWorkout(entry);const previous=store.data.sessions[0];assert.equal(store.updateSessionDetails(entry.id,{...previous,name:'En memoria'},previous),true);assert.match(store.warning,/No se pudieron guardar/);const current=store.data.sessions[0];assert.equal(store.updateSessionDetails(entry.id,previous,current),true);assert.equal(store.data.sessions[0].name,previous.name);
+});
+test('metadatos preservan segundos exactos y permiten retirar notas opcionales sin inventar desglose',()=>{
+ const store=setup().create(),entry=session();entry.durationSeconds=1201;entry.notes='Nota';store.logWorkout(entry);const previous=store.data.sessions[0];const {notes,...values}=previous;assert.equal(store.updateSessionDetails(entry.id,{...values,name:'Con segundos'},previous),true);const current=store.data.sessions[0];assert.equal(current.durationSeconds,1201);assert.equal('notes' in current,false);assert.equal('setDetails' in current.items[0],false);
+});
+
 test('perfil optativo y sesiones persisten, validan, se exportan y se importan sin duplicar', () => {
   const env = setup();
   const store = env.create();

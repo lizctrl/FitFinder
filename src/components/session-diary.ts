@@ -1,4 +1,5 @@
-import type { Session } from '../types/training';
+import { createSessionDetailsEditor } from './session-details-editor';
+import type { Session, SessionDetails } from '../types/training';
 import type { Exercise } from '../types/exercise';
 import { diarySessions, sessionDigest } from '../assistant/session-diary';
 import { isRoutineDate, routineDateLabel } from '../types/routine';
@@ -8,7 +9,7 @@ const node = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '', classNam
   const el = document.createElement(tag); el.textContent = text; el.className = className; return el;
 };
 const number = (value: number) => new Intl.NumberFormat('es', { maximumFractionDigits: 8 }).format(value);
-export function createSessionDiary(host: HTMLElement, catalogue: Exercise[], history: (id: string, sessionId: string) => void, repeat: (id: string) => void) {
+export function createSessionDiary(host: HTMLElement, catalogue: Exercise[], history: (id: string, sessionId: string) => void, repeat: (id: string) => void, correct: (id: string, values: SessionDetails, expected: Session) => { ok: boolean; message: string; persisted: boolean }) {
   const form = node('form', '', 'diary-filters'); form.setAttribute('aria-label', 'Filtrar diario');
   const field = (title: string, type: string) => { const label = node('label', title); const input = node('input'); input.type = type; label.append(input); form.append(label); return input; };
   const query = field('Buscar en el diario', 'search'); query.placeholder = 'Nombre, ejercicio o grupo muscular';
@@ -21,7 +22,29 @@ export function createSessionDiary(host: HTMLElement, catalogue: Exercise[], his
   const pagination = node('div', '', 'diary-pagination');
   const newer = node('button', 'Sesiones más recientes', 'secondary-button'); const older = node('button', 'Sesiones anteriores', 'secondary-button');
   newer.type = older.type = 'button'; pagination.append(newer, older);
-  host.replaceChildren(form, warning, status, list, pagination);
+  const editorHost = node('div'); const editStatus = node('p'); editStatus.className = 'session-edit-status'; editStatus.setAttribute('role', 'status'); editStatus.tabIndex = -1;
+  const backup = node('a', 'Respaldar los cambios de esta visita', 'secondary-button'); backup.href = '#backups'; backup.hidden = true;
+  const undo = node('button', 'Deshacer cambios de sesión', 'secondary-button'); undo.type = 'button'; undo.hidden = true;
+  host.replaceChildren(form, warning, editStatus, backup, undo, editorHost, status, list, pagination);
+  let lastChange: { previous: Session; expected: Session } | undefined;
+  const editor = createSessionDetailsEditor(editorHost, (values, previous) => {
+    const result = correct(previous.id, values, previous); editStatus.textContent = result.message;
+    if (result.ok) {
+      const expected = sessions.find(session => session.id === previous.id)!;
+      lastChange = { previous, expected: structuredClone(expected) }; editor.close(); undo.hidden = false; undo.disabled = false; backup.hidden = result.persisted; display();
+    }
+    editStatus.focus();
+  }, () => {
+    const id = editor.activeId; editor.close(); undo.disabled = false; editStatus.textContent = 'Cambios de sesión cancelados. El registro se conserva.'; display();
+    ([...list.querySelectorAll<HTMLButtonElement>('[data-edit-session]')].find(button => button.dataset.editSession === id) ?? query).focus();
+  });
+  undo.addEventListener('click', () => {
+    if (!lastChange) return;
+    const { previous, expected } = lastChange;
+    const result = correct(previous.id, previous, expected); editStatus.textContent = result.ok && result.persisted ? 'Cambios de sesión deshechos.' : result.message;
+    if (result.ok) { lastChange = undefined; undo.hidden = true; backup.hidden = result.persisted; display(); }
+    editStatus.focus();
+  });
   let sessions: readonly Session[] = []; let offset = 0; let selected: string | undefined;
   let filters = { query: '', from: '', to: '' };
   const names = new Map(catalogue.map(ex => [ex.id, ex.name]));
@@ -36,6 +59,10 @@ export function createSessionDiary(host: HTMLElement, catalogue: Exercise[], his
       const time = node('time', routineDateLabel(session.date)); time.dateTime = session.date;
       const title = node('h3', session.name); const digest = sessionDigest(session);
       card.append(time, title, node('p', `${digest.exercises} ${digest.exercises === 1 ? 'ejercicio' : 'ejercicios'} · ${digest.sets} series · ${digest.reps} repeticiones`, 'diary-stats'), node('p', `${number(digest.volumeKg)} kg·rep de volumen · ${session.durationSeconds !== undefined ? `${Math.floor(session.durationSeconds / 60)} min ${session.durationSeconds % 60} s activos` : `${session.minutes} min registrados`}`, 'diary-stats'));
+      const edit = node('button', 'Corregir datos de sesión', 'secondary-button'); edit.type = 'button'; edit.dataset.editSession = session.id; edit.disabled = !!editor.activeId;
+      edit.setAttribute('aria-label', `Corregir datos de ${session.name}, ${routineDateLabel(session.date)}`);
+      edit.addEventListener('click', () => { undo.disabled = true; editStatus.textContent = ''; editor.open(session); for (const button of list.querySelectorAll<HTMLButtonElement>('[data-edit-session]')) button.disabled = true; });
+      card.append(edit);
       const details = node('details'); details.open = selected === session.id;
       details.append(node('summary', `Ver sesión · ${session.name}`));
       details.addEventListener('toggle', () => { if (details.open) { selected = session.id; populate(); } else if (selected === session.id) selected = undefined; });
@@ -67,5 +94,5 @@ export function createSessionDiary(host: HTMLElement, catalogue: Exercise[], his
   clear.addEventListener('click', () => { form.reset(); to.setCustomValidity(''); filters = { query: '', from: '', to: '' }; offset = 0; selected = undefined; display(); query.focus(); });
   newer.addEventListener('click', () => { offset -= 10; selected = undefined; display(); if (newer.disabled) { status.tabIndex = -1; status.focus(); } });
   older.addEventListener('click', () => { offset += 10; selected = undefined; display(); if (older.disabled) { status.tabIndex = -1; status.focus(); } });
-  return { render(value: readonly Session[], message = '') { sessions = value; warning.textContent = message; display(); } };
+  return { render(value: readonly Session[], message = '') { sessions = value; warning.textContent = message; if (editor.activeId && !sessions.some(session => session.id === editor.activeId)) { editor.close(); undo.disabled = false; } if (lastChange && !sessions.some(session => session.id === lastChange!.previous.id)) { lastChange = undefined; undo.hidden = true; } if (!sessions.length) { backup.hidden = true; editStatus.textContent = ''; } display(); } };
 }

@@ -1,6 +1,6 @@
 import { difficulties, equipmentOptions, muscleGroups } from '../types/exercise';
 import { weekdays } from '../types/routine';
-import { goals, validSetDetails, copySessionItem, copyCompletedSet, type CompletedSet, type SessionItem, type Preferences, type Session, type TrainingData } from '../types/training';
+import { goals, validSetDetails, copySessionItem, copyCompletedSet, type CompletedSet, type SessionItem, type Preferences, type Session, type SessionDetails, type TrainingData } from '../types/training';
 import { readStoredValue, writeStoredValue } from '../services/storage';
 
 export const TRAINING_KEY = 'fitfinder.training.v1';
@@ -105,6 +105,26 @@ export function createTraining(allowedIds: readonly string[]) {
     updateDetailedRecord(sessionId: string, exerciseId: string, details: unknown, expected?: SessionItem): boolean {
       if (!Array.isArray(details) || !validSetDetails(details, details.length)) return false;
       return applyRecord(sessionId, exerciseId, { sets: details.length, reps: details[0].reps, loadKg: Math.max(...details.map(set => set.loadKg)), setDetails: details }, expected);
+    },
+    updateSessionDetails(sessionId: string, values: SessionDetails, expected: Session): boolean {
+      if (unreadable || !record(values) || !validSession(expected, allowed)) return false;
+      const index = data.sessions.findIndex(session => session.id === sessionId);
+      const current = data.sessions[index];
+      if (!current) return false;
+      if (JSON.stringify(copySession(current)) !== JSON.stringify(copySession(expected))) {
+        warning = 'Esta sesión cambió después de abrir el editor. Cancela y vuelve a abrirla para revisar sus datos.'; return false;
+      }
+      const updated = copySession(current);
+      Object.assign(updated, { name: values.name, date: values.date, minutes: values.minutes });
+      delete updated.notes; delete updated.durationSeconds;
+      if (values.notes !== undefined) updated.notes = values.notes;
+      if (values.durationSeconds !== undefined) updated.durationSeconds = values.durationSeconds;
+      if (!validSession(updated, allowed)) return false;
+      const latest = readStoredValue(TRAINING_KEY);
+      if (!latest.ok || JSON.stringify(latest.value) !== persistedSnapshot) {
+        warning = 'El historial guardado cambió o no se pudo leer. Recarga antes de corregir para conservar los datos de las otras pestañas.'; return false;
+      }
+      data.sessions[index] = copySession(updated); persist(); return true;
     },
     forget(): boolean {
       try { window.localStorage.removeItem(TRAINING_KEY); }
