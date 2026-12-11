@@ -117,3 +117,7 @@ Se utilizaron agentes reales para motor/temporizadores/persistencia, esquema/ana
 ## Material antes de comenzar
 
 [MR3.6](EQUIPMENT-READINESS.md) enumera el equipo de la sesión preparada y de cada ejercicio/alternativa, incluyendo banco y soportes cuando corresponden a la variante. Los planes e historiales anteriores conservan sus prescripciones e IDs. No se infiere inventario ni se eliminan ejercicios del plan por el perfil. Sin publicar.
+
+## Repeticiones por lado
+
+[MR3.7](REPETITIONS-BY-SIDE.md) permite declarar ambos lados iguales, solo izquierdo o solo derecho en las cuatro variantes incluidas. Ausencia de modalidad conserva el conteo anterior. Series y cargas no se duplican; solo las repeticiones de `each` suman ambos lados. Completar/confirmar, recuperación y repetición conservan esa declaración. Récords convencionales no mezclan modalidades. Sin publicar.

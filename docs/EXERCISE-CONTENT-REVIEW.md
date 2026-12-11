@@ -52,3 +52,7 @@ Sin VoiceOver. Sin repetir pruebas físicas de teclado, rotación o pinza omitid
 ## Nota posterior — MR3.6
 
 [Equipamiento de variantes](EQUIPMENT-READINESS.md) resuelve localmente la confusión de barra fija y el inventario secundario de banco/soportes en propuestas, conservando este diagnóstico histórico. No aprueba técnica ni ilustraciones. Duración está implementada desde MR3.2; conteo unilateral y revisión profesional continúan pendientes.
+
+## Nota posterior — MR3.7
+
+[Conteo por lado](REPETITIONS-BY-SIDE.md) añade una declaración explícita en Zancadas, Abducción, Remo y Dead bug, sin reinterpretar datos existentes. Resuelve el soporte operativo de modalidad; la definición profesional de ciclo alterno, revisión de técnica/imágenes y observación de usuarios siguen abiertas.

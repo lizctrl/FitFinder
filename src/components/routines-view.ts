@@ -1,4 +1,4 @@
-import { isTimedExercise } from '../types/training';
+import { isUnilateralExercise, setMeasurement, isTimedExercise } from '../types/training';
 import type { Session } from '../types/training';
 import type { LivePreparation } from '../types/live-workout';
 import { responsiveIllustration } from './responsive-illustration';
@@ -224,12 +224,14 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
             number.setAttribute('aria-label', `${label} de ${exercise.name}`); field.append(number); form.append(field); return number;
           };
           const sets = numberField('Series', item.sets, 50); const reps = numberField(item.durationSeconds!==undefined?'Duración por serie (segundos)':'Repeticiones', item.durationSeconds??item.reps, item.durationSeconds!==undefined?3600:100);
+          let repSide=item.repSide;
           const rest = numberField('Descanso (seg)', item.restSeconds ?? 60, 300, 0);
           const save = document.createElement('button'); save.type = 'submit'; save.className = 'secondary-button'; save.textContent = 'Guardar'; save.setAttribute('aria-label', `Guardar series y ${item.durationSeconds!==undefined?'segundos':'repeticiones'} de ${exercise.name}`); form.append(save);
           form.addEventListener('submit', event => {
-            event.preventDefault(); const result = store.update(routine.id, exercise.id, sets.valueAsNumber, item.durationSeconds!==undefined?0:reps.valueAsNumber, group?.id, rest.valueAsNumber, item.durationSeconds!==undefined?reps.valueAsNumber:undefined); report(result, localStatus);
+            event.preventDefault(); const result = store.update(routine.id, exercise.id, sets.valueAsNumber, item.durationSeconds!==undefined?0:reps.valueAsNumber, group?.id, rest.valueAsNumber, item.durationSeconds!==undefined?reps.valueAsNumber:undefined,repSide??null); report(result, localStatus);
             if (result.ok) { sets.defaultValue = sets.value; reps.defaultValue = reps.value; rest.defaultValue = rest.value; setMeta(store.list.find(item => item.id === routine.id)!); }
           });
+          if(isUnilateralExercise(exercise.id)){const mode=action(`Conteo: ${setMeasurement(item)} · Cambiar lado`,()=>{mode.disabled=true;void import('./rep-side-control').then(({createRepSideControl})=>{const field=createRepSideControl(repSide,value=>{repSide=value;});form.insertBefore(field,save);field.querySelector('select')!.focus();}).catch(()=>{mode.disabled=false;localStatus.textContent='No se pudo abrir el conteo. Reintenta con conexión o prepara la app sin conexión.';});},'secondary-button');form.append(mode);}
           if(isTimedExercise(exercise.id)&&item.durationSeconds===undefined){const convert=action('Preparar en segundos (30 s editables)',()=>{report(store.update(routine.id,exercise.id,item.sets,0,group?.id,item.restSeconds,30),localStatus);render(routine.id,group?.id);},'secondary-button');form.append(convert);}
           const remove = action('Quitar', () => { report(store.removeExercise(routine.id, exercise.id, group?.id)); render(routine.id, group?.id); }, 'text-button danger-button');
           remove.setAttribute('aria-label', `Quitar ${exercise.name} de ${routine.name}`);

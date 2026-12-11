@@ -1,4 +1,6 @@
+import type { RepSide } from './training';
 export interface RoutineItem {
+  repSide?: RepSide;
   durationSeconds?: number;
   exerciseId: string;
   sets: number;

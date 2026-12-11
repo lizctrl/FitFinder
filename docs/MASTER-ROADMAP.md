@@ -71,3 +71,7 @@ Cada etapa: problema observable → evidencia de fuente/UX → cambio acotado �
 ### MR3.6 — Equipamiento coherente con la variante (local)
 
 [Material antes de entrenar](EQUIPMENT-READINESS.md): distinguir barra de pesas y fija, declarar banco/soportes adicionales, comprobar el inventario completo en propuestas y mostrarlo antes de iniciar Live. Conserva perfiles anteriores sin inferir equipo, IDs, planes y registros; las opciones nuevas son explícitas. No equivale a revisión profesional ni certificación de montaje. Siguiente deuda técnica: convención de repeticiones por lado/alternancia compatible con historia; revisión humana y observación de usuarios siguen abiertas. Sin publicación.
+
+### MR3.7 — Repeticiones por lado explícitas (local)
+
+[Conteo por lado](REPETITIONS-BY-SIDE.md): selección por cada lado, izquierdo o derecho en las cuatro variantes unilaterales/alternas descritas. Plan, propuesta, Live, registro manual, corrección/cancelación/deshacer, PDF y respaldos conservan la modalidad. Sin inferir ni duplicar historia anterior. Totales/volumen respetan la modalidad declarada; diferencias y referencias no mezclan modalidades. Gráfica y récords convencionales excluyen registros laterales hasta separar su análisis. Pendientes revisión profesional de ciclos alternos/contenido e investigación con usuarios; MR3 sigue abierto. Sin publicar.

@@ -1,4 +1,4 @@
-import { setMeasurement } from '../types/training';
+import { isUnilateralExercise, setMeasurement } from '../types/training';
 import { exerciseHistory } from '../assistant/exercise-history';
 import { routineDateLabel } from '../types/routine';
 import type { Exercise } from '../types/exercise';
@@ -92,7 +92,7 @@ export function createExerciseHistory(container: HTMLElement, catalogue: readonl
         }, () => { const id = editing?.sessionId; closeEditor(); status.textContent = 'Cambios de series cancelados. El registro se conserva.'; if (id) focusRecord(id); });
       }
       if (ticket !== openRequest) return;
-      status.textContent = ''; seriesEditor.open(record.setDetails!, heading);
+      status.textContent = ''; seriesEditor.open(record.setDetails??Array.from({length:record.sets},()=>({reps:record.reps,loadKg:record.loadKg,kind:'work' as const})), heading, record.exerciseId);
     } catch { if (ticket === openRequest) { closeEditor(); status.textContent = 'No pudimos abrir el editor de series. Revisa tu conexión o prepara la app sin conexión e inténtalo de nuevo.'; status.focus(); } }
   }
   let sessions: readonly Session[] = [];
@@ -143,11 +143,11 @@ export function createExerciseHistory(container: HTMLElement, catalogue: readonl
         }
         details.append(list); actions.append(details);
       }
-      if (record.setDetails) {
+      if (record.setDetails || isUnilateralExercise(select.value)) {
         const series = document.createElement('button'); series.type = 'button'; series.className = 'primary-button'; series.textContent = 'Corregir series'; series.dataset.sessionId = record.sessionId;
         series.setAttribute('aria-label', `Corregir series de ${exercise?.name}, ${routineDateLabel(record.date)}, ${record.name}`);
-        series.addEventListener('click', () => { void openSeries({ sessionId: record.sessionId, exerciseId: select.value, sets: record.sets, reps: record.reps, loadKg: record.loadKg, mode: 'series', expected: snapshot(record.sessionId, select.value), setDetails: record.setDetails!.map(set => ({ ...set })) }, `${exercise?.name} · ${routineDateLabel(record.date)} · ${record.name}`); });
-        const uniform = document.createElement('details'); uniform.className = 'history-uniform'; const title = document.createElement('summary'); title.textContent = 'Editar con valores iguales'; uniform.append(title, correct); actions.append(series); if(!record.setDetails.some(set=>set.durationSeconds!==undefined))actions.append(uniform);
+        series.addEventListener('click', () => { void openSeries({ sessionId: record.sessionId, exerciseId: select.value, sets: record.sets, reps: record.reps, loadKg: record.loadKg, mode: 'series', expected: snapshot(record.sessionId, select.value), ...(record.setDetails&&{setDetails: record.setDetails.map(set => ({ ...set }))}) }, `${exercise?.name} · ${routineDateLabel(record.date)} · ${record.name}`); });
+        const uniform = document.createElement('details'); uniform.className = 'history-uniform'; const title = document.createElement('summary'); title.textContent = 'Editar con valores iguales'; uniform.append(title, correct); actions.append(series); if(!record.setDetails?.some(set=>set.durationSeconds!==undefined||set.repSide!==undefined))actions.append(uniform);
       } else actions.append(correct);
       row.append(actions);
       return row;

@@ -17,7 +17,7 @@ export async function buildOffline(root) {
     for (const css of entry.css ?? []) files.add(css);
     for (const dependency of entry.imports ?? []) visit(dependency);
   }
-  for (const key of ['index.html', 'src/components/live-workout.ts', 'src/components/exercise-detail.ts', 'src/components/body-intelligence.ts', 'src/components/progress-center.ts', 'src/components/offline-panel.ts', 'src/components/series-record-editor.ts', 'src/components/session-diary.ts', 'src/components/backup-panel.ts', 'src/components/write-access-dialog.ts']) visit(key);
+  for (const key of ['index.html', 'src/components/live-workout.ts', 'src/components/rep-side-control.ts', 'src/components/record-reference.ts', 'src/components/exercise-detail.ts', 'src/components/body-intelligence.ts', 'src/components/progress-center.ts', 'src/components/offline-panel.ts', 'src/components/series-record-editor.ts', 'src/components/session-diary.ts', 'src/components/backup-panel.ts', 'src/components/write-access-dialog.ts']) visit(key);
   for (const file of await readdir(join(root, 'images/anatomia/responsive'))) if (/^[a-z0-9-]+\.webp$/.test(file)) files.add(`images/anatomia/responsive/${file}`);
   const entries = [];
   for (const file of [...files].sort()) {

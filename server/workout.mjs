@@ -22,7 +22,7 @@ export function validProviderProposal(value, eligibleIds = ids) {
   return !!value && typeof value === 'object' && typeof value.name === 'string' && value.name.trim().length > 0 && value.name.length <= 60 &&
     Array.isArray(value.items) && value.items.length > 0 && value.items.length <= 6 &&
     new Set(value.items.map(item => item?.exerciseId)).size === value.items.length &&
-    value.items.every(item => item && eligibleIds.has(item.exerciseId) &&
+    value.items.every(item => item && item.repSide === undefined && eligibleIds.has(item.exerciseId) &&
       Number.isInteger(item.sets) && item.sets >= 1 && item.sets <= 6 &&
       Number.isInteger(item.reps) && item.reps >= 1 && item.reps <= 30 &&
       Number.isInteger(item.restSeconds) && item.restSeconds >= 0 && item.restSeconds <= 300);

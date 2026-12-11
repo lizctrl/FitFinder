@@ -1,3 +1,4 @@
+import { setMeasurement } from '../types/training';
 import { jsPDF } from 'jspdf';
 import type { Exercise } from '../types/exercise';
 import { weekdays, type Routine, type RoutineItem } from '../types/routine';
@@ -107,7 +108,8 @@ function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
         pdf.setTextColor(pink);
         pdf.text(String(row.sets), 147, center + 1.7, { align: 'center' });
         pdf.setTextColor(ink);
-        pdf.text(row.durationSeconds!==undefined?`${row.durationSeconds} s`:`${row.reps} rep`, 180, center + 1.7, { align: 'center' });
+        if(row.repSide)pdf.setFontSize(10);
+        pdf.text(setMeasurement(row), 180, center + 1.7, { align: 'center' });
       });
 
       pdf.setFont('helvetica', 'normal');

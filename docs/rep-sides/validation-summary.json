@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-11",
+  "stage": "MR3.7",
+  "baseCommit": "0b75ea8",
+  "published": false,
+  "unit": {
+    "passed": 220,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "passed": 258,
+    "failed": 0,
+    "skipped": 0,
+    "retries": 0,
+    "projects": [
+      "chromium-desktop",
+      "webkit-mobile"
+    ]
+  },
+  "performance": {
+    "passed": 6,
+    "failed": 0
+  },
+  "resources": {
+    "initialJsGzipBytes": 49734,
+    "initialCssGzipBytes": 21435
+  },
+  "offline": {
+    "resources": 105,
+    "bytes": 2567963,
+    "version": "c60fc7ca80f3a3f8"
+  },
+  "pdfVisualReview": "Chromium and WebKit exports rendered with Poppler and inspected",
+  "dataMigration": false,
+  "newDependencies": false,
+  "professionalReview": "pending",
+  "perSideLoadRecordsAndCharts": "pending; excluded from conventional load analysis",
+  "physicalIPhone": "not tested",
+  "voiceOver": "not used"
+}

@@ -1,4 +1,4 @@
-import { itemDurationSeconds, itemRepCount, itemVolumeKg, type Session, type SessionItem } from '../types/training';
+import { itemMeasurementKey, itemDurationSeconds, itemRepCount, itemVolumeKg, type Session, type SessionItem } from '../types/training';
 import { sessionDigest } from './session-diary';
 
 function exerciseMetrics(item: SessionItem) {
@@ -18,7 +18,7 @@ export function compareSessions(a: Session, b: Session) {
     exercises: ids.map(exerciseId => {
       const itemA = a.items.find(item => item.exerciseId === exerciseId), itemB = b.items.find(item => item.exerciseId === exerciseId);
       const first = itemA ? exerciseMetrics(itemA) : null, second = itemB ? exerciseMetrics(itemB) : null;
-      const measurementChanged=!!itemA&&!!itemB&&(itemA.setDetails?.[0].durationSeconds!==undefined)!==(itemB.setDetails?.[0].durationSeconds!==undefined);
+      const measurementChanged=!!itemA&&!!itemB&&itemMeasurementKey(itemA)!==itemMeasurementKey(itemB);
       return { exerciseId, a: first, b: second, measurementChanged, difference: first && second && !measurementChanged ? difference(first, second) : null,
         legacy: !!((itemA && !itemA.setDetails) || (itemB && !itemB.setDetails)) };
     }),

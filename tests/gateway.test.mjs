@@ -66,3 +66,5 @@ test('gateway comprueba equipo secundario y conserva el perfil legado sin inferi
  const full={...preferences,equipment:['Peso corporal','Mancuernas','Barra','Máquina','Banda elástica','Banco','Soportes de seguridad','Barra fija']};
  const accepted=createWorkoutHandler({env,log(){},fetchImpl:async()=>response({name:'Espalda',items:[{exerciseId:'ex-11',sets:3,reps:12,restSeconds:60}]})});assert.equal((await invoke(accepted,{query:'espalda',preferences:full})).status,200);
 });
+
+test('el contrato remoto no decide el conteo por lado sin selección explícita',()=>{assert.equal(validProviderProposal({name:'Lados',items:[{exerciseId:'ex-11',sets:3,reps:8,restSeconds:60,repSide:'each'}]}),false);});

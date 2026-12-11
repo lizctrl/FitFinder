@@ -1,4 +1,4 @@
-import { isTimedExercise, validMeasurement } from '../types/training';
+import { validRepSide, isUnilateralExercise, setRepCount, isTimedExercise, validMeasurement } from '../types/training';
 import { hasEquipment, difficulties, type Exercise } from '../types/exercise';
 import { weekdays, routineDateLabel, type RoutineItem, type Weekday } from '../types/routine';
 import { itemBestWorkSet, type Preferences, type Session, type WorkoutProposal } from '../types/training';
@@ -36,7 +36,7 @@ export function findAlternatives(exerciseId: string, catalogue: readonly Exercis
 }
 export function estimateMinutes(items: readonly RoutineItem[]): number {
   // Approximation displayed to the user. Four seconds per repetition plus between-set rest.
-  return Math.ceil(items.reduce((sum, item) => sum + item.sets * (item.durationSeconds ?? item.reps * 4) + Math.max(0, item.sets - 1) * (item.restSeconds ?? 60), 0) / 60);
+  return Math.ceil(items.reduce((sum, item) => sum + item.sets * (item.durationSeconds ?? setRepCount(item) * 4) + Math.max(0, item.sets - 1) * (item.restSeconds ?? 60), 0) / 60);
 }
 export function createWorkout(query: string, catalogue: readonly Exercise[], preferences: Preferences | null): WorkoutProposal {
   const fullBody = !query.trim() || /(cuerpo completo|full body|general)/.test(normalize(query));
@@ -67,7 +67,7 @@ export function validateProposal(value: unknown, allowedIds: readonly string[]):
   return candidate.items.every(item => {
     if (!item || typeof item !== 'object' || !allowedIds.includes(item.exerciseId) || ids.has(item.exerciseId) ||
       !Number.isInteger(item.sets) || item.sets < 1 || item.sets > 6 ||
-      !validMeasurement(item.reps,item.durationSeconds) || (item.durationSeconds===undefined?item.reps>30:!isTimedExercise(item.exerciseId)) ||
+      !validMeasurement(item.reps,item.durationSeconds) || !validRepSide(item.repSide,item.durationSeconds) || (item.repSide!==undefined&&!isUnilateralExercise(item.exerciseId)) || (item.durationSeconds===undefined?item.reps>30:!isTimedExercise(item.exerciseId)) ||
       !Number.isInteger(item.restSeconds) || item.restSeconds! < 0 || item.restSeconds! > 300) return false;
     ids.add(item.exerciseId);
     return true;

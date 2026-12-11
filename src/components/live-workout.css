@@ -19,3 +19,5 @@
 #live-workout.is-timing-set .live-rest{position:static}.live-set .live-complete:disabled{opacity:.45;cursor:not-allowed}@media(forced-colors:active){.live-set .live-complete:disabled{opacity:1;color:GrayText;border-color:GrayText}}
 
 .live-set-clock.is-countdown-ended{border-color:var(--color-accent)}.live-set-clock.is-countdown-ended [data-countdown-end]{color:var(--color-accent)}.series-alert-settings{border-block:1px solid var(--color-line);padding:12px 0}.live-set-clock input{margin-top:8px}.live-set-clock details label{margin-block:12px}.live-set-clock .countdown-elapsed{font-variant-numeric:tabular-nums}@media(forced-colors:active){.live-set-clock.is-countdown-ended{border-color:Highlight}.live-set-clock.is-countdown-ended [data-countdown-end]{color:CanvasText}}
+
+.live-set>.rep-side-control{grid-column:2/-1}

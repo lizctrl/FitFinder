@@ -24,7 +24,7 @@ export function validSession(value: unknown, allowed: ReadonlySet<string>): valu
     value.date > localDate() || (value.source !== undefined && (typeof value.source !== 'string' || value.source.length > 240)) || (value.durationSeconds !== undefined && !integer(value.durationSeconds, 0, 18000)) || (value.notes !== undefined && (typeof value.notes !== 'string' || value.notes.length > 2000)) || !integer(value.minutes, 1, 300) || !Array.isArray(value.items) || !value.items.length || value.items.length > allowed.size) return false;
   const ids = new Set<string>();
   return value.items.every(item => {
-    if (!record(item) || typeof item.exerciseId !== 'string' || !allowed.has(item.exerciseId) || ids.has(item.exerciseId) ||
+    if (!record(item) || item.repSide!==undefined || typeof item.exerciseId !== 'string' || !allowed.has(item.exerciseId) || ids.has(item.exerciseId) ||
       !integer(item.sets, 1, 50) || !validItemMeasurement(item as unknown as SessionItem) || typeof item.loadKg !== 'number' || !Number.isFinite(item.loadKg) || item.loadKg < 0 || item.loadKg > 1000 || (item.notes !== undefined && (typeof item.notes !== 'string' || item.notes.length > 1000)) || (item.setDetails !== undefined && !validSetDetails(item.setDetails, item.sets))) return false;
     ids.add(item.exerciseId);
     return true;

@@ -1,8 +1,10 @@
+import type { RepSide } from './training';
 import type { RoutineItem } from './routine';
 
 export type LiveStatus = 'prepared' | 'running' | 'paused' | 'interrupted' | 'completed' | 'cancelled';
 export type LoadUnit = 'kg' | 'lb';
 export interface LiveSet {
+  repSide?: RepSide;
   durationSeconds?: number;
   id: string;
   reps: number;

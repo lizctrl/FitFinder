@@ -70,7 +70,7 @@ export function createSessionComparison(host: HTMLElement, catalogue: Exercise[]
       detail.addEventListener('toggle', () => { if (!detail.open || built) return; built = true;
         const labels = { holdSeconds:'Isometría (segundos)', sets: 'Series', reps: 'Repeticiones', volumeKg: 'Volumen (kg·rep)', maxLoadKg: 'Carga máxima registrada (kg)' };
         detail.append(table(`Comparación de ${name}`, (Object.keys(labels) as (keyof typeof labels)[]).map(key => ({ name: labels[key], a: exercise.a?.[key] ?? null, b: exercise.b?.[key] ?? null, delta: exercise.difference?.[key] ?? null }))));
-        if (!exercise.difference) detail.append(node('p', exercise.measurementChanged?'No se calcula diferencia: un registro usa repeticiones y el otro segundos. No se convierte el registro anterior.':'No se calcula diferencia: este ejercicio no está en las dos sesiones. La ausencia no se considera cero.'));
+        if (!exercise.difference) detail.append(node('p', exercise.measurementChanged?'No se calcula diferencia: los registros usan segundos o modalidades de conteo distintas. No se convierte el registro anterior.':'No se calcula diferencia: este ejercicio no está en las dos sesiones. La ausencia no se considera cero.'));
         if (exercise.legacy) detail.append(node('p', 'Hay un registro sin desglose: se utilizan sus series, repeticiones y carga agregadas. No se infiere el tipo de serie.'));
       }); result.append(detail);
     }

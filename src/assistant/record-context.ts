@@ -1,5 +1,5 @@
 import { validSession } from '../state/training';
-import type { Session } from '../types/training';
+import type { RepSide, Session } from '../types/training';
 
 export interface RecordReference {
   sessionId: string;
@@ -8,6 +8,7 @@ export interface RecordReference {
   sets: number;
   reps: number;
   durationSeconds?: number;
+  repSide?: RepSide;
   loadKg: number;
   detailed?: boolean;
 }
@@ -25,8 +26,9 @@ export function recordContext(sessions: readonly Session[], exerciseId: string, 
       if (!item) return [];
       if (item.setDetails) {
         const work = item.setDetails.filter(set => set.kind === 'work');
+        if(new Set(work.map(set=>`${set.durationSeconds!==undefined}:${set.repSide??''}`)).size>1)return [];
         const last = work.at(-1);
-        return last ? [{ sessionId: session.id, date: session.date, name: session.name, sets: work.length, reps: last.reps, ...(last.durationSeconds !== undefined && { durationSeconds: last.durationSeconds }), loadKg: last.loadKg, detailed: true }] : [];
+        return last ? [{ sessionId: session.id, date: session.date, name: session.name, sets: work.length, reps: last.reps, ...(last.repSide!==undefined&&{repSide:last.repSide}), ...(last.durationSeconds !== undefined && { durationSeconds: last.durationSeconds }), loadKg: last.loadKg, detailed: true }] : [];
       }
       return [{ sessionId: session.id, date: session.date, name: session.name, sets: item.sets, reps: item.reps, loadKg: item.loadKg }];
     }).slice(0, 3);

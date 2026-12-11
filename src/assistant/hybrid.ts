@@ -20,7 +20,7 @@ export async function generateWorkout(query: string, catalogue: readonly Exercis
     if (!validateProposal(value, catalogue.map(exercise => exercise.id))) throw new Error('Propuesta no válida');
     const proposal = value;
     const eligible = new Set(semanticSearch('', catalogue, preferences).map(exercise => exercise.id));
-    if (proposal.items.some(item => !eligible.has(item.exerciseId))) throw new Error('La propuesta no respeta el perfil.');
+    if (proposal.items.some(item => item.repSide!==undefined || !eligible.has(item.exerciseId))) throw new Error('La propuesta no respeta el perfil.');
     if (preferences && estimateMinutes(proposal.items) > preferences.minutes) throw new Error('Duración incompatible.');
     return { proposal, message: 'Propuesta generada por el proveedor configurado. Revisa los ejercicios y ajustes.' };
   } catch {

@@ -124,3 +124,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ## Avance local MR3.6 — material claro
 
 11 de diciembre de 2026: [equipamiento de la variante](EQUIPMENT-READINESS.md), sin publicar. Corrige la confusión barra fija/pesas y la omisión de banco/soportes en propuestas basadas en perfil. El filtro descubre material; no declara que baste por sí solo. Ficha, propuesta y Live muestran los requisitos. No se migran selecciones ni registros y no se alteran planes anteriores. Revisión profesional, conteo unilateral y beta observada pendientes.
+
+## Avance local MR3.7 — conteo por lado
+
+11 de diciembre de 2026: [repeticiones por lado explícitas](REPETITIONS-BY-SIDE.md), sin publicar. Cierra el dato operativo de modalidad para las cuatro variantes descritas, conservando registros sin lado y el formato temporal. Cálculos, corrección/deshacer y portabilidad probados; no se adivinan lados de notas. Récords/gráfica por modalidad y validación profesional/observada pendientes. No se declara MR3 ni la beta terminadas.

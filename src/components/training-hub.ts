@@ -1,3 +1,4 @@
+import { isUnilateralExercise, setMeasurement } from '../types/training';
 import { goals, isTimedExercise, type Preferences, type Session, type WorkoutProposal } from '../types/training';
 import { equipmentLabel, equipmentSummary, hasEquipment, difficulties, equipmentOptions, muscleGroups, type Exercise } from '../types/exercise';
 import { weekdays, routineDateLabel, type RoutineItem } from '../types/routine';
@@ -6,7 +7,7 @@ import { createExerciseHistory } from './exercise-history';
 import type { BodyActions } from './body-intelligence';
 import type { MuscleGroup } from '../types/exercise';
 import type { ProgressPeriod } from '../assistant/progress-analytics';
-import { createRecordReference } from './record-reference';
+import type { createRecordReference } from './record-reference';
 import type { TrainingStore } from '../state/training';
 import { localDate } from '../state/training';
 import type { RoutinesStore } from '../state/routines';
@@ -214,7 +215,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       const exercise = catalogue.find(value => value.id === item.exerciseId)!;
       const row = document.createElement('div'); row.className = 'hub-draft-row';
       row.setAttribute('role', 'group'); row.setAttribute('aria-label', `Editar ${exercise.name}`);
-      const title = document.createElement('strong'); title.textContent = exercise.name; title.tabIndex = -1; row.append(title);const material=document.createElement('p');material.className='hub-equipment-note';material.textContent=`Necesitas: ${equipmentSummary(exercise)}`;row.append(material);
+      const title = document.createElement('strong'); title.textContent = exercise.name; title.tabIndex = -1; row.append(title);const material=document.createElement('p');material.className='hub-equipment-note';material.textContent=`Necesitas: ${equipmentSummary(exercise)}`;row.append(material);if(isUnilateralExercise(exercise.id))void import('./rep-side-control').then(({createRepSideControl})=>{if(row.isConnected)row.append(createRepSideControl(item.repSide,value=>{item.repSide=value;updateSummary();}));}).catch(()=>{generationStatus.textContent='Conteo por lado no disponible. Reintenta antes de guardar.';});
       const number = (key: 'sets' | 'reps' | 'durationSeconds' | 'restSeconds', title: string, max: number, min: number) => {
         const label = document.createElement('label'); label.textContent = title;
         const input = document.createElement('input'); input.type = 'number'; input.min = String(min); input.max = String(max); input.step = '1'; input.required = true; input.value = String(item[key] ?? 60);
@@ -235,7 +236,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       const options = findAlternatives(exercise.id, catalogue, training.data.preferences).filter(value => !proposal!.items.some(item => item.exerciseId === value.id));
       alternatives.disabled = !options.length;
       alternatives.append(new Option(options.length ? 'Elige un sustituto' : 'Sin alternativas compatibles', ''), ...options.map(value => new Option(value.name, value.id)));
-      alternatives.addEventListener('change', () => { if (alternatives.value) { item.exerciseId = alternatives.value; delete item.durationSeconds; item.reps=12;if(isTimedExercise(item.exerciseId)){item.reps=0;item.durationSeconds=30;} renderProposal(index); } });
+      alternatives.addEventListener('change', () => { if (alternatives.value) { item.exerciseId = alternatives.value; delete item.durationSeconds; delete item.repSide; item.reps=12;if(isTimedExercise(item.exerciseId)){item.reps=0;item.durationSeconds=30;} renderProposal(index); } });
       alternativeLabel.append(alternatives); row.append(alternativeLabel);
       return row;
     }));
@@ -308,7 +309,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     const target = log.querySelector('.hub-log-items')!;
     target.replaceChildren(...(choice?.items ?? []).map(item => {
       const row = document.createElement('div'); row.className = 'hub-draft-row'; row.dataset.exerciseId = item.exerciseId;
-      row.setAttribute('role', 'group'); row.setAttribute('aria-label', catalogue.find(value => value.id === item.exerciseId)!.name);
+      row.setAttribute('role', 'group'); row.setAttribute('aria-label', catalogue.find(value => value.id === item.exerciseId)!.name);row.dataset.repSide=item.repSide??'';if(item.repSide){const hint=document.createElement('p');hint.textContent=`Conteo del plan: ${setMeasurement(item)}. Revisa la cantidad y la modalidad realizadas antes de confirmar.`;row.append(hint);}
       const checkLabel = document.createElement('label'); checkLabel.className = 'hub-check';
       const check = document.createElement('input'); check.type = 'checkbox'; check.name = 'completed'; check.checked = false;
       checkLabel.append(check, document.createTextNode(catalogue.find(value => value.id === item.exerciseId)!.name)); row.append(checkLabel);
@@ -317,7 +318,8 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
         const input = document.createElement('input'); input.type = 'number'; input.name = key; input.value = String(value); input.min = key === 'loadKg' ? '0' : '1'; input.max = String(max); input.step = key === 'loadKg' ? 'any' : '1'; input.inputMode = key === 'loadKg' ? 'decimal' : 'numeric'; input.required = true;
         label.append(input); row.append(label);
       }
-      recordReferences.push(createRecordReference(row, item.exerciseId, catalogue.find(value => value.id === item.exerciseId)!.name, () => training.data.sessions, () => date.value, catalogue.map(exercise => exercise.id)));
+      if(isUnilateralExercise(item.exerciseId))void import('./rep-side-control').then(({createRepSideControl})=>{if(row.isConnected)row.append(createRepSideControl(item.repSide,value=>{row.dataset.repSide=value??'';recordReferences.forEach(ref=>{ref.invalidate();ref.refresh();});}));}).catch(()=>{row.title='No se pudo cargar el conteo por lado. Se conserva el conteo del plan.';});
+      void import('./record-reference').then(({createRecordReference})=>{if(row.isConnected)recordReferences.push(createRecordReference(row,item.exerciseId,catalogue.find(value=>value.id===item.exerciseId)!.name,()=>training.data.sessions,()=>date.value,catalogue.map(exercise=>exercise.id)));}).catch(()=>{if(row.isConnected){const note=document.createElement('p');note.textContent='Valores anteriores no disponibles. Puedes registrar manualmente.';row.append(note);}});
       return row;
     }));
   }
@@ -332,6 +334,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       sets: row.querySelector<HTMLInputElement>('input[name="sets"]')!.valueAsNumber,
       reps: row.querySelector<HTMLInputElement>('input[name="reps"]')?.valueAsNumber??0,
       loadKg: row.querySelector<HTMLInputElement>('input[name="loadKg"]')!.valueAsNumber,
+      ...(row.dataset.repSide&&{setDetails:Array.from({length:row.querySelector<HTMLInputElement>('input[name="sets"]')!.valueAsNumber},()=>({repSide:row.dataset.repSide as import('../types/training').RepSide,reps:row.querySelector<HTMLInputElement>('input[name="reps"]')!.valueAsNumber,loadKg:row.querySelector<HTMLInputElement>('input[name="loadKg"]')!.valueAsNumber,kind:'work' as const}))}),
       ...(row.querySelector<HTMLInputElement>('input[name="durationSeconds"]')&&{setDetails:Array.from({length:row.querySelector<HTMLInputElement>('input[name="sets"]')!.valueAsNumber},()=>({reps:0,durationSeconds:row.querySelector<HTMLInputElement>('input[name="durationSeconds"]')!.valueAsNumber,loadKg:row.querySelector<HTMLInputElement>('input[name="loadKg"]')!.valueAsNumber,kind:'work' as const}))}),
     }));
     const session: Session = { id: crypto.randomUUID(), date: date.value, name: choice.name.slice(0, 60), minutes: Number(field(log, 'minutes').value), items };
