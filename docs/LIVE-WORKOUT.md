@@ -101,3 +101,7 @@ Se utilizaron agentes reales para motor/temporizadores/persistencia, esquema/ana
 ## Extensión local: segundos por serie
 
 [MR3.2 — duración de planchas](DURATION-PER-SET.md) añade tiempo explícito por serie, conservación de historia anterior, corrección/deshacer y respaldos. Entrada manual; no cronómetro por serie. Sin publicar.
+
+## Cronómetro local por serie
+
+[MR3.3 — cronómetro de planchas](SET-TIMER.md) permite medir y aplicar explícitamente segundos a una serie. Conserva la entrada manual y los registros anteriores. Recupera la medición pausada para revisión; no completa series ni agrega historia automáticamente. Sin publicar.

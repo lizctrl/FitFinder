@@ -108,3 +108,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ## Avance local MR3.2 — segundos por serie
 
 11 de diciembre de 2026: [duración de planchas](DURATION-PER-SET.md), sin publicación. Tiempo explícito por serie en planes, Live, corrección/deshacer, respaldo, PDF y analítica separada. No convierte historia anterior ni genera volumen/récords de carga a partir de segundos. No cierra revisión profesional ni validación de usuarios de MR3.
+
+## Avance local MR3.3 — cronómetro de planchas
+
+11 de diciembre de 2026: [cronómetro por serie](SET-TIMER.md), sin publicar. Una medición pendiente por entrenamiento, pausa/continuación, aplicación explícita de segundos, recuperación pausada y copia activa detenida. No modifica valores manuales ni historia al iniciar; conserva formatos anteriores y guardas entre pestañas. No cierra revisión profesional ni beta observada.

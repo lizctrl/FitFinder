@@ -23,7 +23,14 @@ export interface LiveRest {
   remainingMs: number;
   startedAt: number | null;
 }
+export interface LiveSetTimer {
+  exerciseId: string;
+  setId: string;
+  elapsedMs: number;
+  runningSince: number | null;
+}
 export interface LiveWorkout {
+  setTimer?: LiveSetTimer;
   version: 1;
   id: string;
   revision: number;

@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-11",
+  "stage": "MR3.3",
+  "published": false,
+  "unit": {
+    "passed": 192,
+    "failed": 0,
+    "skipped": 0,
+    "command": "npm test"
+  },
+  "browser": {
+    "passed": 212,
+    "failed": 0,
+    "retries": 0,
+    "skipped": 0,
+    "seconds": 126,
+    "command": "npx playwright test",
+    "projects": [
+      "chromium-desktop",
+      "webkit-mobile"
+    ],
+    "physicalIPhone": false,
+    "voiceOverUsed": false
+  },
+  "performance": {
+    "passed": 6,
+    "failed": 0,
+    "seconds": 8.4,
+    "command": "npx playwright test --config=playwright.performance.config.ts"
+  },
+  "build": {
+    "typescript": "passed",
+    "vite": "passed",
+    "command": "npm run build"
+  },
+  "resources": {
+    "command": "npm run check:resources",
+    "initialJsGzip": 49001,
+    "initialJsBudget": 50000,
+    "initialCssGzip": 21418,
+    "initialCssBudget": 22000,
+    "offlineAssets": 102,
+    "offlineBytes": 2549550,
+    "offlineVersion": "856090b3fe44374e"
+  },
+  "visual": {
+    "integratedBrowser": true,
+    "minimumWidth": 320,
+    "contentWidth": 305,
+    "sampleSeconds": 13,
+    "manualSecondsBeforeApply": 30,
+    "completedSetsAfterApply": 0
+  },
+  "limitations": [
+    "Recuperación incluye tiempo hasta reabrir: revisar antes de aplicar",
+    "Sin cuenta atrás, alarma garantizada ni detección de postura",
+    "No cronometra ni convierte historia anterior",
+    "Sin pruebas físicas omitidas por la usuaria",
+    "Revisión profesional y validación observada pendientes"
+  ],
+  "files": [
+    "docs/DURATION-PER-SET.md",
+    "docs/LIVE-WORKOUT.md",
+    "docs/MARKET-READINESS.md",
+    "docs/MASTER-ROADMAP.md",
+    "docs/SET-TIMER.md",
+    "docs/set-timer/VALIDATION.md",
+    "docs/set-timer/desktop-integrated.jpg",
+    "docs/set-timer/measuring-chromium-desktop.png",
+    "docs/set-timer/measuring-webkit-mobile.png",
+    "docs/set-timer/mobile-integrated.jpg",
+    "docs/set-timer/offline-chromium-desktop.png",
+    "docs/set-timer/offline-webkit-mobile.png",
+    "docs/set-timer/recovered-chromium-desktop.png",
+    "docs/set-timer/recovered-webkit-mobile.png",
+    "docs/set-timer/validation-summary.json",
+    "e2e/set-timer.spec.ts",
+    "src/components/live-backup.ts",
+    "src/components/live-set-timer.ts",
+    "src/components/live-workout.css",
+    "src/components/live-workout.ts",
+    "src/state/live-workout.ts",
+    "src/types/live-workout.ts",
+    "tests/set-timer.test.mjs"
+  ]
+}

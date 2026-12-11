@@ -50,3 +50,7 @@ No incluye detección automática de postura, cronómetro/alarmas por serie, ré
 Para respetar el presupuesto inicial, el detalle de ejercicio se carga al abrirlo; el manifiesto offline incluye expresamente su módulo. Conserva diálogo nativo, foco y acciones. Si falla la descarga, muestra aviso visible y devuelve el foco sin tocar datos; una navegación invalida aperturas pendientes.
 
 Evidencias y resultados en [validación](timed-sets/VALIDATION.md). Las pruebas usan datos sintéticos aislados, sin escritura en producción.
+
+## Extensión posterior de MR3.2
+
+[MR3.3 — cronómetro de planchas](SET-TIMER.md) permite medir y aplicar explícitamente segundos a una serie. Conserva la entrada manual y los registros anteriores. Recupera la medición pausada para revisión; no completa series ni agrega historia automáticamente. Sin publicar.

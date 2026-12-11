@@ -1,5 +1,5 @@
 import { MAX_BACKUP_BYTES } from '../services/backup';
-import { copyLiveWorkout, liveElapsedMs, liveRestRemainingMs, validLiveWorkout, type LiveWorkoutStore } from '../state/live-workout';
+import { copyLiveWorkout, freezeLiveSetTimer, liveElapsedMs, liveRestRemainingMs, validLiveWorkout, type LiveWorkoutStore } from '../state/live-workout';
 import type { LiveWorkout } from '../types/live-workout';
 
 const active = (workout: LiveWorkout) => ['prepared', 'running', 'paused', 'interrupted'].includes(workout.status);
@@ -28,6 +28,7 @@ export function createLiveBackup(store: LiveWorkoutStore, allowedIds: readonly s
     const snapshot = copyLiveWorkout(value);
     snapshot.elapsedMs = sampleNow ? liveElapsedMs(value) : value.elapsedMs;
     snapshot.runningSince = null;
+    if(sampleNow)freezeLiveSetTimer(snapshot);else if(snapshot.setTimer)snapshot.setTimer.runningSince=null;
     if (snapshot.status === 'running') snapshot.status = 'interrupted';
     if (snapshot.rest) { snapshot.rest.remainingMs = sampleNow ? liveRestRemainingMs(value) : value.rest!.remainingMs; snapshot.rest.startedAt = null; }
     return snapshot;
