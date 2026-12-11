@@ -222,7 +222,7 @@ function loadLive(): Promise<void> {
 async function prepareLive(value: LivePreparation): Promise<void> {
   location.hash = 'live-workout'; await loadLive(); livePanel?.prepare(value);
 }
-const liveShortcut = document.createElement('a'); liveShortcut.href = '#live-workout'; liveShortcut.className = 'primary-button'; liveShortcut.textContent = 'Entrenar en vivo';
+const liveShortcut = document.createElement('a'); liveShortcut.href = '#live-workout'; liveShortcut.className = 'secondary-button'; liveShortcut.textContent = 'Entrenar en vivo';
 document.querySelector('.hub-shortcuts')!.prepend(liveShortcut);
 const offlineSettings = document.createElement('details'); offlineSettings.className = 'offline-settings';
 offlineSettings.innerHTML = '<summary>Uso sin conexión y actualizaciones</summary><div class="offline-content"><p>Abre este panel para preparar la app.</p></div>';

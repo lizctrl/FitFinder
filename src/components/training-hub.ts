@@ -366,12 +366,17 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     else feedback.textContent = training.warning;
   });
   function refresh(): void {
+    firstSession.hidden = !training.readable || training.data.sessions.length > 0;
+    const first = !firstSession.hidden;
+    recordButton.className = first ? 'secondary-button' : 'primary-button';
+    const parent = first ? shortcuts : next;
+    if (recordButton.parentElement !== parent) parent.append(recordButton);
     const preferencesKey = JSON.stringify(training.data.preferences);
     if (preferencesKey !== renderedPreferences) { fillProfile(); renderedPreferences = preferencesKey; }
     refreshProgress();
     refreshBody();
     const analysis = analyzeProgress(training.data.sessions);
-    container.querySelector('.hub-coach')!.textContent = coachMessage(training.data.sessions, training.data.preferences);
+    container.querySelector('.hub-coach')!.textContent = first && !training.data.preferences?.precaution ? 'Puedes empezar sin crear una rutina ni completar un perfil. Elige ejercicios que conozcas y revisa sus valores antes de entrenar.' : coachMessage(training.data.sessions, training.data.preferences);
     const routineCount = routines.list.length;
     const stats = [[routineCount, 'Rutinas guardadas'], [favoriteCount(), 'Tus favoritos'], [analysis.sessions, 'Sesiones registradas'], [analysis.minutes, 'Minutos de actividad']] as const;
     container.querySelector('.hub-metrics')!.replaceChildren(...stats.map(([value, label]) => {
@@ -387,7 +392,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     const planned = today.groups;
     container.querySelector('.hub-today')!.textContent = planned.length
       ? `En tus planes para hoy, ${routineDateLabel(todayDate)}: ${planned.map(group => `${group.name} / ${group.routineName} · ${group.estimatedMinutes} min estimados`).join(' · ')}.`
-      : 'Hoy no tienes una sesión planificada. Puedes preparar una propuesta o consultar tus rutinas.';
+      : first ? 'Preparar no inicia el reloj ni añade actividad al historial.' : 'Hoy no tienes una sesión planificada. Puedes preparar una propuesta o consultar tus rutinas.';
     week.replaceChildren(...schedule.map(({ day, date, groups }) => {
       const row = document.createElement('p');
       row.textContent = `${day} · ${routineDateLabel(date)} · ${groups.length ? groups.map(group => `${group.routineName} / ${group.name}${group.scheduledDate ? '' : ' (sin fecha, plan semanal)'}`).join(' · ') : 'Sin sesión planificada'}`; return row;
@@ -415,7 +420,8 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
   const historyPanel = container.querySelector('.hub-progress')!.closest('section')!; historyPanel.classList.add('hub-history');
   const week = container.querySelector('.hub-week')!;
   metricsNote.before(next);
-  next.append(shortcuts.querySelector('.primary-button')!);
+  const recordButton = shortcuts.querySelector<HTMLButtonElement>('.primary-button')!;
+  const firstSession = document.createElement('a'); firstSession.href = '#live-workout'; firstSession.className = 'primary-button'; firstSession.textContent = 'Preparar mi primera sesión'; next.append(firstSession, recordButton);
   shortcuts.after(logPanel); logPanel.after(week);
   generatorPanel.remove(); profilePanel.remove();
   historyPanel.after(generatorPanel); generatorPanel.after(profilePanel);

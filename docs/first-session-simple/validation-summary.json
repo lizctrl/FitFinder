@@ -1,0 +1,36 @@
+{
+  "stage": "MR3.11",
+  "status": "validated-locally-not-published",
+  "base": "817cd52",
+  "unit": {
+    "passed": 228,
+    "failed": 0
+  },
+  "e2e": {
+    "passed": 286,
+    "failed": 0,
+    "retries": 0,
+    "skipped": 0
+  },
+  "performance": {
+    "passed": 6,
+    "failed": 0,
+    "lcpMedianMs": {
+      "desktop": 108,
+      "mobile": 64
+    },
+    "cls": 0
+  },
+  "initialGzipBytes": {
+    "js": 49941,
+    "css": 21467
+  },
+  "offline": {
+    "version": "a388a67371f449e5",
+    "resources": 105,
+    "bytes": 2575358
+  },
+  "humanValidation": "pending",
+  "physicalDeviceValidation": "not-performed",
+  "voiceOverUsed": false
+}

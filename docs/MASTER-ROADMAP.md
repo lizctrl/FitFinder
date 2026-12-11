@@ -87,3 +87,7 @@ Cada etapa: problema observable → evidencia de fuente/UX → cambio acotado �
 ### MR3.10 — Revisión humana preparada (local)
 
 [Paquete de revisión](review-kit/README.md): 20 fichas e ilustraciones portables, matriz de 140 áreas pendientes, protocolo de primera sesión y plantilla de observación sin resultados inventados. Generación reproducible y control SHA-256 de fuentes/artefactos; no toca datos personales ni el bundle. Responsable profesional, privacidad/soporte, consentimiento y observación real siguen pendientes: MR3 permanece abierto. Prioridad siguiente: asignarlos y autorizar la validación humana; sin publicación.
+
+### MR3.11 — Entrada directa a la primera sesión (local)
+
+[Primera sesión simplificada](FIRST-SESSION-SIMPLIFIED.md): Mi espacio prioriza preparar antes de registrar cuando no hay historial, sin exigir plan ni perfil. Live permite buscar por nombre/grupo y revisar/quitar selecciones conservadas al filtrar; planes guardados y registro posterior siguen accesibles. Sin migraciones, cambios de prescripción ni publicación. Mejora comprobable del circuito, no validación con usuarios: siguen pendientes revisión profesional y observación consentida de MR3.

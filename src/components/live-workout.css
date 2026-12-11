@@ -23,3 +23,7 @@
 .live-set>.rep-side-control{grid-column:2/-1}
 
 .live-review-coverage{padding:20px 0;border-block:1px solid var(--color-line)}.live-review-coverage h3{margin:0 0 12px}.live-review-coverage .live-review-count{color:var(--color-accent);font-weight:650}.live-review-coverage ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}.live-review-coverage li{padding:16px;border:1px solid var(--color-line);border-radius:12px;display:grid;gap:10px;min-width:0}.live-review-coverage button{justify-self:start;max-width:100%}.live-confirm button:disabled{opacity:.5;cursor:not-allowed}@media(forced-colors:active){.live-review-coverage .live-review-count{color:CanvasText}.live-confirm button:disabled{opacity:1;color:GrayText}}
+
+.live-picker{display:grid;gap:12px}.live-picker p{margin:0;overflow-wrap:anywhere}.live-chosen{display:flex;flex-wrap:wrap;gap:8px}.live-chosen:empty{display:none}.live-chosen button{font-size:.85rem;text-align:left}.live-picker label:has(input:checked){color:var(--color-text)}
+
+.live-body .live-choices label{display:flex}

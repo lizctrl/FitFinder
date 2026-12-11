@@ -68,3 +68,7 @@ Cada entrega conserva commit, resultados de pruebas, capturas, limitaciones y de
 ## Preparación local MR3.10
 
 El [paquete de revisión y observación](review-kit/README.md) convierte los gates anteriores en 20 fichas actuales, 140 áreas profesionales pendientes y formularios vacíos para el circuito. `npm run review:check` verifica vigencia técnica, no aprobación humana. Sin participantes, responsables asignados ni métricas obtenidas; conservar copias de resultados fuera del repositorio público. No se han enviado invitaciones ni publicado cambios.
+
+## Circuito local MR3.11 para observar
+
+[La entrada simplificada](FIRST-SESSION-SIMPLIFIED.md) permite comenzar desde Mi espacio sin perfil/rutina y elegir movimientos mediante búsqueda, conservando seleccionados entre filtros. Observar si la persona distingue preparar, comenzar y confirmar el realizado. Esta mejora aún no está publicada ni fue evaluada por participantes; no cambia los umbrales o el consentimiento anteriores.
