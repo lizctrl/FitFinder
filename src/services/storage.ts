@@ -1,3 +1,10 @@
+// Deny writes until the application installs its native-lock ownership gate.
+let allowed: () => boolean = () => false;
+let accessMessage: () => string = () => 'El guardado está protegido. Solicita edición en esta pestaña.';
+export function configureWriteAccess(check: () => boolean, message: () => string): void { allowed = check; accessMessage = message; }
+export const canWriteData = (): boolean => allowed();
+export const writeAccessMessage = (): string => accessMessage();
+
 export type StorageRead = { ok: true; value: unknown } | { ok: false; raw?: string | null };
 export const RESTORE_KEY = 'fitfinder.restore.v1';
 const dataKeys = ['fitfinder.favorites.v1', 'fitfinder.routines.v1', 'fitfinder.training.v1'];
@@ -23,6 +30,7 @@ function journal(): Journal | null {
   return value;
 }
 export function recoverStoredTransaction(): boolean {
+  if (!canWriteData()) return false;
   try {
     const pending = journal();
     if (!pending) return true;
@@ -49,6 +57,7 @@ export function readStoredValue(key: string): StorageRead {
   } catch { return { ok: false, ...(raw !== undefined && { raw }) }; }
 }
 export function writeStoredValue(key: string, value: unknown): boolean {
+  if (!canWriteData()) return false;
   try {
     if (dataKeys.includes(key) && !recoverStoredTransaction()) return false;
     window.localStorage.setItem(key, JSON.stringify(value));
@@ -56,6 +65,7 @@ export function writeStoredValue(key: string, value: unknown): boolean {
   } catch { return false; }
 }
 export function removeStoredValue(key: string): boolean {
+  if (!canWriteData()) return false;
   try {
     if (dataKeys.includes(key) && !recoverStoredTransaction()) return false;
     window.localStorage.removeItem(key); return true;
@@ -63,6 +73,7 @@ export function removeStoredValue(key: string): boolean {
 }
 /** No original key is touched before the single durable journal write succeeds. */
 export function commitStoredTransaction(changes: { key: string; expected: string | undefined; value: unknown }[]): boolean {
+  if (!canWriteData()) return false;
   try {
     if (!recoverStoredTransaction() || !changes.length || new Set(changes.map(change => change.key)).size !== changes.length) return false;
     const entries = changes.map(change => {

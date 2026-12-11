@@ -10,6 +10,7 @@ function setup(raw = null, blocked = false) {
   const service = { exports: {} };
   const window = { localStorage: { getItem(key) { return key === 'fitfinder.routines.v1' ? value : null; }, setItem(_key, next) { if (blocked) throw Error('quota'); value = next; } } };
   vm.runInNewContext(compile('../src/services/storage.ts'), { exports: service.exports, window });
+  service.exports.configureWriteAccess(() => true, () => 'Prueba de dominio');
   const types = { exports: {} };
   vm.runInNewContext(compile('../src/types/routine.ts'), { exports: types.exports });
   const state = { exports: {} };

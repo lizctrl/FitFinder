@@ -42,9 +42,13 @@ Aceptación: todas las mutaciones de training comprueban el disco antes de mutar
 
 ### MR2 — Integridad y portabilidad recuperables (implementación local)
 
-Entrega local y evidencia en [Data Portability](DATA-PORTABILITY.md): guardas de rutinas/favoritos, commit duradero y recuperación de importación, archivos grandes/partes y conservación de originales. Reduce S2/S3/S8; no cierra carreras exactamente simultáneas ni corrupción arbitraria. La migración IndexedDB no se hizo; se eligió journal compatible y se documentó su límite. Antes de prometer garantías fuertes o ampliar beta, cerrar la exclusión de escritores y validar cuotas/dispositivos reales.
+Entrega local y evidencia en [Data Portability](DATA-PORTABILITY.md): guardas de rutinas/favoritos, commit duradero y recuperación de importación, archivos grandes/partes y conservación de originales. Reduce S2/S3/S8; no cierra carreras exactamente simultáneas ni corrupción arbitraria. La migración IndexedDB no se hizo; se eligió journal compatible. MR2.1 añade exclusión de escritor entre instancias actualizadas mediante Web Locks; quedan validar transición desde versiones antiguas, cuotas y dispositivos reales antes de prometer continuidad comercial.
 
 Criterios originales de evaluación: diseñar migración transaccional recuperable para rutinas/favoritos/training, considerar IndexedDB y alternativa para navegadores bloqueados; no migrar destruyendo originales. Respaldos grandes deben restaurarse sin truncar; probar cuotas por paso, cierre/recarga durante migración, corrupción y conflictos, con fixture de 1000 sesiones detalladas. Inventario de versiones y rollback comprobado. Decidir alcance antes de escribir una nueva capa.
+
+### MR2.1 — Exclusión de escritor entre pestañas (local, sin publicar)
+
+[Entrega y límites](WRITE-ACCESS.md): una editora nativa por origen; lectoras con consulta/respaldo, espera cancelable y traspaso explícito. Gate en persistencia y stores, Live protegido, recuperación bajo propiedad y modo seguro sin API. Cierra carreras entre instancias actualizadas; versiones antiguas que ignoran el protocolo deben cerrarse antes de usar la nueva entrega. No confundir con Cloud ni ausencia universal de pérdida. Evidencia de dos pestañas reales y regresión en la entrega. La siguiente prioridad de producto sigue siendo MR3: contenido revisado y primera sesión comprensible, con las puertas de publicación/beta existentes.
 
 ### MR3 — Una primera sesión comprensible
 

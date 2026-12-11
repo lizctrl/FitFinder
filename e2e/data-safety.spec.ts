@@ -1,3 +1,4 @@
+import { acquireEditor, releaseEditor } from './helpers/write-access';
 import { test, expect, type Page } from '@playwright/test';
 import { mkdir, readFile } from 'node:fs/promises';
 const key = 'fitfinder.training.v1';
@@ -37,7 +38,7 @@ for (const action of ['perfil', 'registro', 'importación', 'borrado', 'respaldo
       await page.goto('/#backups'); await expect(page.locator('#backup-file')).toBeVisible();
       await page.locator('#backup-file').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'fitfinder', version: 2, exportedAt: '2026-12-10T18:00:00Z', favorites: ['ex-01'], routines: [], training: incoming })) });
     }
-    const other = await context.newPage(); await remoteEdit(other); await other.close();
+    const other = await context.newPage(); await releaseEditor(page); await remoteEdit(other); await other.close(); await acquireEditor(page);
     if (action === 'perfil') { await page.getByRole('button', { name: 'Guardar perfil', exact: true }).click(); await expect(page.locator('.hub-feedback')).toContainText('historial guardado cambió'); await expect(page.locator('.hub-profile input[name="minutes"]')).toHaveValue('45'); }
     if (action === 'registro') { await page.getByRole('button', { name: 'Confirmar registro', exact: true }).click(); await expect(page.locator('.hub-log-status')).toContainText('historial guardado cambió'); await expect(page.getByRole('checkbox', { name: 'Sentadilla', exact: true })).toBeChecked(); }
     if (action === 'importación') { await page.locator('.hub-import').setInputFiles({ name: 'training.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(incoming)) }); await expect(page.locator('.hub-import-status')).toContainText('historial guardado cambió'); }

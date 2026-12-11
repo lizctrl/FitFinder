@@ -1,3 +1,4 @@
+import { acquireEditor, releaseEditor } from './helpers/write-access';
 import { test, expect, type Page } from '@playwright/test';
 import { mkdir, readFile } from 'node:fs/promises';
 const session = (id: string) => ({ id, date: '2026-12-09', name: 'Sesión portable', minutes: 20, notes: 'Comprobación', items: [{ exerciseId: 'ex-01', sets: 2, reps: 10, loadKg: 20.25, setDetails: [{ reps: 10, loadKg: 5, kind: 'warmup' }, { reps: 8, loadKg: 20.25, kind: 'work', rpe: 8, note: 'Exacta' }] }] });
@@ -11,13 +12,14 @@ test.beforeEach(async ({ page }) => {
 
 test('favoritos y nombre de rutina rechazan otra pestaña, conservando el borrador y anunciando el conflicto', async ({ page, context }) => {
   await page.addInitScript(() => { if (!localStorage.getItem('fitfinder.routines.v1')) localStorage.setItem('fitfinder.routines.v1', JSON.stringify([{id:'plan',name:'Plan original',items:[]}])); });
-  await page.goto('/#catalog'); const other = await context.newPage(); await other.goto('/#catalog');
-  await other.getByRole('button',{name:'Guardar en favoritos: Sentadilla',exact:true}).click();
+  await page.goto('/#catalog'); const other = await context.newPage(); await other.goto('/#catalog'); await releaseEditor(page); await acquireEditor(other);
+  await other.getByRole('button',{name:'Guardar en favoritos: Sentadilla',exact:true}).click(); await releaseEditor(other); await acquireEditor(page);
   await page.getByRole('button',{name:'Guardar en favoritos: Peso muerto rumano',exact:true}).click(); await expect(page.locator('#favorite-feedback')).toContainText('favoritos guardados cambiaron');
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('fitfinder.favorites.v1')!))).toEqual(['ex-01']);
   await page.getByRole('navigation').getByRole('link',{name:'Mis rutinas',exact:true}).click(); await other.getByRole('navigation').getByRole('link',{name:'Mis rutinas',exact:true}).click();
+  await releaseEditor(page); await acquireEditor(other);
   for (const tab of [page,other]) await tab.getByText('Editar nombre',{exact:true}).click();
-  await other.getByLabel('Nombre de la rutina',{exact:true}).fill('Plan remoto'); await other.getByRole('button',{name:'Guardar nombre',exact:true}).click();
+  await other.getByLabel('Nombre de la rutina',{exact:true}).fill('Plan remoto'); await other.getByRole('button',{name:'Guardar nombre',exact:true}).click(); await releaseEditor(other); await acquireEditor(page);
   await page.getByLabel('Nombre de la rutina',{exact:true}).fill('Borrador conservado'); await page.getByRole('button',{name:'Guardar nombre',exact:true}).click();
   await expect(page.locator('.routine-local-status')).toContainText('rutinas guardadas cambiaron'); await expect(page.getByLabel('Nombre de la rutina',{exact:true})).toHaveValue('Borrador conservado');
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('fitfinder.routines.v1')!)[0].name)).toBe('Plan remoto'); await other.close();

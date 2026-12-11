@@ -1,3 +1,4 @@
+import { acquireEditor, releaseEditor } from './helpers/write-access';
 import { test, expect, type Page } from '@playwright/test';
 import { mkdir, readFile } from 'node:fs/promises';
 const key = 'fitfinder.training.v1';
@@ -36,9 +37,9 @@ test('conserva segundos y series, retira notas, valida valores y persiste en rec
 });
 
 test('rechaza un editor obsoleto por otra pestaña y un deshacer posterior a corregir series', async ({ page, context }) => {
-  await diary(page); await edit(page); const other = await context.newPage();
+  await diary(page); await edit(page); await releaseEditor(page); const other = await context.newPage();
   try {
-    await other.goto('/#home'); await other.getByRole('button', { name: 'Ver mi diario', exact: true }).click(); await other.locator('[data-edit-session]').click(); await form(other).getByLabel('Nombre de la sesión', { exact: true }).fill('Otra pestaña'); await save(other);
+    await other.goto('/#home'); await other.getByRole('button', { name: 'Ver mi diario', exact: true }).click(); await other.locator('[data-edit-session]').click(); await form(other).getByLabel('Nombre de la sesión', { exact: true }).fill('Otra pestaña'); await save(other); await releaseEditor(other); await acquireEditor(page);
     await form(page).getByLabel('Nombre de la sesión', { exact: true }).fill('Obsoleto'); await save(page); await expect(page.locator('.session-edit-status')).toContainText('historial guardado cambió'); expect((await stored(page)).sessions[0].name).toBe('Otra pestaña');
   } finally { await other.close(); }
   await page.reload(); await page.getByRole('button', { name: 'Ver mi diario', exact: true }).click(); await edit(page); await form(page).getByLabel('Nombre de la sesión', { exact: true }).fill('Nueva corrección'); await save(page);

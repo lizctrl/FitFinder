@@ -2,7 +2,7 @@
 
 ## Preparación comercial
 
-La estrategia vigente y la siguiente prioridad se concentran en [Market Readiness](docs/MARKET-READINESS.md) y [Master Roadmap](docs/MASTER-ROADMAP.md). Las etapas anteriores conservan su evidencia histórica; no significan aceptación comercial. Las etapas locales MR1 y [MR2 — portabilidad recuperable](docs/DATA-PORTABILITY.md) refuerzan guardado y respaldo; todavía no están publicadas.
+La estrategia vigente y la siguiente prioridad se concentran en [Market Readiness](docs/MARKET-READINESS.md) y [Master Roadmap](docs/MASTER-ROADMAP.md). Las etapas anteriores conservan su evidencia histórica; no significan aceptación comercial. Las etapas locales MR1 y [MR2 — portabilidad recuperable](docs/DATA-PORTABILITY.md) refuerzan guardado y respaldo; todavía no están publicadas. [MR2.1 — Edición entre pestañas](docs/WRITE-ACCESS.md) añade una editora nativa y consulta/respaldo desde las demás, también local y sin publicar.
 
 **[Ver FitFinder publicado](https://fit-finder-coral.vercel.app/)**
 

@@ -29,7 +29,7 @@ export function createOfflinePanel(container: HTMLElement) {
   function refresh(){
     const protectedSession=blocksOfflineMaintenance();
     container.querySelector('.offline-connection')!.textContent=navigator.onLine?'Conexión disponible según el navegador.':'Sin conexión detectada.';
-    container.querySelector('.offline-protection')!.textContent=protectedSession?'Hay una sesión activa, una restauración pendiente o datos protegidos. Resuelve su guardado antes de actualizar o eliminar la descarga.':'Las actualizaciones se aplican solo cuando las confirmas. Se recargará esta pestaña; guarda cualquier formulario que estés editando.';
+    container.querySelector('.offline-protection')!.textContent=protectedSession?'Hay una sesión activa, una restauración pendiente, otra pestaña editora o datos protegidos. Resuelve su guardado antes de actualizar o eliminar la descarga.':'Las actualizaciones se aplican solo cuando las confirmas. Se recargará esta pestaña; guarda cualquier formulario que estés editando.';
     prepare.disabled=busy||!supported||!navigator.onLine;check.disabled=busy||!supported||!navigator.onLine||!registration;
     update.hidden=!registration?.waiting;update.disabled=busy||protectedSession;
     remove.disabled=busy||!supported||protectedSession||!registration;

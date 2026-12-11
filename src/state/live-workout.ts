@@ -1,4 +1,4 @@
-import { readStoredValue, writeStoredValue } from '../services/storage';
+import { canWriteData, writeAccessMessage, readStoredValue, writeStoredValue } from '../services/storage';
 import { isRoutineDate } from '../types/routine';
 import type { LiveExercise, LivePreparation, LiveSet, LiveWorkout, LoadUnit } from '../types/live-workout';
 import type { Session } from '../types/training';
@@ -51,6 +51,7 @@ export function createLiveWorkout(allowedIds: readonly string[], clock: () => nu
   let data: LiveWorkout | null = null;
   let warning = '';
   let readable = true;
+  let stale = false;
   let persistedRevision = -1;
   let persistedId: string | null = null;
   const stored = readStoredValue(LIVE_WORKOUT_KEY);
@@ -66,11 +67,13 @@ export function createLiveWorkout(allowedIds: readonly string[], clock: () => nu
   };
   // Another tab may have changed the session. Never silently overwrite its newer revision.
   const fresh = () => {
+    if (!canWriteData()) { warning = writeAccessMessage(); return false; }
+    if (stale) { warning = 'Otra pestaña cambió el entrenamiento. Respalda tu visita. Recarga antes de continuar.'; return false; }
     const latest = readStoredValue(LIVE_WORKOUT_KEY);
     if (!latest.ok) { warning = 'No pudimos comprobar el entrenamiento guardado. Inténtalo de nuevo.'; return false; }
     if (latest.value !== null && !validLiveWorkout(latest.value, allowed)) { readable = false; warning = 'El entrenamiento guardado no es válido. Conservamos los datos originales.'; return false; }
     if (latest.value && (latest.value.id !== persistedId || latest.value.revision !== persistedRevision)) {
-      data = copyLiveWorkout(latest.value); persistedRevision = data.revision; persistedId = data.id; warning = 'Otra pestaña cambió el entrenamiento. Revisa los valores antes de continuar.'; return false;
+      stale = true; warning = 'Otra pestaña cambió el entrenamiento. Respalda tu visita. Recarga antes de continuar.'; return false;
     }
     if (latest.value === null && persistedId !== null) { warning = 'Otra pestaña borró el entrenamiento guardado. Descarga tus cambios antes de continuar.'; return false; }
     return true;
@@ -86,7 +89,7 @@ export function createLiveWorkout(allowedIds: readonly string[], clock: () => nu
     if (value.rest) { value.rest.remainingMs = liveRestRemainingMs(value, clock()); value.rest.startedAt = null; }
   };
   // Reload means interruption, but wall-clock time up to reopening is retained.
-  if (data?.status === 'running') { freeze(data); data.status = 'interrupted'; persist(); }
+  if (data?.status === 'running' && canWriteData()) { freeze(data); data.status = 'interrupted'; persist(); }
   const prepareExercises = (name: string, source: string, unit: LoadUnit, exercises: LiveExercise[]): boolean => {
     if (!readable || !fresh() || (data && active(data))) return false;
     const now = clock();
@@ -108,7 +111,7 @@ export function createLiveWorkout(allowedIds: readonly string[], clock: () => nu
       // Re-read history before copying: a stale preview must never silently use old values.
       const stored = readStoredValue(TRAINING_KEY);
       const latest = stored.ok ? stored.value ?? { version: 1, preferences: null, sessions: [] } : null;
-      if (!stored.ok || !validTrainingData(latest, allowed) || (!training.warning && JSON.stringify(copyTrainingData(latest)) !== JSON.stringify(training.data))) {
+      if (!stored.ok || !validTrainingData(latest, allowed) || !training.isCurrent()) {
         warning = 'El historial guardado cambió o no se puede leer. Recarga y revisa la sesión antes de repetirla.'; return false;
       }
       const current = training.data.sessions.find(item => item.id === session?.id);
@@ -155,8 +158,7 @@ export function createLiveWorkout(allowedIds: readonly string[], clock: () => nu
       if (liveElapsedMs(data, clock()) > 18000000) { warning = 'El registro admite hasta cinco horas de entrenamiento. Conserva el respaldo del entrenamiento activo.'; return false; }
       const storedTraining = readStoredValue(TRAINING_KEY);
       if (!storedTraining.ok || (storedTraining.value !== null && !validTrainingData(storedTraining.value, allowed))) { warning = 'No se pudo comprobar el historial guardado. El entrenamiento sigue protegido aquí.'; return false; }
-      const persistedTraining = storedTraining.value === null ? { version: 1 as const, preferences: null, sessions: [] } : copyTrainingData(storedTraining.value);
-      if (!training.warning && JSON.stringify(persistedTraining) !== JSON.stringify(training.data)) { warning = 'El historial cambió en otra pestaña. Recarga para recuperarlo antes de finalizar.'; return false; }
+      if (!training.isCurrent()) { warning = 'El historial cambió en otra pestaña. Recarga para recuperarlo antes de finalizar.'; return false; }
       const session = completedLiveSession(data, clock());
       if (!session) return false;
       const existing = training.data.sessions.find(entry => entry.id === session.id);

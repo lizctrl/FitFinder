@@ -1,0 +1,13 @@
+.workspace-actions .secondary-button.write-access-control { min-height:44px; white-space:nowrap; }
+.write-access-notice { padding:14px 18px; margin:0 0 20px; border-inline-start:3px solid var(--color-accent); background:var(--color-surface); color:var(--color-text); font-size:14px; line-height:1.6; }
+.write-access-dialog { width:min(540px,calc(100% - 32px)); max-height:85dvh; overflow:auto; padding:24px; border:1px solid var(--color-line); border-radius:var(--radius-card,16px); background:var(--color-bg); color:var(--color-text); }
+.write-access-dialog::backdrop { background:rgb(0 0 0 / 70%); }
+.write-access-dialog h2 { margin-top:0; }
+.write-access-dialog p { font-size:14px; line-height:1.7; }
+.write-access-dialog details { margin:20px 0; }
+.write-access-dialog summary { cursor:pointer; min-height:44px; }
+.write-access-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.write-access-dialog [hidden] { display:none!important; }
+@media(max-width:600px) { .write-access-dialog { padding:18px; } .workspace-actions { gap:8px; } }
+@media(forced-colors:active) { .write-access-dialog,.write-access-notice { border:1px solid CanvasText; } }
+@media(max-width:600px) { .workspace-path { min-width:0; gap:8px; } .workspace-path strong { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .workspace-actions { flex-shrink:0; } }

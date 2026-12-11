@@ -62,3 +62,8 @@ Métricas operativas propuestas, no medidas actuales: 0 pérdidas de sesiones re
 ## Actualización MR2 — local, sin publicar
 
 [Integridad y portabilidad recuperable](DATA-PORTABILITY.md) aporta snapshot uniforme en rutinas/favoritos (S2), commit por journal con vista completa y recuperación de restauraciones (S3) y respaldos de 16 MiB por archivo/partes hasta 64 MiB (S8). Descarga de originales ante corrupción y bloqueo del mantenimiento offline mientras hay restauración pendiente. No afirmar resueltos CAS entre procesos, cuotas físicas o corrupción arbitraria. IndexedDB/serialización de escritores sigue como dependencia de garantías fuertes; no hay Cloud. El journal contiene datos personales en texto local y se incluye en la descarga privada de originales, nunca en caché estática ni proveedor. Las filas de auditoría inicial conservan su contexto histórico; esta sección y DATA-PORTABILITY describen el estado local nuevo.
+
+
+## Actualización MR2.1 — exclusión nativa local
+
+[Write Access](WRITE-ACCESS.md) cierra la carrera de snapshots entre instancias actualizadas con una editora nativa por origen. El adaptador deniega por defecto; stores rechazan antes de mutar memoria. Sin API/contexto seguro: consulta y respaldo, sin escritura. S2/S3 ya no dependen solo de snapshots en estos participantes. Persisten versiones antiguas no cooperativas, cuotas, corrupción y pérdida del dispositivo; la transición exige cerrar instancias anteriores. No es una barrera contra scripts del mismo origen ni aislamiento de cuentas.

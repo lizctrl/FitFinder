@@ -1,4 +1,4 @@
-import { readStoredValue, writeStoredValue } from '../services/storage';
+import { canWriteData, writeAccessMessage, readStoredValue, writeStoredValue } from '../services/storage';
 import { weekdays, isRoutineDate, routineDateDay, type Routine, type RoutineGroup, type RoutineItem, type RoutineResult, type Weekday } from '../types/routine';
 
 export const ROUTINES_KEY = 'fitfinder.routines.v1';
@@ -70,6 +70,7 @@ export function createRoutines(validExerciseIds: readonly string[]) {
   }
   let persistedSnapshot = stored.ok ? JSON.stringify(stored.value) : undefined;
   const fresh = (): boolean => {
+    if (!canWriteData()) { warning = writeAccessMessage(); return false; }
     if (!readable) return false;
     const latest = readStoredValue(ROUTINES_KEY);
     if (latest.ok && JSON.stringify(latest.value) === persistedSnapshot) return true;

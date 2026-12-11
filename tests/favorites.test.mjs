@@ -14,6 +14,7 @@ function setup(raw = null, mode = '') {
   const window = mode === 'access' ? Object.defineProperty({}, 'localStorage', { get() { throw new Error('blocked'); } }) : { localStorage: storage };
   const service = { exports: {} };
   vm.runInNewContext(compile('../src/services/storage.ts'), { exports: service.exports, window });
+  service.exports.configureWriteAccess(() => true, () => 'Prueba de dominio');
   const state = { exports: {} };
   vm.runInNewContext(compile('../src/state/favorites.ts'), { exports: state.exports, require: () => service.exports });
   return { create: () => state.exports.createFavorites(['ex-01', 'ex-02']), raw: () => value };

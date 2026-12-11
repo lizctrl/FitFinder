@@ -1,7 +1,7 @@
 import { difficulties, equipmentOptions, muscleGroups } from '../types/exercise';
 import { weekdays } from '../types/routine';
 import { goals, validSetDetails, copySessionItem, copyCompletedSet, type CompletedSet, type SessionItem, type Preferences, type Session, type SessionDetails, type TrainingData } from '../types/training';
-import { readStoredValue, writeStoredValue, removeStoredValue } from '../services/storage';
+import { canWriteData, writeAccessMessage, readStoredValue, writeStoredValue, removeStoredValue } from '../services/storage';
 
 export const TRAINING_KEY = 'fitfinder.training.v1';
 const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
@@ -60,6 +60,7 @@ export function createTraining(allowedIds: readonly string[]) {
   // Compare the last observed disk value, not the in-memory draft: quota failures
   // must remain recoverable without permitting a stale tab to replace newer data.
   const fresh = (eraseUnreadable = false): boolean => {
+    if (!canWriteData()) { warning = writeAccessMessage(); return false; }
     const latest = readStoredValue(TRAINING_KEY);
     if (latest.ok && JSON.stringify(latest.value) === persistedSnapshot) return true;
     if (eraseUnreadable && unreadable && !stored.ok && stored.raw !== undefined && !latest.ok && latest.raw === stored.raw) return true;

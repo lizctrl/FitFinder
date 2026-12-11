@@ -1,0 +1,11 @@
+Offline: 12 recursos, 67 bytes, versión 2d43b69679b8bc7c
+Offline: 12 recursos, 67 bytes, versión 2d43b69679b8bc7c
+Offline: 12 recursos, 70 bytes, versión 887b64487ed646d8
+ℹ tests 175
+ℹ suites 0
+ℹ pass 175
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2668.0855

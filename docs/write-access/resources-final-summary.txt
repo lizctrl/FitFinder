@@ -1,0 +1,20 @@
+OK JS inicial gzip: 49,688 / 50,000 bytes
+OK CSS inicial gzip: 21,418 / 22,000 bytes
+OK Chunk JS gzip backup-Cs5zAIa3.js: 1,370 / 160,000 bytes
+OK Chunk JS gzip backup-panel-BKmTfFEQ.js: 5,047 / 160,000 bytes
+OK Chunk JS gzip body-intelligence-hxhKFzMp.js: 4,665 / 160,000 bytes
+OK Chunk JS gzip html2canvas.esm-QH1iLAAe.js: 47,707 / 160,000 bytes
+OK Chunk JS gzip index-BHoqMKnL.js: 49,688 / 160,000 bytes
+OK Chunk JS gzip index.es-BQJTMNGC.js: 53,458 / 160,000 bytes
+OK Chunk JS gzip live-workout-BFBoP6hV.js: 10,397 / 160,000 bytes
+OK Chunk JS gzip live-workout-D4ix4K7c.js: 3,710 / 160,000 bytes
+OK Chunk JS gzip offline-panel-Af8V0nZa.js: 3,044 / 160,000 bytes
+OK Chunk JS gzip progress-analytics-BVGeqExn.js: 2,361 / 160,000 bytes
+OK Chunk JS gzip progress-center-CLfXhPwD.js: 7,965 / 160,000 bytes
+OK Chunk JS gzip purify.es-C5sFdLyp.js: 12,383 / 160,000 bytes
+OK Chunk JS gzip routine-pdf-Sc_Tmbef.js: 128,966 / 160,000 bytes
+OK Chunk JS gzip series-record-editor-DqluYQh8.js: 2,358 / 160,000 bytes
+OK Chunk JS gzip session-diary-CUXiUM7n.js: 6,006 / 160,000 bytes
+OK Chunk JS gzip write-access-dialog-DdWIfN4W.js: 982 / 160,000 bytes
+OK Colección WebP completa: 2,113,872 / 2,500,000 bytes
+OK Ilustración WebP más pesada: 96,728 / 120,000 bytes

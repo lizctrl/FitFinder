@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-11",
+  "timezone": "America/Costa_Rica",
+  "baseline": "abdfbe2",
+  "publication": "local only; not published",
+  "unit": {
+    "passed": 175,
+    "failed": 0,
+    "skipped": 0
+  },
+  "fullE2E": {
+    "passed": 184,
+    "failed": 0,
+    "retries": 0,
+    "newNativeLockChecks": 18,
+    "projects": [
+      "Chromium desktop",
+      "WebKit iPhone 13 emulated"
+    ]
+  },
+  "loadLab": {
+    "passed": 6,
+    "samples": [
+      {
+        "project": "desktop-lab",
+        "run": 1,
+        "lcpMs": 148,
+        "cls": 0,
+        "domContentLoadedMs": 39.400000005960464,
+        "sampledAtMs": 617.9000000059605,
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "dpr": 1
+        },
+        "decodedResourceBytes": 517436,
+        "resources": 30
+      },
+      {
+        "project": "desktop-lab",
+        "run": 2,
+        "lcpMs": 92,
+        "cls": 0,
+        "domContentLoadedMs": 24.80000001192093,
+        "sampledAtMs": 588.3000000119209,
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "dpr": 1
+        },
+        "decodedResourceBytes": 517436,
+        "resources": 30
+      },
+      {
+        "project": "desktop-lab",
+        "run": 3,
+        "lcpMs": 92,
+        "cls": 0,
+        "domContentLoadedMs": 20.5,
+        "sampledAtMs": 587.9000000059605,
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "dpr": 1
+        },
+        "decodedResourceBytes": 517436,
+        "resources": 30
+      },
+      {
+        "project": "mobile-lab",
+        "run": 1,
+        "lcpMs": 68,
+        "cls": 0,
+        "domContentLoadedMs": 20.799999982118607,
+        "sampledAtMs": 573.0999999940395,
+        "viewport": {
+          "width": 390,
+          "height": 664,
+          "dpr": 3
+        },
+        "decodedResourceBytes": 964974,
+        "resources": 18
+      },
+      {
+        "project": "mobile-lab",
+        "run": 2,
+        "lcpMs": 64,
+        "cls": 0,
+        "domContentLoadedMs": 21.5,
+        "sampledAtMs": 570.3000000119209,
+        "viewport": {
+          "width": 390,
+          "height": 664,
+          "dpr": 3
+        },
+        "decodedResourceBytes": 964974,
+        "resources": 18
+      },
+      {
+        "project": "mobile-lab",
+        "run": 3,
+        "lcpMs": 72,
+        "cls": 0,
+        "domContentLoadedMs": 25.599999994039536,
+        "sampledAtMs": 585.5,
+        "viewport": {
+          "width": 390,
+          "height": 664,
+          "dpr": 3
+        },
+        "decodedResourceBytes": 964974,
+        "resources": 18
+      }
+    ],
+    "fieldMetrics": false
+  },
+  "resources": [
+    "OK JS inicial gzip: 49,688 / 50,000 bytes",
+    "OK CSS inicial gzip: 21,418 / 22,000 bytes",
+    "OK Chunk JS gzip backup-Cs5zAIa3.js: 1,370 / 160,000 bytes",
+    "OK Chunk JS gzip backup-panel-BKmTfFEQ.js: 5,047 / 160,000 bytes",
+    "OK Chunk JS gzip body-intelligence-hxhKFzMp.js: 4,665 / 160,000 bytes",
+    "OK Chunk JS gzip html2canvas.esm-QH1iLAAe.js: 47,707 / 160,000 bytes",
+    "OK Chunk JS gzip index-BHoqMKnL.js: 49,688 / 160,000 bytes",
+    "OK Chunk JS gzip index.es-BQJTMNGC.js: 53,458 / 160,000 bytes",
+    "OK Chunk JS gzip live-workout-BFBoP6hV.js: 10,397 / 160,000 bytes",
+    "OK Chunk JS gzip live-workout-D4ix4K7c.js: 3,710 / 160,000 bytes",
+    "OK Chunk JS gzip offline-panel-Af8V0nZa.js: 3,044 / 160,000 bytes",
+    "OK Chunk JS gzip progress-analytics-BVGeqExn.js: 2,361 / 160,000 bytes",
+    "OK Chunk JS gzip progress-center-CLfXhPwD.js: 7,965 / 160,000 bytes",
+    "OK Chunk JS gzip purify.es-C5sFdLyp.js: 12,383 / 160,000 bytes",
+    "OK Chunk JS gzip routine-pdf-Sc_Tmbef.js: 128,966 / 160,000 bytes",
+    "OK Chunk JS gzip series-record-editor-DqluYQh8.js: 2,358 / 160,000 bytes",
+    "OK Chunk JS gzip session-diary-CUXiUM7n.js: 6,006 / 160,000 bytes",
+    "OK Chunk JS gzip write-access-dialog-DdWIfN4W.js: 982 / 160,000 bytes",
+    "OK Colección WebP completa: 2,113,872 / 2,500,000 bytes",
+    "OK Ilustración WebP más pesada: 96,728 / 120,000 bytes"
+  ],
+  "offlineBuild": "Offline: 101 recursos, 2533674 bytes, versión 035d0bcf8ac1dcd6",
+  "coordination": {
+    "mechanism": "Web Locks exclusive lifetime writer",
+    "name": "fitfinder-data-writer-v1",
+    "strongExclusiveWriter": true,
+    "scope": "Updated cooperating instances; same origin and storage partition",
+    "unguardedLegacyProtection": false,
+    "unsupportedBehavior": "read-only; no unsafe fallback",
+    "startupWaitMs": 1000,
+    "heldLockExpires": false,
+    "automaticSteal": false
+  },
+  "integratedBrowser": {
+    "origin": "http://127.0.0.1:5196",
+    "tabs": 2,
+    "reviewed": [
+      "editor",
+      "reader",
+      "queue",
+      "cancel",
+      "desktop",
+      "mobile"
+    ],
+    "recordsModified": false
+  },
+  "productionDataModified": false,
+  "externalCosts": false,
+  "voiceOverUsed": false,
+  "physicalIPhoneTests": false
+}

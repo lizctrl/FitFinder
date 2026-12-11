@@ -74,3 +74,8 @@ Persistencia: `src/services/storage.ts`, `restore-backup.ts`, `backup-parts.ts`,
 El fallo offline inicial se reprodujo y corrigió incluyendo el chunk de respaldo en el manifiesto. El ajuste final de tamaño total evita generar partes cuyo conjunto excedería el límite al importar. La suite completa precede únicamente a este último guard de tamaño; unidad y los doce recorridos afectados se repitieron después. Las capturas conservan estados reales de panel, rechazo y recuperación; el ajuste no cambió su diseño.
 
 MR2 queda implementada y validada **localmente**, preparada para revisión/publicación posterior, sin marcar resuelta la concurrencia estricta entre procesos. Antes de ampliar beta o vender garantías de continuidad, cerrar ese riesgo y las puertas de contenido/validación humana del roadmap.
+
+
+## Evolución local MR2.1
+
+[Protección entre pestañas](WRITE-ACCESS.md) añade exclusión nativa de escritores para esta versión. El journal se confirma/materializa solo desde la editora; las lectoras pueden descargar su vista completa sin recuperarlo ni borrarlo. El límite de carreras simultáneas descrito arriba es histórico de MR2 y queda controlado entre participantes actualizados. Versiones anteriores que ignoran el protocolo siguen fuera de esa garantía; cerrar todas antes de transicionar.

@@ -1,4 +1,4 @@
-import { readStoredValue, writeStoredValue } from '../services/storage';
+import { canWriteData, writeAccessMessage, readStoredValue, writeStoredValue } from '../services/storage';
 
 export const FAVORITES_KEY = 'fitfinder.favorites.v1';
 export function createFavorites(validIds: readonly string[]) {
@@ -21,6 +21,7 @@ export function createFavorites(validIds: readonly string[]) {
   }
   let persistedSnapshot = stored.ok ? JSON.stringify(stored.value) : undefined;
   const fresh = (): boolean => {
+    if (!canWriteData()) { warning = writeAccessMessage(); return false; }
     if (!readable) return false;
     const latest = readStoredValue(FAVORITES_KEY);
     if (latest.ok && JSON.stringify(latest.value) === persistedSnapshot) return true;

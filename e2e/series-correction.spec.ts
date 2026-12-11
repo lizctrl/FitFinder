@@ -1,3 +1,4 @@
+import { acquireEditor, releaseEditor } from './helpers/write-access';
 import {test,expect,type Page} from '@playwright/test';
 import {mkdir,readFile} from 'node:fs/promises';
 const KEY='fitfinder.training.v1';
@@ -32,9 +33,9 @@ test('clasificación y opciones vacías modifican récords reales y se conservan
 });
 
 test('otra pestaña modifica el historial y se rechaza el borrador obsoleto sin sobrescribirlo',async({page,context})=>{
- await open(page);await row(page,1).getByLabel('Carga realizada',{exact:true}).fill('99');const other=await context.newPage();try{
+ await open(page);await row(page,1).getByLabel('Carga realizada',{exact:true}).fill('99');await releaseEditor(page);const other=await context.newPage();try{
   await other.clock.setFixedTime(new Date('2026-12-10T18:00:00Z'));await other.route('https://fonts.googleapis.com/**',r=>r.abort());await other.route('https://fonts.gstatic.com/**',r=>r.abort());
-  await other.goto(new URL('/#home',page.url()).href);await other.getByLabel('Ejercicio del historial',{exact:true}).selectOption('ex-01');await history(other).getByRole('button',{name:/^Corregir series de Sentadilla/}).click();await row(other,1).getByLabel('Carga realizada',{exact:true}).fill('35');await save(other);const saved=await data(other);await save(page);await expect(history(page).locator('.hub-history-correction-status')).toContainText('Recarga');expect(await data(page)).toEqual(saved);await expect(editor(page)).toBeVisible();await editor(page).getByRole('button',{name:'Cancelar cambios de series',exact:true}).click();await page.reload();expect(await data(page)).toEqual(saved);
+  await other.goto(new URL('/#home',page.url()).href);await other.getByLabel('Ejercicio del historial',{exact:true}).selectOption('ex-01');await history(other).getByRole('button',{name:/^Corregir series de Sentadilla/}).click();await row(other,1).getByLabel('Carga realizada',{exact:true}).fill('35');await save(other);const saved=await data(other);await releaseEditor(other);await acquireEditor(page);await save(page);await expect(history(page).locator('.hub-history-correction-status')).toContainText('Recarga');expect(await data(page)).toEqual(saved);await expect(editor(page)).toBeVisible();await editor(page).getByRole('button',{name:'Cancelar cambios de series',exact:true}).click();await page.reload();expect(await data(page)).toEqual(saved);
  }finally{await other.close();}
 });
 

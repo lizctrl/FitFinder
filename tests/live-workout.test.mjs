@@ -18,7 +18,7 @@ function setup(initial) {
       getItem: key => storage.get(key) ?? null,
       setItem: (key, value) => { if (blocked === true || blocked === key) throw Error('quota'); storage.set(key, value); },
       removeItem: key => storage.delete(key),
-    } } }); return exports;
+    } } }); if (url.pathname.endsWith('/services/storage.ts')) exports.configureWriteAccess(() => true, () => 'Prueba de dominio'); return exports;
   }
   const core = load(new URL('../src/state/live-workout.ts', import.meta.url));
   const training = load(new URL('../src/state/training.ts', import.meta.url));
@@ -187,8 +187,10 @@ test('live: restoration preview cannot overwrite a session created in another ta
       if (usePreflight) assert.equal(target.canImport(incoming), false);
       assert.equal(target.importData(incoming), false);
       assert.equal(env.storage.get(env.core.LIVE_WORKOUT_KEY), saved);
-      assert.equal(target.data.id, other.data.id);
-      assert.equal(target.data.status, 'running');
+      assert.notEqual(target.data?.id, other.data.id);
+      assert.equal(target.importData(incoming), false);
+      assert.equal(env.storage.get(env.core.LIVE_WORKOUT_KEY), saved);
+      assert.equal(target.data?.status, terminal ? 'cancelled' : undefined);
       assert.match(target.warning, /Otra pestaña/);
     }
   }
@@ -220,4 +222,11 @@ test('repeat rejects active drafts, stale previews, invalid inputs and sequentia
 });
 test('repeat keeps the prepared copy in memory when persistence fails and reports the warning',()=>{
  const env=repeatEnv(),training=env.training(),live=env.create();env.block('fitfinder.live.v1');assert.equal(live.repeat(training.data.sessions[0],training),true);assert.equal(live.data.status,'prepared');assert.match(live.warning,/no se pudo guardar/);assert.equal(env.storage.has('fitfinder.live.v1'),false);assert.equal(training.data.sessions.length,1);
+});
+
+test('repeat no interpreta un aviso previo de cuota como permiso para copiar historial obsoleto',()=>{
+ const env=repeatEnv(),training=env.training();const original=training.data.sessions[0];
+ env.block('fitfinder.training.v1');assert.equal(training.updateRecord(original.id,original.items[0].exerciseId,2,9,10),true);assert.ok(training.warning);env.block(false);
+ const preview=training.data.sessions[0];const changed=JSON.parse(env.storage.get('fitfinder.training.v1'));changed.sessions[0].name='Otra pestaña';env.storage.set('fitfinder.training.v1',JSON.stringify(changed));
+ const live=env.create();assert.equal(live.repeat(preview,training),false);assert.equal(live.data,null);assert.match(live.warning,/historial guardado cambió/);assert.equal(env.storage.get('fitfinder.live.v1'),undefined);
 });

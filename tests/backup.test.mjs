@@ -13,7 +13,7 @@ function setup(blocked = false, savedTraining) {
     const exports={};cache.set(url.href,exports);
     const code=ts.transpileModule(fs.readFileSync(url,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
     vm.runInNewContext(code,{exports,require:path=>load(new URL(path+'.ts',url)),window,crypto:{randomUUID},TextEncoder,structuredClone});
-    return exports;
+    if (url.pathname.endsWith('/services/storage.ts')) exports.configureWriteAccess(() => true, () => 'Prueba de dominio'); return exports;
   }
   const backup=load(new URL('../src/services/backup.ts',import.meta.url));
   const favorites=load(new URL('../src/state/favorites.ts',import.meta.url)).createFavorites(['ex-01','ex-02']);

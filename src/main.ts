@@ -6,7 +6,8 @@ import { createTraining } from './state/training';
 import { createAssistantPanel } from './components/assistant-panel';
 import { createIcons, Dumbbell, ArrowUpRight, Search, LayoutGrid, Focus, SlidersHorizontal, RotateCcw, MoveUpRight, Leaf, Heart, House, Layers, Sparkles, ArrowRight, List, Settings2 } from 'lucide';
 import { isSearchShortcut } from './keyboard';
-import { recoverStoredTransaction } from './services/storage';
+import { initializeWriteAccess, writeAccessReady } from './services/write-access';
+import { createWriteAccessPanel } from './components/write-access-panel';
 import { createRoutines } from './state/routines';
 import { createRoutinesView } from './components/routines-view';
 import { createFavorites } from './state/favorites';
@@ -74,7 +75,8 @@ document.querySelector<HTMLAnchorElement>('.skip-link')!.addEventListener('click
   content.scrollIntoView({ block: 'start' });
 });
 
-recoverStoredTransaction();
+initializeWriteAccess();
+createWriteAccessPanel();
 const favorites = createFavorites(exercises.map(exercise => exercise.id));
 const routines = createRoutines(exercises.map(exercise => exercise.id));
 const training = createTraining(exercises.map(exercise => exercise.id));
@@ -181,7 +183,8 @@ function loadLive(): Promise<void> {
   if (liveLoading) return liveLoading;
   const host = document.querySelector<HTMLElement>('#live-workout')!;
   host.textContent = 'Cargando tu entrenamiento…';
-  liveLoading = import('./components/live-workout').then(({ createLiveWorkoutPanel }) => {
+  liveLoading = import('./components/live-workout').then(async ({ createLiveWorkoutPanel }) => {
+    await writeAccessReady();
     host.replaceChildren();
     livePanel = createLiveWorkoutPanel(host, exercises, training, routines, render, detail.open, (exercise, mode) => {
       const explore = () => { if(mode === 'history') hub.openHistory(exercise.id); else hub.openBody(exercise.muscleGroup); };

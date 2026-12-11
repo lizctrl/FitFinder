@@ -164,3 +164,8 @@ Nueva dirección integral: [diagnóstico comercial](MARKET-READINESS.md), [estra
 ## MR2 — Integridad y portabilidad recuperables — local
 
 [Entrega y límites](DATA-PORTABILITY.md): snapshots en rutinas/favoritos, restauración confirmada mediante journal duradero, reintento y recuperación tras recarga sin red, originales ante corrupción y multipart para historiales grandes. Conserva datos y respaldos v1/v2. 165 pruebas de unidad, 166 E2E sin retries, dos verificaciones enfocadas de doce recorridos y seis cargas aprobadas. Compilación, presupuestos y revisión visual correctos. Sin publicación. Resultados finales y capturas en la entrega; concurrencia estricta entre procesos y cuota física no se declaran resueltas.
+
+
+## MR2.1 — Edición protegida entre pestañas — local
+
+[Entrega y pruebas](WRITE-ACCESS.md): una editora nativa con Web Locks, lectoras con consulta y respaldo, espera cancelable, traspaso sin recarga automática y rechazo de snapshots antiguos. Integra Live, perfil/historial, rutinas, favoritos, asistente, journal y uso offline. 175 pruebas de unidad, 184 E2E sin retries y seis cargas aprobadas; compilación, presupuestos y revisión visual correctos. Sin publicación; transición desde versiones antiguas y límites de datos explícitos.

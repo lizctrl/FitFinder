@@ -18,7 +18,7 @@ function setup(blocked = false, fetchImpl = () => { throw Error('unexpected netw
       setItem: (key, value) => { if (blocked) throw Error('quota'); storage.set(key, value); },
       removeItem: key => storage.delete(key),
     } } });
-    return exports;
+    if (url.pathname.endsWith('/services/storage.ts')) exports.configureWriteAccess(() => true, () => 'Prueba de dominio'); return exports;
   }
   const { exercises } = load(new URL('../src/data/exercises.ts', import.meta.url));
   const state = load(new URL('../src/state/training.ts', import.meta.url));

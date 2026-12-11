@@ -15,7 +15,7 @@ function setup() {
     const url = new URL(path, import.meta.url); if (cache.has(url.href)) return cache.get(url.href);
     const exports = {}; cache.set(url.href, exports);
     const code = ts.transpileModule(fs.readFileSync(url, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
-    vm.runInNewContext(code, { exports, require: path => load(new URL(path + '.ts', url).href), window, crypto: { randomUUID }, TextEncoder, structuredClone }); return exports;
+    vm.runInNewContext(code, { exports, require: path => load(new URL(path + '.ts', url).href), window, crypto: { randomUUID }, TextEncoder, structuredClone }); if (url.pathname.endsWith('/services/storage.ts')) exports.configureWriteAccess(() => true, () => 'Prueba de dominio'); return exports;
   }
   const ids = ['ex-01', 'ex-02'];
   const stores = () => ({ favorites: load('../src/state/favorites.ts').createFavorites(ids), routines: load('../src/state/routines.ts').createRoutines(ids), training: load('../src/state/training.ts').createTraining(ids) });

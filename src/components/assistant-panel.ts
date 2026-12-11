@@ -3,7 +3,7 @@ import { findExercises } from '../assistant/orchestrator';
 import { muscleGroups, equipmentOptions, difficulties, type Exercise } from '../types/exercise';
 import { weekdays } from '../types/routine';
 import type { RoutinesStore } from '../state/routines';
-import { readStoredValue, writeStoredValue } from '../services/storage';
+import { canWriteData, writeAccessMessage, removeStoredValue, readStoredValue, writeStoredValue } from '../services/storage';
 
 const historyKey = 'fitfinder.assistant-history.v1';
 export function createAssistantPanel(container: HTMLElement, exercises: Exercise[], store: RoutinesStore, onChange: () => void) {
@@ -71,15 +71,29 @@ export function createAssistantPanel(container: HTMLElement, exercises: Exercise
       return li;
     }));
   }
+  let historySnapshot = stored.ok ? JSON.stringify(stored.value) : undefined;
+  const historyCurrent = (): boolean => {
+    if (!canWriteData()) { status.textContent = writeAccessMessage(); return false; }
+    const latest = readStoredValue(historyKey);
+    if (latest.ok && JSON.stringify(latest.value) === historySnapshot) return true;
+    status.textContent = 'El historial del asistente cambió o no se puede leer. Recarga antes de guardarlo o borrarlo.'; return false;
+  };
+  const saveHistory = (): boolean => {
+    const saved = writeStoredValue(historyKey, history);
+    if (saved) historySnapshot = JSON.stringify(history);
+    return saved;
+  };
   function forget(): void {
+    if (!historyCurrent()) return;
+    if (!removeStoredValue(historyKey)) { status.textContent = 'No se pudo borrar el historial guardado.'; return; }
+    historySnapshot = 'null';
     history = [];
     renderHistory();
-    try { window.localStorage.removeItem(historyKey); }
-    catch { status.textContent = 'No se pudo borrar el historial guardado. Revisa los permisos del navegador.'; }
+
   }
   consent.addEventListener('change', () => {
     if (!consent.checked) forget();
-    else if (!writeStoredValue(historyKey, history)) status.textContent = 'No se pudo guardar tu preferencia en este navegador.';
+    else if (historyCurrent() && !saveHistory()) status.textContent = 'No se pudo guardar tu preferencia en este navegador.';
   });
   container.querySelector('.assistant-forget')!.addEventListener('click', () => { consent.checked = false; forget(); });
   renderHistory();
@@ -129,8 +143,9 @@ export function createAssistantPanel(container: HTMLElement, exercises: Exercise
     }));
     refresh();
     if (consent.checked && query.trim()) {
+      if (!historyCurrent()) return;
       history = [...history, query.trim()].slice(-10);
-      if (!writeStoredValue(historyKey, history)) status.textContent += ' La búsqueda no se pudo guardar.';
+      if (!saveHistory()) status.textContent += ' La búsqueda no se pudo guardar.';
       renderHistory();
     }
   });

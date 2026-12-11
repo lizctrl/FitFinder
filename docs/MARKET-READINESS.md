@@ -95,3 +95,8 @@ MR1 queda **validado localmente y preparado para publicar mediante autorización
 ## Actualización MR2 — local, sin publicar
 
 La siguiente etapa autorizada implementa [integridad y portabilidad recuperables](DATA-PORTABILITY.md): guardas de favoritos/rutinas, restauración con journal duradero, recuperación offline, archivos por partes y originales protegidos. Conserva schema v1/v2 y correcciones existentes. Reduce S2/S3/S8 sin prometer exclusión atómica entre procesos ni aumentar cuota del navegador; todavía no hay aceptación comercial. La evidencia final de esta etapa se mantiene en `docs/portability/validation-summary.json`; los resultados MR1 anteriores son históricos.
+
+
+## Actualización MR2.1 — local, sin publicar
+
+[Una pestaña editora](WRITE-ACCESS.md) añade exclusión nativa con Web Locks para instancias actualizadas del mismo origen, consulta/respaldo sin propiedad, traspaso explícito y bloqueo seguro sin API. Snapshots preservados para datos antiguos; Live y journal operan bajo propiedad. El riesgo de escritores simultáneos participantes queda controlado; no se afirma compatibilidad segura con código antiguo que ignore el protocolo ni sincronización cloud. Cerrar pestañas antiguas es una puerta de transición antes de publicación.
