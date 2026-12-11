@@ -10,7 +10,7 @@ export function createLiveSetRemoval(readSet: () => LiveSet | undefined, index: 
   const describe = (changed = false) => {
     const set = readSet(); if (!set) return false;
     snapshot = JSON.stringify(set);
-    note.textContent = `${changed ? 'Los valores cambiaron. Revisa de nuevo antes de confirmar. ' : ''}Serie ${index + 1} de ${exercise}: ${setMeasurement(set)} · ${new Intl.NumberFormat('es', { maximumFractionDigits: 8 }).format(set.loadKg)} kg · ${set.completed ? 'completada' : 'pendiente'}. Se quitarán sus valores y notas de esta sesión. No cambia el historial ya guardado. Esta acción no tiene deshacer.`;
+    note.textContent = `${changed ? 'Los valores cambiaron. Revisa de nuevo antes de confirmar. ' : ''}Serie ${index + 1} de ${exercise}: ${setMeasurement(set)} · ${new Intl.NumberFormat('es', { maximumFractionDigits: 8 }).format(set.loadKg)} kg · ${set.completed ? 'completada' : 'pendiente'}. Se quitarán sus valores y notas de esta sesión. No cambia el historial ya guardado. Podrás deshacer antes de otro cambio en la sesión o recargar.`;
     return true;
   };
   const confirm = document.createElement('button'); confirm.type = 'button'; confirm.className = 'secondary-button'; confirm.textContent = 'Confirmar quitar serie'; confirm.addEventListener('click', () => { if (JSON.stringify(readSet()) !== snapshot) { describe(true); cancel.focus(); cancel.scrollIntoView({ block: 'center' }); return; } remove(); });

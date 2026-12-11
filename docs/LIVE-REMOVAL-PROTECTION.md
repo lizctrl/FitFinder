@@ -29,3 +29,7 @@ El panel de confirmación no es una nueva copia de seguridad ni un deshacer. Tra
 [Pruebas y capturas](live-removal/VALIDATION.md). Se amplía la huella del paquete de revisión con el componente nuevo; no se aprueba ninguna de las 140 áreas profesionales pendientes.
 
 La revisión visual/automatizada usa otro origen local con datos sintéticos. No se accede a producción ni al origen de la prueba guiada pendiente. No se publican observaciones personales ni se considera probado el recorrido humano sin ayuda. Sin VoiceOver, pruebas físicas nuevas, servicios, dependencias o publicación. Siguen pendientes revisión profesional, observación consentida completa y los gates comerciales del roadmap.
+
+## Evolución posterior
+
+[MR3.16](LIVE-REMOVAL-UNDO.md) añade recuperación de la última eliminación antes de otro guardado o recarga, con comprobación de sesión/revisión. El alcance y los resultados anteriores de MR3.15 se conservan como evidencia histórica.

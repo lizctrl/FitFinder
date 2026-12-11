@@ -160,3 +160,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ### MR3.15 — Protección antes de quitar series (local)
 
 [Confirmación en Live](LIVE-REMOVAL-PROTECTION.md): revisar valores vigentes y estado antes de eliminar una serie, conservar/Escape sin escritura, bloqueo de última serie y cronómetro pendiente. Eliminar ejercicio explica completadas y pendientes y permite conservarlo. No cambia esquemas ni historia, no incorpora deshacer de eliminación. Prueba guiada pendiente; revisión profesional y gates humanos abiertos. Sin publicación.
+
+### MR3.16 — Deshacer última eliminación en Live (local)
+
+[Recuperación inmediata](LIVE-REMOVAL-UNDO.md): restaura la última serie o ejercicio eliminado con IDs, orden y valores originales; conserva reloj e historial. Un paso en memoria, ligado a sesión/revisión, invalidado por otro guardado o recarga; no sobrescribe ediciones posteriores ni otras pestañas. Mantiene confirmaciones y explica límites. Sin migraciones ni publicación; prueba guiada pendiente y gates profesionales/humanos abiertos.
