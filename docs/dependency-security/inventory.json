@@ -1,0 +1,32 @@
+{
+  "baselineCommit": "ac2b4e7",
+  "lockfileSha256": "0e8436b75663c5c3c5c2ecdc7ea56e98372410f82a9685a60bbefe040a8ce4e3",
+  "lockfileUnchanged": true,
+  "installedDirectDependencies": {
+    "@playwright/test": "1.65.2",
+    "jspdf": "4.2.1",
+    "lucide": "0.468.0",
+    "typescript": "5.7.3",
+    "vite": "6.4.5"
+  },
+  "auditMetadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 9,
+      "dev": 68,
+      "optional": 69,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 92
+    }
+  },
+  "guidedTest": "pending; not resumed",
+  "published": false
+}

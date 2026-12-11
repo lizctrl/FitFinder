@@ -44,10 +44,13 @@ Abre la URL que indique Vite. Si utilizas nvm, ejecuta `nvm use` antes de instal
 | --- | --- |
 | `npm run dev:ai` | Pasarela local opcional, desactivada sin variables de proveedor |
 | `npm run dev` | Servidor de desarrollo con recarga automática |
-| `npm test` | 60 pruebas de catálogo, filtros, estado, persistencia y respaldos |
+| `npm test` | Pruebas de catálogo, filtros, estado, persistencia y respaldos |
 | `npm run build` | Comprobación de TypeScript y compilación en `dist/` |
-| `npm run test:e2e` | Compilación y 16 ejecuciones de interfaz en Chromium y WebKit móvil emulado |
+| `npm run test:e2e` | Compilación y recorridos de interfaz en Chromium y WebKit móvil emulado |
 | `npm run preview` | Vista local de la última compilación de producción |
+| `npm run check:security` | Consulta npm y falla ante alertas moderadas o superiores o auditoría no disponible |
+
+[Control de dependencias](docs/DEPENDENCY-SECURITY.md): incluye desarrollo y no instala correcciones. El paso queda preparado para GitHub Actions y la compilación de Vercel; ejecución remota pendiente de una publicación autorizada.
 
 ## Arquitectura
 

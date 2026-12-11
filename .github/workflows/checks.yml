@@ -16,6 +16,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Audit dependencies before validation
+        run: npm run check:security
       - run: npm test
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:e2e

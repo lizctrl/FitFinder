@@ -1,0 +1,8 @@
+{
+  "scenario": "Intentionally unreachable local registry; not a real advisory",
+  "registry": "http://127.0.0.1:9",
+  "npmExitCode": 1,
+  "errorCode": "ECONNREFUSED",
+  "validationPassed": true,
+  "lockfileUnchanged": true
+}
