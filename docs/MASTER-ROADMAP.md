@@ -135,3 +135,7 @@ Cada etapa: problema observable → evidencia de fuente/UX → cambio acotado �
 ### MR-S3 — Tipografía local y continuidad visual (local)
 
 [Fuentes propias y modo offline](LOCAL-TYPOGRAPHY.md): mantiene DM Sans/Manrope con binarios oficiales, licencias y hashes verificables; elimina importación remota y permisos Google de la CSP. Integra fuentes en descarga offline y prueba fallback funcional. Ajusta tamaños declarados de ilustraciones móviles para mantener el presupuesto de 1 MB con fuentes reales, sin cambiar originales ni datos. Sin publicar; validación efectiva de cabeceras en producción, prueba guiada y gates humanos siguen pendientes.
+
+### MR2.2 — Portabilidad de la sesión cancelada (local)
+
+[Conservar la copia antes de reemplazarla](CANCELLED-SESSION-PORTABILITY.md): descargar/restaurar sesiones canceladas en formato Live v1; mantiene estado cancelado y datos hasta recuperación explícita, sin archivar ni iniciar reloj. Vista previa de estado/fecha/series/minutos-segundos y aviso de copia cancelada destino; revisión obsoleta exige elegir de nuevo. Corrige texto de límite a los 16 MiB ya vigentes. Conserva respaldos activos y guardas de permisos/conflictos/cuota. Sin migraciones ni publicación; prueba guiada y gates humanos siguen pendientes.

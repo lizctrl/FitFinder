@@ -32,7 +32,7 @@ async function begin(page: Page) {
 async function downloadActive(page: Page) {
   await live(page).getByText('Protege esta sesión', {exact:true}).click();
   const event = page.waitForEvent('download');
-  await live(page).getByRole('button', { name: 'Descargar sesión activa', exact: true }).click();
+  await live(page).getByRole('button', { name: 'Descargar sesión', exact: true }).click();
   return JSON.parse(await readFile((await (await event).path())!, 'utf8'));
 }
 const plan = [{ id: 'live-plan', name: 'Diciembre', items: [], groups: [{ id: 'live-day', day: 'Jueves', name: 'Piernas del día', scheduledDate: '2026-12-10', items: [{ exerciseId: 'ex-01', sets: 2, reps: 8, restSeconds: 90 }] }] }];
@@ -205,21 +205,21 @@ test('respaldo activo restaura en contexto nuevo, rechaza archivos inválidos y 
     await restored.route('https://fonts.gstatic.com/**', route => route.abort());
     await restored.goto(new URL('/#live-workout', page.url()).href);
     await live(restored).getByText('Protege esta sesión', {exact:true}).click();
-    const input = live(restored).getByLabel('Restaurar sesión activa', { exact: true });
+    const input = live(restored).getByLabel('Restaurar sesión', { exact: true });
     const upload = (data: unknown) => input.setInputFiles({ name: 'live-qa.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data)) });
     await upload({ app: 'fitfinder', version: 999 });
-    await expect(live(restored).getByRole('button', { name: 'Confirmar restauración activa', exact: true })).toBeHidden();
+    await expect(live(restored).getByRole('button', { name: 'Confirmar restauración', exact: true })).toBeHidden();
     expect(await state(restored)).toBeNull();
     await upload(exported);
-    await live(restored).getByRole('button',{name:'Cancelar restauración activa',exact:true}).click();expect(await state(restored)).toBeNull();
+    await live(restored).getByRole('button',{name:'Cancelar restauración',exact:true}).click();expect(await state(restored)).toBeNull();
     await upload(exported);
     expect(await state(restored)).toBeNull();
-    await live(restored).getByRole('button', { name: 'Confirmar restauración activa', exact: true }).click();
+    await live(restored).getByRole('button', { name: 'Confirmar restauración', exact: true }).click();
     await expect(live(restored).locator('.live-state')).toHaveText('Interrumpido');
     expect((await state(restored)).id).toBe((await state(page)).id);
     expect((await state(restored)).exercises[0].sets[0].completed).toBe(true);
     await upload(exported);
-    const confirm = live(restored).getByRole('button', { name: 'Confirmar restauración activa', exact: true });
+    const confirm = live(restored).getByRole('button', { name: 'Confirmar restauración', exact: true });
     if (await confirm.isVisible()) await confirm.click();
     expect((await state(restored)).status).toBe('interrupted');
     await live(restored).getByRole('button', { name: 'Recuperar y continuar', exact: true }).click();

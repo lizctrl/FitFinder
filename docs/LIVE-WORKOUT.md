@@ -45,7 +45,7 @@ Los campos agregados siguen disponibles para registros antiguos. En sesiones var
 
 ## Respaldo y offline
 
-El respaldo integral conserva los entrenamientos completados con todos sus detalles nuevos. «Datos y respaldo» enlaza a la protección de la sesión activa. El borrador usa un archivo independiente `fitfinder-live` v1 de hasta 1 MB: vista previa, cancelación y confirmación, sin reemplazar otra sesión activa ni tocar el historial. Los relojes quedan detenidos en la copia; el tiempo que pasa dentro del archivo no se suma al restaurarlo. Incluye notas personales, por lo que debe guardarse en un lugar privado.
+El respaldo integral conserva los entrenamientos completados con todos sus detalles nuevos. «Datos y respaldo» enlaza a la protección de la sesión activa. El borrador usa un archivo independiente `fitfinder-live` v1 de hasta 16 MiB (texto corregido en MR2.2): vista previa, cancelación y confirmación, sin reemplazar otra sesión activa ni tocar el historial. Los relojes quedan detenidos en la copia; el tiempo que pasa dentro del archivo no se suma al restaurarlo. Incluye notas personales, por lo que debe guardarse en un lugar privado.
 
 Se mantuvo localStorage porque el borrador es pequeño y la arquitectura ya usa validación/copia/persistencia explícita. IndexedDB añadiría transacciones dentro de una base, pero no solucionaría por sí mismo el archivo inicial offline ni sincronización remota. Se evaluaron Service Worker/PWA: no se incorporan en esta etapa. Una sesión ya cargada funciona sin red y guarda localmente; una recarga o apertura nueva sin conexión no está garantizada. No hay cuenta ni sincronización entre dispositivos.
 
@@ -129,3 +129,8 @@ Se utilizaron agentes reales para motor/temporizadores/persistencia, esquema/ana
 ## Revisión explícita del cierre
 
 [MR3.9](LIVE-SESSION-REVIEW.md) muestra todas las series configuradas y cuáles se incluirán, con acceso a la primera pendiente por ejercicio. La confirmación se desactiva si no hay ninguna completada. Conserva cierre parcial, reloj y guardado existentes; no marca actividad automáticamente. La vista finalizada resume ese cierre, mientras las correcciones posteriores se consultan en historial. Sin publicar.
+
+
+### Portabilidad de canceladas — MR2.2 (local)
+
+El respaldo Live permite conservar y restaurar la sesión cancelada sin convertirla en entrenamiento completado ni arrancar el reloj. Etiquetas «Descargar sesión» y «Restaurar sesión», resumen de estado y destino revisado. [Uso y límites](CANCELLED-SESSION-PORTABILITY.md). Sin publicar.

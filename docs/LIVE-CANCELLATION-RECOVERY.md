@@ -24,3 +24,8 @@ Solo se conserva la última sesión local: preparar, repetir o importar otra pue
 La prueba guiada con la usuaria, la revisión profesional del contenido y la validación física continúan pendientes. No se utilizó VoiceOver, ni se publicó o contrató servicio alguno.
 
 [Validación y capturas](live-cancellation/VALIDATION.md).
+
+
+### Continuidad por archivo — MR2.2 (local)
+
+[Portabilidad de la sesión cancelada](CANCELLED-SESSION-PORTABILITY.md) permite descargarla antes de preparar otra y restaurarla conservando su estado. No se integra automáticamente en el respaldo integral ni crea archivo de cancelaciones. Sin publicar.

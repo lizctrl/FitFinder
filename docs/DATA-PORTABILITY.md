@@ -79,3 +79,8 @@ MR2 queda implementada y validada **localmente**, preparada para revisión/publi
 ## Evolución local MR2.1
 
 [Protección entre pestañas](WRITE-ACCESS.md) añade exclusión nativa de escritores para esta versión. El journal se confirma/materializa solo desde la editora; las lectoras pueden descargar su vista completa sin recuperarlo ni borrarlo. El límite de carreras simultáneas descrito arriba es histórico de MR2 y queda controlado entre participantes actualizados. Versiones anteriores que ignoran el protocolo siguen fuera de esa garantía; cerrar todas antes de transicionar.
+
+
+### Continuidad por archivo — MR2.2 (local)
+
+[Portabilidad de la sesión cancelada](CANCELLED-SESSION-PORTABILITY.md) permite descargarla antes de preparar otra y restaurarla conservando su estado. No se integra automáticamente en el respaldo integral ni crea archivo de cancelaciones. Sin publicar.
