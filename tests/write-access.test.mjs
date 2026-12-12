@@ -68,3 +68,7 @@ test('recuperar Live cancelado no escribe sin propiedad ni sobre un original ile
  assert.equal(live.restoreCancelled(),false);assert.equal(JSON.stringify(live.data),before);assert.equal(env.disk.get('fitfinder.live.v1'),disk);
  owned=true;env.disk.set('fitfinder.live.v1','{corrupt');const unreadable=core.createLiveWorkout(['ex-01']);assert.equal(unreadable.restoreCancelled(),false);assert.equal(env.disk.get('fitfinder.live.v1'),'{corrupt');
 });
+
+test('reintentar Live pendiente exige propiedad sin descartar la copia en memoria',()=>{
+ const e=setup();let owned=true;e.storage.configureWriteAccess(()=>owned,()=> 'Solo consulta');const core=e.load('../src/state/live-workout.ts'),live=core.createLiveWorkout(['ex-01']);live.prepare({name:'QA',items:[{exerciseId:'ex-01',sets:1,reps:8}]});const write=e.storage.writeStoredValue;e.storage.writeStoredValue=()=>false;live.setNotes('Pendiente');e.storage.writeStoredValue=write;const before=JSON.stringify(live.data),disk=e.disk.get('fitfinder.live.v1');owned=false;assert.equal(live.retrySave(),false);assert.equal(live.hasUnsavedChanges,true);assert.equal(JSON.stringify(live.data),before);assert.equal(e.disk.get('fitfinder.live.v1'),disk);owned=true;assert.equal(live.retrySave(),true);assert.equal(live.hasUnsavedChanges,false);
+});

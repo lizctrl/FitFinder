@@ -84,3 +84,8 @@ MR2 queda implementada y validada **localmente**, preparada para revisión/publi
 ### Continuidad por archivo — MR2.2 (local)
 
 [Portabilidad de la sesión cancelada](CANCELLED-SESSION-PORTABILITY.md) permite descargarla antes de preparar otra y restaurarla conservando su estado. No se integra automáticamente en el respaldo integral ni crea archivo de cancelaciones. Sin publicar.
+
+
+### MR2.4 — Guardado pendiente de Live (local)
+
+[Reintento explícito](LIVE-SAVE-RETRY.md) permite persistir cambios que siguen en memoria, sin volver a editar o archivar. Verifica revisión/propiedad; no promete resolver cuotas ni conservar memoria al recargar. Sin publicar.

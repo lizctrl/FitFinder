@@ -77,6 +77,7 @@ export function createLiveWorkout(allowedIds: readonly string[], clock: () => nu
   const allowed = new Set(allowedIds);
   let data: LiveWorkout | null = null;
   let warning = '';
+  let unsaved = false;
   let recovery: { id: string; revision: number; exercises: LiveExercise[]; kind: 'removal' | 'replacement' } | null = null;
   let readable = true;
   let stale = false;
@@ -90,6 +91,7 @@ export function createLiveWorkout(allowedIds: readonly string[], clock: () => nu
     if (!data) return;
     data.revision++;
     const saved = writeStoredValue(LIVE_WORKOUT_KEY, data);
+    unsaved = !saved;
     if (saved) { persistedRevision = data.revision; persistedId = data.id; }
     warning = saved ? '' : 'El entrenamiento sigue en esta pestaña, pero no se pudo guardar. Descarga un respaldo antes de cerrar.';
   };
@@ -136,6 +138,14 @@ export function createLiveWorkout(allowedIds: readonly string[], clock: () => nu
   return {
     get data(): LiveWorkout | null { return data ? copyLiveWorkout(data) : null; },
     get warning(): string { return warning; },
+    get hasUnsavedChanges(): boolean { return unsaved; },
+    retrySave(): boolean {
+      if (!unsaved || !readable || !data || !fresh()) return false;
+      const previousRecovery = recovery;
+      persist();
+      recovery = unsaved && previousRecovery ? { ...previousRecovery, revision: data.revision } : null;
+      return !unsaved;
+    },
     get readable(): boolean { return readable; },
     get canUndoRemoval(): boolean { return canUndoExerciseChange() && recovery?.kind === 'removal'; },
     undoRemoval(): boolean {

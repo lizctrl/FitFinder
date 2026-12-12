@@ -143,3 +143,7 @@ Cada etapa: problema observable → evidencia de fuente/UX → cambio acotado �
 ### MR2.3 — Originales de Live conservables (local)
 
 [Salvar texto sin interpretar ni reparar](RECOVERY-ORIGINALS-LIVE.md): añade Live a la descarga técnica de originales, accesible desde la sesión ilegible sin desbloquear preparación ni escritura. Captura las cinco claves conocidas con ausencia explícita, preserva texto y rechaza lecturas fallidas/cambios observados sin archivo parcial. Funciona en consulta y offline preparado; no es importación normal ni reparación garantizada. Sin migraciones ni publicación; prueba guiada y gates humanos siguen pendientes.
+
+### MR2.4 — Reintento explícito de persistencia de Live (local)
+
+[Guardar la copia que sigue en memoria](LIVE-SAVE-RETRY.md): indicador de escritura fallida y control para reintentar sin editar series ni volver a archivar. Conserva foco del campo, datos y relojes; comprueba propiedad y revisión antes de escribir. El cierre pendiente de Live no duplica el historial ya guardado. Fallar de nuevo conserva el deshacer temporal; éxito lo cierra. Sin esquema nuevo, migración o publicación; límites de cuota/conflictos y gates humanos siguen abiertos, prueba guiada pendiente.

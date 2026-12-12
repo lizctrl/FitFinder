@@ -134,3 +134,8 @@ Se utilizaron agentes reales para motor/temporizadores/persistencia, esquema/ana
 ### Portabilidad de canceladas — MR2.2 (local)
 
 El respaldo Live permite conservar y restaurar la sesión cancelada sin convertirla en entrenamiento completado ni arrancar el reloj. Etiquetas «Descargar sesión» y «Restaurar sesión», resumen de estado y destino revisado. [Uso y límites](CANCELLED-SESSION-PORTABILITY.md). Sin publicar.
+
+
+### MR2.4 — Guardado pendiente de Live (local)
+
+[Reintento explícito](LIVE-SAVE-RETRY.md) permite persistir cambios que siguen en memoria, sin volver a editar o archivar. Verifica revisión/propiedad; no promete resolver cuotas ni conservar memoria al recargar. Sin publicar.
