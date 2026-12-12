@@ -3,7 +3,6 @@ import { illustrationSource } from './components/responsive-illustration';
 import { createMuscleMap } from './components/muscle-map';
 import { createTrainingHub } from './components/training-hub';
 import { createTraining } from './state/training';
-import { createAssistantPanel } from './components/assistant-panel';
 import { createIcons, Dumbbell, ArrowUpRight, Search, LayoutGrid, Focus, SlidersHorizontal, RotateCcw, MoveUpRight, Leaf, Heart, House, Layers, Sparkles, ArrowRight, List, Settings2 } from 'lucide';
 import { isSearchShortcut } from './keyboard';
 import { initializeWriteAccess, writeAccessReady } from './services/write-access';
@@ -177,12 +176,15 @@ const hub = createTrainingHub(document.querySelector<HTMLElement>('#home')!, exe
         search.value = difficulty.value = ''; equipment.value = selectedEquipment; render();
         document.querySelector<HTMLElement>('#catalog-title')!.focus();
       } else if (target === 'assistant') {
+        const request=++assistantRequest;
+        void loadAssistant().then(panel=>{if(!panel||request!==assistantRequest||currentView!=='assistant')return;
         const form = document.querySelector<HTMLFormElement>('.assistant-search')!;
         (form.elements.namedItem('query') as HTMLInputElement).value = '';
         (form.elements.namedItem('muscle') as HTMLSelectElement).value = group;
         (form.elements.namedItem('equipment') as HTMLSelectElement).value = selectedEquipment;
         (form.elements.namedItem('difficulty') as HTMLSelectElement).value = '';
         form.requestSubmit(); form.querySelector<HTMLInputElement>('input')!.focus();
+        });
       } else {
         const exercise = exercises.find(value => value.id === exerciseId);
         const palette = document.querySelector<HTMLInputElement>('#routine-exercise-search')!;
@@ -237,10 +239,32 @@ offlineSettings.addEventListener('toggle', () => {
     const note = offlineSettings.querySelector('p'); if (note) note.textContent = 'No pudimos abrir esta opción. Conéctate y vuelve a cerrar y abrir el panel.';
   }).finally(() => { offlineLoading = false; });
 });
-const assistant = createAssistantPanel(document.querySelector<HTMLElement>('#assistant-content')!, exercises, routines, render);
+type AssistantPanel = ReturnType<typeof import('./components/assistant-panel')['createAssistantPanel']>;
+let assistant: AssistantPanel | undefined;
+let assistantLoading: Promise<AssistantPanel | undefined> | undefined;
+let assistantRequest = 0;
+function loadAssistant(): Promise<AssistantPanel | undefined> {
+  if (assistant) return Promise.resolve(assistant);
+  if (assistantLoading) return assistantLoading;
+  const host = document.querySelector<HTMLElement>('#assistant-content')!;
+  const note = document.createElement('p'); note.setAttribute('role','status'); note.textContent = 'Cargando el asistente…';
+  host.replaceChildren(note); host.setAttribute('aria-busy','true');
+  assistantLoading = import('./components/assistant-panel').then(({createAssistantPanel}) => {
+    assistant = createAssistantPanel(host, exercises, routines, render);
+    if (currentView === 'assistant') host.querySelector<HTMLDetailsElement>('details')!.open = true;
+    return assistant;
+  }).catch(() => {
+    assistantLoading = undefined;
+    note.textContent = 'No pudimos abrir el asistente. Revisa la conexión o la descarga sin conexión y vuelve a intentarlo. Tus datos no cambiaron.';
+    const retry = document.createElement('button'); retry.type='button'; retry.className='secondary-button'; retry.textContent='Reintentar carga del asistente';
+    retry.addEventListener('click',()=>{const request=++assistantRequest;void loadAssistant().then(panel=>{if(panel&&request===assistantRequest&&currentView==='assistant')host.querySelector<HTMLInputElement>('.assistant-search input')?.focus();});});
+    host.replaceChildren(note,retry); return undefined;
+  }).finally(()=>host.setAttribute('aria-busy','false'));
+  return assistantLoading;
+}
 
 function render(): void {
-  assistant.refresh();
+  assistant?.refresh();
   muscleMap.sync(selectedMuscles);
   const inLive = currentView === 'live';
   document.querySelector<HTMLElement>('#live-workout')!.hidden = !inLive;
@@ -251,7 +275,7 @@ function render(): void {
   document.querySelector<HTMLElement>('.hero')!.hidden = currentView !== 'exercises';
   const inAssistant = currentView === 'assistant';
   document.querySelector<HTMLElement>('#assistant')!.hidden = !inAssistant;
-  if (inAssistant) document.querySelector<HTMLDetailsElement>('.assistant-panel')!.open = true;
+  if (inAssistant) { if (assistant) document.querySelector<HTMLDetailsElement>('.assistant-panel')!.open = true; else void loadAssistant(); }
   document.querySelector<HTMLElement>('#backups')!.hidden = !inHome && currentView !== 'routines';
   const inRoutines = currentView === 'routines';
   document.title = `${inLive ? 'Entrenamiento en vivo' : inAssistant ? 'Asistente' : inHome ? 'Mi espacio' : inRoutines ? 'Rutinas' : currentView === 'favorites' ? 'Favoritos' : 'Ejercicios'} · FitFinder`;
@@ -332,14 +356,15 @@ function toggleFavorite(exercise: typeof exercises[number]): void {
   }
 }
 function syncView(): void {
+  const assistantEntry = ++assistantRequest;
   detail.close();
   currentView = viewFromHash();
   render();
   if (location.hash === '#live-workout') { void loadLive().then(() => { document.querySelector<HTMLElement>('#live-title')?.focus(); document.querySelector('#live-workout')!.scrollIntoView({block:'start'}); }); return; }
   if (location.hash === '#assistant') {
-    document.querySelector<HTMLDetailsElement>('.assistant-panel')!.open = true;
     document.querySelector<HTMLElement>('#assistant')!.scrollIntoView({ block: 'start' });
-    document.querySelector<HTMLInputElement>('.assistant-search input')!.focus({ preventScroll: true });
+    const heading = document.querySelector<HTMLElement>('#assistant-page-title')!; heading.focus({preventScroll:true});
+    void loadAssistant().then(panel=>{if(panel&&assistantEntry===assistantRequest&&currentView==='assistant'&&document.activeElement===heading)document.querySelector<HTMLInputElement>('.assistant-search input')?.focus({preventScroll:true});});
     return;
   }
   if (location.hash === '#backups') { document.querySelector<HTMLDetailsElement>('#backups .backup-panel')!.open = true; document.querySelector('#backups')!.scrollIntoView({ block: 'start' }); return; }
@@ -388,5 +413,5 @@ document.addEventListener('keydown', event => {
     search.focus();
   }
 });
-if (location.hash === '#backups') syncView();
+if (location.hash === '#backups' || location.hash === '#assistant') syncView();
 else render();

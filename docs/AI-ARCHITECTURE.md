@@ -47,3 +47,8 @@ Inspección de `hybrid.ts`, `orchestrator.ts`, `server/workout.mjs`, `api/workou
 No usar métricas inventadas de precisión. Medir: porcentaje de propuestas válidas, ajustadas al equipo/tiempo, rechazo de casos sensibles, aceptación tras revisión, cambios manuales y errores/costo por propuesta; valores actuales **no medidos**. La retención o mejora de salud no se infiere de estas métricas.
 
 [Configuración operativa existente](IA-CONFIGURACION.md) conserva variables y pasos; [Seguridad y privacidad](SECURITY-PRIVACY.md) concentra riesgos. Sus secciones históricas previas a Offline Ready/Respaldo integral no son la fuente de verdad del estado comercial actual.
+
+
+### MR-P1 — Carga del buscador guiado (local)
+
+[Asistente bajo demanda](ASSISTANT-ON-DEMAND.md): la interfaz local se inicializa al abrir su pantalla y está incluida en la descarga offline preparada. No añade modelos, permisos de escritura ni proveedores. Conserva historia opcional y filtros; sin publicar.

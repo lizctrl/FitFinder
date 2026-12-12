@@ -16,7 +16,7 @@ export function createAssistantPanel(container: HTMLElement, exercises: Exercise
     <form class="assistant-plan" hidden><fieldset><legend>02 / ELIGE TUS MOVIMIENTOS</legend><div class="assistant-results"></div><p class="assistant-selection-status" role="status" aria-live="polite">Marca los ejercicios que quieras añadir.</p></fieldset>
       <h2 class="assistant-plan-heading">03 / ORGANIZA TU SELECCIÓN</h2><div class="assistant-destination"><label>Rutina<select name="routine" required></select></label>
       <label>Día<select name="day" required></select></label><label>Nombre del grupo<input name="name" maxlength="60" required placeholder="Ej. Glúteos" /></label></div>
-      <p>Se creará un grupo con los ejercicios marcados, inicialmente con 3 series de 12 repeticiones. Puedes editarlas en Rutinas.</p>
+      <p>Se creará un grupo con 3 series por ejercicio: 12 repeticiones, o 30 s en planchas. Son valores iniciales editables, no una prescripción personalizada.</p>
       <button class="secondary-button" type="submit">Confirmar y crear grupo</button></form>
     <div class="assistant-privacy"><label><input type="checkbox" class="assistant-consent" /> Guardar mis últimas 10 búsquedas en este navegador</label>
       <button type="button" class="text-button assistant-forget">Borrar historial</button><ul class="assistant-history"></ul></div>

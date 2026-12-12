@@ -88,3 +88,8 @@ Datos sintéticos, sin datos personales. Los identificadores `0000000000000001/2
 ### Tipografía local — MR-S3
 
 DM Sans y Manrope se distribuyen con la app, con pesos variables y fallback de sistema. Fuentes y licencias incluidas en preparación offline; sin importación automática de Google Fonts. [Alcance y validación local](LOCAL-TYPOGRAPHY.md). Sin publicar.
+
+
+### MR-P1 — Carga del buscador guiado (local)
+
+[Asistente bajo demanda](ASSISTANT-ON-DEMAND.md): la interfaz local se inicializa al abrir su pantalla y está incluida en la descarga offline preparada. No añade modelos, permisos de escritura ni proveedores. Conserva historia opcional y filtros; sin publicar.

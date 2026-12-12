@@ -60,6 +60,7 @@ test('carga inicial: métricas de laboratorio y recursos bajo demanda', async ({
   expect(requests.filter(url => /\/assets\/body-intelligence-/.test(url))).toEqual([]);
   expect(requests.every(url => new URL(url).origin === new URL(page.url()).origin)).toBe(true);
   expect(report.resources.filter(resource => resource.path.endsWith('.woff2')).length).toBeGreaterThanOrEqual(2);
+  expect(requests.filter(url => /\/assets\/assistant-panel-/.test(url))).toEqual([]);
   expect(report.lcpMs).not.toBeNull();
   expect(report.cls).not.toBeNull();
   expect(report.decodedResourceBytes).toBeLessThanOrEqual(1_000_000);

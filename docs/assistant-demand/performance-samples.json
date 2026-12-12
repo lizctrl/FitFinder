@@ -1,0 +1,74 @@
+[
+  {
+    "browser": "159.0.8154.6",
+    "node": "v25.8.1",
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "dpr": 1
+    },
+    "lcpMs": 96,
+    "cls": 0.0006869425773620605,
+    "decodedResourceBytes": 573064
+  },
+  {
+    "browser": "159.0.8154.6",
+    "node": "v25.8.1",
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "dpr": 1
+    },
+    "lcpMs": 92,
+    "cls": 7.07865556081136e-05,
+    "decodedResourceBytes": 573064
+  },
+  {
+    "browser": "159.0.8154.6",
+    "node": "v25.8.1",
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "dpr": 1
+    },
+    "lcpMs": 92,
+    "cls": 0.0007363219261169434,
+    "decodedResourceBytes": 573064
+  },
+  {
+    "browser": "159.0.8154.6",
+    "node": "v25.8.1",
+    "viewport": {
+      "width": 390,
+      "height": 664,
+      "dpr": 3
+    },
+    "lcpMs": 60,
+    "cls": 0,
+    "decodedResourceBytes": 653348
+  },
+  {
+    "browser": "159.0.8154.6",
+    "node": "v25.8.1",
+    "viewport": {
+      "width": 390,
+      "height": 664,
+      "dpr": 3
+    },
+    "lcpMs": 64,
+    "cls": 0,
+    "decodedResourceBytes": 653348
+  },
+  {
+    "browser": "159.0.8154.6",
+    "node": "v25.8.1",
+    "viewport": {
+      "width": 390,
+      "height": 664,
+      "dpr": 3
+    },
+    "lcpMs": 56,
+    "cls": 0,
+    "decodedResourceBytes": 653348
+  }
+]

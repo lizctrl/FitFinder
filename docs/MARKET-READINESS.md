@@ -200,3 +200,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ### MR2.4 — Reintento explícito de persistencia de Live (local)
 
 [Guardar la copia que sigue en memoria](LIVE-SAVE-RETRY.md): indicador de escritura fallida y control para reintentar sin editar series ni volver a archivar. Conserva foco del campo, datos y relojes; comprueba propiedad y revisión antes de escribir. El cierre pendiente de Live no duplica el historial ya guardado. Fallar de nuevo conserva el deshacer temporal; éxito lo cierra. Sin esquema nuevo, migración o publicación; límites de cuota/conflictos y gates humanos siguen abiertos, prueba guiada pendiente.
+
+### MR-P1 — Apertura del asistente bajo demanda (local)
+
+[Menor trabajo de arranque](ASSISTANT-ON-DEMAND.md): catálogo sin cargar el buscador guiado ni leer su historial opcional antes del uso; carga compartida, estado/reintento y conservación de borrador. Protege foco y filtros de Body ante navegación tardía. Módulo incluido en descarga offline; leyenda de planchas alineada con los 30 s existentes. JS inicial 47.812/50.000 bytes; CSS próximo al límite, sin ampliarlo. Sin migraciones ni publicación; prueba guiada y gates humanos abiertos.
