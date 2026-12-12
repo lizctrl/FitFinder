@@ -1,3 +1,4 @@
+import { recoveryOriginalsText } from '../services/recovery-originals';
 import type { TrainingStore } from '../state/training';
 import type { FavoritesStore } from '../state/favorites';
 import type { RoutinesStore } from '../state/routines';
@@ -5,13 +6,13 @@ import { createBackup, parseBackup, newBackupRoutines, previewTrainingImport, MA
 
 import { backupFiles, parseBackupFiles } from '../services/backup-parts';
 import { restoreBackup } from '../services/restore-backup';
-import { canWriteData, writeAccessMessage, recoverStoredTransaction, hasPendingRestore, RESTORE_KEY } from '../services/storage';
+import { canWriteData, writeAccessMessage, recoverStoredTransaction, hasPendingRestore } from '../services/storage';
 
 export function createBackupPanel(container: HTMLElement, favorites: FavoritesStore, routines: RoutinesStore, validIds: string[], onChange: () => void, training: TrainingStore) {
   container.innerHTML = `<details class="backup-panel"><summary><span>Tu progreso, contigo</span><span class="backup-summary-action">Copias de seguridad <span aria-hidden="true">＋</span></span></summary>
     <div class="backup-content"><p>¿Estás entrenando? <a href="#live-workout">Abre Live Workout</a> para proteger una sesión en curso con su propia copia.</p><p>Tu entrenamiento, en una sola copia: favoritos, rutinas, agenda, perfil y sesiones realizadas.</p><p class="backup-hint" id="backup-hint">La copia contiene los datos de esta visita; puede no incluir cambios recientes de otra pestaña. Las series o nombres que aún estás editando no se incluyen. JSON: hasta 16 MB por archivo (máximo 128 partes y 64 MB por conjunto), 100 rutinas y 1000 sesiones. Incluye el perfil si lo guardaste; conserva el archivo en un lugar privado. Para copias grandes, descarga cada parte y selecciónalas todas juntas al restaurar. No incluye búsquedas del asistente.</p>
     <div class="backup-actions"><button type="button" class="secondary-button" id="backup-export">Descargar respaldo ↓</button><label class="backup-file-label" for="backup-file">Seleccionar respaldo<input id="backup-file" aria-describedby="backup-hint backup-status" type="file" multiple accept=".json,application/json" /></label></div>
-    <div class="backup-parts" aria-label="Partes del respaldo"></div><p class="backup-recovery" role="status"></p><button type="button" class="secondary-button backup-retry" hidden>Reintentar guardado</button><details><summary>Conservar datos originales para recuperación</summary><p>Descarga las claves originales, incluso si no se pueden leer. Este archivo privado permite revisión técnica; no se importa como respaldo normal. No incluye la sesión activa.</p><button type="button" class="secondary-button backup-raw">Descargar originales</button></details><p class="backup-status" id="backup-status" role="status" aria-live="polite"></p>
+    <div class="backup-parts" aria-label="Partes del respaldo"></div><p class="backup-recovery" role="status"></p><button type="button" class="secondary-button backup-retry" hidden>Reintentar guardado</button><details><summary>Conservar datos originales para recuperación</summary><p>Descarga las claves originales, incluso si no se pueden leer. Este archivo privado permite revisión técnica; no se importa como respaldo normal. Incluye favoritos, rutinas, perfil e historial, restauración pendiente y sesión Live, incluso cancelada o ilegible. No incluye el caché offline ni el historial opcional del asistente.</p><button type="button" class="secondary-button backup-raw">Descargar originales</button></details><p class="backup-status" id="backup-status" role="status" aria-live="polite"></p>
     <section class="backup-preview" aria-labelledby="backup-preview-title" hidden><h3 id="backup-preview-title" tabindex="-1">Revisa tu respaldo</h3><p class="backup-counts"></p><p>Se añadirán los favoritos que falten y las rutinas diferentes. Tus datos actuales se conservarán; las rutinas idénticas se omitirán. Las sesiones con el mismo identificador no se reemplazan.</p><p class="backup-training-counts"></p><ul class="backup-routine-names"></ul><div class="backup-actions"><button type="button" id="backup-confirm" class="primary-button">Añadir respaldo</button><button type="button" id="backup-cancel" class="secondary-button">Cancelar</button></div></section></div></details>`;
   const urls: string[] = [];
   const download = (text: string, name: string): void => {
@@ -27,9 +28,9 @@ export function createBackupPanel(container: HTMLElement, favorites: FavoritesSt
   container.querySelector('.backup-retry')!.addEventListener('click', () => { if (!canWriteData()) { status.textContent = writeAccessMessage(); return; } recoverStoredTransaction(); recovery(); });
   container.querySelector('.backup-raw')!.addEventListener('click', () => {
     try {
-      const keys = Object.fromEntries(['fitfinder.favorites.v1', 'fitfinder.routines.v1', 'fitfinder.training.v1', RESTORE_KEY].map(key => [key, window.localStorage.getItem(key)]));
-      download(JSON.stringify({ app: 'fitfinder-recovery', version: 1, exportedAt: new Date().toISOString(), keys }), 'fitfinder-originales-recuperacion.json');
-    } catch { status.textContent = 'No se pudo acceder a los originales. Conserva esta página y tus archivos previos.'; }
+      download(recoveryOriginalsText(), 'fitfinder-originales-recuperacion.json');
+      status.textContent = 'Descarga de originales iniciada. Incluye la sesión Live y puede contener notas privadas. No se modificó ningún dato; el archivo no se importa como respaldo normal.';
+    } catch (error) { status.textContent = error instanceof Error && error.message.startsWith('Los originales cambiaron') ? error.message : 'No se pudo acceder a todos los originales. No se creó una copia parcial. Conserva esta página y tus archivos previos.'; }
   });
   recovery();
   const fileInput = container.querySelector<HTMLInputElement>('#backup-file')!;

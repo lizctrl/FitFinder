@@ -79,3 +79,8 @@ El worker de `/series-alerts/` muestra avisos genéricos: no recibe ni guarda ej
 ### MR-S2 — Auditoría de dependencias como control obligatorio (local)
 
 [Política e informe](DEPENDENCY-SECURITY.md): consulta oficial sin alertas conocidas; comando con desarrollo incluido y umbral moderado, preparado tras `npm ci` en Actions y antes del build de Vercel. Registro inaccesible falla sin aprobar; no cambia versiones, lockfile, datos o frontend. Aporta un control de S7, no auditoría independiente ni cierre de incidentes. Ejecución remota pendiente de publicación autorizada; prueba guiada y gates humanos pendientes.
+
+
+### MR2.3 — Copia técnica de originales de Live (local)
+
+[Conservación sin reparación](RECOVERY-ORIGINALS-LIVE.md): el archivo privado de originales añade Live a las cuatro claves anteriores. Lectura directa y comprobación repetida, sin normalización ni escritura; fallo o cambio observado impiden copia parcial. El importador normal lo rechaza. No incluye cambios solo en memoria ni representa snapshot atómico. Canal y responsable de soporte, revisión independiente y prueba guiada siguen pendientes; sin envío automático ni publicación.

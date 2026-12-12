@@ -192,3 +192,7 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 ### MR2.2 — Portabilidad de la sesión cancelada (local)
 
 [Conservar la copia antes de reemplazarla](CANCELLED-SESSION-PORTABILITY.md): descargar/restaurar sesiones canceladas en formato Live v1; mantiene estado cancelado y datos hasta recuperación explícita, sin archivar ni iniciar reloj. Vista previa de estado/fecha/series/minutos-segundos y aviso de copia cancelada destino; revisión obsoleta exige elegir de nuevo. Corrige texto de límite a los 16 MiB ya vigentes. Conserva respaldos activos y guardas de permisos/conflictos/cuota. Sin migraciones ni publicación; prueba guiada y gates humanos siguen pendientes.
+
+### MR2.3 — Originales de Live conservables (local)
+
+[Salvar texto sin interpretar ni reparar](RECOVERY-ORIGINALS-LIVE.md): añade Live a la descarga técnica de originales, accesible desde la sesión ilegible sin desbloquear preparación ni escritura. Captura las cinco claves conocidas con ausencia explícita, preserva texto y rechaza lecturas fallidas/cambios observados sin archivo parcial. Funciona en consulta y offline preparado; no es importación normal ni reparación garantizada. Sin migraciones ni publicación; prueba guiada y gates humanos siguen pendientes.

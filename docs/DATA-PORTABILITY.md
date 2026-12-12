@@ -42,7 +42,7 @@ Un archivo pequeño sigue siendo JSON v1/v2. Para exportaciones grandes se ofrec
 
 Al restaurar, se admiten partes fuera de orden y se rechazan partes ausentes, repetidas, de otros conjuntos o con metadatos/estructuras inconsistentes. El resultado unido vuelve a validarse con límites estructurales globales y sin el límite individual por archivo. Si un único registro supera la capacidad de una parte, o el conjunto excede límites, se rechaza explícitamente sin recortar. La memoria/recursos disponibles también limitan tamaños prácticos; no prometer exportación ilimitada.
 
-`fitfinder-originales-recuperacion.json` conserva texto exacto de las tres claves y journal, incluso JSON ilegible. Es un archivo privado **de revisión técnica, no un respaldo importable automáticamente**. No reemplaza la copia de visita si existen cambios todavía solo en memoria; no incluye Live activo, caché ni búsquedas. No solicitar ese archivo personal por defecto para soporte.
+`fitfinder-originales-recuperacion.json` conserva texto exacto de favoritos, rutinas, perfil/historial, journal y Live, incluso JSON ilegible (Live añadido localmente en MR2.3). Es un archivo privado **de revisión técnica, no un respaldo importable automáticamente**. No reemplaza la copia de visita si existen cambios todavía solo en memoria; incluye Live guardado, pero no cambios solo en memoria, caché ni búsquedas. [Alcance y coherencia de captura](RECOVERY-ORIGINALS-LIVE.md). No solicitar ese archivo personal por defecto para soporte.
 
 ## Evidencia y aceptación
 

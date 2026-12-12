@@ -20,7 +20,7 @@ export function catalogue(source) {
 export async function inputs(base = root) {
   const files = ['src/data/exercises.ts', 'src/types/exercise.ts', 'src/types/training.ts',
     'src/state/live-workout.ts', 'src/state/training.ts', 'src/state/routines.ts',
-    'src/components/live-review-coverage.ts','src/components/live-set-removal.ts','src/components/live-duration-correction.ts','src/components/live-exercise-replacement.ts','src/components/live-cancellation.ts','src/components/live-backup.ts','src/services/live-backup.ts', 'src/components/exercise-detail.ts', 'docs/EXERCISE-CONTENT-REVIEW-MR3.12.md', 'src/components/live-workout.ts', 'src/components/training-hub.ts', 'docs/DURATION-PER-SET.md',
+    'src/components/live-review-coverage.ts','src/components/live-set-removal.ts','src/components/live-duration-correction.ts','src/components/live-exercise-replacement.ts','src/components/live-cancellation.ts','src/components/live-backup.ts','src/services/live-backup.ts','src/services/recovery-originals.ts','src/components/backup-panel.ts', 'src/components/exercise-detail.ts', 'docs/EXERCISE-CONTENT-REVIEW-MR3.12.md', 'src/components/live-workout.ts', 'src/components/training-hub.ts', 'docs/DURATION-PER-SET.md',
     'docs/REPETITIONS-BY-SIDE.md', 'docs/LOAD-MODE-ANALYTICS.md',
     'scripts/build-review-kit.mjs', 'docs/review-kit/README.md', 'docs/BETA-LAUNCH-PLAN.md'];
   const exercises = catalogue(await readFile(resolve(base, files[0]), 'utf8'));
