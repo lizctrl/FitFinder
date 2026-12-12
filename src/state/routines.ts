@@ -50,6 +50,7 @@ export function createRoutines(validExerciseIds: readonly string[]) {
   const stored = readStoredValue(ROUTINES_KEY);
   let routines: Routine[] = [];
   let warning = '';
+  let unsaved = false;
   let readable = stored.ok;
   if (!stored.ok) warning = 'No pudimos leer tus rutinas. Se conservan los originales; descárgalos en Datos y respaldo para revisión.';
   else if (stored.value !== null) {
@@ -80,6 +81,7 @@ export function createRoutines(validExerciseIds: readonly string[]) {
   };
   const persist = (): void => {
     const saved = writeStoredValue(ROUTINES_KEY, routines);
+    unsaved = !saved;
     if (saved) persistedSnapshot = JSON.stringify(routines);
     warning = saved ? '' : 'No se pudieron guardar las rutinas. Los cambios funcionan en esta sesión, pero podrían perderse al recargar.';
   };
@@ -93,9 +95,11 @@ export function createRoutines(validExerciseIds: readonly string[]) {
     get readable(): boolean { return readable; },
     get persistedSnapshot(): string | undefined { return persistedSnapshot; },
     isCurrent: fresh,
-    acceptRestored(value: readonly Routine[]): void { routines = value.map(copyRoutine); persistedSnapshot = JSON.stringify(value); warning = ''; },
+    acceptRestored(value: readonly Routine[]): void { routines = value.map(copyRoutine); persistedSnapshot = JSON.stringify(value); warning = ''; unsaved = false; },
     get list(): Routine[] { return routines.map(copyRoutine); },
     get warning(): string { return warning; },
+    get hasUnsavedChanges(): boolean { return unsaved; },
+    retrySave(): boolean { if (!unsaved || !readable || !fresh()) return false; persist(); return !unsaved; },
     appendImported(incoming: readonly Routine[]): boolean {
       if (!fresh()) return false;
       if (routines.length + incoming.length > 100) return false;

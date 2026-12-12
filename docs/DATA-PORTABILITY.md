@@ -89,3 +89,10 @@ MR2 queda implementada y validada **localmente**, preparada para revisión/publi
 ### MR2.4 — Guardado pendiente de Live (local)
 
 [Reintento explícito](LIVE-SAVE-RETRY.md) permite persistir cambios que siguen en memoria, sin volver a editar o archivar. Verifica revisión/propiedad; no promete resolver cuotas ni conservar memoria al recargar. Sin publicar.
+
+
+## MR2.5 — Guardados pendientes por colección · 2026-12-11
+
+Implementado localmente: reintento explícito de favoritos, rutinas y perfil/historial desde Datos y respaldo. Conserva borradores ante cuota, pérdida de edición o revisiones externas; cada colección se comprueba por separado, sin duplicar sesiones ni modificar formatos. No equivale a una transacción conjunta ni garantiza conservar memoria tras cerrar. Prueba guiada y puertas humanas siguen pendientes. Sin publicación.
+
+[Alcance y criterios](PENDING-DATA-SAVES.md) · [Evidencias](pending-data-saves/VALIDATION.md).

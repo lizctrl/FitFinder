@@ -43,6 +43,7 @@ export function createTraining(allowedIds: readonly string[]) {
   const allowed = new Set(allowedIds);
   let data: TrainingData = { version: 1, preferences: null, sessions: [] };
   let warning = '';
+  let unsaved = false;
   let unreadable = false;
   const stored = readStoredValue(TRAINING_KEY);
   let persistedSnapshot = stored.ok ? JSON.stringify(stored.value) : undefined;
@@ -54,6 +55,7 @@ export function createTraining(allowedIds: readonly string[]) {
   }
   const persist = (): void => {
     const saved = writeStoredValue(TRAINING_KEY, data);
+    unsaved = !saved;
     if (saved) persistedSnapshot = JSON.stringify(data);
     warning = saved ? '' : 'Los cambios de perfil y sesiones funcionan en esta sesión. No se pudieron guardar en el navegador.';
   };
@@ -93,13 +95,15 @@ export function createTraining(allowedIds: readonly string[]) {
     get persistedSnapshot(): string | undefined { return persistedSnapshot; },
     isCurrent: () => !unreadable && fresh(),
     acceptRestored(value: TrainingData): void {
-      data = copyTrainingData(value); unreadable = false; warning = '';
+      data = copyTrainingData(value); unreadable = false; warning = ''; unsaved = false;
       persistedSnapshot = JSON.stringify(value);
     },
     get readable(): boolean { return !unreadable; },
     canImportData: canImport,
     get data(): TrainingData { return structuredClone(data); },
     get warning(): string { return warning; },
+    get hasUnsavedChanges(): boolean { return unsaved; },
+    retrySave(): boolean { if (!unsaved || unreadable || !fresh()) return false; persist(); return !unsaved; },
     savePreferences(value: unknown): boolean {
       if (unreadable || !validPreferences(value) || !fresh()) return false;
       data.preferences = copyPreferences(value);
@@ -140,7 +144,7 @@ export function createTraining(allowedIds: readonly string[]) {
       if (!fresh(true)) return false;
       if (!removeStoredValue(TRAINING_KEY)) { warning = 'No se pudieron borrar los datos guardados.'; return false; }
       data = { version: 1, preferences: null, sessions: [] };
-      persistedSnapshot = 'null';
+      persistedSnapshot = 'null'; unsaved = false;
       unreadable = false;
       warning = '';
       return true;

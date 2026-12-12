@@ -153,6 +153,7 @@ const transfer = document.createElement('div');
 document.querySelector('#backups')!.append(transfer);
 transfer.innerHTML = '<details class="backup-panel"><summary><span>Tu progreso, contigo</span><span class="backup-summary-action">Copias de seguridad</span></summary><p role="status">Abre para gestionar tus respaldos.</p></details>';
 let backupLoading = false;
+let backupPanel: ReturnType<typeof import('./components/backup-panel')['createBackupPanel']> | undefined;
 const openBackup = () => {
   if (backupLoading || !transfer.querySelector('details')?.open) return;
   backupLoading = true;
@@ -160,7 +161,7 @@ const openBackup = () => {
   void import('./components/backup-panel').then(({ createBackupPanel }) => {
     const open = transfer.querySelector('details')!.open;
     const focused = transfer.contains(document.activeElement);
-    createBackupPanel(transfer, favorites, routines, exercises.map(exercise => exercise.id), render, training);
+    backupPanel = createBackupPanel(transfer, favorites, routines, exercises.map(exercise => exercise.id), render, training);
     transfer.querySelector('details')!.open = open;
     if (focused) transfer.querySelector<HTMLElement>('summary')!.focus();
   }).catch(() => { backupLoading = false; transfer.querySelector('p')!.textContent = 'No pudimos abrir los respaldos. Cierra y vuelve a abrir para reintentar.'; });
@@ -264,6 +265,7 @@ function loadAssistant(): Promise<AssistantPanel | undefined> {
 }
 
 function render(): void {
+  backupPanel?.refresh();
   assistant?.refresh();
   muscleMap.sync(selectedMuscles);
   const inLive = currentView === 'live';

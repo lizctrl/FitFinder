@@ -151,3 +151,10 @@ Cada etapa: problema observable → evidencia de fuente/UX → cambio acotado �
 ### MR-P1 — Apertura del asistente bajo demanda (local)
 
 [Menor trabajo de arranque](ASSISTANT-ON-DEMAND.md): catálogo sin cargar el buscador guiado ni leer su historial opcional antes del uso; carga compartida, estado/reintento y conservación de borrador. Protege foco y filtros de Body ante navegación tardía. Módulo incluido en descarga offline; leyenda de planchas alineada con los 30 s existentes. JS inicial 47.812/50.000 bytes; CSS próximo al límite, sin ampliarlo. Sin migraciones ni publicación; prueba guiada y gates humanos abiertos.
+
+
+## MR2.5 — Guardados pendientes por colección · 2026-12-11
+
+Implementado localmente: reintento explícito de favoritos, rutinas y perfil/historial desde Datos y respaldo. Conserva borradores ante cuota, pérdida de edición o revisiones externas; cada colección se comprueba por separado, sin duplicar sesiones ni modificar formatos. No equivale a una transacción conjunta ni garantiza conservar memoria tras cerrar. Prueba guiada y puertas humanas siguen pendientes. Sin publicación.
+
+[Alcance y criterios](PENDING-DATA-SAVES.md) · [Evidencias](pending-data-saves/VALIDATION.md).

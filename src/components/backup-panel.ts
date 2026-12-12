@@ -1,3 +1,4 @@
+import { createPendingDataSaves } from './pending-data-saves';
 import { recoveryOriginalsText } from '../services/recovery-originals';
 import type { TrainingStore } from '../state/training';
 import type { FavoritesStore } from '../state/favorites';
@@ -14,6 +15,8 @@ export function createBackupPanel(container: HTMLElement, favorites: FavoritesSt
     <div class="backup-actions"><button type="button" class="secondary-button" id="backup-export">Descargar respaldo ↓</button><label class="backup-file-label" for="backup-file">Seleccionar respaldo<input id="backup-file" aria-describedby="backup-hint backup-status" type="file" multiple accept=".json,application/json" /></label></div>
     <div class="backup-parts" aria-label="Partes del respaldo"></div><p class="backup-recovery" role="status"></p><button type="button" class="secondary-button backup-retry" hidden>Reintentar guardado</button><details><summary>Conservar datos originales para recuperación</summary><p>Descarga las claves originales, incluso si no se pueden leer. Este archivo privado permite revisión técnica; no se importa como respaldo normal. Incluye favoritos, rutinas, perfil e historial, restauración pendiente y sesión Live, incluso cancelada o ilegible. No incluye el caché offline ni el historial opcional del asistente.</p><button type="button" class="secondary-button backup-raw">Descargar originales</button></details><p class="backup-status" id="backup-status" role="status" aria-live="polite"></p>
     <section class="backup-preview" aria-labelledby="backup-preview-title" hidden><h3 id="backup-preview-title" tabindex="-1">Revisa tu respaldo</h3><p class="backup-counts"></p><p>Se añadirán los favoritos que falten y las rutinas diferentes. Tus datos actuales se conservarán; las rutinas idénticas se omitirán. Las sesiones con el mismo identificador no se reemplazan.</p><p class="backup-training-counts"></p><ul class="backup-routine-names"></ul><div class="backup-actions"><button type="button" id="backup-confirm" class="primary-button">Añadir respaldo</button><button type="button" id="backup-cancel" class="secondary-button">Cancelar</button></div></section></div></details>`;
+  const pendingSaves = createPendingDataSaves([{name:'favoritos',store:favorites},{name:'rutinas',store:routines},{name:'perfil e historial',store:training}],onChange);
+  container.querySelector('.backup-content')!.prepend(pendingSaves.element);
   const urls: string[] = [];
   const download = (text: string, name: string): void => {
     const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
@@ -80,7 +83,7 @@ export function createBackupPanel(container: HTMLElement, favorites: FavoritesSt
     if (!pending) return;
     const result = restoreBackup(pending, favorites, routines, training);
     status.textContent = result.message;
-    recovery();
+    recovery(); pendingSaves.refresh();
     if (!result.ok) return;
     clear(); onChange();
     fileInput.focus();
@@ -103,4 +106,5 @@ export function createBackupPanel(container: HTMLElement, favorites: FavoritesSt
       status.textContent = files.length === 1 ? 'Descarga del respaldo integral iniciada. Incluye perfil y sesiones; conserva el archivo en un lugar privado.' : `Respaldo preparado en ${files.length} partes, sin truncar datos. Descarga cada enlace y conserva todos los archivos juntos en un lugar privado.`;
     } catch { status.textContent = 'No pudimos preparar la copia completa. No se truncaron datos; conserva esta visita y descarga los originales para recuperación.'; }
   });
+  return { refresh: () => { recovery(); pendingSaves.refresh(); } };
 }

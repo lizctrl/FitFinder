@@ -5,6 +5,7 @@ export function createFavorites(validIds: readonly string[]) {
   const allowed = new Set(validIds);
   const stored = readStoredValue(FAVORITES_KEY);
   let warning = '';
+  let unsaved = false;
   let readable = stored.ok;
   let ids = new Set<string>();
   if (!stored.ok) {
@@ -30,6 +31,7 @@ export function createFavorites(validIds: readonly string[]) {
   };
   const persist = (): boolean => {
     const saved = writeStoredValue(FAVORITES_KEY, [...ids]);
+    unsaved = !saved;
     if (saved) persistedSnapshot = JSON.stringify([...ids]);
     return saved;
   };
@@ -37,7 +39,7 @@ export function createFavorites(validIds: readonly string[]) {
     get readable(): boolean { return readable; },
     get persistedSnapshot(): string | undefined { return persistedSnapshot; },
     isCurrent: fresh,
-    acceptRestored(value: readonly string[]): void { ids = new Set(value); persistedSnapshot = JSON.stringify(value); warning = ''; },
+    acceptRestored(value: readonly string[]): void { ids = new Set(value); persistedSnapshot = JSON.stringify(value); warning = ''; unsaved = false; },
     get list(): string[] { return [...ids]; },
     merge(incoming: readonly string[]): boolean {
       if (!fresh()) return false;
@@ -49,6 +51,8 @@ export function createFavorites(validIds: readonly string[]) {
     has: (id: string): boolean => ids.has(id),
     get size(): number { return ids.size; },
     get warning(): string { return warning; },
+    get hasUnsavedChanges(): boolean { return unsaved; },
+    retrySave(): boolean { if (!unsaved || !readable || !fresh()) return false; const saved = persist(); warning = saved ? '' : 'No se pudieron guardar los favoritos. Conserva esta visita y descarga un respaldo antes de cerrar.'; return saved; },
     toggle(id: string): boolean {
       if (!allowed.has(id) || !fresh()) return false;
       if (ids.has(id)) ids.delete(id); else ids.add(id);
