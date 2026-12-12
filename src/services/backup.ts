@@ -67,11 +67,13 @@ export function newBackupRoutines(existing: readonly Routine[], incoming: readon
 export function previewTrainingImport(existing: TrainingData, incoming: TrainingData) {
   const current = new Map(existing.sessions.map(session => [session.id, session]));
   let added = 0; let repeated = 0; let conflicts = 0;
+  const conflictDetails: { current: TrainingData['sessions'][number]; incoming: TrainingData['sessions'][number] }[] = [];
+  const canonical = (session: TrainingData['sessions'][number]) => copyTrainingData({ version: 1, preferences: null, sessions: [session] }).sessions[0];
   for (const session of incoming.sessions) {
     const previous = current.get(session.id);
     if (!previous) added++;
-    else if (JSON.stringify(copyTrainingData({ version: 1, preferences: null, sessions: [previous] }).sessions[0]) === JSON.stringify(copyTrainingData({ version: 1, preferences: null, sessions: [session] }).sessions[0])) repeated++;
-    else conflicts++;
+    else if (JSON.stringify(canonical(previous)) === JSON.stringify(canonical(session))) repeated++;
+    else { conflicts++; conflictDetails.push({ current: canonical(previous), incoming: canonical(session) }); }
   }
-  return { added, repeated, conflicts, profile: !incoming.preferences ? 'none' : existing.preferences ? 'preserved' : 'added' } as const;
+  return { added, repeated, conflicts, conflictDetails, profile: !incoming.preferences ? 'none' : existing.preferences ? 'preserved' : 'added' } as const;
 }

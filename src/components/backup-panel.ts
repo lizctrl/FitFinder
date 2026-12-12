@@ -1,3 +1,4 @@
+import { createBackupConflicts } from './backup-conflicts';
 import { createPendingDataSaves } from './pending-data-saves';
 import { recoveryOriginalsText } from '../services/recovery-originals';
 import type { TrainingStore } from '../state/training';
@@ -38,6 +39,8 @@ export function createBackupPanel(container: HTMLElement, favorites: FavoritesSt
   recovery();
   const fileInput = container.querySelector<HTMLInputElement>('#backup-file')!;
   const preview = container.querySelector<HTMLElement>('.backup-preview')!;
+  const conflicts = createBackupConflicts();
+  preview.querySelector('.backup-training-counts')!.after(conflicts.element);
   const status = container.querySelector<HTMLElement>('.backup-status')!;
   const confirm = container.querySelector<HTMLButtonElement>('#backup-confirm')!;
   let pending: Backup | null = null;
@@ -52,9 +55,11 @@ export function createBackupPanel(container: HTMLElement, favorites: FavoritesSt
     const newRoutines = newBackupRoutines(routines.list, data.routines);
     container.querySelector('.backup-counts')!.textContent = `El archivo contiene ${quantity(data.favorites.length, 'favorito')} y ${quantity(data.routines.length, 'rutina')}. Se añadirán ${quantity(newFavorites, 'favorito')} y ${quantity(newRoutines.length, 'rutina')}.`;
     const trainingNote = container.querySelector('.backup-training-counts')!;
+    conflicts.update([]);
     if (!data.training) trainingNote.textContent = 'Respaldo anterior: contiene favoritos y rutinas, sin perfil ni sesiones.';
     else {
       const result = previewTrainingImport(training.data, data.training);
+      conflicts.update(result.conflictDetails);
       trainingNote.textContent = `Entrenamiento: ${quantity(data.training.sessions.length, 'sesión', 'sesiones')} en el archivo. Nuevas: ${result.added} · Idénticas: ${result.repeated} · Con diferencias: ${result.conflicts}. Los registros actuales con el mismo identificador se conservarán. ${result.profile === 'added' ? 'Se añadirá el perfil del archivo, incluidas sus preferencias y su marca de precaución si existe.' : result.profile === 'preserved' ? 'Tu perfil actual se conservará.' : 'El archivo no incluye un perfil.'}`;
     }
     container.querySelector('.backup-routine-names')!.replaceChildren(...newRoutines.map(routine => {

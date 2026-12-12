@@ -157,3 +157,12 @@ test('respaldo integral conserva series variables, esfuerzo y notas sin comparti
   assert.equal(restored.data.training.sessions[0].items[0].setDetails[0].loadKg, 10);
   assert.equal(backup.previewTrainingImport(training, restored.data.training).repeated, 1);
 });
+test('conflictos de respaldo identifican solo IDs compartidos diferentes y devuelven copias independientes',()=>{
+ const {backup}=setup();const local=trainingData(),incoming=JSON.parse(JSON.stringify(local));incoming.sessions[0].name='Nombre del archivo';incoming.sessions[0].items[0].loadKg=33;incoming.sessions.push(sessionData('new-session',0));const before=JSON.stringify([local,incoming]);const preview=backup.previewTrainingImport(local,incoming);assert.equal(preview.conflicts,1);assert.equal(preview.added,1);assert.equal(preview.conflictDetails.length,1);assert.equal(preview.conflictDetails[0].current.id,local.sessions[0].id);assert.equal(preview.conflictDetails[0].incoming.items[0].loadKg,33);assert.equal(JSON.stringify([local,incoming]),before);preview.conflictDetails[0].current.items[0].loadKg=99;preview.conflictDetails[0].incoming.name='Otra';assert.equal(JSON.stringify([local,incoming]),before);
+});
+test('comparación canónica ignora orden de propiedades y detecta cambios de segundos, conteo, esfuerzo y notas',()=>{
+ const {backup}=setup();const local=trainingData();local.sessions[0].items[0].setDetails=[{reps:8,loadKg:10,kind:'work',repSide:'each',rpe:7,note:'Local'}];local.sessions[0].items[0].sets=1;local.sessions[0].durationSeconds=12;
+ const reordered=JSON.parse(JSON.stringify(local));reordered.sessions[0]=Object.fromEntries(Object.entries(reordered.sessions[0]).reverse());assert.equal(backup.previewTrainingImport(local,reordered).conflicts,0);assert.equal(backup.previewTrainingImport(local,reordered).conflictDetails.length,0);
+ for(const mutate of [s=>s.durationSeconds=13,s=>s.items[0].setDetails[0].repSide='left',s=>s.items[0].setDetails[0].rpe=8,s=>s.items[0].setDetails[0].note='Archivo',s=>s.notes='Nota distinta',s=>s.source='manual']){const incoming=JSON.parse(JSON.stringify(local));mutate(incoming.sessions[0]);assert.equal(backup.previewTrainingImport(local,incoming).conflictDetails.length,1);}
+ assert.equal(backup.previewTrainingImport({version:1,preferences:null,sessions:[]},local).conflictDetails.length,0);
+});

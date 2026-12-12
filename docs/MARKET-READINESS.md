@@ -221,3 +221,8 @@ Implementado localmente: reintento explícito de favoritos, rutinas y perfil/his
 ### MR2.7 — Resumen de restauración vigente (local)
 
 [Revisión actualizada antes de importar](BACKUP-REVIEW-FRESHNESS.md): si las colecciones en memoria cambian después de elegir el archivo, el primer intento actualiza el resumen sin escribir y pide revisarlo de nuevo. Conserva cancelación, guardas externas, políticas de combinación y formatos. Sin publicación; prueba guiada y gates humanos pendientes.
+
+
+### MR2.8 — Diferencias de sesiones reconocibles al importar (local)
+
+[Revisión de conflictos](BACKUP-CONFLICT-REVIEW.md): identifica sesiones con igual ID y contenido diferente, resume ambas versiones y categorías de cambio; páginas de diez, teclado y consulta sin escritura. No fusiona ni reemplaza: conserva sesiones de esta visita, sin afirmar que sean las más recientes. MR2.7 y las guardas existentes se mantienen. Sin publicación; prueba guiada y gates humanos pendientes.
