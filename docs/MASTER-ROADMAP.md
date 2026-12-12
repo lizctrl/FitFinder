@@ -163,3 +163,8 @@ Implementado localmente: reintento explícito de favoritos, rutinas y perfil/his
 ### MR2.6 — Advertencia de salida con escrituras pendientes (local)
 
 [Aviso nativo de mejor esfuerzo](PENDING-EXIT-PROTECTION.md): consulta pendientes de favoritos, rutinas, perfil/historial y Live antes de recargar o salir. Guardado correcto retira la condición; navegación interna y sesiones activas persistidas no la activan. No escribe durante salida ni cambia formatos. No garantiza avisos móviles ni incluye formularios sin confirmar. Prueba guiada y gates humanos pendientes; sin publicación.
+
+
+### MR2.7 — Resumen de restauración vigente (local)
+
+[Revisión actualizada antes de importar](BACKUP-REVIEW-FRESHNESS.md): si las colecciones en memoria cambian después de elegir el archivo, el primer intento actualiza el resumen sin escribir y pide revisarlo de nuevo. Conserva cancelación, guardas externas, políticas de combinación y formatos. Sin publicación; prueba guiada y gates humanos pendientes.

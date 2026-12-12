@@ -41,6 +41,9 @@ export function createBackupPanel(container: HTMLElement, favorites: FavoritesSt
   const status = container.querySelector<HTMLElement>('.backup-status')!;
   const confirm = container.querySelector<HTMLButtonElement>('#backup-confirm')!;
   let pending: Backup | null = null;
+  const currentData = () => JSON.stringify([favorites.list, routines.list, training.data]);
+  let reviewedData = '';
+  const focusPreview = () => container.querySelector<HTMLHeadingElement>('#backup-preview-title')!.focus();
   let selection = 0;
   const clear = (): void => { pending = null; preview.hidden = true; fileInput.value = ''; };
   const quantity = (count: number, singular: string, plural = `${singular}s`): string => `${count} ${count === 1 ? singular : plural}`;
@@ -71,7 +74,7 @@ export function createBackupPanel(container: HTMLElement, favorites: FavoritesSt
       if (token !== selection) return;
       const result = parseBackupFiles(texts, validIds);
       if (!result.ok) { fileInput.setAttribute('aria-invalid', 'true'); status.textContent = result.message; fileInput.value = ''; return; }
-      pending = result.data; counts(pending); preview.hidden = false; status.textContent = 'Archivo válido. Revisa el resumen antes de añadirlo.';
+      pending = result.data; counts(pending); reviewedData = currentData(); preview.hidden = false; status.textContent = 'Archivo válido. Revisa el resumen antes de añadirlo.';
       container.querySelector<HTMLHeadingElement>('#backup-preview-title')!.focus();
     } catch {
       if (token !== selection) return;
@@ -81,6 +84,11 @@ export function createBackupPanel(container: HTMLElement, favorites: FavoritesSt
   container.querySelector('#backup-cancel')!.addEventListener('click', () => { ++selection; clear(); status.textContent = 'Importación cancelada. Tus datos no cambiaron.'; fileInput.focus(); });
   confirm.addEventListener('click', () => {
     if (!pending) return;
+    if (reviewedData !== currentData()) {
+      counts(pending); reviewedData = currentData();
+      status.textContent = 'Tus datos cambiaron desde la revisión. Actualizamos el resumen; revísalo y pulsa Añadir respaldo otra vez si deseas continuar. No se añadió ningún dato.';
+      focusPreview(); return;
+    }
     const result = restoreBackup(pending, favorites, routines, training);
     status.textContent = result.message;
     recovery(); pendingSaves.refresh();

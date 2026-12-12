@@ -96,3 +96,8 @@ MR2 queda implementada y validada **localmente**, preparada para revisión/publi
 Implementado localmente: reintento explícito de favoritos, rutinas y perfil/historial desde Datos y respaldo. Conserva borradores ante cuota, pérdida de edición o revisiones externas; cada colección se comprueba por separado, sin duplicar sesiones ni modificar formatos. No equivale a una transacción conjunta ni garantiza conservar memoria tras cerrar. Prueba guiada y puertas humanas siguen pendientes. Sin publicación.
 
 [Alcance y criterios](PENDING-DATA-SAVES.md) · [Evidencias](pending-data-saves/VALIDATION.md).
+
+
+### MR2.7 — Resumen de restauración vigente (local)
+
+[Revisión actualizada antes de importar](BACKUP-REVIEW-FRESHNESS.md): si las colecciones en memoria cambian después de elegir el archivo, el primer intento actualiza el resumen sin escribir y pide revisarlo de nuevo. Conserva cancelación, guardas externas, políticas de combinación y formatos. Sin publicación; prueba guiada y gates humanos pendientes.

@@ -50,7 +50,7 @@
     "public/images/anatomia/zancadas-v1.png": "6816253a867fe4a7a55e24860a3ba0a552a97560d314f61b950e1343bb45ddd8",
     "scripts/build-review-kit.mjs": "9f318c7adb8d88671db034109eded980e9cbc460ce8eaa277c96a39194049b8d",
     "src/components/assistant-panel.ts": "3a173f781bd9cacdb4fe03fcb2afae8ac40fbda119b5ca1f4af47ce85bead4ff",
-    "src/components/backup-panel.ts": "d86338f247c94dbb6082d67f2e8c88fdce1db5e9d6983eee21e6d06d6da5abcb",
+    "src/components/backup-panel.ts": "26ffe9bd1290a0b3968e34d520561e26b09287fea2056a6108db1c269c8c507d",
     "src/components/exercise-detail.ts": "f00b517983fc604a1cb0d2104010f6b6bbd553581f06a189e6d108afaea66bd5",
     "src/components/live-backup.ts": "02f3c1b11a7a1a62c22027fc07dfef0613354c93dd31daa0373df4e2c4bbe276",
     "src/components/live-cancellation.ts": "82063024d40db9e44e7b6026ab7bac54da5528dc472ca7bbf9bdafa16fb140c6",
@@ -72,7 +72,7 @@
     "src/types/exercise.ts": "930c497a61d0895b527cb2910078cc1a8fb26bb2b0959842f995820410a4c1bc",
     "src/types/training.ts": "57dfec2b3957432f8547c1ce600758c58bc425136fe5892f290ebbe0323f62c2"
   },
-  "fingerprint": "aed78520ca9f5fc2432297058bee48f478977340eb58732e264678eb233a5185",
+  "fingerprint": "bf68fc38e46177238ffaafc90230e618b6c613e13e5475175d804eb0bb538281",
   "exerciseIds": [
     "ex-01",
     "ex-02",
@@ -96,7 +96,7 @@
     "ex-20"
   ],
   "artifacts": {
-    "index.html": "0277e6833f0749f3fbae1afe00ac40c9d21417b5f1f81145b8126ae76e7f260b",
+    "index.html": "e6a0a17ce1e1a5e226db965709d8cf76268becca1c2272f11ebffca67394c71a",
     "revision.csv": "ba4b66eef1956b5fd05dc32bbca2c805e55c65263c04cbfc991738ffa89d7227",
     "observacion.csv": "c6402c119bea48c44489b0726a53de52d01afe1a31e26638346f34b1fedd4586"
   }
