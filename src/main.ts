@@ -1,3 +1,4 @@
+import { protectPendingExit } from './services/pending-exit';
 import type { LivePreparation } from './types/live-workout';
 import { illustrationSource } from './components/responsive-illustration';
 import { createMuscleMap } from './components/muscle-map';
@@ -202,6 +203,7 @@ const hub = createTrainingHub(document.querySelector<HTMLElement>('#home')!, exe
 }, async id => { location.hash = 'live-workout'; await loadLive(); livePanel?.openReplay(id); });
 
 let livePanel: ReturnType<typeof import('./components/live-workout')['createLiveWorkoutPanel']> | undefined;
+protectPendingExit(window, () => favorites.hasUnsavedChanges || routines.hasUnsavedChanges || training.hasUnsavedChanges || !!livePanel?.store.hasUnsavedChanges);
 let liveLoading: Promise<void> | undefined;
 function loadLive(): Promise<void> {
   if (livePanel) return Promise.resolve();

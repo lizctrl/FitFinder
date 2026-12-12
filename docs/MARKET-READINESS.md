@@ -211,3 +211,8 @@ La siguiente etapa autorizada implementa [integridad y portabilidad recuperables
 Implementado localmente: reintento explícito de favoritos, rutinas y perfil/historial desde Datos y respaldo. Conserva borradores ante cuota, pérdida de edición o revisiones externas; cada colección se comprueba por separado, sin duplicar sesiones ni modificar formatos. No equivale a una transacción conjunta ni garantiza conservar memoria tras cerrar. Prueba guiada y puertas humanas siguen pendientes. Sin publicación.
 
 [Alcance y criterios](PENDING-DATA-SAVES.md) · [Evidencias](pending-data-saves/VALIDATION.md).
+
+
+### MR2.6 — Advertencia de salida con escrituras pendientes (local)
+
+[Aviso nativo de mejor esfuerzo](PENDING-EXIT-PROTECTION.md): consulta pendientes de favoritos, rutinas, perfil/historial y Live antes de recargar o salir. Guardado correcto retira la condición; navegación interna y sesiones activas persistidas no la activan. No escribe durante salida ni cambia formatos. No garantiza avisos móviles ni incluye formularios sin confirmar. Prueba guiada y gates humanos pendientes; sin publicación.
