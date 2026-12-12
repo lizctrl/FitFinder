@@ -203,7 +203,8 @@ const hub = createTrainingHub(document.querySelector<HTMLElement>('#home')!, exe
 }, async id => { location.hash = 'live-workout'; await loadLive(); livePanel?.openReplay(id); });
 
 let livePanel: ReturnType<typeof import('./components/live-workout')['createLiveWorkoutPanel']> | undefined;
-protectPendingExit(window, () => favorites.hasUnsavedChanges || routines.hasUnsavedChanges || training.hasUnsavedChanges || !!livePanel?.store.hasUnsavedChanges);
+const hasPendingData = () => favorites.hasUnsavedChanges || routines.hasUnsavedChanges || training.hasUnsavedChanges || !!livePanel?.store.hasUnsavedChanges;
+protectPendingExit(window, hasPendingData);
 let liveLoading: Promise<void> | undefined;
 function loadLive(): Promise<void> {
   if (livePanel) return Promise.resolve();
@@ -238,7 +239,7 @@ offlineSettings.addEventListener('toggle', () => {
   if (!offlineSettings.open || offlineLoading) return;
   if (offlinePanel) { offlinePanel.verify(); return; }
   offlineLoading = true;
-  void import('./components/offline-panel').then(({ createOfflinePanel }) => { offlinePanel = createOfflinePanel(offlineSettings.querySelector<HTMLElement>('.offline-content')!); }).catch(() => {
+  void import('./components/offline-panel').then(({ createOfflinePanel }) => { offlinePanel = createOfflinePanel(offlineSettings.querySelector<HTMLElement>('.offline-content')!, hasPendingData); }).catch(() => {
     const note = offlineSettings.querySelector('p'); if (note) note.textContent = 'No pudimos abrir esta opción. Conéctate y vuelve a cerrar y abrir el panel.';
   }).finally(() => { offlineLoading = false; });
 });

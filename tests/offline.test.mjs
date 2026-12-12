@@ -55,3 +55,9 @@ test('offline build follows static dependencies, excludes PDF and detects change
   manifest.shared.file='../private.json';await writeFile(join(root,'.vite/manifest.json'),JSON.stringify(manifest));await assert.rejects(()=>buildOffline(root),/Unsafe offline asset/);
  }finally{await rm(root,{recursive:true,force:true});}
 });
+test('maintenance guard protects memory-only changes even without a disk draft; resolving them restores existing rules',async()=>{
+ let value=null,reads=0,owner=true;const exports={};const storage={canWriteData:()=>owner,hasPendingRestore:()=>false,readStoredValue:()=>{reads++;return {ok:true,value};}};
+ const code=ts.transpileModule(await readFile(new URL('../src/offline/session-guard.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;vm.runInNewContext(code,{exports,require:()=>storage});const guard=exports.blocksOfflineMaintenance;
+ for(const stored of [null,{version:1,status:'cancelled'},{version:1,status:'completed'}]){value=stored;const before=reads;assert.equal(guard(true),true);assert.equal(reads,before);assert.equal(guard(false),false);}
+ value={version:1,status:'running'};assert.equal(guard(false),true);owner=false;value=null;assert.equal(guard(false),true);
+});

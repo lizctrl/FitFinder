@@ -11,7 +11,8 @@ function message(worker: ServiceWorker, type: string): Promise<OfflineStatus & {
   });
 }
 const ours = (reg: ServiceWorkerRegistration) => reg.scope===new URL('/',location.origin).href && [reg.active,reg.waiting,reg.installing].some(worker=>worker && new URL(worker.scriptURL).pathname==='/sw.js');
-export function createOfflinePanel(container: HTMLElement) {
+export function createOfflinePanel(container: HTMLElement, hasPendingChanges: () => boolean = () => false) {
+  const protectedData = () => blocksOfflineMaintenance(hasPendingChanges());
   container.innerHTML=`<p>Prepara la biblioteca, tus rutinas, Mi espacio, el mapa, Progress y Live Workout para abrirlos y recargarlos sin red.</p>
     <p>La descarga guarda solo archivos de la app e ilustraciones. No envía tu perfil ni tus sesiones. El PDF ilustrado y el proveedor de IA requieren conexión; las fuentes externas usan una alternativa del dispositivo.</p>
     <p class="offline-connection"></p><p class="offline-state" role="status" aria-live="polite">Comprobando la descarga…</p>
@@ -27,9 +28,9 @@ export function createOfflinePanel(container: HTMLElement) {
   const supported='serviceWorker' in navigator && 'caches' in window && window.isSecureContext;
   let registration:ServiceWorkerRegistration|undefined;let ready=false;let busy=false;let inspection=0;
   function refresh(){
-    const protectedSession=blocksOfflineMaintenance();
+    const protectedSession=protectedData();
     container.querySelector('.offline-connection')!.textContent=navigator.onLine?'Conexión disponible según el navegador.':'Sin conexión detectada.';
-    container.querySelector('.offline-protection')!.textContent=protectedSession?'Hay una sesión activa, una restauración pendiente, otra pestaña editora o datos protegidos. Resuelve su guardado antes de actualizar o eliminar la descarga.':'Las actualizaciones se aplican solo cuando las confirmas. Se recargará esta pestaña; guarda cualquier formulario que estés editando.';
+    container.querySelector('.offline-protection')!.textContent=protectedSession?'Hay cambios sin guardar, una sesión activa, una restauración pendiente, otra pestaña editora o datos protegidos. Resuelve su guardado antes de actualizar o eliminar la descarga. Puedes preparar la descarga, buscar actualizaciones y respaldar tus datos.':'Las actualizaciones se aplican solo cuando las confirmas. Se recargará esta pestaña; guarda cualquier formulario que estés editando.';
     prepare.disabled=busy||!supported||!navigator.onLine;check.disabled=busy||!supported||!navigator.onLine||!registration;
     update.hidden=!registration?.waiting;update.disabled=busy||protectedSession;
     remove.disabled=busy||!supported||protectedSession||!registration;
@@ -75,30 +76,32 @@ export function createOfflinePanel(container: HTMLElement) {
     finally{busy=false;refresh();}
   });
   update.addEventListener('click',async()=>{
-    if(blocksOfflineMaintenance()){refresh();return;}
+    if(protectedData()){refresh();return;}
     const waiting=registration?.waiting;if(!waiting)return;
     busy=true;refresh();
     try{
       const value=await message(waiting,'STATUS');
       if(!value.ready)throw Error('incomplete');
       if(value.windows>1){status.textContent='Cierra las otras pestañas de FitFinder antes de actualizar. No se recargó ninguna sesión.';return;}
-      if(blocksOfflineMaintenance()){status.textContent='Los datos protegidos se conservan. Resuelve el guardado antes de actualizar.';return;}
+      if(protectedData()){status.textContent='Los datos protegidos se conservan. Resuelve el guardado antes de actualizar.';return;}
       const activated=await message(waiting,'ACTIVATE');if(activated.error)throw Error(activated.error);
       await new Promise<void>((resolve,reject)=>{
         const timeout=window.setTimeout(()=>{waiting.removeEventListener('statechange',changed);reject(Error('activate timeout'));},15000);
         const changed=()=>{if(waiting.state==='activated'){window.clearTimeout(timeout);waiting.removeEventListener('statechange',changed);resolve();}else if(waiting.state==='redundant'){window.clearTimeout(timeout);waiting.removeEventListener('statechange',changed);reject(Error('redundant'));}};
         waiting.addEventListener('statechange',changed);changed();
-      });location.reload();
+      });
+      if(protectedData()){status.textContent='La actualización se activó, pero no recargamos la página porque hay datos protegidos. Conserva esta visita y resuelve su guardado antes de recargar.';return;}
+      location.reload();
     }catch{status.textContent='No se pudo aplicar la actualización. Conservamos la versión actual; cierra otras pestañas y vuelve a intentarlo.';}
     finally{busy=false;refresh();}
   });
   remove.addEventListener('click',async()=>{
-    if(blocksOfflineMaintenance()){refresh();return;}
+    if(protectedData()){refresh();return;}
     busy=true;refresh();
     try{
       const all=await navigator.serviceWorker.getRegistrations();const regs=all.filter(ours);
-      for(const reg of regs){if(blocksOfflineMaintenance())throw Error('active');await reg.unregister();}
-      for(const key of await caches.keys())if(key.startsWith('fitfinder-offline-'))await caches.delete(key);
+      for(const reg of regs){if(protectedData())throw Error('active');await reg.unregister();}
+      for(const key of await caches.keys())if(key.startsWith('fitfinder-offline-')){if(protectedData())throw Error('pending');await caches.delete(key);}
       registration=undefined;ready=false;status.textContent='Descarga eliminada. Tu perfil, rutinas y sesiones se conservan. Si estabas sin red, vuelve a conectarte antes de recargar.';
     }catch{status.textContent='No pudimos eliminar toda la descarga. Tus entrenamientos se conservan.';}
     finally{busy=false;refresh();}

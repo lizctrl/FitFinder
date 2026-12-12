@@ -106,3 +106,8 @@ Implementado localmente: reintento explícito de favoritos, rutinas y perfil/his
 ### MR2.8 — Diferencias de sesiones reconocibles al importar (local)
 
 [Revisión de conflictos](BACKUP-CONFLICT-REVIEW.md): identifica sesiones con igual ID y contenido diferente, resume ambas versiones y categorías de cambio; páginas de diez, teclado y consulta sin escritura. No fusiona ni reemplaza: conserva sesiones de esta visita, sin afirmar que sean las más recientes. MR2.7 y las guardas existentes se mantienen. Sin publicación; prueba guiada y gates humanos pendientes.
+
+
+### MR2.9 — Mantenimiento offline protegido ante guardados fallidos (local)
+
+[Conservar la visita antes de mantener la descarga](PENDING-OFFLINE-MAINTENANCE.md): actualización/recarga y eliminación offline comprueban también pendientes en memoria de las cuatro colecciones. Guardas repetidas tras esperas y antes de pasos destructivos; preparar archivos estáticos, buscar versiones y respaldar siguen disponibles según condiciones existentes. No revierte mantenimiento iniciado ni cubre campos sin confirmar. Sin cambios de formato ni publicación; prueba guiada y gates humanos pendientes.
