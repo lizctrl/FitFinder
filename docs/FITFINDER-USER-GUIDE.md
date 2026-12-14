@@ -329,6 +329,8 @@ En **Mi espacio → Privacidad y datos de entrenamiento**, **Exportar perfil y s
 
 **Actualización local MR2.12, sin publicar:** Exportar perfil y sesiones comprueba que la copia esté completa y quepa en el formato importable. Si se bloquea, sigue el enlace al respaldo integral o a los originales; no borres datos del navegador para intentarlo. La descarga puede incluir cambios aceptados en memoria, pero no los campos que todavía editas. [Alcance](TRAINING-EXPORT-SAFETY.md).
 
+**Actualización local MR2.13, sin publicar:** antes de borrar, pulsa «Revisar borrado de perfil y sesiones» y comprueba el alcance. Puedes conservar o ir al respaldo. Solo «Borrar definitivamente perfil y sesiones» elimina esa colección; no hay deshacer, y rutinas/favoritos/Live/archivos descargados se conservan. [Detalles](TRAINING-DELETE-REVIEW.md).
+
 ![Privacidad y exportación parcial](user-guide-images/30-privacidad.jpg)
 
 ## 12. Uso sin conexión

@@ -42,7 +42,7 @@ for (const action of ['perfil', 'registro', 'importación', 'borrado', 'respaldo
     if (action === 'perfil') { await page.getByRole('button', { name: 'Guardar perfil', exact: true }).click(); await expect(page.locator('.hub-feedback')).toContainText('historial guardado cambió'); await expect(page.locator('.hub-profile input[name="minutes"]')).toHaveValue('45'); }
     if (action === 'registro') { await page.getByRole('button', { name: 'Confirmar registro', exact: true }).click(); await expect(page.locator('.hub-log-status')).toContainText('historial guardado cambió'); await expect(page.getByRole('checkbox', { name: 'Sentadilla', exact: true })).toBeChecked(); }
     if (action === 'importación') { await page.locator('.hub-import').setInputFiles({ name: 'training.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(incoming)) }); await expect(page.locator('.hub-import-status')).toContainText('historial guardado cambió'); }
-    if (action === 'borrado') { await page.getByRole('button', { name: 'Confirmar borrado de perfil y sesiones', exact: true }).click(); await expect(page.locator('.hub-feedback')).toContainText('historial guardado cambió'); }
+    if (action === 'borrado') { await page.getByRole('button', { name: 'Revisar borrado de perfil y sesiones', exact: true }).click(); await page.getByRole('button', { name: 'Borrar definitivamente perfil y sesiones', exact: true }).click(); await expect(page.locator('.hub-delete-status')).toContainText('historial guardado cambió'); }
     if (action === 'respaldo') { await page.getByRole('button', { name: 'Añadir respaldo', exact: true }).click(); await expect(page.locator('.backup-status')).toContainText('historial guardado cambió'); await expect(page.locator('.backup-preview')).toBeVisible(); expect(await page.evaluate(() => localStorage.getItem('fitfinder.favorites.v1'))).toBeNull(); }
     const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), key);
     expect(saved.sessions).toHaveLength(1); expect(saved.sessions[0].name).toBe('Actualizado en otra pestaña'); expect(saved.preferences.minutes).toBe(30);
@@ -71,7 +71,7 @@ for (const changed of [false, true]) test(`borrado explícito de JSON corrupto $
   await page.locator('summary').filter({ hasText: 'Privacidad y datos de entrenamiento' }).click();
   await page.getByText('Borrar perfil y sesiones', {exact: true}).click();
   if (changed) await page.evaluate(key => localStorage.setItem(key, '{otro'), key);
-  await page.getByRole('button', {name: 'Confirmar borrado de perfil y sesiones', exact: true}).click();
+  await page.getByRole('button', {name: 'Revisar borrado de perfil y sesiones', exact: true}).click(); await page.getByRole('button', {name: 'Borrar definitivamente perfil y sesiones', exact: true}).click();
   expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(changed ? '{otro' : null);
-  await expect(page.locator('.hub-feedback')).toContainText(changed ? 'historial guardado cambió' : 'Perfil y sesiones borrados');
+  await expect(page.locator('.hub-delete-status')).toContainText(changed ? 'historial guardado cambió' : 'Perfil y sesiones borrados');
 });

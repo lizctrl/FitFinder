@@ -193,3 +193,8 @@ Implementado localmente: reintento explícito de favoritos, rutinas y perfil/his
 ### MR2.12 — Exportación independiente segura (local)
 
 [Copia completa e importable](TRAINING-EXPORT-SAFETY.md): perfil/historial legibles y válidos, límite real UTF-8 del archivo v1, rechazo sin truncar y ruta a integral/originales. Permite consulta, cambios en memoria y vacío legítimo; anuncia resultado sin prometer guardado físico. Módulo incluido offline, sin migraciones o publicación. Prueba guiada y gates humanos pendientes.
+
+
+### MR2.13 — Borrado de entrenamiento revisado (local)
+
+[Alcance y confirmación explícita](TRAINING-DELETE-REVIEW.md): recuento legible o aviso de original ilegible, cambios en memoria, conservar/Escape/respaldo y confirmación final sin deshacer ficticio. Cambios de contenido exigen nueva revisión; guardas existentes y claves ajenas conservadas. Módulo diferido offline; sin formatos nuevos ni publicación. Prueba guiada y gates humanos pendientes.

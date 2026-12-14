@@ -84,3 +84,8 @@ El worker de `/series-alerts/` muestra avisos genéricos: no recibe ni guarda ej
 ### MR2.3 — Copia técnica de originales de Live (local)
 
 [Conservación sin reparación](RECOVERY-ORIGINALS-LIVE.md): el archivo privado de originales añade Live a las cuatro claves anteriores. Lectura directa y comprobación repetida, sin normalización ni escritura; fallo o cambio observado impiden copia parcial. El importador normal lo rechaza. No incluye cambios solo en memoria ni representa snapshot atómico. Canal y responsable de soporte, revisión independiente y prueba guiada siguen pendientes; sin envío automático ni publicación.
+
+
+## MR2.13 — Borrado local con revisión explícita (14 de diciembre de 2026)
+
+[Alcance y evidencia local](TRAINING-DELETE-REVIEW.md): se revisan perfil, cantidad de sesiones/series y fechas antes de una segunda confirmación irreversible. Un original ilegible no se presenta como vacío. Cancelar conserva datos; el servicio mantiene sus guardas de propiedad y revisión. No se crean papelera ni respaldo automático oculto, no se borran claves de rutinas/favoritos/Live ni archivos descargados. No equivale a borrado remoto o forense. Sin publicación; validación humana pendiente.

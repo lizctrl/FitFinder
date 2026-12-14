@@ -53,7 +53,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       <button type="button" class="secondary-button hub-export" aria-describedby="hub-export-status">Exportar perfil y sesiones</button><p class="hub-export-status" id="hub-export-status" role="status" tabindex="-1"></p><p>La exportación incluye los datos de esta visita, incluso cambios aceptados pendientes de guardar. No incluye campos sin confirmar ni cambios recientes de otra pestaña. Si no cabe en un archivo importable, usa el <a href="#backups">respaldo integral o los originales</a>.</p>
       <label>Importar perfil y sesiones<input class="hub-import" aria-describedby="hub-import-status" type="file" accept=".json,application/json" /></label><p class="hub-import-status" id="hub-import-status" role="status"></p>
       <details><summary>Borrar perfil y sesiones</summary><p>Esta acción borra el perfil y el registro de sesiones de este navegador.</p>
-      <button type="button" class="secondary-button hub-delete">Confirmar borrado de perfil y sesiones</button></details></details>`;
+      <button type="button" class="secondary-button hub-delete" aria-describedby="hub-delete-status" aria-expanded="false">Revisar borrado de perfil y sesiones</button><p class="hub-delete-status" id="hub-delete-status" role="status" tabindex="-1"></p><div class="hub-delete-review-host"></div></details></details>`;
   const feedback = container.querySelector<HTMLElement>('.hub-feedback')!;
   const metricsNote = document.createElement('p'); metricsNote.className = 'ff-progress-note'; metricsNote.textContent = 'Resumen de todo tu historial';
   container.querySelector('.hub-metrics')!.before(metricsNote);
@@ -387,9 +387,19 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       await panel.select(file);
     } catch { if (request === importRequest) { importStatus.textContent = 'No pudimos abrir la revisión. Vuelve a seleccionar el archivo para reintentar. No se añadió ningún dato.'; input.value = ''; } }
   });
-  container.querySelector('.hub-delete')!.addEventListener('click', () => {
-    if (training.forget()) { fillProfile(); refresh(); feedback.textContent = 'Perfil y sesiones borrados.'; }
-    else feedback.textContent = training.warning;
+  let deleteReview: Promise<ReturnType<typeof import('./training-delete-review')['createTrainingDeleteReview']>> | undefined;
+  let openingDelete = false;
+  const deleteControl = container.querySelector<HTMLButtonElement>('.hub-delete')!;
+  deleteControl.addEventListener('click', async () => {
+    if (openingDelete) return;
+    openingDelete = true; deleteControl.setAttribute('aria-busy', 'true');
+    const status = container.querySelector<HTMLElement>('.hub-delete-status')!;
+    status.textContent = 'Abriendo revisión del borrado…';
+    try {
+      deleteReview ??= import('./training-delete-review').then(({ createTrainingDeleteReview }) => createTrainingDeleteReview(container.querySelector<HTMLElement>('.hub-delete-review-host')!, deleteControl, status, training, () => { fillProfile(); refresh(); })).catch(error => { deleteReview = undefined; throw error; });
+      const panel = await deleteReview; panel.open(); status.textContent = 'Revisa el alcance. Todavía no se borró ningún dato.';
+    } catch { status.textContent = 'No pudimos abrir la revisión. Vuelve a intentarlo. No se borró ningún dato.'; }
+    finally { openingDelete = false; deleteControl.removeAttribute('aria-busy'); }
   });
   function refresh(): void {
     firstSession.hidden = !training.readable || training.data.sessions.length > 0;
