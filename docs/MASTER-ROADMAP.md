@@ -198,3 +198,8 @@ Implementado localmente: reintento explícito de favoritos, rutinas y perfil/his
 ### MR2.13 — Borrado de entrenamiento revisado (local)
 
 [Alcance y confirmación explícita](TRAINING-DELETE-REVIEW.md): recuento legible o aviso de original ilegible, cambios en memoria, conservar/Escape/respaldo y confirmación final sin deshacer ficticio. Cambios de contenido exigen nueva revisión; guardas existentes y claves ajenas conservadas. Módulo diferido offline; sin formatos nuevos ni publicación. Prueba guiada y gates humanos pendientes.
+
+
+### MR-S4 — Respuesta del proveedor acotada (14 de diciembre de 2026, local)
+
+[Límite durante lectura y evidencia](PROVIDER-RESPONSE-BOUNDS.md): máximo 64 KiB reales para el JSON completo, plazo compartido de 15 s, cancelación sin esperar a un productor bloqueado y rechazo de UTF-8 inválido. Fallo genérico sin propuesta parcial; motor local existente conserva revisión antes de guardar. Sin activar IA, cambiar datos, contratar servicios ni publicar. No cierra autenticación individual, cuotas distribuidas, presupuesto o revisión profesional. Prueba guiada y gates humanos pendientes.

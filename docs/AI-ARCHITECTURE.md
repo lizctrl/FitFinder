@@ -52,3 +52,8 @@ No usar métricas inventadas de precisión. Medir: porcentaje de propuestas vál
 ### MR-P1 — Carga del buscador guiado (local)
 
 [Asistente bajo demanda](ASSISTANT-ON-DEMAND.md): la interfaz local se inicializa al abrir su pantalla y está incluida en la descarga offline preparada. No añade modelos, permisos de escritura ni proveedores. Conserva historia opcional y filtros; sin publicar.
+
+
+### MR-S4 — Respuesta del proveedor acotada (14 de diciembre de 2026, local)
+
+[Límite durante lectura y evidencia](PROVIDER-RESPONSE-BOUNDS.md): máximo 64 KiB reales para el JSON completo, plazo compartido de 15 s, cancelación sin esperar a un productor bloqueado y rechazo de UTF-8 inválido. Fallo genérico sin propuesta parcial; motor local existente conserva revisión antes de guardar. Sin activar IA, cambiar datos, contratar servicios ni publicar. No cierra autenticación individual, cuotas distribuidas, presupuesto o revisión profesional. Prueba guiada y gates humanos pendientes.

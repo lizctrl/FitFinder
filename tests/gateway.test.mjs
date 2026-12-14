@@ -68,3 +68,9 @@ test('gateway comprueba equipo secundario y conserva el perfil legado sin inferi
 });
 
 test('el contrato remoto no decide el conteo por lado sin selección explícita',()=>{assert.equal(validProviderProposal({name:'Lados',items:[{exerciseId:'ex-11',sets:3,reps:8,restSeconds:60,repSide:'each'}]}),false);});
+
+test('respuesta excesiva se cancela durante lectura, no expone contenido y libera cupo para solicitudes posteriores',async()=>{
+ let cancelled=0,reads=0,calls=0;const logs=[];
+ const handler=createWorkoutHandler({env,log:value=>logs.push(value),fetchImpl:async()=>{calls++;if(calls===1)return new Response(new ReadableStream({pull(controller){reads++;controller.enqueue(new Uint8Array(40000));},cancel(){cancelled++;}},{highWaterMark:0}),{headers:{'content-length':'1'}});return response(valid);}});
+ const result=await invoke(handler,{query:'solicitud privada',preferences:null});assert.equal(result.status,502);assert.equal(result.body.error,'provider_unavailable');assert.equal(cancelled,1);assert.equal(reads,2);assert.equal((await invoke(handler)).status,200);assert.equal(logs.length,2);assert.equal(JSON.parse(logs[0]).outcome,'error');assert.equal(logs.join('').includes('solicitud privada'),false);assert.equal(JSON.stringify(result).includes(env.AI_API_KEY),false);
+});

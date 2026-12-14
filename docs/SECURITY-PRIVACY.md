@@ -34,7 +34,7 @@ S1 es la etapa local seleccionada: se extiende el snapshot existente a guardar p
 
 ## Controles existentes y evidencia práctica pendiente
 
-La pasarela comprueba Bearer en tiempo constante, origen exacto, JSON, tamaño 8 KB, preferencias y catálogo elegible; limita tiempo 15 s y tamaño de respuesta después de recibirla. Los logs contienen ID, duración, resultado y tokens reportados, sin consulta deliberada. El cuerpo del proveedor se lee completo antes del último chequeo: reforzar límite durante streaming si se abre a proveedores arbitrarios.
+La pasarela comprueba Bearer en tiempo constante, origen exacto, JSON, tamaño 8 KB, preferencias y catálogo elegible; limita tiempo 15 s y respuesta a 64 KiB durante la lectura (MR-S4 local). Los logs contienen ID, duración, resultado y tokens reportados, sin consulta deliberada. MR-S4 cancela la lectura al superar el límite real en bytes; no habilita proveedores ni resuelve cuotas distribuidas o presupuesto.
 
 Las vistas inspeccionadas usan plantillas estáticas y `textContent` para nombres/notas de usuario; esto reduce inyección en esos caminos, pero no sustituye una revisión exhaustiva de todos los sinks HTML. Las dependencias usan lockfile y CI con Node 22, unidad, Chromium/WebKit y presupuestos; no se inspeccionaron secretos del entorno ni se hizo escaneo externo invasivo.
 
@@ -89,3 +89,8 @@ El worker de `/series-alerts/` muestra avisos genéricos: no recibe ni guarda ej
 ## MR2.13 — Borrado local con revisión explícita (14 de diciembre de 2026)
 
 [Alcance y evidencia local](TRAINING-DELETE-REVIEW.md): se revisan perfil, cantidad de sesiones/series y fechas antes de una segunda confirmación irreversible. Un original ilegible no se presenta como vacío. Cancelar conserva datos; el servicio mantiene sus guardas de propiedad y revisión. No se crean papelera ni respaldo automático oculto, no se borran claves de rutinas/favoritos/Live ni archivos descargados. No equivale a borrado remoto o forense. Sin publicación; validación humana pendiente.
+
+
+### MR-S4 — Respuesta del proveedor acotada (14 de diciembre de 2026, local)
+
+[Límite durante lectura y evidencia](PROVIDER-RESPONSE-BOUNDS.md): máximo 64 KiB reales para el JSON completo, plazo compartido de 15 s, cancelación sin esperar a un productor bloqueado y rechazo de UTF-8 inválido. Fallo genérico sin propuesta parcial; motor local existente conserva revisión antes de guardar. Sin activar IA, cambiar datos, contratar servicios ni publicar. No cierra autenticación individual, cuotas distribuidas, presupuesto o revisión profesional. Prueba guiada y gates humanos pendientes.

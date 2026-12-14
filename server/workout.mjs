@@ -1,3 +1,4 @@
+import { readProviderText } from './provider-response.mjs';
 import { readFileSync } from 'node:fs';
 import { timingSafeEqual, randomUUID } from 'node:crypto';
 
@@ -84,10 +85,11 @@ export function createWorkoutHandler({ env = process.env, fetchImpl = fetch, log
       if (endpoint.protocol !== 'https:' && !(['127.0.0.1', 'localhost'].includes(endpoint.hostname) && endpoint.protocol === 'http:')) throw new Error('endpoint');
       const preferences = input.preferences;
       const eligible = catalogue.filter(exercise => !preferences || (requiredEquipment(exercise).every(item => preferences.equipment.includes(item)) && levels.indexOf(exercise.difficulty) <= levels.indexOf(preferences.level)));
+      const providerSignal = AbortSignal.timeout(15000);
       const response = await fetchImpl(endpoint, {
         method: 'POST',
         headers: { Authorization: `Bearer ${env.AI_API_KEY}`, 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(15000),
+        signal: providerSignal,
         body: JSON.stringify({
           model: env.AI_MODEL, max_completion_tokens: 1200,
           messages: [
@@ -98,10 +100,7 @@ export function createWorkoutHandler({ env = process.env, fetchImpl = fetch, log
         }),
       });
       if (!response.ok) throw new Error('provider');
-      const length = Number(response.headers?.get('content-length') ?? 0);
-      if (length > 65536) throw new Error('response_size');
-      const text = await response.text();
-      if (text.length > 65536) throw new Error('response_size');
+      const text = await readProviderText(response, providerSignal);
       const data = JSON.parse(text);
       tokens = Number.isInteger(data.usage?.total_tokens) ? data.usage.total_tokens : 0;
       if (data.choices?.[0]?.finish_reason !== 'stop') throw new Error('incomplete');
