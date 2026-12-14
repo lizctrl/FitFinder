@@ -2,7 +2,7 @@
   "format": 1,
   "status": "pending-human-review",
   "sources": {
-    "docs/BETA-LAUNCH-PLAN.md": "6599559f606f20f96b3be75cf201b70e9d622e4dfaa153d7ccc4c63d3a35b493",
+    "docs/BETA-LAUNCH-PLAN.md": "4872c90665e58991b19dcccee50ef5832ff06f3208b8e629ce31993faeb14bf8",
     "docs/DURATION-PER-SET.md": "dcf082a834cdfe5461887e55041ac861326bc594648ef4cc93e559001bfc5b37",
     "docs/EXERCISE-CONTENT-REVIEW-MR3.12.md": "07308a290727403cf4a32df83d6c19c909c334c2d62faaa0ed5d7c8371f54711",
     "docs/LOAD-MODE-ANALYTICS.md": "65bd1588655676705131cd4d16c0ed3381b34284fba4d197d6476c9da5c01de5",
@@ -48,10 +48,10 @@
     "public/images/anatomia/responsive/zancadas-v1-480.webp": "f3af672bfbbb03781f34d5595f91bd6fe0693ef506f948372f16b226491c29d0",
     "public/images/anatomia/sentadilla-v1.png": "8322f8af5aad5e50a6416257b52e365b6e44671c99abe90ed368ed235ae38fa9",
     "public/images/anatomia/zancadas-v1.png": "6816253a867fe4a7a55e24860a3ba0a552a97560d314f61b950e1343bb45ddd8",
-    "scripts/build-review-kit.mjs": "b790b8172f56930696b9a2f4b414a5ba975c41736238a91bccbfdb19f3d040df",
+    "scripts/build-review-kit.mjs": "9a9c8a3a48dd6aa4b01bea9f6ae7a5023c3440025b511d7eac81c40f6c7deae2",
     "src/components/assistant-panel.ts": "3a173f781bd9cacdb4fe03fcb2afae8ac40fbda119b5ca1f4af47ce85bead4ff",
     "src/components/backup-conflicts.ts": "8992489303b359cf91610e6aaf2857ba4151f111de54177a33e7c9397c2c47c0",
-    "src/components/backup-panel.ts": "380bf39215d5711e2d625009b01d15cf953eb68832d811f376a74647e120d023",
+    "src/components/backup-panel.ts": "91f07e7de0493546b7e85ae2bf6af83686d63aea50f115abe23748231a822f51",
     "src/components/exercise-detail.ts": "f00b517983fc604a1cb0d2104010f6b6bbd553581f06a189e6d108afaea66bd5",
     "src/components/live-backup.ts": "02f3c1b11a7a1a62c22027fc07dfef0613354c93dd31daa0373df4e2c4bbe276",
     "src/components/live-cancellation.ts": "82063024d40db9e44e7b6026ab7bac54da5528dc472ca7bbf9bdafa16fb140c6",
@@ -62,6 +62,7 @@
     "src/components/live-workout.ts": "062791c464f3747e9a5d0b6fa37dda4dcfd93ddd3a4d8bab258a1b257f56551e",
     "src/components/offline-panel.ts": "a63ae12267ebbd115e0927e98648099890a3d31a4fbf1eb97a6e0dccb9853ea0",
     "src/components/pending-data-saves.ts": "131d2bb9ef020920421445b6295f5a1fea4924d38f4f5b27c325da3fa0207fe8",
+    "src/components/support-diagnostics.ts": "3616941bd124ecb28af838e03cc4926e2935cf3ff7176a8ed7e6cfe084737533",
     "src/components/training-delete-review.ts": "ef1ed4febb30594b058081ad16898f82630b253c5cd6c50b57b78c2393ba96ff",
     "src/components/training-hub.ts": "8cf0d1059ade5228392ad2e65e6a789431e73f08566b20caa0b0f172d0b31935",
     "src/components/training-import-review.ts": "ce01e3a26b2b942ad706bb9ad552e248fa8542d72bcbc9a881f60959ec8e4c36",
@@ -73,6 +74,7 @@
     "src/services/live-backup.ts": "42579c4cf573ba705a84db6e8a8db0d39e41f850159c29792cce3193e4b8babc",
     "src/services/pending-exit.ts": "f134109a9475793f3c56ade879f1471869cb93d778aa09db704e2c648c7b112b",
     "src/services/recovery-originals.ts": "a5711f50f99b68d0db02eb70fcbc87df7877ad54953c5108327b0602eb801a0b",
+    "src/services/support-diagnostics.ts": "5941ba3232a2cb490c082e0fb2aa237096e05602c89e4391ed57f797d4af5bd5",
     "src/services/training-export.ts": "be4ca55f05043b90cc7454de2762dc6e84c0f6188ed4fa8bf8eb338af8ee768f",
     "src/state/live-workout.ts": "a789995ba09fab1a4ea453a89a19e6ad2af32a6dece6a48927b4b9523d9ea009",
     "src/state/routines.ts": "dcb8045c27be37757e338e29c5d3bcba75fb14e51a38e3ce918bbca07f9afecf",
@@ -80,7 +82,7 @@
     "src/types/exercise.ts": "930c497a61d0895b527cb2910078cc1a8fb26bb2b0959842f995820410a4c1bc",
     "src/types/training.ts": "57dfec2b3957432f8547c1ce600758c58bc425136fe5892f290ebbe0323f62c2"
   },
-  "fingerprint": "7c03e9c2b2b6ee77220e107038658a9299e8afc9ecbc00d09449406810ef03e9",
+  "fingerprint": "79f33492bbcf3d555c1856e494fa5d4aa248936d74d8ab827325da2afa70c7de",
   "exerciseIds": [
     "ex-01",
     "ex-02",
@@ -104,7 +106,7 @@
     "ex-20"
   ],
   "artifacts": {
-    "index.html": "258104097b20fc9235f44c6e370a060ce8f6b6edb37bd4eeed96b3697af2ae01",
+    "index.html": "2e740e82806cd30eece89cec93dbc196090f7a763fdb5734615bb590eaf3018e",
     "revision.csv": "ba4b66eef1956b5fd05dc32bbca2c805e55c65263c04cbfc991738ffa89d7227",
     "observacion.csv": "c6402c119bea48c44489b0726a53de52d01afe1a31e26638346f34b1fedd4586"
   }

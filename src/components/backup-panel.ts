@@ -1,3 +1,4 @@
+import { writeState } from '../services/write-access';
 import { createBackupConflicts } from './backup-conflicts';
 import { createPendingDataSaves } from './pending-data-saves';
 import { recoveryOriginalsText } from '../services/recovery-originals';
@@ -15,9 +16,26 @@ export function createBackupPanel(container: HTMLElement, favorites: FavoritesSt
     <div class="backup-content"><p>¿Estás entrenando? <a href="#live-workout">Abre Live Workout</a> para proteger una sesión en curso con su propia copia.</p><p>Tu entrenamiento, en una sola copia: favoritos, rutinas, agenda, perfil y sesiones realizadas.</p><p class="backup-hint" id="backup-hint">La copia contiene los datos de esta visita; puede no incluir cambios recientes de otra pestaña. Las series o nombres que aún estás editando no se incluyen. JSON: hasta 16 MB por archivo (máximo 128 partes y 64 MB por conjunto), 100 rutinas y 1000 sesiones. Incluye el perfil si lo guardaste; conserva el archivo en un lugar privado. Para copias grandes, descarga cada parte y selecciónalas todas juntas al restaurar. No incluye búsquedas del asistente.</p>
     <div class="backup-actions"><button type="button" class="secondary-button" id="backup-export">Descargar respaldo ↓</button><label class="backup-file-label" for="backup-file">Seleccionar respaldo<input id="backup-file" aria-describedby="backup-hint backup-status" type="file" multiple accept=".json,application/json" /></label></div>
     <div class="backup-parts" aria-label="Partes del respaldo"></div><p class="backup-recovery" role="status"></p><button type="button" class="secondary-button backup-retry" hidden>Reintentar guardado</button><details><summary>Conservar datos originales para recuperación</summary><p>Descarga las claves originales, incluso si no se pueden leer. Este archivo privado permite revisión técnica; no se importa como respaldo normal. Incluye favoritos, rutinas, perfil e historial, restauración pendiente y sesión Live, incluso cancelada o ilegible. No incluye el caché offline ni el historial opcional del asistente.</p><button type="button" class="secondary-button backup-raw">Descargar originales</button></details><p class="backup-status" id="backup-status" role="status" aria-live="polite"></p>
-    <section class="backup-preview" aria-labelledby="backup-preview-title" hidden><h3 id="backup-preview-title" tabindex="-1">Revisa tu respaldo</h3><p class="backup-counts"></p><p>Se añadirán los favoritos que falten y las rutinas diferentes. Tus datos actuales se conservarán; las rutinas idénticas se omitirán. Las sesiones con el mismo identificador no se reemplazan.</p><p class="backup-training-counts"></p><ul class="backup-routine-names"></ul><div class="backup-actions"><button type="button" id="backup-confirm" class="primary-button">Añadir respaldo</button><button type="button" id="backup-cancel" class="secondary-button">Cancelar</button></div></section></div></details>`;
+    <details class="backup-help"><summary>Ayuda para resolver un problema</summary><p>Prepara un informe técnico mínimo sin copiar tus entrenamientos. Podrás revisarlo antes de descargarlo; no se envía automáticamente.</p><button type="button" class="secondary-button backup-diagnostics">Preparar informe técnico</button><p class="backup-diagnostics-status" role="status"></p></details><section class="backup-preview" aria-labelledby="backup-preview-title" hidden><h3 id="backup-preview-title" tabindex="-1">Revisa tu respaldo</h3><p class="backup-counts"></p><p>Se añadirán los favoritos que falten y las rutinas diferentes. Tus datos actuales se conservarán; las rutinas idénticas se omitirán. Las sesiones con el mismo identificador no se reemplazan.</p><p class="backup-training-counts"></p><ul class="backup-routine-names"></ul><div class="backup-actions"><button type="button" id="backup-confirm" class="primary-button">Añadir respaldo</button><button type="button" id="backup-cancel" class="secondary-button">Cancelar</button></div></section></div></details>`;
   const pendingSaves = createPendingDataSaves([{name:'favoritos',store:favorites},{name:'rutinas',store:routines},{name:'perfil e historial',store:training}],onChange);
   container.querySelector('.backup-content')!.prepend(pendingSaves.element);
+  const diagnosticsControl = container.querySelector<HTMLButtonElement>('.backup-diagnostics')!;
+  const diagnosticsStatus = container.querySelector<HTMLElement>('.backup-diagnostics-status')!;
+  let diagnostics: ReturnType<typeof import('./support-diagnostics')['createSupportDiagnostics']> | undefined;
+  diagnosticsControl.addEventListener('click', async () => {
+    if (diagnosticsControl.disabled) return;
+    diagnosticsControl.disabled = true;
+    try {
+      const { createSupportDiagnostics } = await import('./support-diagnostics');
+      diagnostics ??= createSupportDiagnostics(container.querySelector('.backup-help')!, diagnosticsControl, () => ({
+        asset: [...document.querySelectorAll<HTMLScriptElement>('script[type="module"][src]')].map(script => script.src.match(/\/(index-[A-Za-z0-9_-]+\.js)(?:[?#]|$)/)?.[1]).find(Boolean),
+        editing: writeState(), secure: window.isSecureContext, locks: !!navigator.locks, worker: 'serviceWorker' in navigator,
+        collections: [favorites, routines, training].map(store => ({ readable: store?.readable, pending: store?.hasUnsavedChanges })),
+      }));
+      diagnosticsStatus.textContent = ''; diagnosticsControl.disabled = false; diagnostics.open();
+    } catch { diagnosticsStatus.textContent = 'No se pudo preparar el informe. Tus datos no cambiaron; vuelve a intentarlo.'; }
+    finally { diagnosticsControl.disabled = false; }
+  });
   const urls: string[] = [];
   const download = (text: string, name: string): void => {
     const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));

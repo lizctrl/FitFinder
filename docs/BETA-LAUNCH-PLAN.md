@@ -72,3 +72,8 @@ El [paquete de revisión y observación](review-kit/README.md) convierte los gat
 ## Circuito local MR3.11 para observar
 
 [La entrada simplificada](FIRST-SESSION-SIMPLIFIED.md) permite comenzar desde Mi espacio sin perfil/rutina y elegir movimientos mediante búsqueda, conservando seleccionados entre filtros. Observar si la persona distingue preparar, comenzar y confirmar el realizado. Esta mejora aún no está publicada ni fue evaluada por participantes; no cambia los umbrales o el consentimiento anteriores.
+
+
+### MR-S5 — Informe técnico mínimo para incidencias (local, 14 de diciembre de 2026)
+
+[Revisión y descarga sin copiar entrenamientos](SUPPORT-DIAGNOSTICS.md): estados permitidos de edición/compatibilidad/lectura/guardado, sin contenido de colecciones, URLs, credenciales o envío automático. Cancelar/Escape, descarga exacta de la revisión, consulta y offline preparado; Live no inspeccionado se identifica como desconocido. No es respaldo ni certificación de integridad. Aporta preparación técnica de S7/G1; responsable, canal operado y políticas de adjuntos siguen pendientes. Datos existentes conservados, sin publicación, prueba guiada y gates humanos abiertos.
