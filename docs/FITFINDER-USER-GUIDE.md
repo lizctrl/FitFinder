@@ -327,6 +327,8 @@ En **Mi espacio → Privacidad y datos de entrenamiento**, **Exportar perfil y s
 
 **Actualización local MR2.11, todavía sin publicar (14 de diciembre de 2026):** al seleccionar un archivo de perfil y sesiones, revisa «Revisa perfil y sesiones». Comprueba las cantidades, el perfil que se conservará y las sesiones con diferencias. Pulsa «Añadir perfil y sesiones» para importar o «Cancelar importación» para mantener todo sin cambios. Seleccionar el archivo ya no guarda automáticamente. [Detalles y pruebas locales](TRAINING-IMPORT-REVIEW.md).
 
+**Actualización local MR2.12, sin publicar:** Exportar perfil y sesiones comprueba que la copia esté completa y quepa en el formato importable. Si se bloquea, sigue el enlace al respaldo integral o a los originales; no borres datos del navegador para intentarlo. La descarga puede incluir cambios aceptados en memoria, pero no los campos que todavía editas. [Alcance](TRAINING-EXPORT-SAFETY.md).
+
 ![Privacidad y exportación parcial](user-guide-images/30-privacidad.jpg)
 
 ## 12. Uso sin conexión

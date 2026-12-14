@@ -19,7 +19,7 @@ function setup(blocked = false, savedTraining) {
   const favorites=load(new URL('../src/state/favorites.ts',import.meta.url)).createFavorites(['ex-01','ex-02']);
   const routines=load(new URL('../src/state/routines.ts',import.meta.url)).createRoutines(['ex-01','ex-02']);
   const training=load(new URL('../src/state/training.ts',import.meta.url)).createTraining(['ex-01','ex-02']);
-  return {backup,favorites,routines,training,storage};
+  return {backup,favorites,routines,training,storage,trainingExport:load(new URL('../src/services/training-export.ts',import.meta.url))};
 }
 const fixture=()=>({app:'fitfinder',version:1,exportedAt:'2026-11-06T00:00:00Z',favorites:['ex-01'],routines:[{id:'r1',name:'Fuerza',items:[{exerciseId:'ex-02',sets:3,reps:12},{exerciseId:'ex-01',sets:4,reps:10}]}]});
 test('un respaldo conserva los grupos y distingue sus días al importar', () => {
@@ -165,4 +165,13 @@ test('comparación canónica ignora orden de propiedades y detecta cambios de se
  const reordered=JSON.parse(JSON.stringify(local));reordered.sessions[0]=Object.fromEntries(Object.entries(reordered.sessions[0]).reverse());assert.equal(backup.previewTrainingImport(local,reordered).conflicts,0);assert.equal(backup.previewTrainingImport(local,reordered).conflictDetails.length,0);
  for(const mutate of [s=>s.durationSeconds=13,s=>s.items[0].setDetails[0].repSide='left',s=>s.items[0].setDetails[0].rpe=8,s=>s.items[0].setDetails[0].note='Archivo',s=>s.notes='Nota distinta',s=>s.source='manual']){const incoming=JSON.parse(JSON.stringify(local));mutate(incoming.sessions[0]);assert.equal(backup.previewTrainingImport(local,incoming).conflictDetails.length,1);}
  assert.equal(backup.previewTrainingImport({version:1,preferences:null,sessions:[]},local).conflictDetails.length,0);
+});
+test('exportación independiente rechaza originales ilegibles y datos inválidos sin simular una copia vacía',()=>{
+ const {trainingExport}=setup();const empty={version:1,preferences:null,sessions:[]};assert.equal(trainingExport.prepareTrainingExport(false,empty,['ex-01']).reason,'unreadable');assert.equal(trainingExport.prepareTrainingExport(true,{...empty,sessions:[{id:'broken'}]},['ex-01']).reason,'invalid');assert.equal(trainingExport.prepareTrainingExport(true,empty,['ex-01']).ok,true);
+});
+test('exportación independiente conserva perfil y series exactos sin mutar y permite validar la reimportación',()=>{
+ const {trainingExport,training}=setup();const value=trainingData();value.sessions[0].items[0].sets=1;value.sessions[0].items[0].reps=8;value.sessions[0].items[0].loadKg=12.5;value.sessions[0].items[0].setDetails=[{reps:8,loadKg:12.5,kind:'work',rpe:8,rir:2,note:'Precisa 💚'}];value.sessions[0].notes='Privada';value.sessions[0].durationSeconds=23;const original=JSON.stringify(value);const result=trainingExport.prepareTrainingExport(true,value,['ex-01','ex-02']);assert.equal(result.ok,true);assert.equal(result.sessions,value.sessions.length);assert.equal(JSON.stringify(value),original);assert.equal(training.canImportData(JSON.parse(result.text)),true);assert.deepEqual(JSON.parse(result.text),value);
+});
+test('exportación independiente mide bytes UTF-8 reales y rechaza crecimiento válido sin truncar',()=>{
+ const {trainingExport,training}=setup();const details=Array.from({length:50},()=>({reps:8,loadKg:12,kind:'work',note:'💚'.repeat(150)}));const value={version:1,preferences:null,sessions:Array.from({length:500},(_,i)=>({id:`large-${i}`,date:'2026-12-09',name:'Sesión completa',minutes:15,notes:'n'.repeat(2000),items:[{exerciseId:'ex-01',sets:50,reps:8,loadKg:12,setDetails:details}]}))};assert.equal(training.canImportData(value),true);const result=trainingExport.prepareTrainingExport(true,value,['ex-01','ex-02']);assert.equal(result.ok,false);assert.equal(result.reason,'oversized');assert.equal('text' in result,false);assert.equal(value.sessions.length,500);assert.equal(value.sessions[499].items[0].setDetails.length,50);
 });

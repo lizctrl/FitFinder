@@ -121,3 +121,8 @@ Implementado localmente: reintento explícito de favoritos, rutinas y perfil/his
 ### MR2.11 — Importación independiente revisada (local)
 
 [Perfil y sesiones con confirmación](TRAINING-IMPORT-REVIEW.md): seleccionar un archivo v1 ya no escribe; muestra cantidades, tratamiento del perfil y conflictos reutilizados. Cancelar/Escape, revisión vigente tras editar, guardas existentes y cuota recuperable. Conserva formatos y políticas de combinación, sin tocar rutinas/favoritos/Live. Módulo diferido incluido offline; sin publicación. Prueba guiada y gates humanos pendientes.
+
+
+### MR2.12 — Exportación independiente segura (local)
+
+[Copia completa e importable](TRAINING-EXPORT-SAFETY.md): perfil/historial legibles y válidos, límite real UTF-8 del archivo v1, rechazo sin truncar y ruta a integral/originales. Permite consulta, cambios en memoria y vacío legítimo; anuncia resultado sin prometer guardado físico. Módulo incluido offline, sin migraciones o publicación. Prueba guiada y gates humanos pendientes.

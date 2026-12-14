@@ -50,7 +50,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     <section class="hub-card"><h2>Tu progreso registrado</h2><div class="hub-progress"></div></section>
     <details class="hub-card"><summary>Privacidad y datos de entrenamiento</summary>
       <p>Tu perfil y tu historial se guardan en este navegador, sin cuenta ni sincronización entre dispositivos. Borrar los datos del navegador puede eliminarlos. Descarga un respaldo antes de cambiar de dispositivo o recargar si hay cambios sin guardar.</p><p>Puedes exportar perfil y sesiones solos aquí, o incluirlos en la copia integral de Datos y respaldo. Importar añade sesiones nuevas y conserva el perfil existente.</p>
-      <button type="button" class="secondary-button hub-export">Exportar perfil y sesiones</button>
+      <button type="button" class="secondary-button hub-export" aria-describedby="hub-export-status">Exportar perfil y sesiones</button><p class="hub-export-status" id="hub-export-status" role="status" tabindex="-1"></p><p>La exportación incluye los datos de esta visita, incluso cambios aceptados pendientes de guardar. No incluye campos sin confirmar ni cambios recientes de otra pestaña. Si no cabe en un archivo importable, usa el <a href="#backups">respaldo integral o los originales</a>.</p>
       <label>Importar perfil y sesiones<input class="hub-import" aria-describedby="hub-import-status" type="file" accept=".json,application/json" /></label><p class="hub-import-status" id="hub-import-status" role="status"></p>
       <details><summary>Borrar perfil y sesiones</summary><p>Esta acción borra el perfil y el registro de sesiones de este navegador.</p>
       <button type="button" class="secondary-button hub-delete">Confirmar borrado de perfil y sesiones</button></details></details>`;
@@ -343,10 +343,33 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     logStatus.focus();
     renderLog(); refresh();
   });
-  container.querySelector('.hub-export')!.addEventListener('click', () => {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(training.data, null, 2)], { type: 'application/json' }));
-    const link = document.createElement('a'); link.href = url; link.download = `fitfinder-entrenamiento-${localDate()}.json`; link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  let exporting = false;
+  const exportButton = container.querySelector<HTMLButtonElement>('.hub-export')!;
+  exportButton.addEventListener('click', async () => {
+    if (exporting) return;
+    exporting = true; exportButton.setAttribute('aria-busy', 'true');
+    const status = container.querySelector<HTMLElement>('.hub-export-status')!;
+    status.textContent = 'Preparando copia de perfil y sesiones…';
+    let url: string | undefined;
+    try {
+      const { prepareTrainingExport } = await import('../services/training-export');
+      const result = prepareTrainingExport(training.readable, training.data, catalogue.map(ex => ex.id));
+      if (!result.ok) {
+        status.textContent = result.reason === 'oversized' ? 'La copia supera los 16 MB admitidos al importar este formato. No se descargó ni truncó ningún dato. Usa Datos y respaldo para la copia integral por partes; si no cabe, conserva los originales.' : 'No se pudo leer o validar el perfil y el historial completos. No se descargó una copia vacía o parcial. Conserva esta visita y descarga los originales en Datos y respaldo.';
+        return;
+      }
+      url = URL.createObjectURL(new Blob([result.text], { type: 'application/json' }));
+      const link = document.createElement('a'); link.href = url; link.download = `fitfinder-entrenamiento-${localDate()}.json`;
+      document.body.append(link); try { link.click(); } finally { link.remove(); }
+      const objectUrl = url; setTimeout(() => URL.revokeObjectURL(objectUrl), 1000); url = undefined;
+      status.textContent = `Descarga de perfil y sesiones iniciada: ${result.sessions} ${result.sessions === 1 ? 'sesión' : 'sesiones'}. Es una copia de esta visita; consérvala en un lugar privado.`;
+    } catch {
+      status.textContent = 'No pudimos preparar la copia completa. No se truncaron datos. Conserva esta visita y usa Datos y respaldo para recuperar los originales o reintentar.';
+    } finally {
+      if (url) URL.revokeObjectURL(url);
+      exporting = false; exportButton.removeAttribute('aria-busy');
+      if (document.activeElement === exportButton) { status.focus(); status.scrollIntoView({ block: 'center' }); }
+    }
   });
   let importer: Promise<ReturnType<typeof import('./training-import-review')['createTrainingImportReview']>> | undefined;
   let importRequest = 0;
