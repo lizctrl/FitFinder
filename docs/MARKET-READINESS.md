@@ -261,3 +261,8 @@ Implementado localmente: reintento explícito de favoritos, rutinas y perfil/his
 ### MR-S5 — Informe técnico mínimo para incidencias (local, 14 de diciembre de 2026)
 
 [Revisión y descarga sin copiar entrenamientos](SUPPORT-DIAGNOSTICS.md): estados permitidos de edición/compatibilidad/lectura/guardado, sin contenido de colecciones, URLs, credenciales o envío automático. Cancelar/Escape, descarga exacta de la revisión, consulta y offline preparado; Live no inspeccionado se identifica como desconocido. No es respaldo ni certificación de integridad. Aporta preparación técnica de S7/G1; responsable, canal operado y políticas de adjuntos siguen pendientes. Datos existentes conservados, sin publicación, prueba guiada y gates humanos abiertos.
+
+
+### MR3.20 — Contexto vigente al preparar y guardar propuestas (local, 14 de diciembre de 2026)
+
+[Coherencia entre búsqueda, perfil y plan](PROPOSAL-CONTEXT.md): captura criterios al preparar, descarta respuestas demoradas con contexto distinto y vuelve a comprobar antes de guardar. Bloqueo comprensible con foco, borrador conservado y preparación explícita nueva; ajustes propios del plan siguen disponibles. No reescribe planes/historial ni añade persistencia o servicio; funciona offline preparado. Prueba guiada, validación profesional y gates humanos pendientes; sin publicar.

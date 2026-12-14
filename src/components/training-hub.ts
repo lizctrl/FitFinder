@@ -204,6 +204,11 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     refresh();
   });
   let proposal: WorkoutProposal | null = null;
+  let reviewedContext = '';
+  // Compare only proposal inputs, never history, credentials or unconfirmed profile fields.
+  const proposalContext = () => JSON.stringify([field(generate, 'query').value, (field(generate, 'remote') as HTMLInputElement).checked, training.data.preferences]);
+  const staleProposal = () => { generationStatus.textContent = 'Tu búsqueda o perfil cambió. Prepara otra propuesta con los criterios actuales antes de guardar. Tus planes existentes no cambiaron.'; };
+
   let saving = false;
   const draftRows = container.querySelector<HTMLElement>('.hub-proposal-items')!;
   const summary = container.querySelector<HTMLElement>('.hub-proposal-summary')!;
@@ -263,11 +268,15 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     if (submit.disabled) return;
     if (training.data.preferences?.precaution) { generationStatus.textContent = reviewRecovery([], true)[0]; return; }
     const data = new FormData(generate);
+    const preferences = training.data.preferences;
+    const requestedContext = proposalContext();
+    proposal = null; reviewedContext = '';
     submit.disabled = true; proposalForm.hidden = true; generationStatus.textContent = 'Preparando una propuesta del catálogo…';
     try {
       const { generateWorkout } = await import('../assistant/hybrid');
-      const result = await generateWorkout(String(data.get('query') ?? ''), catalogue, training.data.preferences, { enabled: data.has('remote'), token: String(data.get('token') ?? '') });
-      proposal = result.proposal;
+      const result = await generateWorkout(String(data.get('query') ?? ''), catalogue, preferences, { enabled: data.has('remote'), token: String(data.get('token') ?? '') });
+      if (requestedContext !== proposalContext()) { staleProposal(); return; }
+      proposal = result.proposal; reviewedContext = requestedContext;
       if (!proposal.items.length) { generationStatus.textContent = result.message.includes('profesional') ? result.message : 'No hay ejercicios compatibles. Prueba otro criterio o revisa tu perfil.'; return; }
       generationStatus.textContent = result.message;
       field(proposalForm, 'name').value = proposal.name;
@@ -282,11 +291,12 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     const days = data.getAll('days').map(String) as Preferences['days'];
     if (!days.length || !validateProposal(proposal, catalogue.map(exercise => exercise.id)) || training.data.preferences?.precaution) { generationStatus.textContent = 'Revisa los días, ejercicios y prescripciones antes de guardar.'; return; }
     if(training.data.preferences&&proposal.items.some(item=>!hasEquipment(catalogue.find(ex=>ex.id===item.exerciseId)!,training.data.preferences!.equipment))){generationStatus.textContent='El material de tu perfil cambió. Prepara otra propuesta o revisa el equipamiento antes de guardar.';return;}
+    if (reviewedContext !== proposalContext()) { staleProposal(); generationStatus.tabIndex = -1; generationStatus.focus(); return; }
     saving = true;
     const result = routines.saveWorkout(String(data.get('name')), createTrainingPlan(proposal, days));
     saving = false;
     if (!result.ok) { generationStatus.textContent = result.message; return; }
-    proposal = null; proposalForm.hidden = true;
+    proposal = null; reviewedContext = ''; proposalForm.hidden = true;
     generationStatus.textContent = routines.warning || 'Plan guardado. Puedes editarlo y descargarlo en Rutinas.';
     generationStatus.tabIndex = -1;
     generationStatus.focus();
