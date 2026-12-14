@@ -1,6 +1,6 @@
 # Roadmap maestro — preparación comercial
 
-> **Cierre técnico local R1/R2:** [Node 22, puerta consolidada y preparación R3](TECHNICAL-RELEASE-GATE.md). Sin publicación; R3 mantiene desajuste remoto Node 26/22 y promoción sin checks; [material R4/R5](PROFESSIONAL-HANDOFF.md) preparado, sin aprobación humana. R7 sigue como último paso de preparación contigo.
+> **Cierre técnico local R1/R2:** [Node 22, puerta consolidada y preparación R3](TECHNICAL-RELEASE-GATE.md). Sin publicación; R3 tiene Node 22.x y check GitHub `validate` bloqueante guardados en Vercel; falta demostrar el ciclo real en un despliegue autorizado; [material R4/R5](PROFESSIONAL-HANDOFF.md) preparado, sin aprobación humana. R7 sigue como último paso de preparación contigo.
 
 > **Corte consolidado del 14 de diciembre de 2026:** [revisión de lanzamiento](RELEASE-READINESS.md), sobre producto local `530c99d`, sin publicar. Distingue evidencia técnica, pendientes humanos y estado remoto no verificado. Por decisión de la propietaria, la prueba guiada personal queda como último paso de preparación contigo; no se solicita ni inicia ahora. Los apartados anteriores conservan su contexto histórico.
 

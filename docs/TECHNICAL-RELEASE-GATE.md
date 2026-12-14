@@ -30,7 +30,7 @@ La instalación real `npm ci --no-audit --no-fund`, con caché temporal y regist
 
 Los seis casos nuevos verifican rechazo de runtime, separación de alcances, parada tras fallo, huella determinista, archivos ausentes/alterados/agregados, dependencias/rutas/symlinks inseguros y metadatos/política offline inconsistentes. Se conserva el recurso existente `glúteos.svg`: el verificador admite nombres Unicode seguros, sin renombrarlo ni alterar la identidad gráfica.
 
-## R3: estado real consultado, sin mutaciones
+## R3: consulta inicial histórica, anterior al ajuste autorizado
 
 - `git ls-remote`: main remoto **817cd52ef6b9c9e1632e07034a7e0c7918b6c490**.
 - API GitHub: última [Actions 48866305167](https://github.com/lizctrl/FitFinder/actions/runs/48866305167), completed/success para ese mismo commit. Protección de rama: HTTP 403, no verificable con ese acceso; no equivale a ausencia de protección.
@@ -41,10 +41,27 @@ Los seis casos nuevos verifican rechazo de runtime, separación de alcances, par
 
 Evidencia mínima: [GitHub](technical-release/github-readonly.json) y [Vercel](technical-release/vercel-readonly.json). No se guardan credenciales. La autenticación existente se usó solo para consultas autorizadas. El candidato local no está desplegado y un run verde anterior no valida sus cambios.
 
+## R3: ajuste autorizado y controles preparados — 14 de diciembre
+
+La propietaria autorizó alinear Node y preparar los controles, manteniendo la prohibición de publicar. Se guardó **Node 22.x** en el proyecto y se importó el check GitHub **`validate`** existente, para **Production**, con comportamiento **Blocking**. Vercel confirmó ambos guardados; tras recargar se conservaron. Se verificó, sin cambiar, rama `main` y Auto-assign Custom Production Domains activado. Producción sigue Ready en `GpG9UjsuVVu6mKKf9zMSPs5Qvfeq`, commit `817cd52`. [Evidencia del ajuste](technical-release/vercel-r3-settings.json). El JSON anterior de solo lectura conserva el estado previo, no el actual.
+
+Se reutiliza el job `validate` de `.github/workflows/checks.yml`, que ejecuta la puerta consolidada y sube sus evidencias. No se renombra, no se agregan checks nativos duplicados ni acciones, tokens, servicios o costos. El workflow usa `push` a main y `pull_request`, sin `repository_dispatch`: la [documentación oficial de Vercel](https://vercel.com/docs/deployment-checks#github-checks) permite depender directamente del check, sin notificador adicional. El workflow local consolidado aún no está en remoto.
+
+**Preparado, no demostrado de extremo a extremo:** no se creó un despliegue para probar espera/fallo/éxito. No se cambió la asignación automática existente: cuando un despliegue futuro autorizado cumpla todos los requisitos, Vercel puede asignar automáticamente el dominio. Un push a main puede iniciar ese proceso; sigue prohibido ahora. El check no constituye una aprobación humana adicional. Force Promote puede eludir controles: no usarlo para resolver fallos. La protección de rama GitHub sigue no verificada (403 previo); no se amplían permisos.
+
+### Aceptación de promoción para una publicación futura autorizada
+
+- Fijar SHA exacto, ejecutar `validate:release` con Node 22 sobre árbol limpio y conservar recibo/huellas; comprobar main sin forzar ramas. Un recibo anterior no acredita otro commit.
+- Antes de cualquier push autorizado, volver a comprobar Node 22, check `validate` bloqueante para Production y asignación de dominios. No renombrar el job ni reutilizar su nombre en otro workflow.
+- En el despliegue autorizado, exigir el mismo SHA en Actions, artefactos y Vercel; comprobar Node real y `validate:build` en logs. Verificar que el check figura requerido y que el alias no se mueve mientras está pendiente/fallido. Si ya terminó el check antes del build, registrar esa secuencia sin afirmar que se observó un bloqueo pendiente.
+- Para demostrar fallo/bloqueo sin poner el dominio real en riesgo, preparar posteriormente un proyecto/entorno aislado autorizado, sin secretos ni datos humanos; un fallo local no demuestra bloqueo remoto. No provocar ahora un despliegue fallido en producción.
+- Exigir éxito completo, sin skip/cancel/neutral como sustituto de validación. Si el proveedor acepta un estado no satisfactorio o no recibe el check, detener la publicación y corregir el control; no forzar promoción. Verificar posteriormente alias, CSP, offline y circuito sintético con el procedimiento siguiente.
+- Conservar evidencia del SHA, run, deployment, versiones, estado del check, alias y comprobaciones; respaldos privados separados de evidencias técnicas. Hosting y datos conservan planes de recuperación distintos.
+
 ## Procedimiento preparado de publicación y recuperación — no ejecutado
 
 1. Fijar candidato exacto y resultado completo Node 22 del mismo SHA, lock y huellas. Consultar de nuevo main y producción al autorizar: estos datos pueden cambiar. No forzar ramas.
-2. Resolver con autorización el desajuste Node del proyecto y definir promoción que espere la validación completa. Hoy Vercel no tiene Deployment Checks; no asumir que un push espera Actions. La puerta de build no suple E2E/rendimiento.
+2. Revalidar los ajustes ya guardados: Node 22.x y check GitHub `validate` bloqueante para Production. Demostrar el ciclo real según la aceptación anterior al publicar con autorización; la puerta de build no suple E2E/rendimiento.
 3. Antes de usar un navegador con datos reales, conservar un respaldo privado completo, Live aparte si existe y originales si hay ilegibilidad. Probar restauración con una copia sintética en un contexto nuevo. Esta revisión no descarga ni abre respaldos personales.
 4. Conservar identidad del despliegue anterior y acceso a su reversión; la retención de hosting puede limitar disponibilidad. No guardar credenciales con evidencias. No borrar datos/caché para forzar éxito de una actualización.
 5. Solo con autorización nueva: publicar revisión acordada y comprobar Actions/Vercel para el mismo SHA. Verificar Node real en logs, comandos, salida, cabeceras y versión offline; registrar diferencias, nunca tratarlas como aprobadas automáticamente.
@@ -76,11 +93,11 @@ Presupuestos Node 22 comprobados: **JS 49.747/50.000 bytes gzip, CSS 21.942/22.0
 | --- | --- | --- |
 | R1 | Validación local real Node 22 ejecutada; candidato final sujeto a su recibo exacto | Repetir puerta al cambiar candidato/entorno; CI Linux remoto no ejecutado sin publicación |
 | R2 | Puerta consolidada preparada y comprobada localmente, incluidos fallos de integridad y runtime | CI/configuración nueva aún no publicados; promoción remota no queda protegida solo por este commit |
-| R3 | Consultas reales completadas y procedimiento preparado, sin despliegue | Autorizar resolución del desajuste Node 26/22 y controles de promoción; verificar candidato desplegado y actualización real al publicar |
+| R3 | Node 22.x guardado; check GitHub `validate` bloqueante para Production guardado y persistente; sin despliegue | Demostrar ciclo real de promoción y mismo SHA/Node al publicar con autorización; protección GitHub no verificada |
 | R4 | Material preparado; **140 áreas profesionales siguen pendientes** | Designar revisor acreditado, dictamen y correcciones verificadas |
 | R5 | Propuestas de canal/incidentes/evidencias preparadas, no operativas | Asignar responsable y aprobar/activar canal y política antes de beta |
 | R6 | Límites conservados | Sin VoiceOver; pruebas físicas aplazadas solo con nueva autorización |
 | R7 | **Pendiente, último paso de preparación contigo** | No se solicita ni agenda ahora |
 | R8 | Diferido | Beta/valor y decisiones independientes antes de Cloud, pagos o expansión |
 
-No existe una autorización de publicación en esta tarea. El máximo alcance local queda preparado para aprobación; no se espera a que se produzcan comprobaciones futuras. Siguiente acción recomendada: resolver mediante autorización específica los ajustes remotos de R3 y completar responsables/revisión de R4/R5, manteniendo R7 al final.
+No existe una autorización de publicación en esta tarea. El máximo alcance local queda preparado para aprobación; no se espera a que se produzcan comprobaciones futuras. Siguiente acción recomendada: completar responsables/revisión de R4/R5 y conservar R3 preparado hasta autorizar la comprobación del despliegue real, manteniendo R7 al final.

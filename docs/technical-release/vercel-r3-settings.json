@@ -1,0 +1,56 @@
+{
+  "reviewDate": "2026-12-14",
+  "timezone": "America/Costa_Rica",
+  "authorization": "User authorized Node 22 adjustment and preparation of promotion controls; no publication.",
+  "method": "Authenticated Vercel browser UI; saved settings, reloaded to verify persistence; production overview read only.",
+  "project": "https://vercel.com/virtual-buddy/fit-finder",
+  "changes": {
+    "node": {
+      "before": "26.x",
+      "after": "22.x",
+      "confirmation": "Node.js version updated; 22.x remains selected after reload"
+    },
+    "deploymentCheck": {
+      "provider": "GitHub",
+      "name": "validate",
+      "environment": "Production",
+      "behaviorDisplayed": "Blocking",
+      "importedFromCommit": "817cd52ef6b9c9e1632e07034a7e0c7918b6c490",
+      "confirmation": "New deployment checks will take effect on your next production deployment; check persists after reload"
+    }
+  },
+  "prerequisitesObserved": {
+    "productionBranch": "main",
+    "autoAssignCustomProductionDomains": true,
+    "existingWorkflowJob": "validate",
+    "existingWorkflowTriggers": [
+      "push main",
+      "pull_request"
+    ],
+    "repositoryDispatch": false
+  },
+  "unchangedProduction": {
+    "deployment": "GpG9UjsuVVu6mKKf9zMSPs5Qvfeq",
+    "commit": "817cd52ef6b9c9e1632e07034a7e0c7918b6c490",
+    "status": "Ready",
+    "alias": "https://fit-finder-coral.vercel.app/"
+  },
+  "limitations": [
+    "No production deployment created or promoted; actual hold/pass/fail lifecycle not exercised.",
+    "Local consolidated workflow is not published. Historical green check is not approval of local candidate.",
+    "Force Promote can bypass checks; not used. Branch protection remains unverified (previous API 403)."
+  ],
+  "notPerformed": [
+    "push",
+    "deploy",
+    "redeploy",
+    "promote",
+    "force promote",
+    "rollback",
+    "workflow trigger",
+    "personal data access or changes",
+    "new integrations or credentials",
+    "paid services"
+  ],
+  "documentation": "https://vercel.com/docs/deployment-checks"
+}
