@@ -210,6 +210,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
   const staleProposal = () => { generationStatus.textContent = 'Tu búsqueda o perfil cambió. Prepara otra propuesta con los criterios actuales antes de guardar. Tus planes existentes no cambiaron.'; };
 
   let saving = false;
+  let proposalUndo: ReturnType<typeof import('./proposal-undo')['createProposalUndo']> | undefined;
   const draftRows = container.querySelector<HTMLElement>('.hub-proposal-items')!;
   const summary = container.querySelector<HTMLElement>('.hub-proposal-summary')!;
   const recovery = container.querySelector<HTMLElement>('.hub-recovery')!;
@@ -219,20 +220,20 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       const exercise = catalogue.find(value => value.id === item.exerciseId)!;
       const row = document.createElement('div'); row.className = 'hub-draft-row';
       row.setAttribute('role', 'group'); row.setAttribute('aria-label', `Editar ${exercise.name}`);
-      const title = document.createElement('strong'); title.textContent = exercise.name; title.tabIndex = -1; row.append(title);const material=document.createElement('p');material.className='hub-equipment-note';material.textContent=`Necesitas: ${equipmentSummary(exercise)}`;row.append(material);if(isUnilateralExercise(exercise.id))void import('./rep-side-control').then(({createRepSideControl})=>{if(row.isConnected)row.append(createRepSideControl(item.repSide,value=>{item.repSide=value;updateSummary();}));}).catch(()=>{generationStatus.textContent='Conteo por lado no disponible. Reintenta antes de guardar.';});
+      const title = document.createElement('strong'); title.textContent = exercise.name; title.tabIndex = -1; row.append(title);const material=document.createElement('p');material.className='hub-equipment-note';material.textContent=`Necesitas: ${equipmentSummary(exercise)}`;row.append(material);if(isUnilateralExercise(exercise.id))void import('./rep-side-control').then(({createRepSideControl})=>{if(row.isConnected)row.append(createRepSideControl(item.repSide,value=>{proposalUndo?.clear();item.repSide=value;updateSummary();}));}).catch(()=>{generationStatus.textContent='Conteo por lado no disponible. Reintenta antes de guardar.';});
       const number = (key: 'sets' | 'reps' | 'durationSeconds' | 'restSeconds', title: string, max: number, min: number) => {
         const label = document.createElement('label'); label.textContent = title;
         const input = document.createElement('input'); input.type = 'number'; input.min = String(min); input.max = String(max); input.step = '1'; input.required = true; input.value = String(item[key] ?? 60);
-        input.addEventListener('input', () => { item[key] = input.valueAsNumber; updateSummary(); });
+        input.addEventListener('input', () => { proposalUndo?.clear(); item[key] = input.valueAsNumber; updateSummary(); });
         label.append(input); row.append(label);
       };
       number('sets', 'Series', 6, 1); if(item.durationSeconds!==undefined)number('durationSeconds','Duración por serie (segundos)',3600,1);else number('reps', 'Repeticiones', 30, 1); number('restSeconds', 'Descanso (seg)', 300, 0);
       const moveUp = button('↑', () => {
-        if (index > 0 && proposal) { [proposal.items[index - 1], proposal.items[index]] = [proposal.items[index], proposal.items[index - 1]]; renderProposal(index - 1); }
+        if (index > 0 && proposal) { proposalUndo?.clear(); [proposal.items[index - 1], proposal.items[index]] = [proposal.items[index], proposal.items[index - 1]]; renderProposal(index - 1); }
       });
       moveUp.disabled = index === 0;
       moveUp.setAttribute('aria-label', `Subir ${exercise.name}`);
-      const remove = button('Quitar', () => { proposal?.items.splice(index, 1); renderProposal(index); });
+      const remove = button('Quitar', () => proposalUndo?.change(index, `${exercise.name}: quitado de la propuesta.`, () => { proposal?.items.splice(index, 1); renderProposal(index); }));
       remove.setAttribute('aria-label', `Quitar ${exercise.name} de la propuesta`);
       row.append(moveUp, remove);
       const alternativeLabel = document.createElement('label'); alternativeLabel.textContent = 'Sustituir por';
@@ -240,7 +241,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       const options = findAlternatives(exercise.id, catalogue, training.data.preferences).filter(value => !proposal!.items.some(item => item.exerciseId === value.id));
       alternatives.disabled = !options.length;
       alternatives.append(new Option(options.length ? 'Elige un sustituto' : 'Sin alternativas compatibles', ''), ...options.map(value => new Option(value.name, value.id)));
-      alternatives.addEventListener('change', () => { if (alternatives.value) { item.exerciseId = alternatives.value; delete item.durationSeconds; delete item.repSide; item.reps=12;if(isTimedExercise(item.exerciseId)){item.reps=0;item.durationSeconds=30;} renderProposal(index); } });
+      alternatives.addEventListener('change', () => { if (alternatives.value) proposalUndo?.change(index, `${exercise.name}: sustituido en la propuesta.`, () => { item.exerciseId = alternatives.value; delete item.durationSeconds; delete item.repSide; item.reps=12;if(isTimedExercise(item.exerciseId)){item.reps=0;item.durationSeconds=30;} renderProposal(index); }); });
       alternativeLabel.append(alternatives); row.append(alternativeLabel);
       return row;
     }));
@@ -257,6 +258,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       const muscle = catalogue.find(exercise => exercise.id === item.exerciseId)!.muscleGroup;
       distribution.set(muscle, (distribution.get(muscle) ?? 0) + item.sets);
     }
+    if (!proposal.items.length) { summary.textContent = 'No quedan ejercicios en esta propuesta. Deshaz el último cambio o prepara otra propuesta. No se puede guardar un plan vacío.'; recovery.textContent = ''; return; }
     summary.textContent = `Estimación de trabajo y pausas entre series: ${estimateMinutes(proposal.items)} min. No incluye calentamiento ni transiciones. Distribución por grupo principal: ${[...distribution].map(([muscle, sets]) => `${muscle} ${sets} series`).join(' · ')}`;
     const days = new FormData(proposalForm).getAll('days').map(String) as Preferences['days'];
     recovery.textContent = reviewRecovery(days, training.data.preferences?.precaution ?? false).join(' ');
@@ -268,7 +270,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
   cancelPreparation.addEventListener('click', () => {
     if (!preparation) return;
     const previous = preparation; preparation = null; previous.abort();
-    proposal = null; reviewedContext = ''; proposalForm.hidden = true;
+    proposalUndo?.clear(); proposal = null; reviewedContext = ''; proposalForm.hidden = true;
     prepareButton.disabled = false; cancelPreparation.hidden = true;
     generationStatus.textContent = 'Preparación cancelada. Tus planes no cambiaron. Puedes preparar otra propuesta.';
     prepareButton.focus(); prepareButton.scrollIntoView({ block: 'center' });
@@ -282,11 +284,12 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     const preferences = training.data.preferences;
     const requestedContext = proposalContext();
     const job = new AbortController(); preparation = job; cancelPreparation.hidden = false;
-    proposal = null; reviewedContext = '';
+    proposalUndo?.clear(); proposal = null; reviewedContext = '';
     submit.disabled = true; proposalForm.hidden = true; generationStatus.textContent = 'Preparando una propuesta del catálogo…';
     try {
-      const { generateWorkout } = await import('../assistant/hybrid');
+      const [{ generateWorkout }, { createProposalUndo }] = await Promise.all([import('../assistant/hybrid'), import('./proposal-undo')]);
       if (preparation !== job) return;
+      proposalUndo ??= createProposalUndo(draftRows, () => proposal?.items ?? null, () => reviewedContext === proposalContext(), (items, index) => { if (proposal) { proposal.items = items; renderProposal(index); } });
       const result = await generateWorkout(String(data.get('query') ?? ''), catalogue, preferences, { enabled: data.has('remote'), token: String(data.get('token') ?? '') }, job.signal);
       if (preparation !== job) return;
       if (requestedContext !== proposalContext()) { staleProposal(); return; }
@@ -310,7 +313,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     const result = routines.saveWorkout(String(data.get('name')), createTrainingPlan(proposal, days));
     saving = false;
     if (!result.ok) { generationStatus.textContent = result.message; return; }
-    proposal = null; reviewedContext = ''; proposalForm.hidden = true;
+    proposalUndo?.clear(); proposal = null; reviewedContext = ''; proposalForm.hidden = true;
     generationStatus.textContent = routines.warning || 'Plan guardado. Puedes editarlo y descargarlo en Rutinas.';
     generationStatus.tabIndex = -1;
     generationStatus.focus();

@@ -140,7 +140,8 @@ test('editor de propuesta mantiene foco al reordenar, quitar y guardar', async (
   await page.getByRole('button', { name: 'Subir Dead bug', exact: true }).press('Enter');
   await expect(page.getByRole('group', { name: 'Editar Dead bug', exact: true }).locator('strong')).toBeFocused();
   await page.getByRole('button', { name: 'Quitar Dead bug de la propuesta', exact: true }).press('Enter');
-  await expect(page.getByRole('group', { name: 'Editar Plancha', exact: true }).locator('strong')).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Deshacer último cambio de ejercicios', exact: true })).toBeFocused();
+  await expect(page.getByRole('group', { name: 'Editar Plancha', exact: true })).toBeVisible();
   await page.getByRole('textbox', { name: 'Nombre del plan', exact: true }).fill('Plan QA');
   await page.getByRole('button', { name: 'Confirmar y guardar plan', exact: true }).click();
   await expect(page.locator('.hub-generation-status')).toBeFocused();

@@ -67,3 +67,8 @@ No usar métricas inventadas de precisión. Medir: porcentaje de propuestas vál
 ### MR3.21 — Cancelación explícita de preparación (local, 14 de diciembre de 2026)
 
 [Salir de una preparación pendiente](PREPARATION-CANCELLATION.md): control visible durante carga/solicitud, aborto de mejor esfuerzo sin fallback por cancelación y descarte de continuaciones antiguas antes/después de otro intento. Foco y aviso visibles, búsqueda conservada, planes/historial/Live intactos; plazo/fallback ordinario y contexto MR3.20 mantenidos. No garantiza cancelar cómputo remoto o facturación. Sin formatos nuevos, proveedor real o publicación; prueba guiada y gates humanos pendientes.
+
+
+### MR3.22 — Recuperar el último cambio de ejercicios de una propuesta (local, 14 de diciembre de 2026)
+
+[Revisión reversible antes de guardar](PROPOSAL-UNDO.md): quitar/sustituir con deshacer de un paso, valores y orden conservados; nombre y días posteriores no se restauran. Otro ajuste de ejercicios, preparación/cancelación o guardado cierra la copia temporal; criterios obsoletos se rechazan. Estado vacío explicado y guardado vacío bloqueado. Módulo bajo demanda incluido offline, sin persistencia nueva, dependencias o publicación. Prueba guiada y gates humanos/profesionales pendientes.
