@@ -1,0 +1,39 @@
+Extractos reales de comprobaciones locales · 2026-12-14 · America/Costa_Rica
+Producto revisado: 530c99dadf8c4d7fbbaf1fedff1cc83915f01457
+Entorno: v25.8.1 / npm 11.11.0
+Sin publicación; sin datos personales; prueba guiada personal al final y no ejecutada.
+
+LÓGICA (extracto final)
+ℹ tests 290
+ℹ suites 0
+ℹ pass 290
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5215.327917
+
+BUILD (extracto final)
+✓ built in 2.69s
+Offline: 125 recursos, 2766143 bytes, versión 196c17cf1f64e92a
+
+RECURSOS (límites iniciales)
+OK JS inicial gzip: 49,436 / 50,000 bytes
+OK CSS inicial gzip: 21,985 / 22,000 bytes
+
+AUDITORÍA ACTUAL (salida del reintento con red)
+
+> fitfinder@0.1.0 check:security
+> npm audit --include=dev --audit-level=moderate --registry=https://registry.npmjs.org
+
+found 0 vulnerabilities
+
+REVIEW KIT (salida final)
+
+> fitfinder@0.1.0 review:check
+> node scripts/build-review-kit.mjs --check
+
+Paquete vigente e íntegro; validación humana pendiente.
+
+NAVEGADOR Y RENDIMIENTO
+No reejecutados en esta revisión documental. Evidencia del mismo producto en docs/proposal-undo/VALIDATION.md: 497 correctas, 1 omitida, 0 fallos; 6 muestras de rendimiento correctas.

@@ -1,5 +1,7 @@
 # Beta privada — validar el circuito completo
 
+> **Corte consolidado del 14 de diciembre de 2026:** [revisión de lanzamiento](RELEASE-READINESS.md), sobre producto local `530c99d`, sin publicar. Distingue evidencia técnica, pendientes humanos y estado remoto no verificado. Por decisión de la propietaria, la prueba guiada personal queda como último paso de preparación contigo; no se solicita ni inicia ahora. Los apartados anteriores conservan su contexto histórico.
+
 Plan de preparación comercial, 10 de diciembre de 2026. No autoriza publicación, contratación, rastreo ni invitaciones. La existencia de un dominio público no equivale a un lanzamiento comercial validado.
 
 ## Hipótesis y alcance

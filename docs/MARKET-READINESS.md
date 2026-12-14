@@ -1,5 +1,7 @@
 # FitFinder — preparación comercial
 
+> **Corte consolidado del 14 de diciembre de 2026:** [revisión de lanzamiento](RELEASE-READINESS.md), sobre producto local `530c99d`, sin publicar. Distingue evidencia técnica, pendientes humanos y estado remoto no verificado. Por decisión de la propietaria, la prueba guiada personal queda como último paso de preparación contigo; no se solicita ni inicia ahora. Los apartados anteriores conservan su contexto histórico.
+
 Auditoría del **10 de diciembre de 2026**, zona America/Costa_Rica. Base publicada `d7f8062`; esta etapa se desarrolla localmente y no autoriza publicación ni costos. Documento rector del diagnóstico; [estrategia](PRODUCT-STRATEGY.md), [roadmap](MASTER-ROADMAP.md), [benchmark](COMPETITIVE-BENCHMARK.md), [diseño](DESIGN-SYSTEM.md), [seguridad](SECURITY-PRIVACY.md), [IA](AI-ARCHITECTURE.md), [beta](BETA-LAUNCH-PLAN.md) y [negocio](BUSINESS-MODEL.md) son sus decisiones vinculadas.
 
 ## Dictamen

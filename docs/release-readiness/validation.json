@@ -1,0 +1,215 @@
+{
+  "reviewDate": "2026-12-14",
+  "timezone": "America/Costa_Rica",
+  "scope": "local-release-review-no-publication",
+  "sourceCommit": "530c99dadf8c4d7fbbaf1fedff1cc83915f01457",
+  "cachedRemoteReference": {
+    "ref": "origin/main",
+    "commit": "817cd52ef6b9c9e1632e07034a7e0c7918b6c490",
+    "freshRemoteCheck": false,
+    "meaning": "Cached reference and production guide baseline; not proof of current deployment"
+  },
+  "unpublishedRelativeToCachedReference": [
+    {
+      "commit": "4b4d3632edd45ef3de241ed593ad80b130e58e34",
+      "subject": "Document published FitFinder user journeys and remaining priorities"
+    },
+    {
+      "commit": "9d74563470b02a242884d8aaef9bf09a3af264ba",
+      "subject": "Simplify the first workout entry and exercise selection"
+    },
+    {
+      "commit": "5f45a0910f989b454129f53bc9998fc71adf3c25",
+      "subject": "Clarify exercise guidance and preserve historical data"
+    },
+    {
+      "commit": "c0977dadce6f45c3f9ad7fa542c3a7dc918a28ac",
+      "subject": "Preview exercise technique before preparing a workout"
+    },
+    {
+      "commit": "cf0c52748c3e0450227ac1a7eac6ec39ec25afe8",
+      "subject": "Copy compatible previous values in one live revision"
+    },
+    {
+      "commit": "70c9d9a56d164be8414e3ae00f0b307a047f10c9",
+      "subject": "Confirm removal of live workout series before deleting"
+    },
+    {
+      "commit": "7c13dcc91c32ce346e2b60cda7133373a7fe8502",
+      "subject": "Undo the last live workout removal without overwriting edits"
+    },
+    {
+      "commit": "ac2b4e7be3ef87fdc72462ce2eb7ab055e191139",
+      "subject": "Harden browser security headers and version offline policy"
+    },
+    {
+      "commit": "d33d5a7c2ce737ef8da7cacd0a9ab487da261226",
+      "subject": "Require dependency security audit before CI and deployment builds"
+    },
+    {
+      "commit": "7e31844301d82c5414483b49544d86dab4faca90",
+      "subject": "Correct paused workout duration before saving completed series"
+    },
+    {
+      "commit": "15c61ab31024c5703f7209e70881814d88527b9f",
+      "subject": "Review exercise replacements and allow safe immediate undo in Live"
+    },
+    {
+      "commit": "af9b2593c8d7e90f14869a073493772eabf52e17",
+      "subject": "Recover cancelled Live workouts without starting the clock"
+    },
+    {
+      "commit": "9e5b4bace7479333e6f5ff47383fe8956872a915",
+      "subject": "Host FitFinder fonts locally with offline integrity and lean mobile images"
+    },
+    {
+      "commit": "5f31ccbcc2ddecc8fb2f12c405ecc209f3127d14",
+      "subject": "Preserve cancelled sessions in portable Live backups"
+    },
+    {
+      "commit": "4910f62b50b41231ffd437ac170bc11318d2e661",
+      "subject": "Preserve unreadable Live originals in private recovery downloads"
+    },
+    {
+      "commit": "9967c05432b85832144d27b2064613ee26deac92",
+      "subject": "Retry pending Live saves without changing workout records"
+    },
+    {
+      "commit": "dc0a5845571153bf81c33e173c996d6aa64ec61c",
+      "subject": "Load the guided assistant on demand while preserving offline navigation"
+    },
+    {
+      "commit": "4ad48237f3ed2232babd1cbbaeb5f53b28095a0f",
+      "subject": "feat: retry pending data saves by collection"
+    },
+    {
+      "commit": "1f1347d955e159f381e91279f97aaabc2c9857e2",
+      "subject": "feat: warn before leaving with pending data saves"
+    },
+    {
+      "commit": "27cc1dc668e8bc21cb85abfad77906c93e4c1706",
+      "subject": "fix: refresh changed data before confirming backup restore"
+    },
+    {
+      "commit": "98fa89aaf0463121952c0b5b09e1636af76105ab",
+      "subject": "feat: review conflicting sessions before backup import"
+    },
+    {
+      "commit": "0c0200d1d26b7692ccc2683fce2a5d93cc0824c5",
+      "subject": "fix: protect offline maintenance with pending memory saves"
+    },
+    {
+      "commit": "e6f262ccaac567c0c172eaa3d45d270f3321e145",
+      "subject": "feat: review pending changes before explicit reload"
+    },
+    {
+      "commit": "a9fbc5ae6c4766d1f4f038b169224323ad619873",
+      "subject": "feat: review standalone training imports before saving"
+    },
+    {
+      "commit": "318d5f7f0afbe128a5f1178636fd6f3698131f7c",
+      "subject": "fix: validate standalone training exports before download"
+    },
+    {
+      "commit": "2bd23831c98b1c593c41e1faba1b8e1ca4047c2a",
+      "subject": "feat: review training deletion before final confirmation"
+    },
+    {
+      "commit": "e45e3c2fddfef06f536c029ec67a9a09b63ce23d",
+      "subject": "fix: bound optional AI provider response streaming"
+    },
+    {
+      "commit": "ec89b9185fb62ec72962167e6cb0ba4f1a866711",
+      "subject": "feat: add privacy-minimized local support diagnostics"
+    },
+    {
+      "commit": "90ba8a48c00916ffe0b875b8acb172059d361d59",
+      "subject": "fix: reject workout proposals with outdated criteria"
+    },
+    {
+      "commit": "57dfb68d6f5f9cc7b68864928d3d6fd10e05b4df",
+      "subject": "feat: cancel pending workout preparation safely"
+    },
+    {
+      "commit": "530c99dadf8c4d7fbbaf1fedff1cc83915f01457",
+      "subject": "feat: undo exercise changes in workout proposals"
+    }
+  ],
+  "runtime": {
+    "node": "v25.8.1",
+    "npm": "11.11.0",
+    "declaredNode": "22.x",
+    "node22ExecutedInThisReview": false
+  },
+  "freshChecks": {
+    "unit": {
+      "passed": 290,
+      "failed": 0
+    },
+    "build": "passed",
+    "resources": {
+      "initialJsGzipBytes": 49436,
+      "initialJsLimit": 50000,
+      "initialCssGzipBytes": 21985,
+      "initialCssLimit": 22000
+    },
+    "offline": {
+      "resourceCount": 125,
+      "bytes": 2766143,
+      "version": "196c17cf1f64e92a"
+    },
+    "npmAudit": {
+      "knownVulnerabilities": 0,
+      "registry": "https://registry.npmjs.org",
+      "includesDev": true,
+      "initialSandboxNetworkAttempt": "failed ENOTFOUND; not interpreted as a clean audit",
+      "retryWithNetworkPermission": "passed; no dependency changes"
+    },
+    "reviewKit": {
+      "result": "passed",
+      "fingerprint": "c5b43da6885488629a3c06959d77732957faab4baa101141fcb14573cceefc92",
+      "professionalAreasPending": 140,
+      "observationRows": 0
+    }
+  },
+  "existingBaselineEvidence": {
+    "document": "docs/proposal-undo/VALIDATION.md",
+    "runtimeCodeUnchangedSinceBaseline": true,
+    "e2e": {
+      "passed": 497,
+      "skipped": 1,
+      "failed": 0,
+      "rerunInThisReview": false
+    },
+    "performance": {
+      "passed": 6,
+      "rerunInThisReview": false
+    },
+    "skip": "Native WebKit beforeunload dialog depends on host; event tested separately in e2e/pending-exit.spec.ts"
+  },
+  "humanGates": {
+    "exerciseRows": 140,
+    "pendingExerciseAreas": 140,
+    "observationRows": 0,
+    "personalGuidedTrial": "deferred-until-last-preparation-activity",
+    "voiceOver": "excluded-by-user",
+    "physicalKeyboardRotationPinch": "omitted-by-user-not-replaced-by-emulation"
+  },
+  "artifacts": {
+    "dist/index.html": "02d80031bdcefd2c52aa23c8cbdbcc6b624bd4cda8d3b60259ee114f45c53680",
+    "dist/sw.js": "aabb03d607e57b4b61642933f75a366f9b0d0ee11441367f6e2ce3aa6485487d",
+    "dist/.vite/manifest.json": "3bffe5d2d3e5f2151704f695d98351f4c5f093ef397c5d4874eac778d1e0ecaa",
+    "package-lock.json": "0e8436b75663c5c3c5c2ecdc7ea56e98372410f82a9685a60bbefe040a8ce4e3"
+  },
+  "remoteChecks": {
+    "githubActions": "not-run-or-verified-in-this-review",
+    "vercelProduction": "not-deployed-or-verified-in-this-review"
+  },
+  "changes": "documentation only; no runtime, schema, dependency, workflow, hosting or personal data changes",
+  "scopeVerification": {
+    "runtimeOrConfigurationDiffAgainstSourceCommit": [],
+    "personalDataAccessed": false,
+    "publicationPerformed": false,
+    "guidedTrialRequestedOrPerformed": false
+  }
+}
