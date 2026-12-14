@@ -231,3 +231,8 @@ Implementado localmente: reintento explícito de favoritos, rutinas y perfil/his
 ### MR2.9 — Mantenimiento offline protegido ante guardados fallidos (local)
 
 [Conservar la visita antes de mantener la descarga](PENDING-OFFLINE-MAINTENANCE.md): actualización/recarga y eliminación offline comprueban también pendientes en memoria de las cuatro colecciones. Guardas repetidas tras esperas y antes de pasos destructivos; preparar archivos estáticos, buscar versiones y respaldar siguen disponibles según condiciones existentes. No revierte mantenimiento iniciado ni cubre campos sin confirmar. Sin cambios de formato ni publicación; prueba guiada y gates humanos pendientes.
+
+
+### MR2.10 — Recarga explícita protegida dentro de Edición (local)
+
+[Revisión de memoria pendiente](PENDING-RELOAD-REVIEW.md): el control de recarga del diálogo consulta las cuatro colecciones y, ante pendientes, muestra conservar/respaldar/Live/descarte explícito antes de recargar. Mantiene aviso nativo y salida deliberada de un conflicto; no altera datos al revisar. Sin formatos nuevos ni publicación. Prueba guiada y gates humanos pendientes.

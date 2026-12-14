@@ -48,7 +48,7 @@
     "public/images/anatomia/responsive/zancadas-v1-480.webp": "f3af672bfbbb03781f34d5595f91bd6fe0693ef506f948372f16b226491c29d0",
     "public/images/anatomia/sentadilla-v1.png": "8322f8af5aad5e50a6416257b52e365b6e44671c99abe90ed368ed235ae38fa9",
     "public/images/anatomia/zancadas-v1.png": "6816253a867fe4a7a55e24860a3ba0a552a97560d314f61b950e1343bb45ddd8",
-    "scripts/build-review-kit.mjs": "4d4b39054a69a87b16d8ad1e680ae4c7433ad605a9538c466a0867ab2d2f706c",
+    "scripts/build-review-kit.mjs": "7ddfe7069897d22cc941e552484841f5c6e36d28edd3327de0f10288da608faf",
     "src/components/assistant-panel.ts": "3a173f781bd9cacdb4fe03fcb2afae8ac40fbda119b5ca1f4af47ce85bead4ff",
     "src/components/backup-conflicts.ts": "8992489303b359cf91610e6aaf2857ba4151f111de54177a33e7c9397c2c47c0",
     "src/components/backup-panel.ts": "380bf39215d5711e2d625009b01d15cf953eb68832d811f376a74647e120d023",
@@ -63,8 +63,10 @@
     "src/components/offline-panel.ts": "a63ae12267ebbd115e0927e98648099890a3d31a4fbf1eb97a6e0dccb9853ea0",
     "src/components/pending-data-saves.ts": "131d2bb9ef020920421445b6295f5a1fea4924d38f4f5b27c325da3fa0207fe8",
     "src/components/training-hub.ts": "ce13128b84701db9b849f8c63da293b33feca146b67299a4fff48b0b6850d17e",
+    "src/components/write-access-dialog.ts": "acc1ee90819f6c3155ac9454e7f0a0776fd82da7630d0584ebf4c7a8a65cd502",
+    "src/components/write-access-panel.ts": "1bd2894667034758a641b8cddd59ffe5d37559ce36ed86275ca10ce3fc9a6ad0",
     "src/data/exercises.ts": "d2137229a588e2a5b2566bb3afaa8fc785f9cc3b2c197e9d2d7f01b30d971b69",
-    "src/main.ts": "eb61333b48cb152fad6da645d5bedfa8edf2a2f4d079b293869c55cc599a115f",
+    "src/main.ts": "521b8b2a450a6b325751649118cc93f836b94ad0e097a63d098b291ac8a88bc2",
     "src/offline/session-guard.ts": "8b11c3a3d9be50b79e9785d092f9022636c77149840361ce9738f034bb12ae3c",
     "src/services/live-backup.ts": "42579c4cf573ba705a84db6e8a8db0d39e41f850159c29792cce3193e4b8babc",
     "src/services/pending-exit.ts": "f134109a9475793f3c56ade879f1471869cb93d778aa09db704e2c648c7b112b",
@@ -75,7 +77,7 @@
     "src/types/exercise.ts": "930c497a61d0895b527cb2910078cc1a8fb26bb2b0959842f995820410a4c1bc",
     "src/types/training.ts": "57dfec2b3957432f8547c1ce600758c58bc425136fe5892f290ebbe0323f62c2"
   },
-  "fingerprint": "a3b68bec4d578e77a25f172921bc6d3ae77bf3b7b1cbd6c16fe00ccafe79f1f6",
+  "fingerprint": "3f1e7b33f89145ac907aea5f8279d2d394e8f1066e10bc914ccff5919927fb00",
   "exerciseIds": [
     "ex-01",
     "ex-02",
@@ -99,7 +101,7 @@
     "ex-20"
   ],
   "artifacts": {
-    "index.html": "cff323d171081553dfb2c98503abcd013b6db24ccd9d69089e781dc485b5dd1f",
+    "index.html": "1242544a29a8e7ce10bb2e547d51891e6e1fa66c8482d1d4df3afe0845579678",
     "revision.csv": "ba4b66eef1956b5fd05dc32bbca2c805e55c65263c04cbfc991738ffa89d7227",
     "observacion.csv": "c6402c119bea48c44489b0726a53de52d01afe1a31e26638346f34b1fedd4586"
   }

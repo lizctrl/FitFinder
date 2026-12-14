@@ -75,7 +75,7 @@ document.querySelector<HTMLAnchorElement>('.skip-link')!.addEventListener('click
 });
 
 initializeWriteAccess();
-createWriteAccessPanel();
+createWriteAccessPanel(() => hasPendingData());
 const favorites = createFavorites(exercises.map(exercise => exercise.id));
 const routines = createRoutines(exercises.map(exercise => exercise.id));
 const training = createTraining(exercises.map(exercise => exercise.id));
