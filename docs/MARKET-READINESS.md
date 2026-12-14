@@ -266,3 +266,8 @@ Implementado localmente: reintento explícito de favoritos, rutinas y perfil/his
 ### MR3.20 — Contexto vigente al preparar y guardar propuestas (local, 14 de diciembre de 2026)
 
 [Coherencia entre búsqueda, perfil y plan](PROPOSAL-CONTEXT.md): captura criterios al preparar, descarta respuestas demoradas con contexto distinto y vuelve a comprobar antes de guardar. Bloqueo comprensible con foco, borrador conservado y preparación explícita nueva; ajustes propios del plan siguen disponibles. No reescribe planes/historial ni añade persistencia o servicio; funciona offline preparado. Prueba guiada, validación profesional y gates humanos pendientes; sin publicar.
+
+
+### MR3.21 — Cancelación explícita de preparación (local, 14 de diciembre de 2026)
+
+[Salir de una preparación pendiente](PREPARATION-CANCELLATION.md): control visible durante carga/solicitud, aborto de mejor esfuerzo sin fallback por cancelación y descarte de continuaciones antiguas antes/después de otro intento. Foco y aviso visibles, búsqueda conservada, planes/historial/Live intactos; plazo/fallback ordinario y contexto MR3.20 mantenidos. No garantiza cancelar cómputo remoto o facturación. Sin formatos nuevos, proveedor real o publicación; prueba guiada y gates humanos pendientes.

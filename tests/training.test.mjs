@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { randomUUID } from 'node:crypto';
 import ts from 'typescript';
 
-function setup(blocked = false, fetchImpl = () => { throw Error('unexpected network'); }) {
+function setup(blocked = false, fetchImpl = () => { throw Error('unexpected network'); }, timers = { setTimeout, clearTimeout }) {
   const storage = new Map();
   const cache = new Map();
   function load(url) {
@@ -13,7 +13,7 @@ function setup(blocked = false, fetchImpl = () => { throw Error('unexpected netw
     const exports = {};
     cache.set(url.href, exports);
     const code = ts.transpileModule(fs.readFileSync(url, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
-    vm.runInNewContext(code, { exports, require: path => load(new URL(path + '.ts', url)), structuredClone, fetch: fetchImpl, AbortSignal, crypto: { randomUUID }, window: { localStorage: {
+    vm.runInNewContext(code, { exports, require: path => load(new URL(path + '.ts', url)), structuredClone, fetch: fetchImpl, AbortSignal, AbortController, ...timers, crypto: { randomUUID }, window: { localStorage: {
       getItem: key => storage.get(key) ?? null,
       setItem: (key, value) => { if (blocked) throw Error('quota'); storage.set(key, value); },
       removeItem: key => storage.delete(key),
@@ -309,4 +309,24 @@ test('borrado explícito permite limpiar JSON corrupto original pero rechaza cam
   env.storage.set(env.state.TRAINING_KEY, '{roto'); const stale = env.create();
   env.storage.set(env.state.TRAINING_KEY, '{otro'); assert.equal(stale.forget(), false);
   assert.equal(env.storage.get(env.state.TRAINING_KEY), '{otro');
+});
+
+test('preparación ya cancelada no llama al proveedor ni devuelve una alternativa local', async () => {
+ let calls=0;const env=setup(false,async()=>{calls++;throw Error('unexpected');});const controller=new AbortController();controller.abort();
+ for(const enabled of [false,true])await assert.rejects(env.hybrid.generateWorkout('core',env.exercises,null,{enabled,token:''},controller.signal),/cancelada/);
+ assert.equal(calls,0);assert.equal(env.storage.size,0);
+});
+test('cancelar preparación aborta el transporte y rechaza sin generar fallback',async()=>{
+ let transport;const env=setup(false,(_url,{signal})=>{transport=signal;return new Promise((_resolve,reject)=>signal.addEventListener('abort',()=>reject(Error('aborted')),{once:true}));});
+ const controller=new AbortController();const pending=env.hybrid.generateWorkout('core',env.exercises,null,{enabled:true,token:'synthetic'},controller.signal);controller.abort();await assert.rejects(pending,/cancelada/);assert.equal(transport.aborted,true);assert.equal(env.storage.size,0);
+});
+test('respuesta tardía de un transporte que ignora aborto no se convierte en propuesta',async()=>{
+ let release;const env=setup(false,()=>new Promise(resolve=>release=resolve));const controller=new AbortController();const pending=env.hybrid.generateWorkout('core',env.exercises,null,{enabled:true,token:''},controller.signal);controller.abort();release(new Response('{}'));await assert.rejects(pending,/cancelada/);
+});
+test('cancelación durante lectura de JSON también descarta resultado',async()=>{
+ let release,started;const begun=new Promise(resolve=>started=resolve);const env=setup(false,async()=>({ok:true,json(){started();return new Promise(resolve=>release=resolve);}}));const controller=new AbortController();const pending=env.hybrid.generateWorkout('core',env.exercises,null,{enabled:true,token:''},controller.signal);await begun;controller.abort();release({});await assert.rejects(pending,/cancelada/);
+});
+test('plazo agotado sin cancelación explícita conserva fallback y limpia temporizador',async()=>{
+ let expire,cleared=false;const env=setup(false,(_url,{signal})=>new Promise((_resolve,reject)=>signal.addEventListener('abort',()=>reject(Error('deadline')),{once:true})),{setTimeout(callback,ms){assert.equal(ms,20000);expire=callback;return 17;},clearTimeout(id){assert.equal(id,17);cleared=true;}});
+ const pending=env.hybrid.generateWorkout('core',env.exercises,null,{enabled:true,token:''});expire();const result=await pending;assert.equal(result.proposal.source,'local');assert.ok(result.proposal.items.length);assert.equal(cleared,true);
 });

@@ -34,7 +34,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       <label class="hub-check"><input type="checkbox" name="remote" /> Usar el proveedor de IA configurado y enviar esta búsqueda y mis preferencias</label>
       <label>Acceso al servidor de IA<input name="token" type="password" autocomplete="off" maxlength="200" /></label>
       <p>El modo local funciona sin credenciales. El acceso al servidor se utiliza solo durante esta visita. La clave del proveedor se configura exclusivamente en el servidor.</p>
-      <button type="submit" class="primary-button">Preparar entrenamiento</button></form>
+      <button type="submit" class="primary-button">Preparar entrenamiento</button><button type="button" class="secondary-button hub-cancel-generation" hidden>Cancelar preparación</button></form>
       <p class="hub-generation-status" role="status" aria-live="polite"></p>
       <form class="hub-proposal" hidden><label>Nombre del plan<input name="name" maxlength="60" required /></label>
       <fieldset class="hub-plan-days"><legend>Días del plan semanal</legend></fieldset>
@@ -262,19 +262,33 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     recovery.textContent = reviewRecovery(days, training.data.preferences?.precaution ?? false).join(' ');
   }
   proposalForm.addEventListener('change', updateSummary);
+  const prepareButton = generate.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const cancelPreparation = generate.querySelector<HTMLButtonElement>('.hub-cancel-generation')!;
+  let preparation: AbortController | null = null;
+  cancelPreparation.addEventListener('click', () => {
+    if (!preparation) return;
+    const previous = preparation; preparation = null; previous.abort();
+    proposal = null; reviewedContext = ''; proposalForm.hidden = true;
+    prepareButton.disabled = false; cancelPreparation.hidden = true;
+    generationStatus.textContent = 'Preparación cancelada. Tus planes no cambiaron. Puedes preparar otra propuesta.';
+    prepareButton.focus(); prepareButton.scrollIntoView({ block: 'center' });
+  });
   generate.addEventListener('submit', async event => {
     event.preventDefault();
-    const submit = generate.querySelector<HTMLButtonElement>('button')!;
+    const submit = prepareButton;
     if (submit.disabled) return;
     if (training.data.preferences?.precaution) { generationStatus.textContent = reviewRecovery([], true)[0]; return; }
     const data = new FormData(generate);
     const preferences = training.data.preferences;
     const requestedContext = proposalContext();
+    const job = new AbortController(); preparation = job; cancelPreparation.hidden = false;
     proposal = null; reviewedContext = '';
     submit.disabled = true; proposalForm.hidden = true; generationStatus.textContent = 'Preparando una propuesta del catálogo…';
     try {
       const { generateWorkout } = await import('../assistant/hybrid');
-      const result = await generateWorkout(String(data.get('query') ?? ''), catalogue, preferences, { enabled: data.has('remote'), token: String(data.get('token') ?? '') });
+      if (preparation !== job) return;
+      const result = await generateWorkout(String(data.get('query') ?? ''), catalogue, preferences, { enabled: data.has('remote'), token: String(data.get('token') ?? '') }, job.signal);
+      if (preparation !== job) return;
       if (requestedContext !== proposalContext()) { staleProposal(); return; }
       proposal = result.proposal; reviewedContext = requestedContext;
       if (!proposal.items.length) { generationStatus.textContent = result.message.includes('profesional') ? result.message : 'No hay ejercicios compatibles. Prueba otro criterio o revisa tu perfil.'; return; }
@@ -282,8 +296,8 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
       field(proposalForm, 'name').value = proposal.name;
       proposalForm.querySelectorAll<HTMLInputElement>('input[name="days"]').forEach(check => { check.checked = training.data.preferences?.days.some(day => day === check.value) ?? check.value === 'Lunes'; });
       renderProposal(); proposalForm.hidden = false;
-    } catch { generationStatus.textContent = 'No se pudo preparar el entrenamiento. Inténtalo de nuevo.'; }
-    finally { submit.disabled = false; }
+    } catch { if (preparation === job) generationStatus.textContent = 'No se pudo preparar el entrenamiento. Inténtalo de nuevo.'; }
+    finally { if (preparation === job) { preparation = null; submit.disabled = false; cancelPreparation.hidden = true; } }
   });
   proposalForm.addEventListener('submit', event => {
     event.preventDefault(); if (!proposal || saving) return;
