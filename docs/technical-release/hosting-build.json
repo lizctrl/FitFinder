@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "scope": "build",
+  "commit": "59b896085db98135e6a4e19a5f52c02b4949cf3e",
+  "worktreeDirty": null,
+  "commitProvenance": "hosting-environment-unverified",
+  "node": "v22.24.0",
+  "npm": "10.9.9",
+  "startedAt": "2026-12-14T23:35:27.848Z",
+  "sourceFingerprint": "174bcb0c9795677dd5878cf929607c6d28bd675c551e56ca93d00379d2778a05",
+  "lockSha256": "0e8436b75663c5c3c5c2ecdc7ea56e98372410f82a9685a60bbefe040a8ce4e3",
+  "result": "passed",
+  "steps": [
+    {
+      "name": "review-before",
+      "command": [
+        "node",
+        "../fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+        "run",
+        "review:check"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "dependencies",
+      "command": [
+        "node",
+        "../fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+        "ls",
+        "--all"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "security",
+      "command": [
+        "node",
+        "../fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+        "run",
+        "check:security"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "unit",
+      "command": [
+        "node",
+        "../fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+        "test"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "command": [
+        "node",
+        "../fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+        "run",
+        "build"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "resources",
+      "command": [
+        "node",
+        "../fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+        "run",
+        "check:resources"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "review-after",
+      "command": [
+        "node",
+        "../fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+        "run",
+        "review:check"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    }
+  ],
+  "artifactFingerprint": "d83de2b0549928c51adafb57ba686aff3f7c574cb6991156b50d5c8ee8763e94",
+  "offline": {
+    "version": "196c17cf1f64e92a",
+    "count": 125,
+    "bytes": 2766143
+  },
+  "finishedAt": "2026-12-14T23:35:48.335Z"
+}

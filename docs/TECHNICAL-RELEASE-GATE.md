@@ -10,9 +10,9 @@ Instalar con Node 22 y `npm ci`; después:
 npm run validate:release
 ```
 
-Requiere Node 22 estable y un candidato Git limpio e identificado. Reutiliza: `review:check` antes/después, `npm ls --all`, auditoría, lógica, build con TypeScript, recursos, E2E y rendimiento. Verifica todos los archivos del build, manifiesto, referencias, contenido/bytes/SHA-256 y versión/política del worker offline. Compara huella de artefactos antes/después de los navegadores y de fuentes antes/después de toda la puerta. Un fallo detiene la ejecución y el resultado no se convierte en aprobación parcial.
+Requiere Node 22 estable y un candidato Git limpio e identificado. Reutiliza: `review:check` antes/después, `npm ls --all`, auditoría, lógica, build con TypeScript, recursos, E2E y rendimiento. Verifica todos los archivos del build, manifiesto, referencias, contenido/bytes/SHA-256 y versión/política del worker offline. Compara huella de artefactos antes/después de los navegadores y de fuentes antes/después de toda la puerta, incluyendo nuevos archivos no ignorados. Verifica que HEAD no cambie durante la ejecución. Un fallo detiene la ejecución y el resultado no se convierte en aprobación parcial.
 
-Se guardan commit, versiones, comandos, resultados y hashes en `validation-results/release/`, ignorado por Git. Los logs son evidencia técnica local; CI los conservará como artefacto durante siete días cuando este workflow se publique con autorización. No contienen respaldos de usuario ni constituyen aprobación humana. Los E2E regeneran capturas históricas de docs: conservarlas como evidencia de ejecución o restaurarlas desde el candidato si el árbol estaba inicialmente limpio; no restaurar archivos de trabajo del usuario indiscriminadamente.
+Se guardan commit, versiones, comandos, resultados y hashes en `validation-results/release/`, ignorado por Git. Los logs son evidencia técnica local; CI los conservará como artefacto durante siete días cuando este workflow se publique con autorización. No contienen respaldos de usuario ni constituyen aprobación humana. La huella de fuentes excluye solo imágenes/PDF de docs regenerados por QA; no excluye código o recursos públicos. Los E2E regeneran capturas históricas de docs: conservarlas como evidencia de ejecución o restaurarlas desde el candidato si el árbol estaba inicialmente limpio; no restaurar archivos de trabajo del usuario indiscriminadamente.
 
 ```sh
 npm run validate:build
@@ -60,6 +60,27 @@ Los tipos de datos mantienen versiones existentes; los cambios acumulados de sto
 
 R6 conserva las exclusiones de VoiceOver y pruebas físicas previamente omitidas; no se retoman. R7 permanece al final. R8 sigue posterior a validación de beta y aprobación independiente de Cloud, pagos y costos.
 
-## Resultado de candidato
+## Resultados ejecutados y candidato final
 
-Ejecución completa pendiente del primer commit técnico limpio. El recibo de `validation-results/release/report.json` identifica el SHA efectivamente evaluado. Los documentos de cierre se actualizarán con resultados reales, diferenciando el commit técnico y cualquier commit documental posterior. No se anuncia una publicación ni se espera a verificaciones futuras para finalizar esta tarea.
+La primera puerta completa pasó sobre **`59b896085db98135e6a4e19a5f52c02b4949cf3e`**, bajo Node 22.24.0 / npm 10.9.9: **296 unidades correctas, 497 E2E correctos, 1 omitido y 6 muestras de rendimiento correctas**. Auditoría sin vulnerabilidades conocidas reportadas; TypeScript, build, recursos, revisión antes/después y huella de 163 archivos correctos. La omisión de WebKit es la confirmación nativa beforeunload dependiente del anfitrión; el evento se comprueba por separado. No se retoma VoiceOver o un iPhone físico.
+
+Evidencia archivada: [primera puerta](technical-release/first-full-gate.json), [163 artefactos y hashes](technical-release/first-artifacts.json), [entorno/instalación](technical-release/node22-runtime.json), [build de hosting sin Git](technical-release/hosting-build.json). La copia temporal sin Git ejecutó realmente npm ci desde caché y validate:build; no se conectó con Vercel ni se confundió su SHA de entorno con una aprobación de release.
+
+Después de esa ejecución se endurece además el control de identidad de HEAD y archivos no ignorados, con sus pruebas. **El candidato final limpio se vuelve a validar completo**: su recibo exacto queda en `validation-results/release/report.json`, con logs por fase y `artifacts.json`. Son evidencias locales actuales, ignoradas por Git, disponibles para la propietaria y subidas por CI solo en una ejecución remota futura autorizada. El SHA de ese recibo debe coincidir con HEAD; no reutilizar el recibo de 59b8960 para otro commit aunque el código de producto no cambie.
+
+Presupuestos Node 22 comprobados: **JS 49.747/50.000 bytes gzip, CSS 21.942/22.000**. No se aumentan. Los valores gzip difieren de las mediciones históricas de Node 25: no se mezclan. Offline: 125 recursos, 2.766.143 bytes, versión `196c17cf1f64e92a`; huella global `d83de2b0549928c51adafb57ba686aff3f7c574cb6991156b50d5c8ee8763e94`. Hashes detectan cambios; no son firma digital ni auditoría de seguridad independiente.
+
+## Estado R1–R8 y decisión
+
+| Riesgo | Estado al cierre técnico | Condición restante |
+| --- | --- | --- |
+| R1 | Validación local real Node 22 ejecutada; candidato final sujeto a su recibo exacto | Repetir puerta al cambiar candidato/entorno; CI Linux remoto no ejecutado sin publicación |
+| R2 | Puerta consolidada preparada y comprobada localmente, incluidos fallos de integridad y runtime | CI/configuración nueva aún no publicados; promoción remota no queda protegida solo por este commit |
+| R3 | Consultas reales completadas y procedimiento preparado, sin despliegue | Autorizar resolución del desajuste Node 26/22 y controles de promoción; verificar candidato desplegado y actualización real al publicar |
+| R4 | Material preparado; **140 áreas profesionales siguen pendientes** | Designar revisor acreditado, dictamen y correcciones verificadas |
+| R5 | Propuestas de canal/incidentes/evidencias preparadas, no operativas | Asignar responsable y aprobar/activar canal y política antes de beta |
+| R6 | Límites conservados | Sin VoiceOver; pruebas físicas aplazadas solo con nueva autorización |
+| R7 | **Pendiente, último paso de preparación contigo** | No se solicita ni agenda ahora |
+| R8 | Diferido | Beta/valor y decisiones independientes antes de Cloud, pagos o expansión |
+
+No existe una autorización de publicación en esta tarea. El máximo alcance local queda preparado para aprobación; no se espera a que se produzcan comprobaciones futuras. Siguiente acción recomendada: resolver mediante autorización específica los ajustes remotos de R3 y completar responsables/revisión de R4/R5, manteniendo R7 al final.

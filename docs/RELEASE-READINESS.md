@@ -6,12 +6,18 @@ La aplicación tiene un circuito amplio y funcional para organizar planes, entre
 
 Este informe reúne el estado actual; [MASTER-ROADMAP](MASTER-ROADMAP.md) sigue gobernando prioridades. Los documentos de cada etapa conservan su alcance histórico, sin convertir pruebas automáticas en aceptación humana.
 
+## Actualización de cierre técnico Node 22 (posterior al corte inicial)
+
+[Cierre técnico, puerta reproducible, procedimiento y estado R1–R8](TECHNICAL-RELEASE-GATE.md). Primera ejecución nueva completa sobre `59b8960`: Node 22.24.0, 296 pruebas de lógica, 497 E2E correctas y una omitida, seis muestras de rendimiento. El candidato final se identifica y valida por su recibo local `validation-results/release/report.json`; no se atribuye a producción. Los resultados Node 25 del informe inicial de abajo son históricos y no sustituyen esa evidencia.
+
+R1/R2 cuentan ahora con instalación reproducible, puerta consolidada y control de artefactos. R3 ya tiene consultas remotas reales: main y producción `817cd52`, Actions satisfactorio; Vercel muestra producción Node 22 pero proyecto Node 26 y ningún Deployment Check. No se modificaron ajustes remotos. La publicación sigue retenida hasta resolver esa preparación con autorización y verificar el despliegue real. R4/R5 tienen [material de entrega](PROFESSIONAL-HANDOFF.md), sin revisor/canal operado; R6 conserva exclusiones; R7 sigue al final; R8 diferido.
+
 ## Decisiones separadas
 
 | Objetivo | Dictamen actual | Qué falta para avanzar |
 | --- | --- | --- |
 | Continuar preparando localmente | Disponible | Conservar este corte y cerrar los pendientes verificables; no añadir módulos comerciales por defecto |
-| Publicar los cambios acumulados | Retenido, sin ejecutar | Autorización nueva; cerrar o resolver explícitamente R1–R3 y preparar verificación/recuperación de despliegue |
+| Publicar los cambios acumulados | Retenido, sin ejecutar | Autorización nueva; cerrar preparación remota R3 y confirmar recibo del candidato final R1/R2, con verificación/recuperación de despliegue |
 | Invitar una beta privada | No aprobada | Contenido revisado, responsables/canal y protocolo de privacidad definidos, alcance de accesibilidad aceptado y prueba guiada final completada; invitaciones autorizadas aparte |
 | Cobrar o prometer continuidad entre dispositivos | No preparado | Beta y valor demostrados, Cloud/cuentas/recuperación si se ofrecen, revisión especializada, soporte y costos autorizados |
 
@@ -54,7 +60,7 @@ No hay cambios del lockfile respecto a la referencia guardada. Los contratos per
 | Cuentas, sincronización, aplicaciones nativas y pagos | Pendientes | No ofrecerlos ni simularlos como disponibles |
 | Comprensión, retención y disposición a pagar | No verificadas | Plantillas de observación sin resultados; no usuarios o ingresos inventados |
 
-## Evidencia técnica actual
+## Evidencia de la revisión consolidada inicial (histórica; cierre Node 22 arriba)
 
 | Comprobación | Resultado | Procedencia y límite |
 | --- | --- | --- |
@@ -71,7 +77,7 @@ La omisión es la confirmación nativa `beforeunload` de WebKit dependiente del 
 
 Los resultados consolidados y hashes de artefactos están en [validation.json](release-readiness/validation.json); [extractos de comprobaciones actuales](release-readiness/CHECKS.txt). Esta revisión cambia documentación y su paquete de revisión, sin código de aplicación, dependencias, configuración CI/hosting, esquema o datos personales.
 
-## Pendientes y responsables: no asumidos como resueltos
+## Hallazgos iniciales y criterios de cierre (estado actualizado arriba)
 
 | ID | Prioridad / ámbito | Hallazgo | Cierre verificable | Responsable propuesto, no asignado |
 | --- | --- | --- | --- | --- |
@@ -104,4 +110,4 @@ No se declara que los gates de R2 falten en configuraciones privadas no inspecci
 - Ante pérdida silenciosa, corrupción o exposición: detener expansión, preservar evidencias mínimas y la visita; no solicitar JSON privado completo ni aplicar reparaciones improvisadas. Ejecutar una reversión autorizada solo tras valorar compatibilidad y confirmar qué conserva.
 - Registrar resultado y limitaciones; actualizar la guía publicada con capturas reales de esa versión. Sin esa evidencia, no anunciarla como publicada o lista comercialmente.
 
-**Siguiente etapa técnica propuesta:** una puerta de validación consolidada que incluya vigencia del paquete y presupuestos, comprobada con Node 22, sin publicar. La prueba guiada permanece la última actividad de preparación contigo.
+**Actualización:** la puerta Node 22 está implementada y comprobada localmente en el cierre enlazado arriba. La siguiente decisión es resolver la configuración/promoción remota de R3 con autorización y los responsables de R4/R5. La prueba guiada permanece al final.

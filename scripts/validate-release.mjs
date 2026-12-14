@@ -7,6 +7,7 @@ import { dirname, resolve, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { verifyBuild } from './check-build-artifacts.mjs';
 export function assertNode22(version) { if (!/^22\.\d+\.\d+$/.test(version)) throw Error('Validation requires Node 22; current: ' + version); }
+export function assertSameCommit(expected, actual) { if (expected !== actual) throw Error('Commit changed during validation'); }
 export function stepsFor(scope) {
   if (!['build','release'].includes(scope)) throw Error('Unknown validation scope');
   const steps = [['review-before','run','review:check'],['dependencies','ls','--all'],['security','run','check:security'],['unit','test'],['build','run','build'],['resources','run','check:resources']];
@@ -17,7 +18,7 @@ export async function runSteps(steps, execute) { for (const step of steps) await
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 async function sourceSnapshot(gitAvailable = true) {
   let names;
-  if(gitAvailable) names = execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0').filter(Boolean).filter(name => !/^docs\/.*\.(png|jpe?g|pdf)$/.test(name));
+  if(gitAvailable) names = execFileSync('git',['ls-files','--cached','--others','--exclude-standard','-z'],{encoding:'utf8'}).split('\0').filter(Boolean).filter(name => !/^docs\/.*\.(png|jpe?g|pdf)$/.test(name));
   else {
     names = [];
     const {readdir} = await import('node:fs/promises');
@@ -61,6 +62,7 @@ async function main() {
   try {
     await runSteps(stepsFor(scope),execute);
     const final=await verifyBuild(); if(!artifacts || artifacts.fingerprint!==final.fingerprint)throw Error('Build changed during validation');
+    if(gitAvailable) assertSameCommit(commit, execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());
     if(initialSource!==await sourceSnapshot(gitAvailable))throw Error('Tracked sources changed during validation');
     report.artifactFingerprint=final.fingerprint; report.offline=final.offline; report.result='passed';
   } catch(error) { report.result='failed'; report.error=error.message; throw error; }

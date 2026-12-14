@@ -2,7 +2,7 @@
   "format": 1,
   "status": "pending-human-review",
   "sources": {
-    "docs/BETA-LAUNCH-PLAN.md": "ca1d167b223a014f3d53fe0e9975fa58796bee978dd6d351bded4eb22d9f9b0a",
+    "docs/BETA-LAUNCH-PLAN.md": "6d0c710361bb8795643c7e3dab0080d4f632ff28e443a3a9bb458629bbee670d",
     "docs/DURATION-PER-SET.md": "dcf082a834cdfe5461887e55041ac861326bc594648ef4cc93e559001bfc5b37",
     "docs/EXERCISE-CONTENT-REVIEW-MR3.12.md": "07308a290727403cf4a32df83d6c19c909c334c2d62faaa0ed5d7c8371f54711",
     "docs/LOAD-MODE-ANALYTICS.md": "65bd1588655676705131cd4d16c0ed3381b34284fba4d197d6476c9da5c01de5",
@@ -84,7 +84,7 @@
     "src/types/exercise.ts": "930c497a61d0895b527cb2910078cc1a8fb26bb2b0959842f995820410a4c1bc",
     "src/types/training.ts": "57dfec2b3957432f8547c1ce600758c58bc425136fe5892f290ebbe0323f62c2"
   },
-  "fingerprint": "c5b43da6885488629a3c06959d77732957faab4baa101141fcb14573cceefc92",
+  "fingerprint": "1498361c30610121e5d81423724d21b371ef8dac7ee9d9781f235930f138f168",
   "exerciseIds": [
     "ex-01",
     "ex-02",
@@ -108,7 +108,7 @@
     "ex-20"
   ],
   "artifacts": {
-    "index.html": "ebd0ccdb29422c9598481bd56c6ecefe7103fc0108bced1c50c96a8d1828fed9",
+    "index.html": "f651c096d797c6c2873c6d88e27d3a7aac18d1aec9a8aef05b6d899d0bbd9a7b",
     "revision.csv": "ba4b66eef1956b5fd05dc32bbca2c805e55c65263c04cbfc991738ffa89d7227",
     "observacion.csv": "c6402c119bea48c44489b0726a53de52d01afe1a31e26638346f34b1fedd4586"
   }

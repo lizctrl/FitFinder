@@ -1,0 +1,127 @@
+{
+  "format": 1,
+  "scope": "release",
+  "commit": "59b896085db98135e6a4e19a5f52c02b4949cf3e",
+  "worktreeDirty": false,
+  "commitProvenance": "git-checkout",
+  "node": "v22.24.0",
+  "npm": "10.9.9",
+  "startedAt": "2026-12-14T23:32:34.189Z",
+  "sourceFingerprint": "546b28b0ce4f9489bcb0c24d363610e2294611e356bb1f45b4ca7c388545c1b9",
+  "lockSha256": "0e8436b75663c5c3c5c2ecdc7ea56e98372410f82a9685a60bbefe040a8ce4e3",
+  "result": "passed",
+  "steps": [
+    {
+      "name": "review-before",
+      "command": [
+        "node",
+        "../../../../../private/tmp/fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+        "run",
+        "review:check"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "dependencies",
+      "command": [
+        "node",
+        "../../../../../private/tmp/fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+        "ls",
+        "--all"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "security",
+      "command": [
+        "node",
+        "../../../../../private/tmp/fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+        "run",
+        "check:security"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "unit",
+      "command": [
+        "node",
+        "../../../../../private/tmp/fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+        "test"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "command": [
+        "node",
+        "../../../../../private/tmp/fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+        "run",
+        "build"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "resources",
+      "command": [
+        "node",
+        "../../../../../private/tmp/fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+        "run",
+        "check:resources"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "e2e",
+      "command": [
+        "node",
+        "../../../../../private/tmp/fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+        "exec",
+        "--no",
+        "--",
+        "playwright",
+        "test"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "performance",
+      "command": [
+        "node",
+        "../../../../../private/tmp/fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+        "exec",
+        "--no",
+        "--",
+        "playwright",
+        "test",
+        "--config=playwright.performance.config.ts"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    },
+    {
+      "name": "review-after",
+      "command": [
+        "node",
+        "../../../../../private/tmp/fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+        "run",
+        "review:check"
+      ],
+      "result": "passed",
+      "exitCode": 0
+    }
+  ],
+  "artifactFingerprint": "d83de2b0549928c51adafb57ba686aff3f7c574cb6991156b50d5c8ee8763e94",
+  "offline": {
+    "version": "196c17cf1f64e92a",
+    "count": 125,
+    "bytes": 2766143
+  },
+  "finishedAt": "2026-12-14T23:36:22.830Z"
+}

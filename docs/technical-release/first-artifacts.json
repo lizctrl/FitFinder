@@ -1,0 +1,826 @@
+{
+  "format": 1,
+  "fingerprint": "d83de2b0549928c51adafb57ba686aff3f7c574cb6991156b50d5c8ee8763e94",
+  "offline": {
+    "version": "196c17cf1f64e92a",
+    "count": 125,
+    "bytes": 2766143
+  },
+  "files": [
+    {
+      "file": ".vite/manifest.json",
+      "bytes": 8191,
+      "sha256": "3bffe5d2d3e5f2151704f695d98351f4c5f093ef397c5d4874eac778d1e0ecaa"
+    },
+    {
+      "file": "app-icon.svg",
+      "bytes": 203,
+      "sha256": "6fa3054fd0eb63d2fafa39bb0900ced16241102876be01529b658c580137b1de"
+    },
+    {
+      "file": "app.webmanifest",
+      "bytes": 313,
+      "sha256": "0e1926885fd80ee901fef014336e3332ebef39c446819e565a8c8f7e08d158ee"
+    },
+    {
+      "file": "assets/assistant-panel-uZtFsXZm.js",
+      "bytes": 8363,
+      "sha256": "71d61356b4e2db808e52051626e328184486f77324f6e1abad51bf6bd7e87648"
+    },
+    {
+      "file": "assets/backup-bPbMZBk4.js",
+      "bytes": 3021,
+      "sha256": "2e363404f362cb6a76b6029247dabdd2a48f638d45fd188c21cd2c2ce5aa7c28"
+    },
+    {
+      "file": "assets/backup-conflicts-C1I0xevi.js",
+      "bytes": 2302,
+      "sha256": "4c4a3a882147d5c9a24c07876e5cc5096d40c968cddba79dfad5e0310417dd67"
+    },
+    {
+      "file": "assets/backup-panel-_YAdrLYN.js",
+      "bytes": 17300,
+      "sha256": "7dedc9e46c380dea2ac8a254281500ffa2480e2e0521233381a0affbf3060fb5"
+    },
+    {
+      "file": "assets/backup-panel-D_OZxdzS.css",
+      "bytes": 225,
+      "sha256": "edbe9cc7904f62ce4fc776812b602d550efc6f30b0fdcda3b6cbe4e934e3708a"
+    },
+    {
+      "file": "assets/body-intelligence-BZAAMhg3.js",
+      "bytes": 11456,
+      "sha256": "6a14dc8632af3be9eca0fb79c1b54bb2328a72b4b58d07dbb9050cd380a673b9"
+    },
+    {
+      "file": "assets/exercise-detail-ChJsN-yJ.js",
+      "bytes": 8066,
+      "sha256": "44de2fa43e728065106b83cc21dfbb57aba385f187d7f5a0064525004cba98de"
+    },
+    {
+      "file": "assets/html2canvas.esm-QH1iLAAe.js",
+      "bytes": 202379,
+      "sha256": "061c08e50c0dc57b8d5e6531f0b8237a52a68b233260d49ab2f2c2906ad112c4"
+    },
+    {
+      "file": "assets/hybrid-DiSORxLM.js",
+      "bytes": 1775,
+      "sha256": "1ebe309cba95dde9368d9bbf987d88075bc7bada09baadc85c47f25564b6ab97"
+    },
+    {
+      "file": "assets/index-BEZzoFbG.css",
+      "bytes": 119513,
+      "sha256": "0e51f19b27b05a69331315813ddb89a777a2615c8c156dddec4e81897edfaa8d"
+    },
+    {
+      "file": "assets/index-Bt3Vp7M2.js",
+      "bytes": 157580,
+      "sha256": "5b14bbda1a68d5290676f76566a2460bcba523589e4a0075816c72d5e50c7830"
+    },
+    {
+      "file": "assets/index.es-uh0rjFb4.js",
+      "bytes": 159969,
+      "sha256": "fabbe0b1d593954462b44c682a9eb21fe40b6ec2e5ad2e18caadb103c55ce7b0"
+    },
+    {
+      "file": "assets/live-workout-Bbpgt72n.js",
+      "bytes": 16883,
+      "sha256": "af4335821f0d44394efb2975bc4ee7a7d4228fb67f2d9df4630bcd39be839a7e"
+    },
+    {
+      "file": "assets/live-workout-J0tLdeTU.css",
+      "bytes": 10045,
+      "sha256": "da57054fedea3c4da5f0ce9b8fbbf9d5e5fabecaeba42a178a66199eabe1bd43"
+    },
+    {
+      "file": "assets/live-workout-pLLSP9mV.js",
+      "bytes": 64335,
+      "sha256": "4723e5d2c7052128062368e1b1b317c48e6ddf6c49a35f8ff6e2d2b95c570160"
+    },
+    {
+      "file": "assets/offline-panel-BL_MoiVg.css",
+      "bytes": 1140,
+      "sha256": "50b2c87e7960cb2ef228ce539f637beb64b0bd510a63835af6459aca90a1c9cb"
+    },
+    {
+      "file": "assets/offline-panel-DKgX5aah.js",
+      "bytes": 8314,
+      "sha256": "063f51ba9dec88055420285734a45af0dd5f42e5b6c29d41d4f4914f23f37543"
+    },
+    {
+      "file": "assets/progress-analytics-CADd-o_q.js",
+      "bytes": 5702,
+      "sha256": "a32b574ca216d4fc0ec21bad39d7cd66d1cd78b138c354e309395a2a4830f3ff"
+    },
+    {
+      "file": "assets/progress-center-DrBwcD0o.js",
+      "bytes": 22926,
+      "sha256": "d5f6c37ac9295f279e71f7f58495401934e492af36c466070cbeac625904937b"
+    },
+    {
+      "file": "assets/proposal-undo-DAQAIEyY.js",
+      "bytes": 1270,
+      "sha256": "66a04811d06e3ebf2a5f7aace1b80b787aa0169b4f9ea09ea37bffa7138589bc"
+    },
+    {
+      "file": "assets/purify.es-C5sFdLyp.js",
+      "bytes": 32021,
+      "sha256": "d371125c58c1bea6ce0c000bec440f5ec0e2a20595df9a596c6884a2daa69f65"
+    },
+    {
+      "file": "assets/record-context-B4jTYzer.js",
+      "bytes": 962,
+      "sha256": "9fa2d8cdf1a66c95567804b0b3e61546fc8ec5648102e0abacfd1832210560f4"
+    },
+    {
+      "file": "assets/record-reference-BkGFzY4J.js",
+      "bytes": 2417,
+      "sha256": "6fe293b64fca2e8d933b45f87d73745d14113bda3dba980e697b6bc3ac0e77f3"
+    },
+    {
+      "file": "assets/rep-side-control-CMJtnb1y.js",
+      "bytes": 535,
+      "sha256": "48a355dcc241760908a6edddf8f3a571f680a955862675f3e47c340fa5929b92"
+    },
+    {
+      "file": "assets/routine-pdf-kkBQu4NW.js",
+      "bytes": 394684,
+      "sha256": "fde3dcf9dddf82090b47237b5256a1cdf3bd53805a47b3e2ae9fb872b34b9688"
+    },
+    {
+      "file": "assets/series-record-editor-KcvhBq2_.js",
+      "bytes": 5835,
+      "sha256": "a1e79989edd7164f489f41d90a18e15e28ba1e78d7daa700374d85ae55c0549e"
+    },
+    {
+      "file": "assets/series-record-editor-vdWr5l3A.css",
+      "bytes": 2344,
+      "sha256": "2cf0d14abc8b4aea15177b58857ee32e43214a871cf631ac6c9a304ab78c9794"
+    },
+    {
+      "file": "assets/session-diary-BN_Kyb0K.css",
+      "bytes": 5756,
+      "sha256": "d85b29815dfa33f77fb9d9dcd38ea416f99238e0a043e4c962b8ed3f58ac5f3f"
+    },
+    {
+      "file": "assets/session-diary-CiqeGOkr.js",
+      "bytes": 16165,
+      "sha256": "e4632942d9b988605304384d5c35a9101b2a22de0260e97efa0a9ad85910cc41"
+    },
+    {
+      "file": "assets/support-diagnostics-CkChSs2z.js",
+      "bytes": 3276,
+      "sha256": "ef21e211fa6b449f544c422e105350978d2d82952c04922271dfb09fd74fb733"
+    },
+    {
+      "file": "assets/training-delete-review-VYzXSWyv.js",
+      "bytes": 3262,
+      "sha256": "0b80d72caf998cd1981e493191bb5efe02bab10b7f7485259f9fbd7472468ffc"
+    },
+    {
+      "file": "assets/training-export-B25dsEL0.js",
+      "bytes": 382,
+      "sha256": "63fc0e81a43483f45332c4a4c6bd7e4db32dfcafab85057ef7c1733184fa5f1c"
+    },
+    {
+      "file": "assets/training-import-review-BFMSDahL.js",
+      "bytes": 3657,
+      "sha256": "0a7caec580d9ee2702e94a83e48973f5c9a18fa69c7c0de47719c27ca0e4c88d"
+    },
+    {
+      "file": "assets/write-access-dialog-BcWFQyv2.js",
+      "bytes": 3469,
+      "sha256": "35deb158cd582e01f07a65e82a589395a9bd203d528e87edf31a336ca5884100"
+    },
+    {
+      "file": "favicon.svg",
+      "bytes": 203,
+      "sha256": "6fa3054fd0eb63d2fafa39bb0900ced16241102876be01529b658c580137b1de"
+    },
+    {
+      "file": "fonts/dm-sans-latin-468d56b6b25b.woff2",
+      "bytes": 36980,
+      "sha256": "468d56b6b25b05b70190b6c233d773f6f1770e8579827ce022a57f03fa8002fb"
+    },
+    {
+      "file": "fonts/dm-sans-latin-ext-219b02c7d888.woff2",
+      "bytes": 18192,
+      "sha256": "219b02c7d8884817d3d6ad4c8771f2c000ce4c5669a67ef4e2e5617ffa25c4cc"
+    },
+    {
+      "file": "fonts/dmsans-OFL.txt",
+      "bytes": 4482,
+      "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1"
+    },
+    {
+      "file": "fonts/manrope-cyrillic-93bef303b822.woff2",
+      "bytes": 14368,
+      "sha256": "93bef303b8220d2f59dbe8db119891c9f38d94f48a26d373c28256fb2b50cba7"
+    },
+    {
+      "file": "fonts/manrope-cyrillic-ext-347c589d5713.woff2",
+      "bytes": 2584,
+      "sha256": "347c589d57130c68f9829c2cd24969eed590328078ff921ca6000a56e5a2cc84"
+    },
+    {
+      "file": "fonts/manrope-greek-6b478f45d63e.woff2",
+      "bytes": 9308,
+      "sha256": "6b478f45d63e18352735fd427e92ae4704800a998ec3337c01b59e4f6ef87d44"
+    },
+    {
+      "file": "fonts/manrope-latin-8bd97e6bbbc1.woff2",
+      "bytes": 24436,
+      "sha256": "8bd97e6bbbc1f602a8f791530eed1064c9a357d5731bbc76e3fc587fb068728f"
+    },
+    {
+      "file": "fonts/manrope-latin-ext-27eccb1f8944.woff2",
+      "bytes": 15212,
+      "sha256": "27eccb1f8944bc26f6511601bac9284786feb5e5bbb0c8035ff09ac63aaf7c52"
+    },
+    {
+      "file": "fonts/manrope-OFL.txt",
+      "bytes": 4387,
+      "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+    },
+    {
+      "file": "fonts/manrope-vietnamese-ddbf28cebf2f.woff2",
+      "bytes": 8356,
+      "sha256": "ddbf28cebf2fbbf800d307f020689bed6d1a96c5a22aed50fee23bf7de80d0f1"
+    },
+    {
+      "file": "fonts/README.md",
+      "bytes": 1231,
+      "sha256": "1d3011b90b3d7de459913fc9327953918a8d9ba2ab0b06607c81d9d10dcc7f22"
+    },
+    {
+      "file": "fonts/sources.json",
+      "bytes": 2771,
+      "sha256": "bdb9a455b60505afe46f66a8f1c8a7f308f11aa67979b61184fd497620f41b53"
+    },
+    {
+      "file": "images/anatomia/abduccion-cadera-v1.png",
+      "bytes": 1543492,
+      "sha256": "f3f31004a868c2b0916cc03bfd01fa14ec97a9466c1c34eb753cb69371f60953"
+    },
+    {
+      "file": "images/anatomia/aperturas-mancuernas-v1.png",
+      "bytes": 1611092,
+      "sha256": "98856621caca59375caf3fa65466ef14f74546e1b10192a40e017699d753f1df"
+    },
+    {
+      "file": "images/anatomia/curl-biceps-v1.png",
+      "bytes": 1587052,
+      "sha256": "54522d7bc9b4178b6e86451e4f13554facb5b24fbe78d308c4acc1aa56a30023"
+    },
+    {
+      "file": "images/anatomia/dead-bug-v1.png",
+      "bytes": 1287823,
+      "sha256": "3d33dd796a9a13548931b57953107c2f9a309db1e2d597761007492b045579c5"
+    },
+    {
+      "file": "images/anatomia/dominadas-v1.png",
+      "bytes": 1630212,
+      "sha256": "72b5d0e42c26e88755df3b724351bd0a8346eca846b311de9b409120153fdc2f"
+    },
+    {
+      "file": "images/anatomia/elevacion-talones-v1.png",
+      "bytes": 1590282,
+      "sha256": "67e5ce440f857a25b1c64fe4656eda83b8314c1cf83db27c8b96d43c16c9c59f"
+    },
+    {
+      "file": "images/anatomia/elevaciones-laterales-v1.png",
+      "bytes": 1524581,
+      "sha256": "f7fd3b812c9db7e3da2be2ca3b9c748256fa079f2e337467ee0404d740294026"
+    },
+    {
+      "file": "images/anatomia/extension-triceps-v1.png",
+      "bytes": 1368700,
+      "sha256": "f9e72817921439665c4a2e9d3f61c293045384d59b06ece1c43ce45db6aea276"
+    },
+    {
+      "file": "images/anatomia/flexiones-v1.png",
+      "bytes": 1455905,
+      "sha256": "3bdea263e11b0a4df6cdcdce8373996775aa85d15f97a70d56c63cace88c1287"
+    },
+    {
+      "file": "images/anatomia/hip-thrust-v1.png",
+      "bytes": 1674216,
+      "sha256": "8e22443d28eb8f8ae3b7638f6501df9634136b27dbe306f41a0f58724cec420b"
+    },
+    {
+      "file": "images/anatomia/jalon-pecho-v1.png",
+      "bytes": 1780579,
+      "sha256": "171c22a5568b94a6944f0cb07caa332ba786510a739a9bfa43d7c6e21610c243"
+    },
+    {
+      "file": "images/anatomia/peso-muerto-rumano-v1.png",
+      "bytes": 1568721,
+      "sha256": "fcb0052dfdda3448e68271cb479f69965853168426711740a52995e2b047a0e9"
+    },
+    {
+      "file": "images/anatomia/plancha-lateral-v1.png",
+      "bytes": 1349335,
+      "sha256": "4a4ba7c19249c70bd559c7c45c19b2840881900e2065d41cba6a2af3df2499a8"
+    },
+    {
+      "file": "images/anatomia/plancha-v1.png",
+      "bytes": 1253017,
+      "sha256": "76de9472770a661c3bb3e8064e54623fa461418de9732074f81aace48b631884"
+    },
+    {
+      "file": "images/anatomia/press-banca-v1.png",
+      "bytes": 1732664,
+      "sha256": "567e5af65bbbee968a6e61c2dec34a00e46c8b2de806081e5afb07d8fad083a0"
+    },
+    {
+      "file": "images/anatomia/press-hombros-v1.png",
+      "bytes": 1473510,
+      "sha256": "2c0ef5eb9ea83c049c6db37ef8398a82b6e1d48e259fe184db92b48b07332732"
+    },
+    {
+      "file": "images/anatomia/puente-gluteos-v1.png",
+      "bytes": 1346499,
+      "sha256": "b821408c92453b4fdceedc52c7b6fabb955c9228caea7e53a822e68866b87549"
+    },
+    {
+      "file": "images/anatomia/remo-mancuerna-v1.png",
+      "bytes": 1782607,
+      "sha256": "c7badae06cad58f5b27f0ac1cb8063150ff2c943c760b108ec4cd118cd0cb2d2"
+    },
+    {
+      "file": "images/anatomia/responsive/abduccion-cadera-v1-1536.webp",
+      "bytes": 62922,
+      "sha256": "dca019d5f6db10685c108b462da45a2e78010dda67a9bce45fbb68a686096944"
+    },
+    {
+      "file": "images/anatomia/responsive/abduccion-cadera-v1-160.webp",
+      "bytes": 2166,
+      "sha256": "d19df1cbc5f26c0dd1884398409a27026aee6bed651e450da412721fe9cf85a8"
+    },
+    {
+      "file": "images/anatomia/responsive/abduccion-cadera-v1-480.webp",
+      "bytes": 9684,
+      "sha256": "6d95075aa8da32a96403cea348398f50e2f4e31114f54e6d3de0272dc6c7f1bd"
+    },
+    {
+      "file": "images/anatomia/responsive/abduccion-cadera-v1-960.webp",
+      "bytes": 26864,
+      "sha256": "f2f8c0a2ac6459fe52554ee6e7449297befa757af6a8a1bab0f1bdc273e5e8e3"
+    },
+    {
+      "file": "images/anatomia/responsive/aperturas-mancuernas-v1-1536.webp",
+      "bytes": 78180,
+      "sha256": "5c733026ebba42c86cb3999c3f35b4998fa274df0268faa57f43bb8710f4b9f0"
+    },
+    {
+      "file": "images/anatomia/responsive/aperturas-mancuernas-v1-160.webp",
+      "bytes": 2792,
+      "sha256": "3dba082189667571e37ddc6a98eb4f8dd8e671456f89ae00b9f24f64f525f6db"
+    },
+    {
+      "file": "images/anatomia/responsive/aperturas-mancuernas-v1-480.webp",
+      "bytes": 12454,
+      "sha256": "f6edd3c312942c655e9a71d69e050068e3409e76404c2ffbc76707a92d630314"
+    },
+    {
+      "file": "images/anatomia/responsive/aperturas-mancuernas-v1-960.webp",
+      "bytes": 34048,
+      "sha256": "f38c76e72e6dea69dbde2c302a601621f3607285ecb4e1eb92463d3a203ff500"
+    },
+    {
+      "file": "images/anatomia/responsive/curl-biceps-v1-1536.webp",
+      "bytes": 68696,
+      "sha256": "5647703453b01bc919f984e2817dec0038b6f572ee8d4bf1b02ee81208f8b3b5"
+    },
+    {
+      "file": "images/anatomia/responsive/curl-biceps-v1-160.webp",
+      "bytes": 2200,
+      "sha256": "13d2f3b26587995e54a55b4b94745a4a4430385cfd23799fa7c63234d1811642"
+    },
+    {
+      "file": "images/anatomia/responsive/curl-biceps-v1-480.webp",
+      "bytes": 10178,
+      "sha256": "bd6390d04256783be4241a5efbb6a4b47fde30205092dbbe553519d89a3dc0ac"
+    },
+    {
+      "file": "images/anatomia/responsive/curl-biceps-v1-960.webp",
+      "bytes": 28398,
+      "sha256": "b5b47ca723cc7d6248a1821a82e54504740426663e6827c2c580e5b91067a533"
+    },
+    {
+      "file": "images/anatomia/responsive/dead-bug-v1-1536.webp",
+      "bytes": 40658,
+      "sha256": "630d7ace4676687e71fd3bc1612c9baa09bf5aff250008cf06e496a73b4286e8"
+    },
+    {
+      "file": "images/anatomia/responsive/dead-bug-v1-160.webp",
+      "bytes": 1452,
+      "sha256": "ad2bbe5be90ce8e3f1d7dfe0d9e53ab4b7cca9b137d2369115a7f15ac9c52407"
+    },
+    {
+      "file": "images/anatomia/responsive/dead-bug-v1-480.webp",
+      "bytes": 6336,
+      "sha256": "bf424115e47eaad6448193b3da632146c3a5575309ea8755ffe26faf263e2943"
+    },
+    {
+      "file": "images/anatomia/responsive/dead-bug-v1-960.webp",
+      "bytes": 17352,
+      "sha256": "34b67e67e680dc4342414179348072297bf36f3d2c93b60cc188f6ee95096987"
+    },
+    {
+      "file": "images/anatomia/responsive/dominadas-v1-1536.webp",
+      "bytes": 78080,
+      "sha256": "cdbaa5b0a8da7340e3fd29cc90e99d8c679051c257598e76bd22c1363ba83cd1"
+    },
+    {
+      "file": "images/anatomia/responsive/dominadas-v1-160.webp",
+      "bytes": 2716,
+      "sha256": "154e432e9765ee6eb13b9d920379fa326f416d32ec937f5cb683e07f7d9309c4"
+    },
+    {
+      "file": "images/anatomia/responsive/dominadas-v1-480.webp",
+      "bytes": 11534,
+      "sha256": "e9f2a010480688a7876d44fc5bca37c53a16ccf6cf5121a4531fe036ba7d9649"
+    },
+    {
+      "file": "images/anatomia/responsive/dominadas-v1-960.webp",
+      "bytes": 30722,
+      "sha256": "972ff49aeaddc783b68d32a5f3e7d2f73909b71e7a67b90f838c7b50e5266e92"
+    },
+    {
+      "file": "images/anatomia/responsive/elevacion-talones-v1-1536.webp",
+      "bytes": 69964,
+      "sha256": "7908aea77c7ba29b4f2459f22e552d7bdbb4035f935d2d3fd62207fc4c54b324"
+    },
+    {
+      "file": "images/anatomia/responsive/elevacion-talones-v1-160.webp",
+      "bytes": 2394,
+      "sha256": "c9d15faf00b51b504289364b6426f9560e5b0295e730123ef6d2c06e575e1515"
+    },
+    {
+      "file": "images/anatomia/responsive/elevacion-talones-v1-480.webp",
+      "bytes": 10254,
+      "sha256": "5070840ebeff7a45686e8b060a480138cfa1b0f144196115c8f3d8868c9edd73"
+    },
+    {
+      "file": "images/anatomia/responsive/elevacion-talones-v1-960.webp",
+      "bytes": 27688,
+      "sha256": "7cb7759e9b532aa91ef6a2fef41e9c9296da2c8c5c8f7e5e981ecae004e00fae"
+    },
+    {
+      "file": "images/anatomia/responsive/elevaciones-laterales-v1-1536.webp",
+      "bytes": 64404,
+      "sha256": "be19a5849eff2fdeaff2927e8392eb138739a65611db29877a1efc82ffba53e0"
+    },
+    {
+      "file": "images/anatomia/responsive/elevaciones-laterales-v1-160.webp",
+      "bytes": 2140,
+      "sha256": "d7ff1cb32b05b919fea98d3b7b1c80f675e2b3a91d06b4addd4e6a7f00f91d68"
+    },
+    {
+      "file": "images/anatomia/responsive/elevaciones-laterales-v1-480.webp",
+      "bytes": 9524,
+      "sha256": "d5827b34800eba9727b35dfebb64220aebd1007eccbc884263173c9ff7a02e71"
+    },
+    {
+      "file": "images/anatomia/responsive/elevaciones-laterales-v1-960.webp",
+      "bytes": 26926,
+      "sha256": "a3d490a1b67c3136f6e6463a61f475c4f49e7c5af7370d89dadf32a6007527f1"
+    },
+    {
+      "file": "images/anatomia/responsive/extension-triceps-v1-1536.webp",
+      "bytes": 43796,
+      "sha256": "551c0473e60561903368b148aa10cc1c6a0b984425b8a242fdf4d584b5f6a451"
+    },
+    {
+      "file": "images/anatomia/responsive/extension-triceps-v1-160.webp",
+      "bytes": 1586,
+      "sha256": "04b17261f98c6c0d653c1005a56f4eeb73a92a38a9adf8771983a4e6d0b4cbf0"
+    },
+    {
+      "file": "images/anatomia/responsive/extension-triceps-v1-480.webp",
+      "bytes": 6908,
+      "sha256": "ab6a6a9b8bf8b5727a69e8a6c348ac01f9aa722255de4cfc425e0f2dfc591a2a"
+    },
+    {
+      "file": "images/anatomia/responsive/extension-triceps-v1-960.webp",
+      "bytes": 17946,
+      "sha256": "377e08f06f4d0f9972287dc6c72e77bd9f88aecf3b0de2a816f3f8ff0739f053"
+    },
+    {
+      "file": "images/anatomia/responsive/flexiones-v1-1536.webp",
+      "bytes": 63772,
+      "sha256": "8a15288079c8a26594531373e3917de0790121f11ba5840670aefb85d7246021"
+    },
+    {
+      "file": "images/anatomia/responsive/flexiones-v1-160.webp",
+      "bytes": 1796,
+      "sha256": "a13df1e50713a2cdc937d7d8d2efdf46ce41965dbfcc49b44cbe02a2351d760c"
+    },
+    {
+      "file": "images/anatomia/responsive/flexiones-v1-480.webp",
+      "bytes": 8792,
+      "sha256": "022dbb82e320539255f127c1e03eb9c147e1d323c090224e99a90e3f44ef5352"
+    },
+    {
+      "file": "images/anatomia/responsive/flexiones-v1-960.webp",
+      "bytes": 26280,
+      "sha256": "33cc4f626aef39f9dbd3d6aa70a0aed8e0d8312bb8ff474ce792383935894ac9"
+    },
+    {
+      "file": "images/anatomia/responsive/hip-thrust-v1-1536.webp",
+      "bytes": 87876,
+      "sha256": "47523b2ad072bc6ecd07158e8ba0a8f52dd08de4001d3581394c71a44c281845"
+    },
+    {
+      "file": "images/anatomia/responsive/hip-thrust-v1-160.webp",
+      "bytes": 2520,
+      "sha256": "99c3fc2b67feb576cc7549d8e56d063f28597b09c657b860a22625eb8b9c1b9e"
+    },
+    {
+      "file": "images/anatomia/responsive/hip-thrust-v1-480.webp",
+      "bytes": 11258,
+      "sha256": "0d39ad127e8a404f4e9f110d4c56a609c2365e9f9b1f47e62fcc1597232d313b"
+    },
+    {
+      "file": "images/anatomia/responsive/hip-thrust-v1-960.webp",
+      "bytes": 33200,
+      "sha256": "0d1b4afc0dccad0e5aad8f815a121896b3bd37756a3e73f93deac2af71d2706e"
+    },
+    {
+      "file": "images/anatomia/responsive/jalon-pecho-v1-1536.webp",
+      "bytes": 96728,
+      "sha256": "2194b25bdf8f2a2b74cb777f5fe851c02104de5ed42a5bec0a3651d3fcf29fc9"
+    },
+    {
+      "file": "images/anatomia/responsive/jalon-pecho-v1-160.webp",
+      "bytes": 2924,
+      "sha256": "50752ceedd005d2eb5ae9fa3e185d136cb6e8a914be1afad2da3ffef4ff96f9a"
+    },
+    {
+      "file": "images/anatomia/responsive/jalon-pecho-v1-480.webp",
+      "bytes": 13004,
+      "sha256": "1e8a9c5e40f5b3a02f37684a5d6e00eee5df249758e1473ffbb1beeaf17b6463"
+    },
+    {
+      "file": "images/anatomia/responsive/jalon-pecho-v1-960.webp",
+      "bytes": 36306,
+      "sha256": "3ec5d8b5efb2ce373f1d348fa58362c003f84aca87683cb6d39be5b1d212ae81"
+    },
+    {
+      "file": "images/anatomia/responsive/peso-muerto-rumano-v1-1536.webp",
+      "bytes": 70136,
+      "sha256": "1019d3255d1a59c80501fb5948787ee770cefec50e523ffd607854d02b08dfe3"
+    },
+    {
+      "file": "images/anatomia/responsive/peso-muerto-rumano-v1-160.webp",
+      "bytes": 2220,
+      "sha256": "7e33ecd716b9066b2ab8d3dc32cb58a14250757b8273f398f9f7741cf61e08fa"
+    },
+    {
+      "file": "images/anatomia/responsive/peso-muerto-rumano-v1-480.webp",
+      "bytes": 10054,
+      "sha256": "d2ec6e4ce9b01abc6c5d969caae0cc2fc9c1c2a40bc5d4c1cc6705ea3098516a"
+    },
+    {
+      "file": "images/anatomia/responsive/peso-muerto-rumano-v1-960.webp",
+      "bytes": 29854,
+      "sha256": "67890652fbf1fef7c083d3126c419d3a3ed5c260fcbdb6d28df91b42be546570"
+    },
+    {
+      "file": "images/anatomia/responsive/plancha-lateral-v1-1536.webp",
+      "bytes": 44988,
+      "sha256": "79662c87d98ef7b05a637e72865199e4a17235208881ae13fbabbf2b20457aff"
+    },
+    {
+      "file": "images/anatomia/responsive/plancha-lateral-v1-160.webp",
+      "bytes": 1514,
+      "sha256": "4cbd316a1fb42815643ba64108268d9dc6580576ef8ac4b08995f6c81c9f3528"
+    },
+    {
+      "file": "images/anatomia/responsive/plancha-lateral-v1-480.webp",
+      "bytes": 6632,
+      "sha256": "a959257294a58c52b01308cd0446c80ddfe49abb148d54f96e857ec80e3fa9c1"
+    },
+    {
+      "file": "images/anatomia/responsive/plancha-lateral-v1-960.webp",
+      "bytes": 18804,
+      "sha256": "871ceb5fe311b70d0ef1a281cf385e5bd372d3199239f8253769ec9fae3c7cf1"
+    },
+    {
+      "file": "images/anatomia/responsive/plancha-v1-1536.webp",
+      "bytes": 36836,
+      "sha256": "a367d74412146a1407b925d6a7d52299c65107309250cda2f8de65c4bccffbe8"
+    },
+    {
+      "file": "images/anatomia/responsive/plancha-v1-160.webp",
+      "bytes": 1346,
+      "sha256": "e7f800afa5ebb9af685f7c5768dda58a59c5ec4c7fc93ffdfb30e758edfbdd10"
+    },
+    {
+      "file": "images/anatomia/responsive/plancha-v1-480.webp",
+      "bytes": 5682,
+      "sha256": "cd83134775901fd1c37c7ac60a16bf6bd07b5fa9f11528edb7a16b841f628f88"
+    },
+    {
+      "file": "images/anatomia/responsive/plancha-v1-960.webp",
+      "bytes": 15610,
+      "sha256": "f39fa9bec5d2cbd8f18df40c775b8269d226d2a0799431618600f0dae1ef735e"
+    },
+    {
+      "file": "images/anatomia/responsive/press-banca-v1-1536.webp",
+      "bytes": 91068,
+      "sha256": "814da554668a11a31e32f244e5603813d2675ed094e801f05cb6087f2a5cba55"
+    },
+    {
+      "file": "images/anatomia/responsive/press-banca-v1-160.webp",
+      "bytes": 3184,
+      "sha256": "356cae81ac2f044eb1fe2bb759eaefe07e36aabc6045fc60597526e97a90c005"
+    },
+    {
+      "file": "images/anatomia/responsive/press-banca-v1-480.webp",
+      "bytes": 14112,
+      "sha256": "4dae10450daa54cc42492530c7bfe2a34caadb08bdfe6a51fcd5e9a02e80ebca"
+    },
+    {
+      "file": "images/anatomia/responsive/press-banca-v1-960.webp",
+      "bytes": 37312,
+      "sha256": "946d0a526513aab5e89643d861ccbfb2248987d2f8d6d5aeaba8f6f5a4cdbb1c"
+    },
+    {
+      "file": "images/anatomia/responsive/press-hombros-v1-1536.webp",
+      "bytes": 61298,
+      "sha256": "73215de6317019c505031b82447fa22b8f8aeffb15fdf9e0be029bb3ab8fda40"
+    },
+    {
+      "file": "images/anatomia/responsive/press-hombros-v1-160.webp",
+      "bytes": 2060,
+      "sha256": "8bfcca4741ea613d5933272eebda61fe89bb9e2de212c0dc346352f18a816089"
+    },
+    {
+      "file": "images/anatomia/responsive/press-hombros-v1-480.webp",
+      "bytes": 9226,
+      "sha256": "04753615e5992644a8bb6131c8466b3eaebd510a24f2ac8212d691e0d2b9911b"
+    },
+    {
+      "file": "images/anatomia/responsive/press-hombros-v1-960.webp",
+      "bytes": 24840,
+      "sha256": "57f6ffbca225dabf222b2a170a305efcd9076d01b63974ccb8d92e046244b620"
+    },
+    {
+      "file": "images/anatomia/responsive/puente-gluteos-v1-1536.webp",
+      "bytes": 46590,
+      "sha256": "defc70b42166eccff8ca778c161a8ae9b740dfc5ff3a6542b10a4c893453361f"
+    },
+    {
+      "file": "images/anatomia/responsive/puente-gluteos-v1-160.webp",
+      "bytes": 1568,
+      "sha256": "4a71e009b7aec360123f6a1bf8375e9015fd36370a7324af4d643879e3f4652b"
+    },
+    {
+      "file": "images/anatomia/responsive/puente-gluteos-v1-480.webp",
+      "bytes": 6912,
+      "sha256": "416068fa1b31290be47007f54c143ea2c71626fd683ce37ee53df6593ba52cfd"
+    },
+    {
+      "file": "images/anatomia/responsive/puente-gluteos-v1-960.webp",
+      "bytes": 19392,
+      "sha256": "def2d961dcb1bda450f5b8549a24eb4cedff46dc20e7bdbed37f3376abbf12b9"
+    },
+    {
+      "file": "images/anatomia/responsive/remo-mancuerna-v1-1536.webp",
+      "bytes": 95366,
+      "sha256": "0a1fea2fdd7c2a653d76338eda73b86d0c22ede46a0c41d4b311624d1e0ad181"
+    },
+    {
+      "file": "images/anatomia/responsive/remo-mancuerna-v1-160.webp",
+      "bytes": 3318,
+      "sha256": "b57db47bba0d30c83ad968f37e650b5275ecc2f1e24c836a36cfe063e3c94c4d"
+    },
+    {
+      "file": "images/anatomia/responsive/remo-mancuerna-v1-480.webp",
+      "bytes": 13750,
+      "sha256": "fb00c0e9ba06858d2ab4abda6edf208ba30cc53d61008fce315f0b855eb878e5"
+    },
+    {
+      "file": "images/anatomia/responsive/remo-mancuerna-v1-960.webp",
+      "bytes": 36722,
+      "sha256": "dabdb99b43a6b3c6adfc857aa87ed30d1cbb0f3334e8684014d1013188bce07c"
+    },
+    {
+      "file": "images/anatomia/responsive/sentadilla-v1-1536.webp",
+      "bytes": 71130,
+      "sha256": "37b159f574df515c9c396367446a8f0e81729956a1815b4106d8b71c1c06e44f"
+    },
+    {
+      "file": "images/anatomia/responsive/sentadilla-v1-160.webp",
+      "bytes": 2160,
+      "sha256": "834b3b1772e01ffa881b7c096baee499eca74675a6b5cf1e4d5fba12c8997e64"
+    },
+    {
+      "file": "images/anatomia/responsive/sentadilla-v1-480.webp",
+      "bytes": 10106,
+      "sha256": "b6966aece8976ac294c71bec5f45c61b3822befe88434af50009a77e62639725"
+    },
+    {
+      "file": "images/anatomia/responsive/sentadilla-v1-960.webp",
+      "bytes": 29796,
+      "sha256": "bd5a3cc6b62953f8533b13dd8df0607daae3a722c601e1b4119ea7f11793d7f9"
+    },
+    {
+      "file": "images/anatomia/responsive/zancadas-v1-1536.webp",
+      "bytes": 59068,
+      "sha256": "fa62c91463f932bd110dc646ff9967c56d4566dccf4dada6ddbb2abb5e5eed3c"
+    },
+    {
+      "file": "images/anatomia/responsive/zancadas-v1-160.webp",
+      "bytes": 1924,
+      "sha256": "1ad46cd2d8fd7c67f254e7c83759746806e48166736abe500c51691389f1add4"
+    },
+    {
+      "file": "images/anatomia/responsive/zancadas-v1-480.webp",
+      "bytes": 8990,
+      "sha256": "f3af672bfbbb03781f34d5595f91bd6fe0693ef506f948372f16b226491c29d0"
+    },
+    {
+      "file": "images/anatomia/responsive/zancadas-v1-960.webp",
+      "bytes": 24886,
+      "sha256": "625aa202907641f8fc6875dd8c833eb55d1786bbe2a4c3fc32c84b382d79f6c9"
+    },
+    {
+      "file": "images/anatomia/sentadilla-v1.png",
+      "bytes": 1555648,
+      "sha256": "8322f8af5aad5e50a6416257b52e365b6e44671c99abe90ed368ed235ae38fa9"
+    },
+    {
+      "file": "images/anatomia/zancadas-v1.png",
+      "bytes": 1473207,
+      "sha256": "6816253a867fe4a7a55e24860a3ba0a552a97560d314f61b950e1343bb45ddd8"
+    },
+    {
+      "file": "images/brazos.svg",
+      "bytes": 818,
+      "sha256": "23d2d1687cfec98e68cebce213a8f7ab7b32164d63f55780c1e109fd833ab936"
+    },
+    {
+      "file": "images/core.svg",
+      "bytes": 784,
+      "sha256": "7f5ee57980dd108341ee665ed1c264ccb5f8ad2dc5f9c0a566f1b4ea90b77ab7"
+    },
+    {
+      "file": "images/espalda.svg",
+      "bytes": 801,
+      "sha256": "411d9f24534107b68ac25e15a03d59c50b3dee089fcc133f78e64f10cdc1c4e6"
+    },
+    {
+      "file": "images/glúteos.svg",
+      "bytes": 793,
+      "sha256": "e2bc7dcb0d6669a2c3bdfb306d1cba5d0bc53c93aa15374feb15983aae423c12"
+    },
+    {
+      "file": "images/hombros.svg",
+      "bytes": 816,
+      "sha256": "b616b38a4fbf7c71d2b3b894c2f9333e57a6868ec0d499e1ac27ed4f57de3b91"
+    },
+    {
+      "file": "images/pecho.svg",
+      "bytes": 785,
+      "sha256": "89b5cd65c6eb3ec3841cbebb2415f7ccc0cce64b8a6d687abf1ec25371462932"
+    },
+    {
+      "file": "images/piernas.svg",
+      "bytes": 801,
+      "sha256": "1797191a32a091f3a458cb594f962a2abfaf10f626822a943710f3e9216a319b"
+    },
+    {
+      "file": "index.html",
+      "bytes": 2200,
+      "sha256": "02d80031bdcefd2c52aa23c8cbdbcc6b624bd4cda8d3b60259ee114f45c53680"
+    },
+    {
+      "file": "robots.txt",
+      "bytes": 81,
+      "sha256": "8d0afcbf2e0fd2c5cf5bf900087774cd964d9398d16e0c94b531e1356c94d3ed"
+    },
+    {
+      "file": "series-alerts/worker.js",
+      "bytes": 562,
+      "sha256": "4237f019772763f71875b6fd520303714e315cfa7f995d0bf4fcee9ea5b800f4"
+    },
+    {
+      "file": "sitemap.xml",
+      "bytes": 179,
+      "sha256": "e674e96fb2385cf0313744ca2541587b7a6ffb90e6b38faf82547bd9ba20256a"
+    },
+    {
+      "file": "social-preview.jpg",
+      "bytes": 53962,
+      "sha256": "2eed64623528441f5139236d076b62ae7a2a37e51f6c67e037ff80ad50527fbb"
+    },
+    {
+      "file": "sw.js",
+      "bytes": 21080,
+      "sha256": "aabb03d607e57b4b61642933f75a366f9b0d0ee11441367f6e2ce3aa6485487d"
+    }
+  ]
+}

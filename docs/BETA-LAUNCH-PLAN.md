@@ -79,3 +79,8 @@ El [paquete de revisión y observación](review-kit/README.md) convierte los gat
 ### MR-S5 — Informe técnico mínimo para incidencias (local, 14 de diciembre de 2026)
 
 [Revisión y descarga sin copiar entrenamientos](SUPPORT-DIAGNOSTICS.md): estados permitidos de edición/compatibilidad/lectura/guardado, sin contenido de colecciones, URLs, credenciales o envío automático. Cancelar/Escape, descarga exacta de la revisión, consulta y offline preparado; Live no inspeccionado se identifica como desconocido. No es respaldo ni certificación de integridad. Aporta preparación técnica de S7/G1; responsable, canal operado y políticas de adjuntos siguen pendientes. Datos existentes conservados, sin publicación, prueba guiada y gates humanos abiertos.
+
+
+## Entrega preparada de R4/R5 y orden de R7
+
+[Inventario de 20 fichas, matriz canónica de 140 áreas, aceptación y propuestas de operación](PROFESSIONAL-HANDOFF.md). Las plantillas siguen vacías y pendientes; no hay canal creado, contratos o participantes invitados. [R1/R2 y preparación R3](TECHNICAL-RELEASE-GATE.md) son cierre técnico local, no aprobación de beta. La prueba personal de la propietaria permanece al final de la preparación; no se solicita ahora.

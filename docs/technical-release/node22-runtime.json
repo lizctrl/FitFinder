@@ -29,5 +29,6 @@
     "runtime": "25.8.1",
     "result": "rejected",
     "receipt": "failed/preflight"
-  }
+  },
+  "fullGateEvidence": "first-full-gate.json; final candidate receipt is validation-results/release/report.json"
 }
