@@ -236,3 +236,8 @@ Implementado localmente: reintento explícito de favoritos, rutinas y perfil/his
 ### MR2.10 — Recarga explícita protegida dentro de Edición (local)
 
 [Revisión de memoria pendiente](PENDING-RELOAD-REVIEW.md): el control de recarga del diálogo consulta las cuatro colecciones y, ante pendientes, muestra conservar/respaldar/Live/descarte explícito antes de recargar. Mantiene aviso nativo y salida deliberada de un conflicto; no altera datos al revisar. Sin formatos nuevos ni publicación. Prueba guiada y gates humanos pendientes.
+
+
+### MR2.11 — Importación independiente revisada (local)
+
+[Perfil y sesiones con confirmación](TRAINING-IMPORT-REVIEW.md): seleccionar un archivo v1 ya no escribe; muestra cantidades, tratamiento del perfil y conflictos reutilizados. Cancelar/Escape, revisión vigente tras editar, guardas existentes y cuota recuperable. Conserva formatos y políticas de combinación, sin tocar rutinas/favoritos/Live. Módulo diferido incluido offline; sin publicación. Prueba guiada y gates humanos pendientes.

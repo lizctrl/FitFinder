@@ -275,6 +275,7 @@ test('historial por ejercicio filtra, pagina, conserva los valores y recarga', a
   }));
   await page.locator('summary').filter({ hasText: 'Privacidad y datos de entrenamiento' }).click();
   await page.locator('.hub-import').setInputFiles({ name: 'sesiones-qa.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ version: 1, preferences: null, sessions })) });
+  await page.getByRole('button', { name: 'Añadir perfil y sesiones', exact: true }).click();
   const select = history.getByRole('combobox', { name: 'Ejercicio del historial', exact: true });
   await select.selectOption({ label: 'Sentadilla' });
   await expect(history.locator('tbody tr')).toHaveCount(10);
@@ -304,6 +305,7 @@ test('corrección de registro permite cancelar, guardar, deshacer y conservar ot
   await page.locator('summary').filter({ hasText: 'Privacidad y datos de entrenamiento' }).click();
   const data = { version: 1, preferences: null, sessions: [{ id: 'correction-qa', date: '2026-11-12', name: 'Corrección QA', minutes: 20, items: [{ exerciseId: 'ex-01', sets: 3, reps: 12, loadKg: 0 }, { exerciseId: 'ex-18', sets: 2, reps: 30, loadKg: 0 }] }] };
   await page.locator('.hub-import').setInputFiles({ name: 'correccion-qa.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data)) });
+  await page.getByRole('button', { name: 'Añadir perfil y sesiones', exact: true }).click();
   const history = page.locator('.hub-progress');
   const select = history.getByRole('combobox', { name: 'Ejercicio del historial', exact: true });
   await select.selectOption({ label: 'Sentadilla' });

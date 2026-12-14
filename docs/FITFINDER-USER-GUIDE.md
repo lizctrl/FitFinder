@@ -325,6 +325,8 @@ Si se divide una copia grande, descarga y conserva **todas las partes**, y selec
 
 En **Mi espacio → Privacidad y datos de entrenamiento**, **Exportar perfil y sesiones / Importar perfil y sesiones** trabaja con esa parte de la información; no sustituye la copia integral de rutinas/favoritos. **Borrar perfil y sesiones** abre una confirmación. No se ejecutaron acciones de borrado durante esta revisión.
 
+**Actualización local MR2.11, todavía sin publicar (14 de diciembre de 2026):** al seleccionar un archivo de perfil y sesiones, revisa «Revisa perfil y sesiones». Comprueba las cantidades, el perfil que se conservará y las sesiones con diferencias. Pulsa «Añadir perfil y sesiones» para importar o «Cancelar importación» para mantener todo sin cambios. Seleccionar el archivo ya no guarda automáticamente. [Detalles y pruebas locales](TRAINING-IMPORT-REVIEW.md).
+
 ![Privacidad y exportación parcial](user-guide-images/30-privacidad.jpg)
 
 ## 12. Uso sin conexión

@@ -23,6 +23,7 @@ async function seed(page: import('@playwright/test').Page, count = 36) {
   await expect(page.locator('.ff-progress')).toBeVisible();
   await page.locator('summary').filter({ hasText: 'Privacidad y datos de entrenamiento' }).click();
   await page.locator('.hub-import').setInputFiles({ name: 'quality.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ version: 1, preferences: null, sessions: fixture(count) })) });
+  await page.getByRole('button', { name: 'Añadir perfil y sesiones', exact: true }).click();
   await expect(page.locator('.ff-progress [data-metric="sessions"] strong')).not.toHaveText('0');
 }
 

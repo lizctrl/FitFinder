@@ -28,6 +28,7 @@ async function openHome(page: Page) {
 async function importSessions(page: Page, sessions: Session[] = fixture()) {
   await page.locator('summary').filter({ hasText: 'Privacidad y datos de entrenamiento' }).click();
   await page.locator('.hub-import').setInputFiles({ name: 'progress-qa.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ version: 1, preferences: null, sessions })) });
+  await page.getByRole('button', { name: 'Añadir perfil y sesiones', exact: true }).click();
   await expect(progress(page).locator('[data-metric="sessions"] > strong')).not.toHaveText('0');
 }
 async function metric(page: Page, key: string, expected: number) {

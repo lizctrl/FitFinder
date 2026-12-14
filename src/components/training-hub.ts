@@ -348,18 +348,21 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     const link = document.createElement('a'); link.href = url; link.download = `fitfinder-entrenamiento-${localDate()}.json`; link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
+  let importer: Promise<ReturnType<typeof import('./training-import-review')['createTrainingImportReview']>> | undefined;
+  let importRequest = 0;
   container.querySelector<HTMLInputElement>('.hub-import')!.addEventListener('change', async event => {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-    if (!file) return;
+    const input = event.target as HTMLInputElement, file = input.files?.[0], request = ++importRequest;
     const importStatus = container.querySelector<HTMLElement>('.hub-import-status')!;
-    input.removeAttribute('aria-invalid');
-    if (file.size > 16 * 1024 * 1024) { input.setAttribute('aria-invalid', 'true'); importStatus.textContent = 'El archivo debe ocupar hasta 16 MB. Para historiales mayores usa el respaldo integral por partes.'; input.value = ''; return; }
+    if (!file && !importer) return;
+    importStatus.textContent = 'Abriendo revisión de importación…';
     try {
-      if (!training.importData(JSON.parse(await file.text()))) { importStatus.textContent = training.warning || 'No pudimos importar ese archivo. Revisa su formato y contenido.'; input.value = ''; return; }
-      fillProfile(); refresh(); importStatus.textContent = training.warning || 'Datos importados.';
-    } catch { input.setAttribute('aria-invalid', 'true'); importStatus.textContent = 'No pudimos importar ese archivo. Revisa su formato y contenido.'; }
-    input.value = '';
+      importer ??= import('./training-import-review').then(({ createTrainingImportReview }) => {
+        const host = document.createElement('div'); importStatus.after(host);
+        return createTrainingImportReview(host, input, importStatus, training, catalogue.map(ex => ex.id), () => { fillProfile(); refresh(); });
+      }).catch(error => { importer = undefined; throw error; });
+      const panel = await importer; if (request !== importRequest) return;
+      await panel.select(file);
+    } catch { if (request === importRequest) { importStatus.textContent = 'No pudimos abrir la revisión. Vuelve a seleccionar el archivo para reintentar. No se añadió ningún dato.'; input.value = ''; } }
   });
   container.querySelector('.hub-delete')!.addEventListener('click', () => {
     if (training.forget()) { fillProfile(); refresh(); feedback.textContent = 'Perfil y sesiones borrados.'; }
