@@ -1,0 +1,33 @@
+{
+  "reviewDate": "2026-12-14",
+  "runtime": "Node.js v22.24.0",
+  "npm": "10.9.9",
+  "platform": "darwin-arm64",
+  "archive": "node-v22.24.0-darwin-arm64.tar.gz",
+  "archiveUrl": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-arm64.tar.gz",
+  "checksumsUrl": "https://nodejs.org/dist/latest-v22.x/SHASUMS256.txt",
+  "sha256": "3c50870c74752340f1413be9b5005f1b1d71dbbe8e1a890a9425568614a75b5b",
+  "globalRuntimeModified": false,
+  "installation": {
+    "command": "npm ci --cache <temporary-cache> --registry=https://registry.npmjs.org --no-audit --no-fund",
+    "packagesAdded": 42,
+    "lockUnchanged": true,
+    "lockSha256": "0e8436b75663c5c3c5c2ecdc7ea56e98372410f82a9685a60bbefe040a8ce4e3"
+  },
+  "preliminaryChecks": {
+    "unitPassed": 296,
+    "unitFailed": 0,
+    "securityKnownVulnerabilities": 0,
+    "build": "passed",
+    "resourceJsGzip": 49747,
+    "resourceCssGzip": 21942,
+    "artifactCount": 163,
+    "artifactFingerprint": "d83de2b0549928c51adafb57ba686aff3f7c574cb6991156b50d5c8ee8763e94",
+    "fullGate": "not yet run on committed implementation; see final receipt"
+  },
+  "wrongRuntimeTest": {
+    "runtime": "25.8.1",
+    "result": "rejected",
+    "receipt": "failed/preflight"
+  }
+}

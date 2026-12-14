@@ -1,0 +1,26 @@
+{
+  "reviewDate": "2026-12-14",
+  "readOnly": true,
+  "main": {
+    "http": 200,
+    "sha": "817cd52ef6b9c9e1632e07034a7e0c7918b6c490",
+    "url": "https://github.com/lizctrl/FitFinder/commit/817cd52ef6b9c9e1632e07034a7e0c7918b6c490"
+  },
+  "latestActions": {
+    "http": 200,
+    "id": 48866305167,
+    "name": "Validate FitFinder",
+    "headSha": "817cd52ef6b9c9e1632e07034a7e0c7918b6c490",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/lizctrl/FitFinder/actions/runs/48866305167",
+    "createdAt": "2026-12-11T20:12:17Z",
+    "updatedAt": "2026-12-11T20:19:03Z"
+  },
+  "branchProtection": {
+    "http": 403,
+    "meaning": "Not verifiable with this API response; not evidence that protection is absent"
+  },
+  "credentialMaterialStored": false,
+  "mutations": []
+}

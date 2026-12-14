@@ -1,0 +1,39 @@
+{
+  "reviewDate": "2026-12-14",
+  "timezone": "America/Costa_Rica",
+  "method": "Authenticated browser, read-only overview and build settings; no Save, deployment or rollback action",
+  "project": "https://vercel.com/virtual-buddy/fit-finder",
+  "currentProduction": {
+    "deployment": "GpG9UjsuVVu6mKKf9zMSPs5Qvfeq",
+    "url": "https://vercel.com/virtual-buddy/fit-finder/GpG9UjsuVVu6mKKf9zMSPs5Qvfeq",
+    "host": "fit-finder-222iivpzz-virtual-buddy.vercel.app",
+    "alias": "https://fit-finder-coral.vercel.app/",
+    "status": "Ready",
+    "branch": "main",
+    "commit": "817cd52ef6b9c9e1632e07034a7e0c7918b6c490",
+    "createdDateDisplayed": "Dec 11",
+    "nodeVersionDisplayed": "22.x",
+    "buildCommandDisplayed": "npm test && npm run build",
+    "installCommandDisplayed": "npm ci"
+  },
+  "projectSettings": {
+    "nodeVersionDisplayed": "26.x",
+    "framework": "Vite",
+    "buildCommandOverride": false,
+    "installCommandOverride": false,
+    "outputDirectory": "dist",
+    "outputDirectoryOverride": true,
+    "rootDirectory": "",
+    "ignoredBuildStep": "Automatic",
+    "deploymentChecksDisplayed": "No checks configured",
+    "onDemandConcurrentBuilds": "Disabled",
+    "productionPriority": "Enabled"
+  },
+  "findings": [
+    "Project Node setting differs from deployed Node 22. Verify and align effective Node 22 before a future authorized publication; no remote change made.",
+    "No deployment promotion checks configured. Repository CI success is not demonstrated as a prerequisite for Vercel promotion.",
+    "Package/configuration precedence for a future candidate must be confirmed in its build logs; the existing deployment is not that candidate."
+  ],
+  "environmentValuesInspected": false,
+  "mutations": []
+}

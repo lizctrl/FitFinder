@@ -14,7 +14,10 @@
     "test:performance": "npm run build && playwright test --config=playwright.performance.config.ts",
     "review:build": "node scripts/build-review-kit.mjs",
     "review:check": "node scripts/build-review-kit.mjs --check",
-    "check:security": "npm audit --include=dev --audit-level=moderate --registry=https://registry.npmjs.org"
+    "check:security": "npm audit --include=dev --audit-level=moderate --registry=https://registry.npmjs.org",
+    "check:artifacts": "node scripts/check-build-artifacts.mjs",
+    "validate:build": "node scripts/validate-release.mjs --build",
+    "validate:release": "node scripts/validate-release.mjs"
   },
   "dependencies": {
     "jspdf": "^4.2.1",

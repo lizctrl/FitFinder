@@ -16,13 +16,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Audit dependencies before validation
-        run: npm run check:security
-      - run: npm test
       - run: npx playwright install --with-deps chromium webkit
-      - run: npm run test:e2e
-      - run: npm run check:resources
-      - run: npx playwright test --config=playwright.performance.config.ts
+      - name: Consolidated release validation (Node 22)
+        run: npm run validate:release
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-validation
+          path: validation-results/release/
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:
