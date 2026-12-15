@@ -1,114 +1,193 @@
 # FitFinder — revisión consolidada de lanzamiento
 
-> **15 de diciembre — R4/R5:** [hoja de asignación, entrega al profesional, plantilla de incidencias y ejercicio de escritorio sintético](PROFESSIONAL-HANDOFF.md#hoja-operativa-r4r5--preparación-del-15-de-diciembre) preparados. Sin responsable/revisor/canal activados; las 140 áreas siguen pendientes. R7 permanece al final.
-**14 de diciembre de 2026 · revisión local sobre `530c99d`. Sin publicación.**
+**Corte del 15 de diciembre de 2026, sobre `52ffaf0` (identidad completa en [evidencia](release-readiness/audit-2026-12-15.json)). Sin publicación.** Sustituye el diagnóstico operativo del corte `530c99d`; las evidencias históricas conservan su fecha. [MASTER-ROADMAP](MASTER-ROADMAP.md) gobierna las prioridades, no este informe como otra cola de funcionalidades.
 
-La aplicación tiene un circuito amplio y funcional para organizar planes, entrenar, registrar lo realizado y consultar progreso. La evidencia técnica es sólida dentro de los escenarios probados. **No hay todavía evidencia suficiente para declarar abierta una beta ni un lanzamiento comercial.** No se pide realizar la prueba guiada ahora: por decisión de la propietaria, será el **último paso de preparación contigo**.
+**Dictamen:** el alcance original de exploración, favoritos y rutinas está cubierto. FitFinder es hoy una web de entrenamiento de fuerza en español, con planificación, registro y progreso locales. Tiene más alcance que el encargo original, pero no acredita todavía preparación para beta abierta o venta. Su principal trabajo restante es verificar la entrega real y cerrar contenido/operación/validación humana; no construir otro dashboard.
 
-Este informe reúne el estado actual; [MASTER-ROADMAP](MASTER-ROADMAP.md) sigue gobernando prioridades. Los documentos de cada etapa conservan su alcance histórico, sin convertir pruebas automáticas en aceptación humana.
+## Versiones, método y evidencia nueva
 
-## Actualización de cierre técnico Node 22 (posterior al corte inicial)
-
-[Cierre técnico, puerta reproducible, procedimiento y estado R1–R8](TECHNICAL-RELEASE-GATE.md). Primera ejecución nueva completa sobre `59b8960`: Node 22.24.0, 296 pruebas de lógica, 497 E2E correctas y una omitida, seis muestras de rendimiento. El candidato final se identifica y valida por su recibo local `validation-results/release/report.json`; no se atribuye a producción. Los resultados Node 25 del informe inicial de abajo son históricos y no sustituyen esa evidencia.
-
-R1/R2 cuentan ahora con instalación reproducible, puerta consolidada y control de artefactos. R3 ya tiene consultas remotas reales: main y producción `817cd52`, Actions satisfactorio; La consulta inicial mostró un desajuste Node 26/22 y ausencia de checks. En el paso R3 posterior autorizado, se guardaron Node 22.x y el check GitHub `validate` bloqueante para Production, persistentes tras recarga; [evidencia](technical-release/vercel-r3-settings.json). No hubo publicación: sigue pendiente demostrar el ciclo de promoción, SHA y runtime del despliegue real con autorización. R4/R5 tienen [material de entrega](PROFESSIONAL-HANDOFF.md), sin revisor/canal operado; R6 conserva exclusiones; R7 sigue al final; R8 diferido.
-
-## Decisiones separadas
-
-| Objetivo | Dictamen actual | Qué falta para avanzar |
+| Ámbito | Estado comprobado el 15 de diciembre | Límite |
 | --- | --- | --- |
-| Continuar preparando localmente | Disponible | Conservar este corte y cerrar los pendientes verificables; no añadir módulos comerciales por defecto |
-| Publicar los cambios acumulados | Retenido, sin ejecutar | Autorización nueva; cerrar preparación remota R3 y confirmar recibo del candidato final R1/R2, con verificación/recuperación de despliegue |
-| Invitar una beta privada | No aprobada | Contenido revisado, responsables/canal y protocolo de privacidad definidos, alcance de accesibilidad aceptado y prueba guiada final completada; invitaciones autorizadas aparte |
-| Cobrar o prometer continuidad entre dispositivos | No preparado | Beta y valor demostrados, Cloud/cuentas/recuperación si se ofrecen, revisión especializada, soporte y costos autorizados |
+| Repositorio local | HEAD `52ffaf0`, árbol limpio al inicio; 36 commits posteriores al main real | Este informe añade después solo documentación/evidencia; no otro producto |
+| GitHub main | API autenticada HTTP 200: `817cd52ef6b9c9e1632e07034a7e0c7918b6c490` | No se hizo push, merge ni cambio remoto |
+| GitHub Actions | [48866305167](https://github.com/lizctrl/FitFinder/actions/runs/48866305167), success, mismo SHA `817cd52`, 11 de diciembre | Ese run no valida los 36 commits locales |
+| Vercel | Overview autenticado: `GpG9UjsuVVu6mKKf9zMSPs5Qvfeq`, Ready, fuente main `817cd52` | Ningún despliegue creado ni promovido |
+| Ajustes Vercel | Consulta nueva: Node 22.x; check GitHub `validate`, Production, menú Blocking | Configurados en el paso R3 anterior; no ciclo real de espera/fallo/éxito probado |
+| Producción HTTP | GET anónimo `/` y `/sw.js`: 200; worker105 recursos, 2.572.828 bytes, versión `7f9c9461991e9387` | Sin ejecutar scripts ni tocar datos del navegador |
+| Cabeceras producción | CSP, nosniff, referrer-policy, X-Frame-Options y Permissions-Policy ausentes en esas respuestas | El endurecimiento local aún no está publicado; ausencia no prueba explotación |
+| IA publicada | GET `/api/workout`: HTTP200, `configured:false`; sin POST ni llamada a modelo | La pasarela generativa no está configurada en producción; no se evaluó calidad de un modelo |
+| Paquete profesional | `review:check` ejecutado de nuevo con Node 22: vigente; 20 fichas, 140 áreas pendientes | No dictamen humano ni observaciones de participantes |
+| Dependencias | `check:security` ejecutado de nuevo: 0 vulnerabilidades conocidas reportadas, desarrollo incluido | No pentest ni garantía frente a vulnerabilidades desconocidas |
+| Recursos/integridad | Controles reejecutados sobre dist existente: 163 archivos íntegros, 125 offline | Sin recompilar; no es recibo nuevo de release del HEAD documental |
 
-La prueba guiada aplazada no impide seguir con la preparación técnica o la documentación. Sigue siendo una evidencia humana pendiente para beta; no se omite ni se sustituye por otra prueba automática. Esta revisión no autoriza publicación, invitaciones, grabaciones, contratación, cobros o servicios de IA.
+[Evidencia consolidada nueva, SHA, commits, consultas y recibo anterior](release-readiness/audit-2026-12-15.json). No contiene credenciales ni respaldos personales. Consultas de GitHub usaron autenticación existente sin guardar tokens. Protección de main devuelve 403: **no verificable**, no equivale a desprotegida. Vercel se consultó sin Save, Redeploy, Promote o cambios de entorno. El endpoint GET de capacidad IA se consultó sin enviar prompts: devolvió `configured:false`. La interfaz publicada y sus capturas están documentadas en la [guía del 11 de diciembre](FITFINDER-USER-GUIDE.md); no se las presenta como un recorrido nuevo.
 
-## Qué versión se está revisando
+Se delegó revisión real de solo lectura de capacidades, IA/arquitectura comercial y QA/diseño. Sus conclusiones se contrastaron con fuentes y se consolidan aquí; no se añadieron agentes dentro de FitFinder. No se ejecutó la prueba guiada personal, pruebas físicas aplazadas o una batería completa redundante durante esta auditoría documental.
 
-- Fuente local: `530c99dadf8c4d7fbbaf1fedff1cc83915f01457`, árbol limpio al comenzar. Este informe añade después un commit documental, sin cambiar el producto.
-- Referencia remota **guardada localmente**: `origin/main` → `817cd52ef6b9c9e1632e07034a7e0c7918b6c490`.
-- Diferencia en ese corte: **31 commits**. No se hizo fetch ni consulta de GitHub/Vercel. La referencia guardada no acredita el estado remoto actual.
-- La [guía visual de producción](FITFINDER-USER-GUIDE.md) del 11 de diciembre identifica `817cd52`. No se reetiquetan sus capturas como versión local nueva. Los archivos `docs/releases/` contienen actas históricas, no verificaciones de esta revisión.
+## Qué se completó desde el inicio y qué sigue solo en local
 
-Inventario completo de commits y evidencia técnica en [validation.json](release-readiness/validation.json). No confundir este candidato local con lo que ve hoy alguien al abrir producción, que **no se verificó en esta revisión**.
+El encargo original era una web sin cuentas/backend para unos 20 ejercicios, búsqueda/filtros, fichas, favoritos y rutinas persistentes. Esas funciones existen; [ETAPAS](ETAPAS.md) conserva el desarrollo histórico. Se añadieron grupos, agenda, PDF, Live, historia corregible, diario/comparación, Progress y Body. El plan comercial posterior amplió la ambición: no debe confundirse con requisitos incumplidos de la web original.
 
-## Alcance acumulado, sin duplicar funcionalidades
-
-| Bloque | Commits del corte | Resultado verificable y límite |
+| Entrega comprobable | Commit de referencia | Publicación |
 | --- | --- | --- |
-| Guía, primera sesión y contenido | 4 | Entrada simplificada, técnica/material antes de preparar y aclaraciones editoriales. Sin dictamen profesional |
-| Entrenamiento Live | 7 | Referencias previas, revisión/deshacer de cambios, corrección de duración, recuperación de cancelación y reintentos de guardado. Sin prometer alarmas de fondo garantizadas |
-| Datos, portabilidad y recuperación | 11 | Copia de canceladas/originales, guardados pendientes por colección, avisos de salida, revisión de importaciones/conflictos, protección de mantenimiento/recarga, exportación y borrado revisados. Conserva límites de navegador y de recuperación |
-| Seguridad, privacidad y diagnóstico | 5 | Cabeceras locales, auditoría obligatoria configurada, fuentes locales, lectura del proveedor acotada e informe técnico mínimo. No auditoría independiente ni soporte operado |
-| Carga bajo demanda | 1 | Buscador guiado diferido con borrador y modo offline conservados |
-| Revisión de propuestas | 3 | Criterios vigentes, cancelación de espera y deshacer de ejercicios. Sin modificar planes guardados por revisar un borrador |
+| Ilustraciones/PDF y rediseño; mapa muscular accesible | `27d9f91`, `1700e69`, `17819a1`, `963abe7` | Ancestros del main `817cd52`, presentes en el alcance publicado |
+| Agenda y conexión con Mi espacio | `588a056`, `b94493f` | Publicadas en817cd52 |
+| Historial, corrección/deshacer y Progress | `4f4c4e8`, `0b2bf72`, `b7b857e` | Publicados en817cd52 |
+| Body y Signature Experience | `baa1e76`, `f5b0451` | Publicados en817cd52; sin certificar anatomía/calidad humana |
+| Respaldo integral, Live y offline opcional | `442b9bd`, `fa9a1ad`, `17bb9a6` | Publicados en817cd52 |
+| Repetir, diario, correcciones de sesión y comparar | `04a27f9`, `1a8bb9d`, `89c9e38`, `d7f8062` | Publicados en817cd52 |
+| Integridad/portabilidad y exclusión entre pestañas | `525fa49`, `abdfbe2`, `48bcf79` | Base publicada; mejoras posteriores siguen locales |
+| Segundos, cronómetro/cuenta atrás, equipo, lados, gráficas por modalidad | `4b35e13` a `a803818` | Publicados en817cd52; avisos de mejor esfuerzo |
+| Primera sesión y contenido más claros, referencias en Live, revisión/deshacer de cambios | `9d74563` a `7c13dcc`, `7e31844`, `15c61ab`, `af9b259` | Solo locales |
+| Cabeceras, auditoría obligatoria, fuentes propias y límite de respuesta de proveedor | `ac2b4e7`, `d33d5a7`, `9e5b4ba`, `e45e3c2` | Solo locales; cabeceras verificadas ausentes en producción |
+| Canceladas/originales, reintentos, guardados pendientes, conflictos, importación/borrado revisados | `5f31ccb` a `9967c05`, `4ad4823` a `2bd2383` | Solo locales; ver lista exacta de36 commits en evidencia |
+| Asistente diferido, diagnóstico mínimo, propuestas vigentes/cancelables/deshacer | `dc0a584`, `ec89b91`, `90ba8a4`, `57dfb68`, `530c99d` | Solo locales |
+| Puerta Node 22 e integridad de artefactos | `59b8960`, `e1767f3` | Solo local; último recibo completo e1767f3 |
+| R3 y entrega R4/R5 | `55f6486`, `52ffaf0` | Documentos locales; Node 22/check guardados remotamente por separado, sin publicar código |
 
-No hay cambios del lockfile respecto a la referencia guardada. Los contratos persistentes de entrenamiento y Live siguen en v1 y el respaldo integral mantiene su formato existente; **esto no es una certificación universal de rollback**. Hay cambios de comportamiento en stores y recuperación que deben verificarse durante un despliegue autorizado. No borrar claves, transformar historiales o reconstruir datos reales para publicar.
+No hay migración nueva o cambio de datos por esta auditoría. El lockfile no cambia respecto a817cd52. Mantener esquemas v1 no certifica cualquier downgrade: stores, journal y guardas evolucionaron. Revertir hosting **no restaura datos** y una pestaña vieja puede ignorar guardas nuevas.
 
-## Estado de las capacidades
+## Capacidades funcionales verificadas por implementación y evidencia existente
 
-| Capacidad | Clasificación | Evidencia y límite |
+“Disponible” describe lógica operativa en el alcance indicado; no acredita uso humano sin problemas. La [matriz de 18 etapas](MASTER-ROADMAP.md#matriz-de-cumplimiento-vigente--15-de-diciembre) clasifica el objetivo completo, que puede seguir parcial aunque una pieza sea utilizable.
+
+| Área | Qué puede hacer realmente | Parcial, pendiente o no verificado | Evidencia |
+| --- | --- | --- | --- |
+| Biblioteca | 20 ejercicios, siete grupos, búsqueda por nombre normalizado sin acentos, filtros combinables por grupo/equipo/dificultad, favoritos | Búsqueda del catálogo por subcadena, no semántica; sin ejercicios personales ni catálogo exhaustivo | `src/filter-exercises.ts`, `src/data/exercises.ts`, `src/components/filters.ts` |
+| Fichas y audiovisual | Ilustraciones IA, pasos, músculos, material y notas; aclaraciones editoriales locales | Sin biblioteca profesional de vídeos ni revisión acreditada; 140 áreas abiertas | `exercise-detail.ts`, [revisión editorial](EXERCISE-CONTENT-REVIEW-MR3.12.md), [paquete](review-kit/index.html) |
+| Atlas y Body Intelligence | Explorar regiones, relacionarlas con ejercicios y consultar actividad por grupo principal a partir del historial | No cobertura anatómica exhaustiva certificada, sensores, diagnóstico o recuperación fisiológica | `body-intelligence.ts`, `muscle-map.ts`, `src/data/muscle-map.ts` |
+| Rutinas/grupos | Crear/editar/reordenar/duplicar planes; pequeños grupos por día dentro del mes; paleta/selección/arrastre y alternativas por botones | El gesto táctil físico no acreditado; no sustituye un programa periodizado | `routines-view.ts`, `routine-exercise-palette.ts`, `src/state/routines.ts` |
+| Agenda/Mi espacio | Fechas/grupos en mes y semana, preparar desde plan; perfil/preferencias opcionales | No sincronización de calendarios externos, metas con seguimiento o asistencia automática | `routine-calendar.ts`, `training-hub.ts` |
+| Propuestas/alternativas | Propuestas del catálogo según consulta, nivel/equipo/tiempo; sustituciones compatibles y revisión explícita | Reglas deterministas; no prescripción profesional ni progresión adaptativa evaluada | `src/assistant/workout-agents.ts`, `hybrid.ts` |
+| PDF | Exportación ilustrada por día/grupo | No respaldo importable ni parte garantizada de la preparación offline | `src/services/routine-pdf.ts` |
+| Live | Preparar, comenzar/pausar, series/reps/kg/segundos/lados, descanso y cronómetros; referencias previas; revisar y guardar solo completadas | Sin reconocimiento de movimientos/repeticiones; avisos fondo dependen del navegador, no alarma garantizada con app cerrada | `live-workout.ts`, `src/state/live-workout.ts`, módulos `live-*` |
+| Edición/recuperación | Sustituir/quitar con revisión y deshacer acotado; corregir duración; recuperar cancelada, reintentar guardado y repetir | No papelera ilimitada, ni recuperación universal tras perder dispositivo; reloj/series requieren confirmación | `live-cancellation.ts`, `live-duration-correction.ts`, `live-exercise-replacement.ts`, `live-replay.ts` |
+| Historial/diario | Consultar por ejercicio/sesión, corregir registros/contexto, cancelar/deshacer, comparar sesiones | Comparaciones condicionadas a datos y modalidades compatibles; no eficacia física demostrada | `exercise-history.ts`, `session-diary.ts`, `session-comparison.ts`, `series-record-editor.ts` |
+| Progress | Carga, volumen, series/reps, frecuencia, constancia, récords de carga, distribución muscular y períodos con datos reales | No objetivo personalizado con ciclo de metas; no inferir salud/recuperación de volumen o equivalencia entre modos | `progress-center.ts`, `src/assistant/progress-analytics.ts` |
+| Respaldo/importación | JSON integral y Live aparte, vista previa, combinación/conflictos, originales, partes grandes, permisos y guardados pendientes | Archivos sin cifrado de aplicación; no cuenta ni sync; conservación depende del usuario; no asumir restauración como reemplazo exacto | `src/services/storage.ts`, módulos backup/import/export, [portabilidad](DATA-PORTABILITY.md) |
+| Offline/PWA | Preparación opt-in de recursos, consulta/registro local y actualización con guardas; manifest/SW | No respaldo, Cloud o generativo offline; instalación en dispositivos físicos no acreditada; sin apps nativas iOS/Android | `src/offline/`, `public/app.webmanifest`, [modo offline](OFFLINE-READY.md) |
+| UX gráfica | Identidad verde/negro, tokens, tipografía local, tarjetas, navegación, estados vacíos, gráficos con alternativas y movimiento reducido | Coherencia visual total y claridad con usuarios no verificadas; fuentes propias aún locales | [Design System](DESIGN-SYSTEM.md), [Signature](SIGNATURE-DESIGN-SYSTEM.md), `src/styles/` |
+| Soporte/negocio | Descargar diagnóstico mínimo revisado por usuario; planes de beta/negocio y protocolo preparados | Sin canal operado, cohorte, métricas de retención, cobros, Pro o negocio validado | `support-diagnostics.ts`, [R4/R5](PROFESSIONAL-HANDOFF.md), [negocio](BUSINESS-MODEL.md) |
+
+Los nombres de componentes anteriores están bajo `src/components/` salvo ruta explícita. La existencia de módulos se contrastó con su lógica; no se identificó evidencia suficiente de botones ficticios o nuevos fallos críticos. Esto no es una certificación de ausencia de errores en todos los flujos; no se ejecutaron todos los controles de UI otra vez.
+
+## IA: capacidad real y límites
+
+| Pieza | Estado y comportamiento | Qué falta para la promesa ampliada |
 | --- | --- | --- |
-| Biblioteca, filtros, favoritos y mapa muscular | Disponible localmente / contenido parcial | 20 ejercicios y siete grupos; ilustraciones e instrucciones sin aprobación profesional firmada |
-| Rutinas, grupos, agenda mensual y PDF | Disponible localmente | Planificación flexible, no programas profesionales validados; PDF no forma parte de la descarga offline garantizada |
-| Live, series, segundos, cargas y conteo por lado | Disponible localmente | Recuperación/edición y confirmación operativas; el usuario registra lo realizado, no hay detección automática de repeticiones |
-| Historial, correcciones, Progress y Body | Disponible localmente | Cálculos basados en registros; no biometría, diagnóstico o recuperación fisiológica medida |
-| Respaldo y recuperación | Disponible con límites | Archivos privados, guardas, journal, conflictos y cuotas probados. No cuenta, cifrado de aplicación ni garantía ante pérdida del dispositivo |
-| Descarga offline | Disponible con límites | 125 recursos estáticos del build; no respalda datos, no garantiza IA/PDF remotos o avisos con app cerrada |
-| Asistente y propuestas | Local disponible; proveedor opcional no verificado en servicio real | Reglas y contrato de red probado con transportes controlados. No AI Coach autónomo ni habilitación remota por esta revisión |
-| Accesibilidad | Parcial | Teclado, foco, 320 px, alto contraste y WebKit emulado; no certificación integral ni prueba física completa |
-| Cuentas, sincronización, aplicaciones nativas y pagos | Pendientes | No ofrecerlos ni simularlos como disponibles |
-| Comprensión, retención y disposición a pagar | No verificadas | Plantillas de observación sin resultados; no usuarios o ingresos inventados |
+| Asistente local y lenguaje natural acotado | Reglas/normalización/inferencia de términos conocidos; filtra y propone ejercicios compatibles | No embeddings ni comprensión abierta; medir consultas fallidas del segmento antes de ampliar |
+| Personalización | Objetivo, tiempo, nivel y equipamiento declarados; revisión del borrador | Sin adaptación de cargas/progresión validada por resultados longitudinales |
+| “Agentes”/orquestación del código | Funciones de búsqueda/recomendación con trazas | No agentes generativos independientes ni sistema multiagente de producto operativo |
+| Pasarela opcional | POST con consulta/preferencias, token temporal, timeout, validación de IDs; fallback local ante fallo | Código probado con transportes controlados; GET público confirma `configured:false` en producción; sin evaluación real de calidad generativa |
+| Backend opcional | Bearer compartido, origen permitido, límite de entrada/respuesta y concurrencia por proceso | No identidad individual, cuotas distribuidas, corte global de gasto ni seguridad multiusuario; no abrirlo comercialmente |
+| Memoria | Historial local opcional | No memoria longitudinal generativa ni clínica; no aprendizaje automático de cada usuario |
+| Herramientas ejecutables/coach | Confirmaciones humanas para aplicar planes | Sin writes autónomos, entrenador adaptativo real, diagnóstico ni análisis generativo validado del progreso |
 
-## Evidencia de la revisión consolidada inicial (histórica; cierre Node 22 arriba)
+Fuentes: `src/assistant/orchestrator.ts`, `workout-agents.ts`, `hybrid.ts`, `server/workout.mjs`, `server/provider-response.mjs`, [arquitectura IA](AI-ARCHITECTURE.md). No se activó un proveedor ni se realizaron llamadas pagadas. Los agentes usados para esta auditoría no son una funcionalidad de la app.
 
-| Comprobación | Resultado | Procedencia y límite |
-| --- | --- | --- |
-| Pruebas de lógica | 290 correctas, 0 fallos | Reejecutadas en esta revisión con Node 25.8.1 / npm 11.11.0 |
-| TypeScript/Vite y offline | Correctos | Recompilado: 125 recursos, 2.766.143 bytes, versión `196c17cf1f64e92a` |
-| Recursos iniciales gzip | JS 49.436/50.000; CSS 21.985/22.000 bytes | Comprobación actual; margen reducido, especialmente CSS. No ampliar límites para añadir más interfaz |
-| npm audit completo | 0 vulnerabilidades conocidas reportadas | Consulta nueva al registro oficial, desarrollo incluido. Primer intento sin red falló y no se aprobó; reintento autorizado correcto. No certifica ausencia de vulnerabilidades desconocidas |
-| Paquete de revisión | Vigente | Regenerado solo para el orden de preparación actualizado; 140 áreas profesionales pendientes y cero observaciones registradas |
-| Suite general de navegador | 497 correctas, 1 omitida, 0 fallos | Evidencia de [MR3.22](proposal-undo/VALIDATION.md), mismo código de producto del corte. No se reejecutó toda la suite en esta revisión documental |
-| Rendimiento | 6 muestras correctas | Evidencia de MR3.22, mismo código; laboratorio, no datos de campo. No se repitió sin cambio de producto |
-| CI, hosting y producción actuales | No verificados | No se lanzó workflow, push, despliegue o revisión remota |
+## R1–R8: lo cerrado, lo abierto y quién debe actuar
 
-La omisión es la confirmación nativa `beforeunload` de WebKit dependiente del anfitrión; el evento se comprueba por separado. No es un fallo ignorado de almacenamiento ni una prueba física aprobada. Las capturas reales del corte están en [deshacer](proposal-undo/VALIDATION.md), [cancelación](preparation-cancellation/VALIDATION.md), [contexto](proposal-context/VALIDATION.md) y [diagnóstico](support-diagnostics/VALIDATION.md): no se duplican ni se presentan como capturas nuevas de producción.
-
-Los resultados consolidados y hashes de artefactos están en [validation.json](release-readiness/validation.json); [extractos de comprobaciones actuales](release-readiness/CHECKS.txt). Esta revisión cambia documentación y su paquete de revisión, sin código de aplicación, dependencias, configuración CI/hosting, esquema o datos personales.
-
-## Hallazgos iniciales y criterios de cierre (estado actualizado arriba)
-
-| ID | Prioridad / ámbito | Hallazgo | Cierre verificable | Responsable propuesto, no asignado |
+| Riesgo | Estado | Completado / evidencia | Falta y bloqueo de cierre | Responsable necesario / siguiente acción |
 | --- | --- | --- | --- | --- |
-| R1 | Antes de una publicación validada | El proyecto y CI declaran Node 22; las comprobaciones de este equipo se ejecutaron con Node 25. No se acredita ejecución de este corte en Node 22 | Validar instalación, auditoría, build, pruebas y recursos con Node 22 o resolver explícitamente la divergencia; conservar evidencia de la revisión exacta | Ingeniería/QA |
-| R2 | Antes de una publicación validada | CI incluye E2E/recursos/rendimiento, pero omite `review:check`. Vercel ejecuta auditoría, unidades y build; no declara en su comando recursos/E2E ni espera de Actions | Definir y comprobar una puerta de publicación para la revisión exacta; paquete vigente y límites aprobados. Verificar protección y configuración remotas antes de atribuirles garantías | Ingeniería/producto |
-| R3 | Antes/durante publicación autorizada | Producción y estado remoto actuales no inspeccionados; transición desde el build efectivamente desplegado no acreditada aquí | Identificar commit/build real, preparar respaldo privado y plan de reversión; verificar Actions, Vercel, cabeceras y recorrido aislado tras desplegar. Los ensayos locales entre builds sintéticos no acreditan por sí solos la actualización desde el build real | Ingeniería/QA |
-| R4 | Bloquea recomendación profesional/beta | 20 fichas × 7 áreas siguen pendientes; revisor no designado | Revisión acreditada de técnica, material, anatomía, dificultad, imagen, conteo y prescripción; corregir bloqueos y repetir los escenarios afectados | Profesional fitness por designar |
-| R5 | Bloquea invitaciones/operación | Informe técnico disponible, pero no canal atendido, responsable y política de adjuntos/privacidad acreditados | Definir persona, canal, acceso y conservación/eliminación de evidencias; protocolo de incidente y aviso revisados para el alcance real. No pedir originales personales por defecto | Producto/soporte y asesoría pertinente |
-| R6 | Alcance de accesibilidad declarado | Sin VoiceOver; teclado virtual, rotación y pinza físicos omitidos por petición previa | Conservar exclusiones explícitas. Retomar solo con acuerdo nuevo; revisar alcance aceptable antes de hacer afirmaciones de compatibilidad/accesibilidad | Producto/diseño/QA |
-| R7 | Último paso de preparación contigo | Prueba guiada personal pendiente; plantillas sin observaciones humanas | Realizarla al final, con datos sintéticos y sin tocar los existentes; registrar comprensión, ayuda, bloqueos y guardado real. No asignar fecha ni pedir ejecución ahora | Propietaria + producto/QA, cuando decida |
-| R8 | Después de beta / comercial | Sin Cloud, valor/retorno probado, pagos o continuidad comercial acreditada | Aplicar criterios de [beta](BETA-LAUNCH-PLAN.md) y [negocio](BUSINESS-MODEL.md); autorizar arquitectura, servicios y costos por separado | Producto/ingeniería/negocio |
+| R1 | COMPLETADA LOCALMENTE para e1767f3; identidad actual pendiente al publicar | Node 22.24.0 / npm 10.9.9, npm ci, 296 lógicas,497 E2E+1 omitida,6 rendimiento; recibo fechado | HEAD actual y futuro documental no son el SHA de ese recibo; Linux CI nuevo no ejecutado | Ingeniería/QA: ejecutar puerta del candidato exacto cuando se fije para publicación |
+| R2 | COMPLETADA LOCALMENTE, promoción real parcial | `validate:release`, `validate:build`, revisión antes/después, seguridad, tests/build/recursos/integridad/HEAD; CI sin duplicados | Workflow local no publicado; control remoto todavía no probado con nuevo ciclo | Ingeniería: conservar nombre `validate` y evidencias; no saltar controles |
+| R3 | PARCIALMENTE COMPLETADA | Main/build/Actions actuales consultados; Node 22 y check Blocking persistentes; runbook/rollback/datos preparados | Publicación no autorizada; transición offline desde build real, cabeceras y ciclo checks aún no ejercitados; protección GitHub desconocida403 | Propietaria autoriza publicación por separado; ingeniería/QA ejecutan y registran mismo SHA |
+| R4 | BLOQUEADA para cierre humano | 20 fichas/140 áreas, matriz/criterios/plantillas/hoja de entrega vigentes | Sin revisor acreditado ni dictamen; no marcar aceptadas por documentación o IA | Propietaria designa; profesional revisa140 áreas, ingeniería corrige, profesional reevalúa |
+| R5 | BLOQUEADA para operación | Diagnóstico técnico real, protocolo/plantilla/incidentes/retención propuestos; cinco casos de escritorio sintéticos | Sin responsable/suplente/correo atendido ni política aprobada; no canal real ensayado | Producto designado y asesoría pertinente: aprobar alcance/acceso/plazos, probar canal privado con mensaje autorizado |
+| R6 | PARCIALMENTE COMPLETADA; exclusiones APLAZADAS | Teclado/foco/Escape,320px, contraste forzado y movimiento reducido en escenarios documentados | No auditoría WCAG integral/lector de pantalla alternativo acreditado; VoiceOver excluido; teclado virtual,rotación,pinza físicos aplazados | Producto/diseño/QA: registrar alcance aceptado sin retomar pruebas excluidas; especialista si se autoriza |
+| R7 | APLAZADA, ÚLTIMO PASO | Guion y protección de datos sintéticos preparados | Prueba humana no concluida ni observaciones registradas; no solicitada ahora | Propietaria+QA al final, solo cuando decida; no agenda ni inicio |
+| R8 | APLAZADA | Estrategia/arquitectura/modelo de negocio documentados | Sin beta/retorno/valor, cuentasCloud/pagos/nativas/operación comercial; decisiones/costos no autorizados | Producto/negocio/ingeniería después de evidencia de beta; no construir expansión ahora |
 
-No se declara que los gates de R2 falten en configuraciones privadas no inspeccionadas: el repositorio no los demuestra. No activar IA pública para probar R3. Los bloqueos humanos no se cierran con otro contador de pruebas.
+No hay porcentaje global defendible. Solo cobertura verificable: **20 fichas, 140 áreas; 0 áreas aceptadas con evidencia acreditada en el repositorio (0/140)**. No equivale a que todo su contenido sea erróneo. No hay datos para porcentaje de retención, calidad deportiva o preparación comercial.
 
-## Orden de trabajo acordado
+## Pruebas, presupuestos y capturas: actual frente a histórico
 
-1. **Ahora:** consolidación técnica y documental; preservar producto/datos, cerrar evidencias y señalar límites.
-2. **Después:** cerrar R1–R3, priorizando la puerta de validación y un entorno Node 22. Preparar la operación de despliegue sin ejecutarla mientras no haya autorización.
-3. **Preparación humana/operativa:** resolver R4–R5 y acordar el alcance de R6. No enviar invitaciones, contratar profesionales o retomar pruebas físicas sin acuerdo.
-4. **Al final de la preparación contigo:** R7, la prueba guiada personal. No se agenda ni se inicia en esta revisión; las dependencias externas siguen registradas hasta contar con evidencia.
-5. **Decisión posterior:** autorización explícita de publicación y, por separado, de beta. Cobro, servicios Cloud y expansión no se habilitan automáticamente.
+Última puerta completa **14 de diciembre, e1767f311654a01d3bbdb085199321fd61309ee5**, con árbol limpio, Node 22.24.0 / npm 10.9.9: 296 pruebas lógicas,497 E2E correctas y1 omitida,6 muestras de rendimiento, TypeScript/build/audit/revisión e integridad aprobados. La omisión es el diálogo nativo beforeunload de WebKit dependiente del anfitrión; el evento se verifica por separado. [Recibo archivado en este corte](release-readiness/audit-2026-12-15.json) conserva esa identidad. El informe local original sigue en `validation-results/release/report.json`; no se reetiqueta para52ffaf0 ni para el commit de esta auditoría.
 
-## Guion de una publicación futura, no ejecutado
+Después de e1767f3 solo cambiaron documentos. Hoy se reejecutaron revisión, auditoría, recursos e integridad, **no unidades, build, E2E ni rendimiento completos**. La suite E2E usa contextos nuevos y servidor aislado5192, Chromium escritorio y WebKit emulado: no prueba un iPhone físico. El rendimiento usa seis muestras de carga inicial del catálogo, no datos de campo ni todos los módulos; verifica medición de LCP/CLS pero no umbrales específicos de esas métricas. Su presupuesto de carga inicial es1 MB de recursos decodificados.
 
-- Fijar commit exacto y comprobar árbol/paquete de revisión vigentes, Node 22 y gates técnicos. Revisar si hubo cambios remotos antes de integrar; no forzar ni sobrescribir ramas.
-- Respaldar datos de cualquier navegador que se vaya a usar realmente, incluyendo Live aparte si existe. Confirmar archivos privados recuperables en un contexto limpio; conservar originales si hay errores. No insertar fixtures en el origen personal o de producción.
-- Registrar el build anterior identificable y preparar reversión. Revertir hosting no restaura datos; una versión vieja puede ignorar guardas o rechazar formatos. No borrar datos ni caché para simular compatibilidad.
-- Solo después de autorización: publicar la revisión acordada y verificar Actions/Vercel para ese mismo commit; no confundir un run anterior correcto con el nuevo.
-- Comprobar producción en contextos sintéticos separados: catálogo, planificación, preparación/cancelación/deshacer, Live/guardado parcial, historial/Progress y portabilidad. Verificar cabeceras efectivas, fuentes propias y actualización offline con el build anterior real. PDF y proveedor se evalúan según su alcance, sin llamadas pagadas por defecto.
-- Ante pérdida silenciosa, corrupción o exposición: detener expansión, preservar evidencias mínimas y la visita; no solicitar JSON privado completo ni aplicar reparaciones improvisadas. Ejecutar una reversión autorizada solo tras valorar compatibilidad y confirmar qué conserva.
-- Registrar resultado y limitaciones; actualizar la guía publicada con capturas reales de esa versión. Sin esa evidencia, no anunciarla como publicada o lista comercialmente.
+| Recurso Node 22, dist existente | Uso / límite | Margen / implicación |
+| --- | --- | --- |
+| JS inicial gzip | 49.747 /50.000bytes | 253bytes; medir antes de añadir UI |
+| CSS inicial gzip | 21.942 /22.000bytes | 58bytes; sin aumentar límite para aprobar |
+| WebP completo | 2.113.872 /2.500.000bytes | Originales no entran en carga inicial |
+| Mayor WebP | 96.728 /120.000bytes | No certifica precisión anatómica |
+| Fuentes WOFF2 | 129.436 /150.000bytes | Propias/locales, aún no publicadas |
+| Offline | 125 recursos /2.766.143bytes, límite4 MB | Integridad correcta; recursos no equivalen a datos respaldados |
 
-**Actualización:** la puerta Node 22 está implementada y comprobada localmente en el cierre enlazado arriba. La siguiente decisión es resolver la configuración/promoción remota de R3 con autorización y los responsables de R4/R5. La prueba guiada permanece al final.
+Huella de163 archivos: `d83de2b0549928c51adafb57ba686aff3f7c574cb6991156b50d5c8ee8763e94`. No es firma ni auditoría independiente. La evidencia inicial Node 25/290 pruebas/31 commits de [validation.json](release-readiness/validation.json) es **histórica**, superada por el cierre Node 22; no sumar resultados de ejecuciones distintas.
+
+Capturas reales existentes útiles, inspeccionadas/referenciadas sin regenerarlas ni atribuirlas a producción nueva:
+
+- [Edición/consulta entre pestañas, móvil](write-access/reader-mobile.jpg): muestra el diálogo de lectura y respaldo, no un gesto físico certificado.
+- [Recuperación y contraste](recovery-originals/offline-contrast-mobile.jpg): evidencia histórica de escenario emulado.
+- [Deshacer propuesta](proposal-undo/removal-chromium-desktop.jpg): estado local histórico de la última mejora de producto.
+- [Guía visual de producción `817cd52`](FITFINDER-USER-GUIDE.md): pantallas y demostración anteriores, no prueba nueva del candidato.
+
+La identidad deportiva está implementada; no se acredita revisión visual exhaustiva de cada estado o eficacia comercial por esas imágenes. No se detectó un defecto visual nuevo concreto que justifique rediseño en esta auditoría.
+
+## Deficiencias y trabajo restante priorizado
+
+No hay evidencia nueva de corrupción crítica o botón sin lógica que deba corregirse a ciegas. Sí hay brechas confirmadas. No repetir las correcciones locales de MR2/MR3 como si faltaran; validar su transición real. Costos siguientes son categorías, no presupuestos ni contrataciones.
+
+| Orden / prioridad | Problema e impacto | Falta exacta / aceptación y pruebas | Complejidad / dependencias / costo / riesgo | Quién puede avanzar |
+| --- | --- | --- | --- | --- |
+| 1 P0 | SHA validado distinto al HEAD documental | Fijar candidato; puerta completa Node 22 del SHA limpio, paquete vigente y logs; no usar run antiguo | Baja técnica/tiempoQA; candidato acordado; riesgo aprobación errónea | Ingeniería, sin cambiar producto; antes de publicación |
+| 2 P0 | Configuración no demuestra promoción segura | En publicación autorizada: mismoSHA en Actions/Vercel, Node 22, validate requerido, espera/éxito y alias; caso fallido en entorno aislado autorizado; sin Force Promote | Media; autorización, acceso y entorno; posible costo de builds, no contratar; riesgo exponer candidato no validado | Propietaria autoriza; ingeniería ejecuta |
+| 3 P0 | Producción carece del endurecimiento local y actualización real no verificada | Verificar CSP/cabeceras/fuentes/worker tras publicación; preservar datos y comprobar actualización desde build817cd52 con contexto sintético aislado | Media;paso2, respaldo/rollback; riesgo pestañas viejas y cuotas | Ingeniería/QA, nunca fixtures en origen personal |
+| 4 P1 | Contenido sin aceptación deportiva | Revisor y dictamen140 áreas, corregir bloqueos y reevaluar; registrar huella/alcance/credencial | Alto humano;designación/costosprofesionales por autorizar; riesgo seguridad/confianza | Propietaria/profesional; ingeniería solo correcciones |
+| 5 P1 | Soporte/política no operativos | Responsable+suplente, correo controlado, recepción/respuesta sintéticas autorizadas, acceso/retención/eliminación aprobados; ensayo operativo | Mediaoperación;decisioneshumanas/asesoría;sin promesas no atendidas | Producto/soporte y asesoría pertinente |
+| 6 P1 | Accesibilidad parcial y límites móviles | Acordar alcance explícito, conservar exclusiones; cualquier ampliación con autorización y evidencia especializada/física | Media/alta;equipo y permisos;no inferir WCAG deE2E | Producto/diseño/QA; no retomar pruebas aplazadas ahora |
+| 7 P1, al final contigo | Primera sesión y comprensión no demostradas | R7 final con datos sintéticos aislados; observar plan/realizado, guardado/historial/portabilidad y ayudas; no sustituir por tests | Tiempo humano;pasos4–6;riesgo falsa activación | Propietaria+QA cuando decida |
+| 8 P1 | Beta/retención sin evidencia | Tras cierre previo e invitaciones autorizadas: cohorte acotada, tareas/retorno y denominadores; fallos silenciosos bloquean expansión | Media;contenido/soporte/consentimiento;tiempo y privacidad | Producto, no invitar ahora |
+| 9 P2 | Catálogo/planes/metas limitan valor recurrente | Elegir según beta una ruta profesional, variantes demandadas, vídeo/licencias o metas; no duplicar PR/agenda | Media/alta;profesional/derechos/costosautorizados;riesgo ampliar sin demanda | Producto prioriza; profesional+ingeniería implementan después |
+| 10 P2 | Pérdida de dispositivo/continuidad | Si se ofrece: diseñar auth/propiedad/BD/sync/versionado/conflictos/recuperación/exportación/borrado y probar dos dispositivos, offline y restore | Alta;beta/arquitectura/revisiónseguridad/proveedor y gastoautorizados;riesgo alto de datos | Producto/ingeniería/seguridad, no activar Cloud ahora |
+| P2 condicionado | Monetización sin valor/precio validados | Investigación de disposición a pagar y operación; solo luego Pro/pagos, cancelación/reembolso/entitlements comprobables | Altaoperativa;retención,soporte,mercado/contratos,costos;no ingresos actuales | Producto/negocio con autorización separada |
+| P3 | Expansión sin base consolidada | IAcoach generativa, sensores, nativas, comunidad/B2B/países solo si demanda; cada una con caso de negocio y aceptación propia | Alta/recurrente;Cloud,seguridad,contenido,moderación;alto costo/riesgo | Decisiones futuras, no obligaciones por benchmark |
+
+P0 identifica bloqueadores de una **publicación validada**, no una vulnerabilidad crítica nueva demostrada. Límites persistentes: localStorage y journal no son Cloud; sin Web Locks se restringe edición; versiones antiguas no cooperan; archivos privados sin cifrado app; offline no es respaldo ni alarmas de fondo; pasarela tiene cuotas por proceso, no identidad/cuotas comerciales globales.
+
+## Comparación de mercado sin convertirla en otro backlog
+
+[Benchmark central](COMPETITIVE-BENCHMARK.md): se conserva el trabajo del10 de diciembre sobre Hevy,Strong,Fitbod,MuscleWiki,JEFIT,Boostcamp,Nike,Freeletics,Ladder,WHOOP y Strava; hoy solo se completaron StrengthLog y Apple Fitness+ con páginas oficiales. No pruebas autenticadas de competidores ni análisis de su código interno.
+
+- Registro/gráficos/rutinas de Hevy/Strong/JEFIT/StrengthLog/Boostcamp: FitFinder cubre lo esencial, pero falta medir fricción y continuidad reales.
+- Mapa de MuscleWiki: FitFinder ya enlaza anatomía/ejercicios; falta cobertura/revisión, no otro atlas.
+- Fitbod/Freeletics: adaptación declarada por proveedores; FitFinder usa reglas. No llamarlo IAadaptativa equivalente.
+- Nike/Ladder/AppleFitness+: confianza audiovisual/programas; es brecha editorial y operativa real. Empezar por una ruta revisada, no competir en cantidad.
+- WHOOP: sensores/esfuerzo/recuperación tienen datos de otra naturaleza; no copiarlos con volumen manual.
+
+Hipótesis diferencial: español claro, organización mes→grupos→series y control de datos corregibles/exportables. **No ventaja demostrada**: alternativas también exportan y registran. La prueba relevante es uso repetido y preferencia sobre el cuaderno/app actual. No copiar ahora comunidad, clasificaciones, wearables, programas masivos o agentes autónomos.
+
+## Preparación por nivel
+
+| Nivel | Dictamen | Cumplido | Falta |
+| --- | --- | --- | --- |
+| Uso personal | Disponible con límites | Exploración,planes,Live,progreso y archivos locales | Respaldos propios; contenido no certificado; no prometer seguridad/continuidad universales |
+| Demostración pública | Disponible para mostrar la versión publicada con datos sintéticos | Web pública y guía histórica | Avisar límites; sin anunciar mejoras locales como publicadas ni eficacia clínica |
+| Pruebas internas | Disponible en contextos aislados | Fixtures y automatización existentes | No usar datos personales ni omisiones como aprobación |
+| Publicar candidato local | Preparado parcialmente, no autorizado | Puerta local y configuraciónR3 | SHAexacto validado, permiso,verificaciónreal/rollback y cabeceras/offline |
+| Beta privada | BLOQUEADA | Plan/plantillas | R4/R5,alcanceR6,R7final y autorización de invitaciones |
+| Beta pública | PENDIENTE | Infraestructura web básica | Beta privada aceptada,operación/capacidad/incidentes y decisión explícita |
+| Lanzamiento comercial | NO PREPARADO | Hipótesis de producto/modelo | Retorno,valor,contenido,privacidad/soporte,continuidad según promesa y mercado revisados |
+| Usuarios de pago | NO PREPARADO | Ningún cobro activado | Precio,servicio/protección contractual,pagos/cancelación/soporte y costosautorizados |
+| Escala internacional | APLAZADA | Web accesible por URL | Idiomas,mercados,derechos,operaciónseguridad/Cloud/capacidad y distribución validados |
+
+## Diez próximas acciones y siguiente etapa lista para aprobación
+
+1. **Designar profesional y alcance R4**, sin contratar ni contactar desde esta auditoría; usar las fichas/hoja de entrega existentes.
+2. **Asignar responsable y suplencia R5** y elegir un correo ya controlado; no crear otro sistema de soporte.
+3. Aprobar alcance, acceso y conservación propuestos antes de recoger adjuntos; ensayar canal con mensaje sintético solo con autorización de envío.
+4. Recibir revisión140 áreas, corregir hallazgos y obtener reevaluación versionada. Ingeniería puede resolver correcciones concretas, no firmar por el profesional.
+5. Acordar límitesR6 sin retomar VoiceOver ni pruebas físicas aplazadas; no anunciar accesibilidad integral.
+6. Fijar el candidato de publicación y ejecutar la puerta completaNode 22 de su SHA exacto. No agregar módulos para llenar la espera.
+7. Cuando se autorice publicar: preservar respaldo privado y buildanterior, verificar check/Actions/Node/alias y transiciónoffline/cabeceras con datos sintéticos aislados. Publicación no equivale a invitaciónbeta.
+8. Actualizar guía/capturas solo de la versión efectivamente publicada y registrar límites. Una reversiónhosting no es restauracióndatos.
+9. **R7 como último paso de preparación contigo**, sin iniciarlo/agendarlo ahora; observar y registrar el circuito personal acordado.
+10. Solo tras aceptación e invitacionesautorizadas: beta acotada, medir comprensión/guardado/retorno y decidir después entre contenido/metas/continuidadCloud. No activar pagos/IAexterna por defecto.
+
+El orden de publicación depende de su autorización específica; R7 continúa siendo el último paso personal antes de aprobar beta, nunca requisito para reabrir ahora pruebas ya aplazadas.
+
+**Siguiente etapa recomendada: decisión y asignación R4/R5**, ya preparada en [PROFESSIONAL-HANDOFF](PROFESSIONAL-HANDOFF.md). Entrada: revisor acreditado, responsable/suplencia y canal privado elegido por la propietaria. Salida: dictamen versionado de140 áreas y soporte/política realmente ensayados/aprobados; si se detectan problemas, corrección acotada y reevaluación. No nuevas pantallas, contratación automática ni más documentos duplicados. Se deja lista para aprobación, sin esperar esas decisiones para finalizar esta auditoría.
+
+**Qué puede darse por cerrado:** el alcance funcional original; las entregas acotadas publicadas de agenda,grupos,PDF,Live,historial,Progress/Body y comparación dentro de sus límites documentados; la implementación local de la puertaR1/R2 y la preparación documentalR4/R5. No declarar cerrados el producto comercial, las18áreas ampliadas, contenido acreditado, R3de extremo a extremo, accesibilidad integral o validaciónhumana. “Definitivamente” no elimina mantenimiento, cambios de dependencias o regresiones futuras.

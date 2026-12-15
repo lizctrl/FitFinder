@@ -24,6 +24,17 @@ Los precios varían por tienda, país, moneda, oferta e impuestos. Se comparan e
 | [Ladder](https://www.joinladder.com/) | Plan diario semanal diseñado por entrenadores, vídeo, audio, ritmo, notas y seguimiento de cargas. La próxima sesión es el centro de la propuesta. | Coaching humano y planes continuos, presentados por equipos/entrenadores. No se verificó paridad web/nativo. | Membresía guiada; no se probó contratación. Cobrar por contenido exige producción y revisión reales, no programas generados presentados como revisión profesional. |
 | [Boostcamp](https://www.boostcamp.app/) | Registro rápido, programas, construcción de planes y progreso; identifica autores de programas. | Selección por objetivo, nivel y días, conectada al registro. | Núcleo gratuito y oferta adicional a comprobar por mercado. Revisar pocas rutas completas puede ser más valioso que una biblioteca genérica extensa. |
 
+## Ampliación puntual — 15 de diciembre de 2026
+
+Se conserva la investigación del 10 de diciembre para las once referencias anteriores; no se presenta como navegación nueva de todas ellas. Solo se completaron dos huecos de la tabla central, consultando páginas oficiales sin cuentas, compras o pruebas autenticadas. No se atribuyen sus arquitecturas internas ni resultados clínicos a su publicidad.
+
+| Referencia oficial | Qué declara y qué aporta a la comparación | Brecha real de FitFinder / decisión |
+| --- | --- | --- |
+| [StrengthLog](https://www.strengthlog.com/) | Registro, programas propios o preparados y seguimiento de progreso. | FitFinder ya registra y grafica; le falta una oferta de programas acreditados. Priorizar una ruta revisada antes de ampliar planes. |
+| [Apple Fitness+](https://www.apple.com/apple-fitness-plus/) | Sesiones guiadas, planes personalizados de fuerza según experiencia/equipo, vídeos de demostración y métricas con dispositivos compatibles. | FitFinder no tiene biblioteca profesional de vídeo, recomendaciones de carga adaptativas evaluadas ni sensores conectados. Mejorar contenido/claridad; no asumir que hacen falta hardware o toda su biblioteca para una beta. |
+
+La comparación relevante para el núcleo sigue siendo Hevy/Strong/JEFIT/StrengthLog/Boostcamp (registro y programas), MuscleWiki (descubrimiento anatómico), Fitbod/Freeletics (adaptación declarada), Nike/Ladder/Apple Fitness+ (contenido y continuidad), WHOOP (sensores). No copiar comunidad o recuperación fisiológica sin validar necesidad y disponer de datos equivalentes. Se mantiene la hipótesis de español, planificación mes→grupo→serie y datos corregibles/portables; aún no hay ventaja competitiva demostrada por usuarios.
+
 ## Patrones transferibles — interpretación de FitFinder
 
 1. **Una acción principal:** continuar una sesión recuperable o preparar la siguiente. Agenda, biblioteca y analítica sirven a ese recorrido.

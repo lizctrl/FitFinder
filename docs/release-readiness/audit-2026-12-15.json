@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-15",
+  "timezone": "America/Costa_Rica",
+  "auditedHead": "52ffaf030e0301229dd2d9367e8528c02e374b9c",
+  "localCommitsAfterRemote": 36,
+  "commits": [
+    "4b4d3632edd45ef3de241ed593ad80b130e58e34 Document published FitFinder user journeys and remaining priorities",
+    "9d74563470b02a242884d8aaef9bf09a3af264ba Simplify the first workout entry and exercise selection",
+    "5f45a0910f989b454129f53bc9998fc71adf3c25 Clarify exercise guidance and preserve historical data",
+    "c0977dadce6f45c3f9ad7fa542c3a7dc918a28ac Preview exercise technique before preparing a workout",
+    "cf0c52748c3e0450227ac1a7eac6ec39ec25afe8 Copy compatible previous values in one live revision",
+    "70c9d9a56d164be8414e3ae00f0b307a047f10c9 Confirm removal of live workout series before deleting",
+    "7c13dcc91c32ce346e2b60cda7133373a7fe8502 Undo the last live workout removal without overwriting edits",
+    "ac2b4e7be3ef87fdc72462ce2eb7ab055e191139 Harden browser security headers and version offline policy",
+    "d33d5a7c2ce737ef8da7cacd0a9ab487da261226 Require dependency security audit before CI and deployment builds",
+    "7e31844301d82c5414483b49544d86dab4faca90 Correct paused workout duration before saving completed series",
+    "15c61ab31024c5703f7209e70881814d88527b9f Review exercise replacements and allow safe immediate undo in Live",
+    "af9b2593c8d7e90f14869a073493772eabf52e17 Recover cancelled Live workouts without starting the clock",
+    "9e5b4bace7479333e6f5ff47383fe8956872a915 Host FitFinder fonts locally with offline integrity and lean mobile images",
+    "5f31ccbcc2ddecc8fb2f12c405ecc209f3127d14 Preserve cancelled sessions in portable Live backups",
+    "4910f62b50b41231ffd437ac170bc11318d2e661 Preserve unreadable Live originals in private recovery downloads",
+    "9967c05432b85832144d27b2064613ee26deac92 Retry pending Live saves without changing workout records",
+    "dc0a5845571153bf81c33e173c996d6aa64ec61c Load the guided assistant on demand while preserving offline navigation",
+    "4ad48237f3ed2232babd1cbbaeb5f53b28095a0f feat: retry pending data saves by collection",
+    "1f1347d955e159f381e91279f97aaabc2c9857e2 feat: warn before leaving with pending data saves",
+    "27cc1dc668e8bc21cb85abfad77906c93e4c1706 fix: refresh changed data before confirming backup restore",
+    "98fa89aaf0463121952c0b5b09e1636af76105ab feat: review conflicting sessions before backup import",
+    "0c0200d1d26b7692ccc2683fce2a5d93cc0824c5 fix: protect offline maintenance with pending memory saves",
+    "e6f262ccaac567c0c172eaa3d45d270f3321e145 feat: review pending changes before explicit reload",
+    "a9fbc5ae6c4766d1f4f038b169224323ad619873 feat: review standalone training imports before saving",
+    "318d5f7f0afbe128a5f1178636fd6f3698131f7c fix: validate standalone training exports before download",
+    "2bd23831c98b1c593c41e1faba1b8e1ca4047c2a feat: review training deletion before final confirmation",
+    "e45e3c2fddfef06f536c029ec67a9a09b63ce23d fix: bound optional AI provider response streaming",
+    "ec89b9185fb62ec72962167e6cb0ba4f1a866711 feat: add privacy-minimized local support diagnostics",
+    "90ba8a48c00916ffe0b875b8acb172059d361d59 fix: reject workout proposals with outdated criteria",
+    "57dfb68d6f5f9cc7b68864928d3d6fd10e05b4df feat: cancel pending workout preparation safely",
+    "530c99dadf8c4d7fbbaf1fedff1cc83915f01457 feat: undo exercise changes in workout proposals",
+    "7f35ebe379ed2951c5d6efedcc7b03364c75377c docs: consolidate release readiness and defer guided trial to final step",
+    "59b896085db98135e6a4e19a5f52c02b4949cf3e build: consolidate Node 22 release validation and artifact integrity",
+    "e1767f311654a01d3bbdb085199321fd61309ee5 docs: record Node 22 closure and prepare publication approval",
+    "55f6486c8c7ed09242f0c19b16e18f53c24fa8a6 docs: record Node 22 and blocking Vercel promotion check",
+    "52ffaf030e0301229dd2d9367e8528c02e374b9c docs: prepare R4 R5 assignments and incident handoff"
+  ],
+  "github": {
+    "reviewDate": "2026-12-15",
+    "readOnly": true,
+    "main": {
+      "http": 200,
+      "sha": "817cd52ef6b9c9e1632e07034a7e0c7918b6c490",
+      "url": "https://github.com/lizctrl/FitFinder/commit/817cd52ef6b9c9e1632e07034a7e0c7918b6c490"
+    },
+    "latestActions": {
+      "http": 200,
+      "id": 48866305167,
+      "name": "Validate FitFinder",
+      "headSha": "817cd52ef6b9c9e1632e07034a7e0c7918b6c490",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/lizctrl/FitFinder/actions/runs/48866305167",
+      "createdAt": "2026-12-11T20:12:17Z",
+      "updatedAt": "2026-12-11T20:19:03Z"
+    },
+    "branchProtection": {
+      "http": 403,
+      "meaning": "Not verifiable with this API response; not evidence that protection is absent"
+    },
+    "credentialMaterialStored": false,
+    "mutations": []
+  },
+  "productionHttp": {
+    "reviewDate": "2026-12-15",
+    "method": "anonymous read-only GET; no browser storage or JavaScript execution",
+    "responses": [
+      {
+        "path": "/",
+        "status": 200,
+        "headers": {
+          "content-security-policy": null,
+          "x-content-type-options": null,
+          "referrer-policy": null,
+          "x-frame-options": null,
+          "permissions-policy": null,
+          "cache-control": "public, max-age=0, must-revalidate",
+          "service-worker-allowed": null,
+          "server": "Vercel"
+        },
+        "sha256": "a32e6bcc2dd8e632428465305c1f7d56120ff913aef7dbf101a82f463f3a5dfe"
+      },
+      {
+        "path": "/sw.js",
+        "status": 200,
+        "headers": {
+          "content-security-policy": null,
+          "x-content-type-options": null,
+          "referrer-policy": null,
+          "x-frame-options": null,
+          "permissions-policy": null,
+          "cache-control": "no-cache",
+          "service-worker-allowed": "/",
+          "server": "Vercel"
+        },
+        "sha256": "5ede2bc0775f0fb19999f14137d7a426d831b500112bf1dac9e4e3d90bbcac3f",
+        "offline": {
+          "version": "7f9c9461991e9387",
+          "count": 105,
+          "bytes": 2572828
+        }
+      }
+    ]
+  },
+  "vercelObservedToday": {
+    "method": "Authenticated browser read-only; Build and Deployment and Overview",
+    "node": "22.x",
+    "requiredCheck": "validate",
+    "provider": "GitHub",
+    "environment": "Production",
+    "behaviorMenu": "Blocking",
+    "deployment": "GpG9UjsuVVu6mKKf9zMSPs5Qvfeq",
+    "productionCommit": "817cd52ef6b9c9e1632e07034a7e0c7918b6c490",
+    "status": "Ready",
+    "settingsChanged": false
+  },
+  "historicalFullGate": {
+    "format": 1,
+    "scope": "release",
+    "commit": "e1767f311654a01d3bbdb085199321fd61309ee5",
+    "worktreeDirty": false,
+    "commitProvenance": "git-checkout",
+    "node": "v22.24.0",
+    "npm": "10.9.9",
+    "startedAt": "2026-12-14T23:41:39.969Z",
+    "sourceFingerprint": "c8a4d2dd3ba3ce5ce1cd8769faf915005dbf0a211b5484813b06853dec41f6b2",
+    "lockSha256": "0e8436b75663c5c3c5c2ecdc7ea56e98372410f82a9685a60bbefe040a8ce4e3",
+    "result": "passed",
+    "steps": [
+      {
+        "name": "review-before",
+        "command": [
+          "node",
+          "../../../../../private/tmp/fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+          "run",
+          "review:check"
+        ],
+        "result": "passed",
+        "exitCode": 0
+      },
+      {
+        "name": "dependencies",
+        "command": [
+          "node",
+          "../../../../../private/tmp/fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+          "ls",
+          "--all"
+        ],
+        "result": "passed",
+        "exitCode": 0
+      },
+      {
+        "name": "security",
+        "command": [
+          "node",
+          "../../../../../private/tmp/fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+          "run",
+          "check:security"
+        ],
+        "result": "passed",
+        "exitCode": 0
+      },
+      {
+        "name": "unit",
+        "command": [
+          "node",
+          "../../../../../private/tmp/fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+          "test"
+        ],
+        "result": "passed",
+        "exitCode": 0
+      },
+      {
+        "name": "build",
+        "command": [
+          "node",
+          "../../../../../private/tmp/fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+          "run",
+          "build"
+        ],
+        "result": "passed",
+        "exitCode": 0
+      },
+      {
+        "name": "resources",
+        "command": [
+          "node",
+          "../../../../../private/tmp/fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+          "run",
+          "check:resources"
+        ],
+        "result": "passed",
+        "exitCode": 0
+      },
+      {
+        "name": "e2e",
+        "command": [
+          "node",
+          "../../../../../private/tmp/fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+          "exec",
+          "--no",
+          "--",
+          "playwright",
+          "test"
+        ],
+        "result": "passed",
+        "exitCode": 0
+      },
+      {
+        "name": "performance",
+        "command": [
+          "node",
+          "../../../../../private/tmp/fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+          "exec",
+          "--no",
+          "--",
+          "playwright",
+          "test",
+          "--config=playwright.performance.config.ts"
+        ],
+        "result": "passed",
+        "exitCode": 0
+      },
+      {
+        "name": "review-after",
+        "command": [
+          "node",
+          "../../../../../private/tmp/fitfinder-node22/node-v22.24.0-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+          "run",
+          "review:check"
+        ],
+        "result": "passed",
+        "exitCode": 0
+      }
+    ],
+    "artifactFingerprint": "d83de2b0549928c51adafb57ba686aff3f7c574cb6991156b50d5c8ee8763e94",
+    "offline": {
+      "version": "196c17cf1f64e92a",
+      "count": 125,
+      "bytes": 2766143
+    },
+    "finishedAt": "2026-12-14T23:45:39.633Z"
+  },
+  "checksExecutedToday": {
+    "node": "22.24.0",
+    "reviewCheck": "passed",
+    "resourceCheck": "passed against existing dist; no rebuild",
+    "artifactCheck": "passed;163 files;125 offline resources",
+    "npmAudit": "0 known vulnerabilities reported; include dev; moderate threshold; official registry",
+    "gitDiffCheck": "passed",
+    "matrix": "18 rows /13 columns;20 exercises /140 pending professional areas;0 human observation rows",
+    "commands": [
+      "node scripts/build-review-kit.mjs --check",
+      "npm run check:security",
+      "node scripts/check-resource-budget.mjs",
+      "node scripts/check-build-artifacts.mjs",
+      "git diff --check",
+      "local document links and matrix dimensions checked"
+    ]
+  },
+  "notExecutedToday": [
+    "full unit/E2E/performance suite",
+    "deployment lifecycle",
+    "personal guided test",
+    "physical accessibility tests",
+    "paid AI call"
+  ],
+  "personalDataAccessed": false,
+  "changesSinceFullGate": "Documentation only; product, lock, scripts and workflow unchanged through auditedHead",
+  "aiPublicCapabilityGet": {
+    "date": "2026-12-15",
+    "method": "GET capability only; no POST, prompt, key or provider call",
+    "http": 200,
+    "configured": false
+  }
+}
