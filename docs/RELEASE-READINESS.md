@@ -1,5 +1,6 @@
 # FitFinder — revisión consolidada de lanzamiento
 
+> **15 de diciembre — R4/R5:** [hoja de asignación, entrega al profesional, plantilla de incidencias y ejercicio de escritorio sintético](PROFESSIONAL-HANDOFF.md#hoja-operativa-r4r5--preparación-del-15-de-diciembre) preparados. Sin responsable/revisor/canal activados; las 140 áreas siguen pendientes. R7 permanece al final.
 **14 de diciembre de 2026 · revisión local sobre `530c99d`. Sin publicación.**
 
 La aplicación tiene un circuito amplio y funcional para organizar planes, entrenar, registrar lo realizado y consultar progreso. La evidencia técnica es sólida dentro de los escenarios probados. **No hay todavía evidencia suficiente para declarar abierta una beta ni un lanzamiento comercial.** No se pide realizar la prueba guiada ahora: por decisión de la propietaria, será el **último paso de preparación contigo**.

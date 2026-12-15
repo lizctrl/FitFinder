@@ -63,3 +63,86 @@ Antes de operar: asignar responsable y suplencia, aprobar aviso de alcance local
 - Registro de cierre sin adjuntos: conservar únicamente métricas agregadas no identificables para calidad; definir el período antes de recogerlas. Explicar al participante qué se recoge, dónde, quién accede y cómo solicitar eliminación. Consultar revisión especializada según mercados y tratamiento real.
 
 R5 no queda operativamente cerrado por existir este documento. R4 requiere revisor; R5 requiere responsables, canal y política aprobados. No se ha contactado a nadie ni recogido datos de prueba humanos. R6 mantiene las exclusiones físicas y de VoiceOver; R7 se hará al final solo cuando la propietaria lo decida; R8 sigue posterior a la beta.
+
+## Hoja operativa R4/R5 — preparación del 15 de diciembre
+
+Estado: **lista para asignación, no operativa**. Esta hoja añade decisiones y formularios al material existente; no reemplaza la matriz de 140 áreas ni la plantilla de observación humana. No se abre beta, no se envían mensajes y no se asignan personas sin su aceptación. Las propuestas de plazos anteriores siguen sin aprobarse.
+
+### Decisiones necesarias antes de recoger información humana
+
+| Decisión | Valor actual | Evidencia necesaria para cerrar |
+| --- | --- | --- |
+| Responsable de producto/soporte | Sin asignar | Nombre privado, aceptación y disponibilidad acordada |
+| Suplencia y escalado | Sin asignar | Aceptación, forma de contacto y cobertura |
+| Revisor de contenido y alcance | Sin asignar | Credencial comprobada y alcance explícito; no basta autodeclaración |
+| Dirección de soporte | Sin definir ni activar | Dirección ya controlada, acceso autorizado y prueba de recepción/respuesta |
+| Lugar privado de evidencias | Sin definir | Acceso limitado comprobado, responsable y procedimiento de retirada |
+| Conservación y eliminación | Propuesta sin aprobar | Plazos, finalidad, responsable y registro de ejecución aprobados |
+| Autorización de recogida | No obtenida | Información comprensible y permiso específico antes de observar/adjuntar |
+
+No rellenar nombres, direcciones o credenciales privadas en el repositorio. Guardar las decisiones aprobadas en el lugar privado acordado. Si faltan responsable, canal o política, **no recoger adjuntos ni iniciar observación humana**. La prueba personal R7 queda al final y no se solicita en esta etapa.
+
+### Entrega al profesional, cuando esté designado
+
+1. Ejecutar `npm run review:check`. Entregar copia del paquete canónico, manifiesto y originales de las imágenes que requiera el alcance; no resultados de usuarios ni respaldos. Registrar commit completo y `fingerprint` del manifiesto.
+2. Confirmar que puede abrir las 20 fichas y los originales, y distinguir repeticiones, segundos y modalidades por lado. Esto es comprobación de acceso, no aceptación técnica.
+3. Recibir una copia privada de `revision.csv`, con las 140 áreas resueltas de forma explícita y con evidencia. Celdas vacías o “pendiente” siguen abiertas; no inferir aprobación por ausencia de comentario. Identificar áreas fuera de su competencia y quién las revisará.
+4. Registrar cada corrección por ID, área, contenido/imagen concreto y versión; conservar el dictamen original. Los cambios posteriores deben reevaluarse por alcance, sin copiar automáticamente aprobaciones previas.
+5. Cerrar R4 solo con cobertura completa y dictamen verificable para el alcance acordado, sin bloqueos abiertos. Si hay rechazo o discrepancia, mantener el bloqueo del contenido afectado y solicitar reevaluación; esta documentación no lo oculta ni lo modifica en la app.
+
+Registro de entrega privado — plantilla vacía:
+
+```text
+ID de revisión:
+Commit completo / huella del paquete:
+Fecha con offset / zona IANA:
+Revisor / credencial y medio de verificación:
+Alcance aceptado / exclusiones / segundo especialista necesario:
+Fecha de recepción y comprobación de acceso:
+Ubicación privada de dictamen y matriz:
+Áreas pendientes / correcciones abiertas:
+Correcciones, commits y reevaluaciones:
+Decisión, responsable y fecha de cierre:
+```
+
+### Registro mínimo de incidencia — plantilla vacía
+
+Copiar fuera del repositorio al operar; nunca rellenar con datos personales aquí. No crea un sistema de tickets ni envía información automáticamente.
+
+```text
+ID seudónimo del caso / fecha con offset / zona:
+Responsable y suplente asignados:
+Versión / commit / navegador y sistema si son necesarios:
+Tarea / esperado / observado:
+¿Hay cambios sin guardar, pérdida, corrupción o exposición? (sí/no/desconocido):
+Severidad y motivo / incertidumbres:
+Contención aplicada / acciones que deben evitarse:
+Reproducción sintética / resultado / enlace privado a evidencia mínima:
+Adjunto excepcional necesario / permiso específico / personas con acceso:
+Causa confirmada o hipótesis pendiente:
+Corrección / commit / pruebas / límites:
+Recuperación de datos autorizada / copia preservada / resultado comprobado:
+Confirmación con la persona afectada / pendientes / reapertura:
+Fecha límite de conservación aprobada / responsable de eliminación:
+Eliminación y retirada de accesos realizadas / fecha y evidencia mínima:
+```
+
+Acuse propuesto, **borrador sin enviar**: “Recibimos tu consulta. Describe la tarea y qué ocurrió; no envíes respaldos completos ni información médica. Si tienes cambios sin guardar, conserva la pantalla y evita borrar datos del navegador. Revisaremos el caso por este canal.” No prometer recuperación, atención inmediata o plazos que aún no están acordados.
+
+### Ejercicio de escritorio con casos sintéticos
+
+Realizado el 15 de diciembre sobre el protocolo escrito: se recorrieron decisiones y se identificó la evidencia requerida. **No se ejecutó la app, no se ensayó un correo, no hubo participantes ni incidente real.** La tabla verifica que el procedimiento indique qué hacer; no acredita recuperación ni operación de soporte.
+
+| Caso inventado | Decisión prevista por el protocolo | Evidencia que faltaría para cerrar un caso real |
+| --- | --- | --- |
+| SIM-01: fallo al guardar con series pendientes | Crítica; conservar pantalla y originales, no recargar ni borrar almacenamiento; reproducir aislado | Reproducción, causa, corrección, prueba de guardado y comprobación de datos por propietario |
+| SIM-02: respaldo ilegible al importar | No sobrescribir original; cancelar y preservar copias; no pedir archivo personal por defecto | Diagnóstico sintético; si hace falta original, necesidad y permiso privados; recuperación comprobada |
+| SIM-03: aparente exposición en una captura recibida | Crítica; limitar difusión, revisar accesos y contener; no copiarla a GitHub o IA | Responsable asignado, alcance real, medidas y revisión especializada según el caso |
+| SIM-04: observación profesional rechaza una ilustración | R4 permanece abierto para ese ID/área; conservar dictamen, corregir y reevaluar | Dictamen verificable, cambio de imagen/contenido y aceptación profesional posterior |
+| SIM-05: caso cerrado con adjunto excepcional | Aplicar plazo aprobado, retirar accesos y registrar eliminación sin copiar el adjunto | Canal/lugar real, responsable y evidencia de eliminación efectiva |
+
+Resultado: los cinco casos tienen ruta de actuación escrita; todos conservan validaciones operativas pendientes. El ejercicio no prueba que un canal esté atendido ni sustituye R4, R5, R6 o R7. No se midieron tiempos de respuesta.
+
+### Criterio de salida de R5
+
+Debe existir responsable y suplencia aceptados, canal privado realmente probado con mensaje sintético autorizado, aviso y plazos aprobados, control de acceso y eliminación comprobados, y un ensayo operativo de incidente documentado. Cerrar una plantilla no cumple estas condiciones. Estado actual: **pendiente de decisiones humanas y activación autorizada**. No contratar, abrir cuentas, contactar profesionales ni enviar mensajes por haber preparado este material.
