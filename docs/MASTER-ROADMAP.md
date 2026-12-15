@@ -1,5 +1,8 @@
 # Roadmap maestro — preparación comercial
 
+> **Ensayo técnico local posterior:** [actualización y reversión 817cd52 ↔ d8601dc](TECHNICAL-RELEASE-GATE.md#ensayo-local-entre-versiones-reales--15-de-diciembre): 16 fases aprobadas en Chromium/WebKit, datos sintéticos, sin publicación. Reversión conservó cuatro sesiones; restaurar la copia previa en un contexto vacío recuperó solo sus tres sesiones. No acredita Vercel ni downgrade universal. Correo/suplencia pendientes; prueba guiada al final.
+
+
 > **Decisión vigente de la propietaria — 15 de diciembre:** no se buscará ni contratará un profesional para revisar las fichas; no hay presupuesto definido. R4 queda **descartada como tarea de contratación, sin revisión profesional realizada**: las 140 áreas siguen sin dictamen acreditado. No presentar contenido, anatomía o propuestas como certificados. La propietaria atenderá el soporte inicial; canal, disponibilidad y suplencia siguen pendientes. Esto no autoriza publicación ni beta. R7 permanece como último paso. Los criterios anteriores de revisión profesional se conservan como referencia, no como encargo activo.
 
 

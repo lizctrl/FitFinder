@@ -1,0 +1,128 @@
+{
+  "staticAssetPolicy": "Both immutable /assets/ sets retained; HTML and worker use selected release only. Local no-store server, not Vercel headers/CDN.",
+  "format": 1,
+  "startedAt": "2026-12-15T15:55:11.119Z",
+  "node": "v22.24.0",
+  "versions": {
+    "previous": "817cd52ef6b9c9e1632e07034a7e0c7918b6c490",
+    "candidate": "d8601dca05f534295dd8f77370936b87918f0c2e"
+  },
+  "syntheticOnly": true,
+  "hostingDeployment": false,
+  "result": "passed",
+  "builds": {
+    "previous": {
+      "version": "7f9c9461991e9387",
+      "resources": 105,
+      "bytes": 2572828,
+      "workerSha256": "5ede2bc0775f0fb19999f14137d7a426d831b500112bf1dac9e4e3d90bbcac3f"
+    },
+    "candidate": {
+      "version": "196c17cf1f64e92a",
+      "resources": 125,
+      "bytes": 2766143,
+      "workerSha256": "aabb03d607e57b4b61642933f75a366f9b0d0ee11441367f6e2ce3aa6485487d"
+    }
+  },
+  "browsers": [
+    {
+      "name": "chromium-desktop",
+      "result": "passed",
+      "phases": [
+        {
+          "phase": "previous export and real offline preparation",
+          "result": "passed",
+          "sessions": 3
+        },
+        {
+          "phase": "real candidate update blocked with prepared Live",
+          "result": "passed"
+        },
+        {
+          "phase": "candidate activation, exact data/export preservation and offline reload",
+          "result": "passed"
+        },
+        {
+          "phase": "candidate writes one synthetic partial session; original sessions preserved",
+          "result": "passed",
+          "sessions": 4
+        },
+        {
+          "phase": "hosting rollback does not erase newer data; old app reads four sessions and works offline",
+          "result": "passed"
+        },
+        {
+          "phase": "old app favorite write preserves newer training, then second upgrade preserves both",
+          "result": "passed"
+        },
+        {
+          "phase": "candidate backup restored using old app in separate empty context",
+          "result": "passed"
+        },
+        {
+          "phase": "pre-update backup restored separately: only its three sessions, not newer fourth session",
+          "result": "passed"
+        }
+      ],
+      "browserVersion": "159.0.8154.6",
+      "recoveryLimit": "Restoring only the earlier snapshot into an empty context cannot recover the fourth session; preserve newer backup too. No personal restore performed."
+    },
+    {
+      "name": "webkit-mobile",
+      "result": "passed",
+      "phases": [
+        {
+          "phase": "previous export and real offline preparation",
+          "result": "passed",
+          "sessions": 3
+        },
+        {
+          "phase": "real candidate update blocked with prepared Live",
+          "result": "passed"
+        },
+        {
+          "phase": "candidate activation, exact data/export preservation and offline reload",
+          "result": "passed"
+        },
+        {
+          "phase": "candidate writes one synthetic partial session; original sessions preserved",
+          "result": "passed",
+          "sessions": 4
+        },
+        {
+          "phase": "hosting rollback does not erase newer data; old app reads four sessions and works offline",
+          "result": "passed"
+        },
+        {
+          "phase": "old app favorite write preserves newer training, then second upgrade preserves both",
+          "result": "passed"
+        },
+        {
+          "phase": "candidate backup restored using old app in separate empty context",
+          "result": "passed"
+        },
+        {
+          "phase": "pre-update backup restored separately: only its three sessions, not newer fourth session",
+          "result": "passed"
+        }
+      ],
+      "browserVersion": "27.2",
+      "recoveryLimit": "Restoring only the earlier snapshot into an empty context cannot recover the fourth session; preserve newer backup too. No personal restore performed."
+    }
+  ],
+  "finishedAt": "2026-12-15T15:55:24.027Z",
+  "harnessSha256": "6b391e7d7c05ff0bd4227bc19aecf86e42d39e93d6e09376d3be0204a66174ea",
+  "buildMethod": "git archive each exact SHA into /private/tmp/fitfinder-version-rehearsal; shared installed node_modules with identical lockfile; Node22 npm run build in each archive. Not a fresh npm ci or hosting deployment.",
+  "lockfiles": {
+    "previous": "0e8436b75663c5c3c5c2ecdc7ea56e98372410f82a9685a60bbefe040a8ce4e3",
+    "candidate": "0e8436b75663c5c3c5c2ecdc7ea56e98372410f82a9685a60bbefe040a8ce4e3"
+  },
+  "limitations": [
+    "Only synthetic fixtures and these two exact versions, no universal downgrade guarantee.",
+    "No Vercel/CDN/headers/deployment checks tested. Both immutable hashed asset sets retained locally.",
+    "No simultaneous writes from stale and updated tabs; not physical iPhone or guided user validation.",
+    "Live transition tested prepared/cancelled/completed, not every running/timer/quota/corrupt-journal state.",
+    "Earlier backup restores 3 sessions; newer backup restores4 in empty separate contexts. This does not replace production data or promise import overwrites."
+  ],
+  "setupCorrection": "First attempt seeded after stores loaded and exported stale in-memory state; corrected harness to reload the synthetic fixture before assertions. No product fix made. Final8phases per browser passed."
+}

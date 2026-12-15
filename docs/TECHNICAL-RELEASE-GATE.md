@@ -101,3 +101,46 @@ Presupuestos Node 22 comprobados: **JS 49.747/50.000 bytes gzip, CSS 21.942/22.0
 | R8 | Diferido | Beta/valor y decisiones independientes antes de Cloud, pagos o expansión |
 
 No existe una autorización de publicación en esta tarea. El máximo alcance local queda preparado para aprobación; no se espera a que se produzcan comprobaciones futuras. Siguiente acción recomendada: completar responsables/revisión de R4/R5 y conservar R3 preparado hasta autorizar la comprobación del despliegue real, manteniendo R7 al final.
+
+## Ensayo local entre versiones reales — 15 de diciembre
+
+**Resultado: 16 fases aprobadas (8 en Chromium escritorio y 8 en WebKit móvil emulado), Node 22.24.0.** Se compiló desde `git archive` cada SHA: anterior `817cd52ef6b9c9e1632e07034a7e0c7918b6c490` y candidato `d8601dca05f534295dd8f77370936b87918f0c2e`. La copia anterior genera exactamente el worker observado en producción: versión `7f9c9461991e9387`, SHA256 `5ede2bc0775f0fb19999f14137d7a426d831b500112bf1dac9e4e3d90bbcac3f`, 105 recursos. El candidato genera versión `196c17cf1f64e92a`, 125 recursos. No se alteraron los identificadores del worker para fingir otra versión.
+
+[Informe y versiones de navegador](technical-release/version-rehearsal/report.json) · [build anterior](technical-release/version-rehearsal/previous-build.log) · [build candidato](technical-release/version-rehearsal/candidate-build.log) · [harness reutilizable](../scripts/rehearse-versions.mjs).
+
+| Fase por navegador | Resultado observado |
+| --- | --- |
+| Versión anterior y preparación offline | Respaldo exacto de tres sesiones sintéticas: agregada antigua, segundos de plancha y repeticiones por cada lado; favoritos y rutina con grupo/fecha preservados |
+| Actualización con Live preparado | El worker nuevo espera; la interfaz deshabilita actualizar; las cuatro claves observadas permanecen idénticas |
+| Activación del candidato tras cancelar Live | Cambio explícito de worker; claves idénticas, respaldo equivalente y recarga realmente atendida por service worker sin red |
+| Escritura con candidato | Guardado parcial real desde UI: una serie de 8 repeticiones a 10 kg; cuatro sesiones en total; las tres originales permanecen exactas |
+| Reversión al build anterior | La versión anterior conserva las cuatro claves, exporta las cuatro sesiones y Progress muestra cuatro también tras recarga offline |
+| Escritura después de revertir y segunda actualización | Favorito nuevo escrito con la versión anterior sin cambiar training; nueva actualización conserva ambas colecciones |
+| Restauración del respaldo nuevo | Contexto vacío separado, app anterior: importa y vuelve a exportar exactamente las cuatro sesiones, rutinas y favoritos del archivo |
+| Restauración del respaldo previo | Otro contexto vacío separado, app anterior: recupera sus tres sesiones; no contiene la cuarta creada después |
+
+**Conclusión acotada:** para estos dos builds y datos, la reversión de código no borró registros nuevos ni restauró el estado de los datos anterior. Una copia anterior solo recupera lo que contenía: conservar también el respaldo nuevo antes de una recuperación. Las importaciones en un navegador existente combinan según reglas y no se ensayaron como sustitución destructiva de datos. No se restaura ni descarga nada personal.
+
+Capturas reales de estos contextos sintéticos, no producción ni iPhone físico: [candidato escritorio](technical-release/version-rehearsal/chromium-desktop-updated.png), [candidato móvil](technical-release/version-rehearsal/webkit-mobile-updated.png), [reversión escritorio](technical-release/version-rehearsal/chromium-desktop-reverted.png), [reversión móvil y cuatro sesiones](technical-release/version-rehearsal/webkit-mobile-reverted.png).
+
+### Reproducir sin un perfil personal
+
+Preparar dos carpetas temporales `previous/` y `candidate/` a partir de `git archive` de los SHA anteriores. Cada carpeta requiere sus fuentes y `dist/` generado con Node 22 y `npm run build`. Crear en la carpeta padre `versions.json` con las propiedades `previous` y `candidate` y sus SHA completos. Esta ejecución reutilizó mediante symlink los node_modules ya instalados: ambos lockfiles tienen el mismo hash, registrado en el informe; no se declara otra instalación limpia de dependencias. La instalación reproducible de R1 tiene su evidencia separada.
+
+Desde la raíz del repositorio, con Node 22 activo:
+
+```sh
+node scripts/rehearse-versions.mjs /private/tmp/fitfinder-version-rehearsal
+```
+
+El harness abre un servidor solo en `127.0.0.1` y un puerto asignado por el sistema, inicia procesos Chromium/WebKit y contextos vacíos (zona America/Costa_Rica), crea únicamente fixtures sintéticos y cierra procesos/servidor. No recibe un origen remoto ni un directorio de perfil personal. Guarda reportes, respaldos sintéticos y capturas en `validation-results/version-rehearsal/`, ignorado por Git. Los SHA del manifiesto identifican las copias declaradas; preparar archivos desde los commits exactos es responsabilidad del paso de archivado, no una atestación de procedencia automática del harness.
+
+### Límites que siguen abiertos
+
+- Servidor estático de ensayo con no-store; no reproduce Vercel/CDN, CSP, Deployment Checks o cambios del alias. Se retuvieron ambos conjuntos de assets inmutables con hash para pestañas precedentes; no se verificó ausencia de esos assets tras un despliegue real.
+- No prueba todos los historiales, formatos futuros, cuotas, corrupción, journal pendiente ni todos los estados de cronómetro. No certifica downgrade universal ni compatibilidad entre versiones arbitrarias.
+- No hay escrituras simultáneas de pestañas de distintas versiones: las ventanas antiguas deben cerrarse según el runbook antes de operar. No se eluden Web Locks.
+- WebKit emulado no acredita iPhone físico, gestos, lector de pantalla o instalación PWA. R6 conserva exclusiones; no se inició R7.
+- El primer intento del harness exportó estado de memoria anterior a la siembra del fixture. Se corrigió el propio ensayo para recargar tras la siembra; no hubo defecto de producto demostrado ni cambio de app. La ejecución final tiene las ocho fases aprobadas por navegador.
+
+No se modifican `src`, `public`, dependencias, esquemas o datos personales. Esta etapa añade únicamente herramienta de QA y evidencia/documentación. No se repitió la puerta completa: su recibo para d8601dc sigue siendo evidencia histórica exacta, no aprobación del nuevo commit de QA/documentos. R3 avanza con un ensayo local adicional y **sigue pendiente de validación del despliegue real autorizado**. Correo y suplencia permanecen pendientes; R7 sigue al final.
