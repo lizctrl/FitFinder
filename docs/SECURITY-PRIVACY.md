@@ -1,5 +1,8 @@
 # Seguridad, privacidad y confianza
 
+> **Revisión técnica del candidato — 15 de diciembre:** cabeceras/CSP y entradas verificadas localmente; riesgo de redirección en la pasarela opcional reproducido y corregido con `redirect: 'error'`. [Evidencia específica](technical-release/security-review/checks.json). Sin publicación ni datos personales. Las filas iniciales S1–S8 son históricas; las actualizaciones posteriores y esta revisión determinan su estado actual. Correo/suplencia pendientes; la propietaria asume atención inicial. R7 sigue al final.
+
+
 Auditoría de código: 10 de diciembre de 2026. Alcance: aplicación local, pasarela opcional de IA, respaldo y distribución estática. No es una certificación, prueba de penetración ni dictamen legal. Las garantías descritas corresponden al código inspeccionado; su despliegue debe comprobarse por separado.
 
 ## Datos y límites de confianza
@@ -99,3 +102,48 @@ El worker de `/series-alerts/` muestra avisos genéricos: no recibe ni guarda ej
 ### MR-S5 — Informe técnico mínimo para incidencias (local, 14 de diciembre de 2026)
 
 [Revisión y descarga sin copiar entrenamientos](SUPPORT-DIAGNOSTICS.md): estados permitidos de edición/compatibilidad/lectura/guardado, sin contenido de colecciones, URLs, credenciales o envío automático. Cancelar/Escape, descarga exacta de la revisión, consulta y offline preparado; Live no inspeccionado se identifica como desconocido. No es respaldo ni certificación de integridad. Aporta preparación técnica de S7/G1; responsable, canal operado y políticas de adjuntos siguen pendientes. Datos existentes conservados, sin publicación, prueba guiada y gates humanos abiertos.
+
+## Revisión local de seguridad — 15 de diciembre de 2026
+
+Base inspeccionada `372db2d3a12f3e802fe376bbc6f113c430ef8b47`. Se revisaron configuración Vite/Vercel, puntos de inserción HTML, importación de respaldos, gateway y lector de respuestas; se ejercitaron contextos vacíos Chromium/WebKit y servidores efímeros en loopback. No se leyeron archivos `.env` personales, datos del navegador, respaldos humanos o secretos del hosting. No se activaron proveedores, cuentas, Cloud, pagos o envíos de soporte.
+
+### Hallazgo reproducido y corrección mínima
+
+**S9 — Reenvío por redirección del proveedor, condicional al uso del gateway.** La petición del servidor al endpoint configurado utilizaba el comportamiento de redirección por defecto de fetch. Un proveedor que devolviera una redirección 307 podía hacer que la petición de consulta/preferencias continuara hacia otra URL. La autorización inicial y el origen del cliente no evitan este salto posterior. El cliente no elige el endpoint: no se declara un SSRF arbitrario explotable desde cualquier consulta. Tampoco se afirma que una clave Authorization cruzara de origen: fetch puede retirarla; el cuerpo de la consulta es el dato que debe permanecer en el destino acordado.
+
+Se reprodujo contra dos servidores HTTP locales con token, clave, modelo y consulta ficticios: la prueba esperaba cero peticiones en el destino redirigido y observó una. [Fallo previo](technical-release/security-review/redirect-before.log). No se observó explotación real ni comunicación con terceros.
+
+Corrección en `server/workout.mjs`: `redirect: 'error'` en la petición al proveedor. Una redirección falla ahora sin visitar su destino; el gateway responde con el error genérico 502 existente y el cliente conserva su alternativa local. Un proveedor legítimo debe configurarse con su URL final, no depender de una redirección. No cambia frontend, esquema, claves persistidas ni dependencias.
+
+La nueva regresión `tests/gateway-redirect.test.mjs` usa el transporte HTTP real local; exige cero peticiones en el destino y ausencia de consulta/clave en respuesta y logs. Los tests existentes verifican autorización/origen, entrada inválida/tamaño, catálogo/equipo, límites por proceso y cancelación por respuesta excesiva. [17 pruebas específicas de lógica aprobadas](technical-release/security-review/unit.log). No hay prueba de calidad de un modelo real.
+
+### Controles de navegador e importación ejecutados
+
+[12 pruebas específicas de navegador aprobadas](technical-release/security-review/browser.log), seis por motor:
+
+- Cabeceras HTTP efectivas del preview comparten la política general preparada en Vercel. JavaScript inline y conexiones ajenas bloqueados; marco del mismo origen rechazado; la descarga offline conserva CSP y permite navegación legítima.
+- Un respaldo sintético contiene etiquetas HTML/eventos en nombres y notas y claves especiales `__proto__`/`constructor`. La vista previa y las rutinas conservan texto literal; no se crean imágenes con onerror, no se ejecuta el marcador y no se contamina el prototipo. Tras recargar/exportar se conservan nombres/notas y se omiten campos raíz ajenos al formato.
+- JSON null, favoritos desconocidos y carga negativa no producen vista previa importable ni cambios parciales en las colecciones sintéticas existentes.
+- Una respuesta inválida del proveedor simulado ofrece alternativa local sin guardar ni transmitir a un tercero real.
+
+No se relajan CSP, límites de importación ni presupuestos. `style-src 'unsafe-inline'` permanece por estilos actuales; no autoriza JavaScript inline. Los sinks HTML inspeccionados contienen plantillas estáticas, catálogo/atlas controlados o texto insertado mediante APIs de texto; esta revisión no prueba matemáticamente todos los flujos futuros ni elimina la necesidad de revisar nuevos sinks.
+
+### Escaneo acotado y configuración
+
+[checks.json](technical-release/security-review/checks.json): 453 archivos de texto seguidos por Git inspeccionados con patrones de claves privadas y tokens comunes, sin coincidencias; solo `.env.example` está versionado. El dist existente no contiene `.env` ni source maps. No se inspeccionó todo el historial Git, secretos reales del entorno, cada dependencia o un sistema remoto; no confundirlo con un escáner exhaustivo o certificación independiente. El lockfile no cambió.
+
+Esta ejecución no vuelve a consultar vulnerabilidades del registro en los tests específicos. La puerta completa Node 22 posterior al commit guarda su propia auditoría y resultados exactos en `validation-results/release/report.json`; comprobar siempre que coincida con el SHA de publicación. Los 17/12 anteriores son la ejecución enfocada, no el total de la suite ni resultados de producción.
+
+### Riesgos que no quedan cerrados
+
+| Riesgo | Estado tras esta revisión | Condición futura |
+| --- | --- | --- |
+| S9 redirección | Corregido localmente y regresión aprobada | Probar/proteger URL final de proveedor antes de habilitar servicio; no se activa ahora |
+| S6 cabeceras | Política local ejercitada, incluida CSP en offline | Confirmar cabeceras del despliegue real con autorización; el hosting no se validó aquí |
+| S4 persistencia | Datos locales y archivos sin cifrado de aplicación | No prometer recuperación de dispositivo o sincronización por existir respaldo |
+| S5 gateway público | Bearer compartido y cuotas/concurrencia por proceso; sin corte de gasto distribuido | Mantener no público; auth/propiedad/cuotas/costos/evaluación autorizados antes de ofrecerlo |
+| Lectura de entrada del gateway | Límite de 8 KiB; los 15 s propios se aplican al proveedor, no a todo el tiempo de subida del cliente | Antes de servicio público definir límite de lectura/timeout de plataforma y probar clientes lentos; no afirmar resistencia DoS global |
+| S7 operación | Diagnóstico mínimo y protocolos; atención inicial de propietaria, sin canal/suplencia activos | No recoger adjuntos humanos ni anunciar soporte atendido antes de aprobar y ensayar canal |
+| Contenido/accesibilidad | Sin revisión profesional por decisión de la propietaria y con exclusiones R6 | No sustituir validaciones humanas por estos tests; R7 permanece al final |
+
+Esta revisión no es un pentest independiente ni aprobación legal/comercial. No se usaron VoiceOver ni dispositivos físicos. La siguiente actividad técnica posible es medir módulos diferidos o ensayar cargas sintéticas prolongadas; no hay motivo para habilitar IA o publicar por haber cerrado esta corrección.

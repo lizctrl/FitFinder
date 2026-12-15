@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-15",
+  "node": "22.24.0",
+  "auditedBase": "372db2d3a12f3e802fe376bbc6f113c430ef8b47",
+  "trackedTextFilesScanned": 453,
+  "credentialPatternFindings": [],
+  "trackedEnvFiles": [
+    ".env.example"
+  ],
+  "distEnvOrSourceMapFiles": [],
+  "personalEnvironmentRead": false,
+  "limitations": [
+    "Limited patterns in current tracked text only, not complete secret scanning or Git history audit.",
+    "Does not inspect real environment values, remote settings, hosting headers or production.",
+    "No independent pentest, WCAG or legal certification."
+  ],
+  "targetedTests": {
+    "unit": 17,
+    "browser": 12
+  },
+  "dependencyLockChanged": false
+}

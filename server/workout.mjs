@@ -88,6 +88,8 @@ export function createWorkoutHandler({ env = process.env, fetchImpl = fetch, log
       const providerSignal = AbortSignal.timeout(15000);
       const response = await fetchImpl(endpoint, {
         method: 'POST',
+        // A provider redirect must never forward the private request to another URL.
+        redirect: 'error',
         headers: { Authorization: `Bearer ${env.AI_API_KEY}`, 'Content-Type': 'application/json' },
         signal: providerSignal,
         body: JSON.stringify({

@@ -1,5 +1,8 @@
 # FitFinder — revisión consolidada de lanzamiento
 
+> **Seguridad local, 15 de diciembre:** [revisión y evidencia](SECURITY-PRIVACY.md#revisión-local-de-seguridad--15-de-diciembre): redirección de proveedor reproducida con transporte local y bloqueada mediante corrección mínima; 17 pruebas específicas de lógica y 12 de navegador aprobadas. Sin activar IA, publicar o tocar datos personales. No pentest independiente; correo/suplencia pendientes, R7 al final.
+
+
 > **Ensayo técnico local posterior:** [actualización y reversión 817cd52 ↔ d8601dc](TECHNICAL-RELEASE-GATE.md#ensayo-local-entre-versiones-reales--15-de-diciembre): 16 fases aprobadas en Chromium/WebKit, datos sintéticos, sin publicación. Reversión conservó cuatro sesiones; restaurar la copia previa en un contexto vacío recuperó solo sus tres sesiones. No acredita Vercel ni downgrade universal. Correo/suplencia pendientes; prueba guiada al final.
 
 

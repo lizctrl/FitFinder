@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: el gateway rechaza redirecciones del proveedor sin reenviar consultas ni credenciales
+ok 1 - el gateway rechaza redirecciones del proveedor sin reenviar consultas ni credenciales
+  ---
+  duration_ms: 27.803625
+  type: 'test'
+  ...
+# Subtest: sin credenciales el gateway se desactiva sin llamadas externas
+ok 2 - sin credenciales el gateway se desactiva sin llamadas externas
+  ---
+  duration_ms: 1.048
+  type: 'test'
+  ...
+# Subtest: autorización y origen se verifican antes de llamar al proveedor
+ok 3 - autorización y origen se verifican antes de llamar al proveedor
+  ---
+  duration_ms: 0.297542
+  type: 'test'
+  ...
+# Subtest: contrato real del adaptador con transporte controlado, sin exponer secretos
+ok 4 - contrato real del adaptador con transporte controlado, sin exponer secretos
+  ---
+  duration_ms: 20.729375
+  type: 'test'
+  ...
+# Subtest: IDs inventados, rechazos del proveedor y solicitudes excesivas fallan de forma cerrada
+ok 5 - IDs inventados, rechazos del proveedor y solicitudes excesivas fallan de forma cerrada
+  ---
+  duration_ms: 2.493292
+  type: 'test'
+  ...
+# Subtest: el límite de llamadas evita consumo ilimitado dentro del proceso
+ok 6 - el límite de llamadas evita consumo ilimitado dentro del proceso
+  ---
+  duration_ms: 7.308334
+  type: 'test'
+  ...
+# Subtest: perfil inválido y método incorrecto no alcanzan el proveedor
+ok 7 - perfil inválido y método incorrecto no alcanzan el proveedor
+  ---
+  duration_ms: 0.291042
+  type: 'test'
+  ...
+# Subtest: gateway comprueba equipo secundario y conserva el perfil legado sin inferir un banco
+ok 8 - gateway comprueba equipo secundario y conserva el perfil legado sin inferir un banco
+  ---
+  duration_ms: 2.552458
+  type: 'test'
+  ...
+# Subtest: el contrato remoto no decide el conteo por lado sin selección explícita
+ok 9 - el contrato remoto no decide el conteo por lado sin selección explícita
+  ---
+  duration_ms: 0.133208
+  type: 'test'
+  ...
+# Subtest: respuesta excesiva se cancela durante lectura, no expone contenido y libera cupo para solicitudes posteriores
+ok 10 - respuesta excesiva se cancela durante lectura, no expone contenido y libera cupo para solicitudes posteriores
+  ---
+  duration_ms: 2.289041
+  type: 'test'
+  ...
+# Subtest: provider reader preserves UTF-8 across chunks and accepts exact byte limit
+ok 11 - provider reader preserves UTF-8 across chunks and accepts exact byte limit
+  ---
+  duration_ms: 25.935125
+  type: 'test'
+  ...
+# Subtest: missing or misleading length cannot bypass byte cap, including multibyte text
+ok 12 - missing or misleading length cannot bypass byte cap, including multibyte text
+  ---
+  duration_ms: 1.610542
+  type: 'test'
+  ...
+# Subtest: oversized declared length cancels without reading the body
+ok 13 - oversized declared length cancels without reading the body
+  ---
+  duration_ms: 0.137833
+  type: 'test'
+  ...
+# Subtest: abort interrupts a pending read even if producer never settles cancellation
+ok 14 - abort interrupts a pending read even if producer never settles cancellation
+  ---
+  duration_ms: 0.35275
+  type: 'test'
+  ...
+# Subtest: already aborted signals do not read, and failures/malformed UTF-8 never return partial text
+ok 15 - already aborted signals do not read, and failures/malformed UTF-8 never return partial text
+  ---
+  duration_ms: 1.787625
+  type: 'test'
+  ...
+# Subtest: preview usa exactamente las cabeceras generales preparadas para Vercel y conserva controles de workers
+ok 16 - preview usa exactamente las cabeceras generales preparadas para Vercel y conserva controles de workers
+  ---
+  duration_ms: 0.466916
+  type: 'test'
+  ...
+# Subtest: política restringe JavaScript y conexiones sin activar envío de reportes o permisos de sensores
+ok 17 - política restringe JavaScript y conexiones sin activar envío de reportes o permisos de sensores
+  ---
+  duration_ms: 0.190917
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 152.287291

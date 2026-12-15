@@ -1,0 +1,27 @@
+[WebServer] (node:12427) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 12 tests using 2 workers
+
+(node:12430) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12431) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [chromium-desktop] › e2e/security-headers.spec.ts:5:1 › cabeceras reales bloquean JavaScript inline y conexiones ajenas sin impedir la app (567ms)
+  ✓   3 [chromium-desktop] › e2e/security-headers.spec.ts:11:1 › la app no se renderiza dentro de un marco aunque el anfitrión sea del mismo origen (98ms)
+  ✓   1 [chromium-desktop] › e2e/provider-response-bounds.spec.ts:4:1 › rechazo del proveedor ofrece propuesta local sin guardar ni transmitir a terceros (668ms)
+  ✓   5 [chromium-desktop] › e2e/security-inputs.spec.ts:11:1 › respaldo hostil se muestra como texto; claves especiales no contaminan prototipos y se conservan datos (469ms)
+  ✓   6 [chromium-desktop] › e2e/security-inputs.spec.ts:39:1 › importación inválida no permite escritura parcial ni borra datos existentes (215ms)
+  ✓   4 [chromium-desktop] › e2e/security-headers.spec.ts:14:1 › la descarga offline conserva CSP y las pantallas legítimas no producen infracciones (832ms)
+(node:12449) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12450) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [webkit-mobile] › e2e/security-headers.spec.ts:5:1 › cabeceras reales bloquean JavaScript inline y conexiones ajenas sin impedir la app (1.5s)
+  ✓   9 [webkit-mobile] › e2e/security-headers.spec.ts:11:1 › la app no se renderiza dentro de un marco aunque el anfitrión sea del mismo origen (210ms)
+  ✓   7 [webkit-mobile] › e2e/provider-response-bounds.spec.ts:4:1 › rechazo del proveedor ofrece propuesta local sin guardar ni transmitir a terceros (1.8s)
+  ✓  11 [webkit-mobile] › e2e/security-inputs.spec.ts:11:1 › respaldo hostil se muestra como texto; claves especiales no contaminan prototipos y se conservan datos (654ms)
+  ✓  10 [webkit-mobile] › e2e/security-headers.spec.ts:14:1 › la descarga offline conserva CSP y las pantallas legítimas no producen infracciones (853ms)
+  ✓  12 [webkit-mobile] › e2e/security-inputs.spec.ts:39:1 › importación inválida no permite escritura parcial ni borra datos existentes (337ms)
+
+  12 passed (5.7s)
