@@ -146,3 +146,42 @@ Resultado: los cinco casos tienen ruta de actuación escrita; todos conservan va
 ### Criterio de salida de R5
 
 Debe existir responsable y suplencia aceptados, canal privado realmente probado con mensaje sintético autorizado, aviso y plazos aprobados, control de acceso y eliminación comprobados, y un ensayo operativo de incidente documentado. Cerrar una plantilla no cumple estas condiciones. Estado actual: **pendiente de decisiones humanas y activación autorizada**. No contratar, abrir cuentas, contactar profesionales ni enviar mensajes por haber preparado este material.
+
+## Selección del revisor y organización de soporte — propuesta pendiente
+
+Preparado el 15 de diciembre. No hay candidato seleccionado, personas asignadas ni correo activado. País, candidatos existentes, presupuesto y disponibilidad de soporte se consultaron a la propietaria; no se infieren de su ubicación.
+
+### Perfil recomendado para R4
+
+Para el alcance actual de fuerza en adultos, priorizar formación universitaria en ciencias del movimiento, educación física, ciencias del deporte o campo equivalente, junto con experiencia práctica demostrable enseñando fuerza a principiantes. Pedir experiencia revisando instrucciones e ilustraciones, capacidad de escribir en español y disponibilidad para documentar correcciones y reevaluarlas. No se exige una marca de certificación como sustituto de competencia o de requisitos aplicables en el país elegido.
+
+Una certificación vigente en entrenamiento puede aportar evidencia complementaria. [NSCA permite verificar credenciales](https://www.nsca.com/certification/digital-certificates/) y [ACSM remite a verificación de sus profesionales](https://acsm.org/certification/professional-resources/profinder/). No se verificó a ninguna persona ni se enviaron solicitudes. Estas fuentes no certifican competencia anatómica de un candidato concreto ni sustituyen requisitos locales.
+
+Criterios para comparar hasta tres candidatos, sin inventar puntuaciones:
+
+| Criterio | Qué pedir y comprobar | Motivo de no seleccionar todavía |
+| --- | --- | --- |
+| Formación/credencial | Institución, título, especialidad y vigencia verificables; requisitos locales cuando se elija país | Solo biografía, logotipo o autodeclaración sin comprobación |
+| Experiencia pertinente | Ejemplos de enseñanza de fuerza y revisión editorial, con permiso de mostrar su trabajo | Experiencia ajena al alcance o afirmaciones sin evidencia |
+| Cobertura de revisión | Aceptar las siete áreas y declarar límites de competencia, especialmente anatomía/ilustración | Prometer aprobación global sin revisar áreas o sin declarar límites |
+| Entrega escrita | Matriz por ID, evidencia, correcciones, versión/huella y dictamen con alcance | Revisión únicamente verbal o aceptación de todo por adelantado |
+| Reevaluación | Acordar cómo comprobará las correcciones y qué incluye la propuesta | No revisar cambios o condiciones ambiguas |
+| Disponibilidad y costo | Cotización desglosada, plazo propuesto y condiciones, sin compromiso previo | Costo fuera del presupuesto o ausencia de disponibilidad |
+
+No elegir por seguidores, físico o precio únicamente. Si el candidato no cubre anatomía con suficiente competencia, delimitar su dictamen y buscar una segunda revisión especializada del área, sin contratarla por defecto. No ampliar a diagnóstico, rehabilitación o patologías para justificar el encargo.
+
+Encargo propuesto para solicitar cotización más adelante, **sin enviar**: “Revisión editorial deportiva de 20 fichas de fuerza para adultos: técnica, material, músculos, dificultad, ilustración, conteo y valores iniciales editables. Se entrega matriz de 140 áreas; necesitamos observaciones concretas, alcance firmado/versionado y reevaluación de correcciones. Indicar formación verificable, límites de competencia, disponibilidad y costo desglosado. No se entregan datos de usuarios.” Una revisión de muestra de Sentadilla y Plancha puede acordarse con el candidato para evaluar el formato; no se exige trabajo gratuito ni equivale a revisar el resto.
+
+### Organización mínima recomendada para R5
+
+| Función | Responsabilidad | Asignación actual |
+| --- | --- | --- |
+| Atención inicial | Leer consultas, responder por canal privado, pedir solo información mínima y clasificar | Pendiente; la propietaria puede asumirla si confirma disponibilidad |
+| Suplencia | Cubrir ausencia con acceso propio autorizado y reglas claras, sin compartir contraseñas | Pendiente |
+| Escalado técnico | Reproducir con datos sintéticos, revisar errores y proponer correcciones en trabajo autorizado | Sin persona/servicio de guardia contratado; este asistente ayuda durante sesiones, no atiende un buzón continuamente |
+| Contenido deportivo | Resolver dudas editoriales dentro del alcance acreditado | Profesional por seleccionar; no presumir que atenderá usuarios |
+| Privacidad/incidentes | Decidir acceso, conservación, eliminación y escalado especializado cuando proceda | Pendiente de designación y aprobación |
+
+Para una beta pequeña puede empezar una persona en atención inicial, con suplencia real o pausando nuevas incorporaciones durante ausencias. Antes de abrirla, confirmar capacidad y quién decide incidentes; no prometer atención 24/7 ni un plazo sin cobertura. Proponer un correo dedicado ya controlado, sin publicar dirección personal ni crear cuentas/servicios sin decisión de la propietaria. Elegir canal, horario y suplencia después de conocer su disponibilidad; aún no probar envíos.
+
+La salida de esta selección es una decisión de personas y alcance aceptados, no otra plantilla cumplimentada automáticamente. R4/R5 continúan abiertos; R7 sigue como último paso.
