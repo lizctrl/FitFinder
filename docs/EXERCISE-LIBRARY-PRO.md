@@ -53,3 +53,7 @@ Para150: separar registro liviano de IDs/medición/grupos de fichas e índices p
 300/500/1000 son hitos futuros condicionados a demanda, fuentes, recursos, rendimiento y revisión, sin fecha o compromiso de gasto. Priorizar cobertura hoy ausente (aductores, antebrazos, trabajo completo, movilidad y material nuevo) tras definir fuentes y semántica de conteo; no llenar listas de sinónimos como ejercicios nuevos. No hay animación, vídeo, validación profesional o biblioteca150 implementados por esta entrega.
 
 R1/R2: volver a validar candidato exacto con Node22 y puerta existente. R3: sin nueva consulta remota ni promoción, no publicado. R4: contratación descartada,140 áreas siguen pendientes. R5: propietaria atiende; correo/suplencia pendientes. R6: automatización y límites anteriores conservados. R7: último paso aplazado. R8: lanzamiento no autorizado. Ninguna de estas puertas se sustituye por imágenes o tests.
+
+### Corrección de regresión accesible
+
+La puerta completa detectó que un tooltip en imágenes decorativas se incorporaba al nombre de botones/checkboxes de rutinas y asistente. Se retira ese atributo de las miniaturas con alt vacío, manteniendo badges/notas en fichas y recursos informativos.34 casos dirigidos de flujos previos y nuevos modelos pasaron en Chromium/WebKit, sin debilitar los nombres esperados. Se conserva además la nueva prueba de resolución/dimensiones de recursos masculinos. Las primeras ejecuciones fallidas o interrumpidas no constituyen aprobación; el resultado exacto corresponde al recibo completo posterior a la corrección.

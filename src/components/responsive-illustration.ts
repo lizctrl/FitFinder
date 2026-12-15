@@ -24,7 +24,7 @@ export function responsiveIllustration(image: HTMLImageElement, source: string, 
   } else variant?.remove();
   picture.dataset.originalSource=source;
   const visual=visualIllustration(source);
-  image.title=visual.note;
+  if(image.alt)image.title=visual.note;else image.removeAttribute('title');
   image.dataset.originalAlt=image.alt;
   if(visual.male && image.alt)image.alt='Ilustración orientativa masculina del mismo ejercicio; músculos destacados en rojo. Pendiente de revisión profesional.';
   image.decoding = 'async';
@@ -40,7 +40,7 @@ export function refreshVisualIllustrations(): void {
   const source=picture.dataset.originalSource??image.getAttribute('src')??'';
   if(!source.startsWith('/images/anatomia/'))return;
   picture.dataset.originalSource=source;
-  const visual=visualIllustration(source);image.src=visual.source;image.title=visual.note;
+  const visual=visualIllustration(source);image.src=visual.source;if(image.alt)image.title=visual.note;else image.removeAttribute('title');
   if(!image.dataset.originalAlt)image.dataset.originalAlt=image.alt;
   image.alt=visual.male && image.dataset.originalAlt?'Ilustración orientativa masculina del mismo ejercicio; músculos destacados en rojo. Pendiente de revisión profesional.':image.dataset.originalAlt;
   const variant=picture.querySelector('source');if(variant)variant.srcset=illustrationSrcSet(source);

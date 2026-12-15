@@ -1,0 +1,49 @@
+[WebServer] (node:45231) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 34 tests using 2 workers
+
+(node:45233) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:45234) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium-desktop] › e2e/flows.spec.ts:42:1 › diálogo contiene el foco, carga WebP y devuelve el disparador (584ms)
+  ✓   2 [chromium-desktop] › e2e/flows.spec.ts:20:1 › mapa, controles equivalentes y filtros se sincronizan con teclado (690ms)
+  ✓   3 [chromium-desktop] › e2e/flows.spec.ts:63:1 › favoritos persisten después de recargar (324ms)
+  ✓   4 [chromium-desktop] › e2e/flows.spec.ts:72:1 › rutina agrupada conserva prescripción y descarga un PDF (676ms)
+  ✓   5 [chromium-desktop] › e2e/flows.spec.ts:96:1 › asistente crea un grupo y conserva un foco útil al confirmar (541ms)
+  ✓   6 [chromium-desktop] › e2e/flows.spec.ts:111:1 › importación comunica errores, permite cancelar y no duplica datos (524ms)
+  ✓   7 [chromium-desktop] › e2e/flows.spec.ts:135:1 › editor de propuesta mantiene foco al reordenar, quitar y guardar (488ms)
+  ✓   8 [chromium-desktop] › e2e/flows.spec.ts:153:1 › registro de sesión valida, confirma junto al formulario y persiste (714ms)
+  ✓   9 [chromium-desktop] › e2e/flows.spec.ts:171:1 › agenda mensual conserva fechas, permite reprogramar y abre el grupo con foco (1.3s)
+  ✓  10 [chromium-desktop] › e2e/flows.spec.ts:231:1 › Mi espacio respeta la fecha de agenda y distingue planes semanales (1.1s)
+  ✓  11 [chromium-desktop] › e2e/flows.spec.ts:268:1 › historial por ejercicio filtra, pagina, conserva los valores y recarga (545ms)
+  ✓  12 [chromium-desktop] › e2e/flows.spec.ts:304:1 › corrección de registro permite cancelar, guardar, deshacer y conservar otros ejercicios (840ms)
+  ✓  13 [chromium-desktop] › e2e/library-models.spec.ts:7:1 › modelo visual conserva historia, persiste y restaura respaldo sin perfil obligatorio (1.3s)
+  ✓  15 [chromium-desktop] › e2e/library-models.spec.ts:21:1 › Live y PDF usan recursos del modelo masculino del mismo ejercicio (445ms)
+  ✓  14 [chromium-desktop] › e2e/library-models.spec.ts:15:1 › patrón filtra sin duplicar catálogo y ambos modelos comparten atlas y actividad (1.0s)
+  ✓  17 [chromium-desktop] › e2e/library-models.spec.ts:30:1 › preferencia y dibujos sobreviven offline con teclado, colores forzados y 320 px (701ms)
+(node:45282) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  16 [chromium-desktop] › e2e/library-models.spec.ts:25:1 › pestaña lectora y navegador sin Web Locks no escriben preferencia (1.8s)
+(node:45304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  19 [webkit-mobile] › e2e/flows.spec.ts:42:1 › diálogo contiene el foco, carga WebP y devuelve el disparador (1.2s)
+  ✓  18 [webkit-mobile] › e2e/flows.spec.ts:20:1 › mapa, controles equivalentes y filtros se sincronizan con teclado (1.8s)
+  ✓  20 [webkit-mobile] › e2e/flows.spec.ts:63:1 › favoritos persisten después de recargar (489ms)
+  ✓  21 [webkit-mobile] › e2e/flows.spec.ts:72:1 › rutina agrupada conserva prescripción y descarga un PDF (909ms)
+  ✓  22 [webkit-mobile] › e2e/flows.spec.ts:96:1 › asistente crea un grupo y conserva un foco útil al confirmar (657ms)
+  ✓  23 [webkit-mobile] › e2e/flows.spec.ts:111:1 › importación comunica errores, permite cancelar y no duplica datos (589ms)
+  ✓  24 [webkit-mobile] › e2e/flows.spec.ts:135:1 › editor de propuesta mantiene foco al reordenar, quitar y guardar (567ms)
+  ✓  25 [webkit-mobile] › e2e/flows.spec.ts:153:1 › registro de sesión valida, confirma junto al formulario y persiste (844ms)
+  ✓  26 [webkit-mobile] › e2e/flows.spec.ts:171:1 › agenda mensual conserva fechas, permite reprogramar y abre el grupo con foco (1.6s)
+  ✓  27 [webkit-mobile] › e2e/flows.spec.ts:231:1 › Mi espacio respeta la fecha de agenda y distingue planes semanales (1.5s)
+  ✓  28 [webkit-mobile] › e2e/flows.spec.ts:268:1 › historial por ejercicio filtra, pagina, conserva los valores y recarga (865ms)
+  ✓  29 [webkit-mobile] › e2e/flows.spec.ts:304:1 › corrección de registro permite cancelar, guardar, deshacer y conservar otros ejercicios (1.3s)
+  ✓  30 [webkit-mobile] › e2e/library-models.spec.ts:7:1 › modelo visual conserva historia, persiste y restaura respaldo sin perfil obligatorio (1.6s)
+  ✓  32 [webkit-mobile] › e2e/library-models.spec.ts:21:1 › Live y PDF usan recursos del modelo masculino del mismo ejercicio (557ms)
+  ✓  31 [webkit-mobile] › e2e/library-models.spec.ts:15:1 › patrón filtra sin duplicar catálogo y ambos modelos comparten atlas y actividad (1.1s)
+  ✓  34 [webkit-mobile] › e2e/library-models.spec.ts:30:1 › preferencia y dibujos sobreviven offline con teclado, colores forzados y 320 px (834ms)
+  ✓  33 [webkit-mobile] › e2e/library-models.spec.ts:25:1 › pestaña lectora y navegador sin Web Locks no escriben preferencia (2.2s)
+
+  34 passed (18.5s)
