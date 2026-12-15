@@ -24,7 +24,7 @@ test('review kit covers real catalogue, blank human gates and detects edited art
     const page=await readFile(join(out,'index.html'),'utf8');
     for(const e of data.exercises) assert.ok(page.includes(`id="${e.id}"`));
     assert.equal((page.match(/<article /g)??[]).length,30);
-    assert.equal((page.match(/src="data:image\/webp;base64,/g)??[]).length,22, '20 existing female illustrations plus two male pilots');
+    assert.equal((page.match(/src="data:image\/webp;base64,/g)??[]).length,32, '30 female illustrations plus two male pilots');
     assert.ok(!page.includes('<script'));
     assert.ok(page.includes('https://www.strengthlog.com/leg-press/'));assert.ok(!page.includes('src="https://'), 'No external media in portable review kit');
     assert.ok(page.includes('Segundos por serie'));

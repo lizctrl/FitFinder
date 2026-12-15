@@ -1,9 +1,9 @@
 {
   "format": 1,
   "updatedAt": "2026-12-15",
-  "scope": "First expansion batch:30 exercises,22 illustration sets,10 source-checked entries; professional review pending",
+  "scope": "First expansion batch:30 exercises,32 illustration sets,10 source-checked entries; professional review pending",
   "sourceHashes": {
-    "catalogue": "e94b713445b1c4678f91c4043da1da916781c8de80c1c83ee66513c1b5e794bb",
+    "catalogue": "fe05de7ed874acb1343633a80a08c5d061c4ac5c583ac39a51eeb86abd8b8df5",
     "metadata": "84f6379dc994b712e07208cc0c8f52aa869afcbde7348ff1fcb99b1e494b68b0",
     "visualResolver": "d4ee9da3cff6ef57a56888e6de7e229befd46cac1e5eae6931f78481a37cbb6a"
   },
@@ -44,10 +44,10 @@
       "Peso corporal": 8,
       "Soportes de seguridad": 1
     },
-    "femaleIllustrations": 20,
+    "femaleIllustrations": 30,
     "maleIllustrations": 2,
     "maleVariantsPending": 28,
-    "femaleVariantsPending": 10,
+    "femaleVariantsPending": 0,
     "professionalApprovals": 0
   },
   "anatomyModels": [
@@ -1548,9 +1548,42 @@
         "sourceCheckedAt": "2026-12-15",
         "difficultyBasis": "editorial"
       },
-      "illustrations": [],
+      "illustrations": [
+        {
+          "exerciseId": "ex-21",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/sentadilla-goblet-v1.png",
+            "bytes": 1460981,
+            "sha256": "f28c8f269984978dc8870e93ce089c37aa3597f37fa8b85da503d0135f173a5f"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/sentadilla-goblet-v1-160.webp",
+              "bytes": 940,
+              "sha256": "564fdd90c4a3816ce29771437f78d9a5396cb965a361d1b41b54d39303cda23a"
+            },
+            {
+              "url": "/images/anatomia/responsive/sentadilla-goblet-v1-480.webp",
+              "bytes": 3800,
+              "sha256": "f35dace3df5bd1c04a442f7706b48cafe44d32c1f7d4ed5ba64dd6accc52c83f"
+            },
+            {
+              "url": "/images/anatomia/responsive/sentadilla-goblet-v1-960.webp",
+              "bytes": 10246,
+              "sha256": "df706df1bfe0541b37c37fd8a6503790c22de02482f6b3b6b0a551077107d433"
+            }
+          ]
+        }
+      ],
       "pendingVisualModels": [
-        "female",
         "male"
       ]
     },
@@ -1584,9 +1617,42 @@
         "sourceCheckedAt": "2026-12-15",
         "difficultyBasis": "editorial"
       },
-      "illustrations": [],
+      "illustrations": [
+        {
+          "exerciseId": "ex-22",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/prensa-piernas-v1.png",
+            "bytes": 1777144,
+            "sha256": "31ff454e38c9074aefa4abb60699773ad806d1f8440e93d62968739d92724314"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/prensa-piernas-v1-160.webp",
+              "bytes": 1312,
+              "sha256": "d3fa3db1da8337d3262daca03d81d718c7350af17b095e4f5e323df355184751"
+            },
+            {
+              "url": "/images/anatomia/responsive/prensa-piernas-v1-480.webp",
+              "bytes": 5974,
+              "sha256": "0c9842852026ebf995a7ed011a3de6718ac3c87cb58c2e269c3dd7b88f9f025e"
+            },
+            {
+              "url": "/images/anatomia/responsive/prensa-piernas-v1-960.webp",
+              "bytes": 16422,
+              "sha256": "21a8de83feacda889440f7fb79dc1ac5b4a8e9eb5fe3cedd19e22fe015780492"
+            }
+          ]
+        }
+      ],
       "pendingVisualModels": [
-        "female",
         "male"
       ]
     },
@@ -1618,9 +1684,42 @@
         "sourceCheckedAt": "2026-12-15",
         "difficultyBasis": "editorial"
       },
-      "illustrations": [],
+      "illustrations": [
+        {
+          "exerciseId": "ex-23",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/extension-rodillas-maquina-v1.png",
+            "bytes": 1930021,
+            "sha256": "03cfe6d9ecf843e55ba5d64debb904d2ad0ebeba9bc2a77ba86c301d704a7df2"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/extension-rodillas-maquina-v1-160.webp",
+              "bytes": 1758,
+              "sha256": "d296889b15bb7284cc02f3e322ae2e4a355d1d1a77cb0cb1880d7ff11c827554"
+            },
+            {
+              "url": "/images/anatomia/responsive/extension-rodillas-maquina-v1-480.webp",
+              "bytes": 7532,
+              "sha256": "59ccd1a046984bfc6290ebcb566771260458ceae90758ea65a85bb4c9c1eb325"
+            },
+            {
+              "url": "/images/anatomia/responsive/extension-rodillas-maquina-v1-960.webp",
+              "bytes": 19788,
+              "sha256": "36a8564fae1e89cf531ba9bf3ce8a98bffe8c9d17ee4614401b3f90946faabd5"
+            }
+          ]
+        }
+      ],
       "pendingVisualModels": [
-        "female",
         "male"
       ]
     },
@@ -1652,9 +1751,42 @@
         "sourceCheckedAt": "2026-12-15",
         "difficultyBasis": "editorial"
       },
-      "illustrations": [],
+      "illustrations": [
+        {
+          "exerciseId": "ex-24",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/curl-femoral-tumbado-v1.png",
+            "bytes": 1507047,
+            "sha256": "b935814f57ae8df49f35a85569d2e0ab1497c4330e21b9acb28a9f602a0aafdc"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/curl-femoral-tumbado-v1-160.webp",
+              "bytes": 1192,
+              "sha256": "8e746f84bdb761e3123ccf9e45c261b90c11d3f7b05f2403a3abca777f1bbd1e"
+            },
+            {
+              "url": "/images/anatomia/responsive/curl-femoral-tumbado-v1-480.webp",
+              "bytes": 4984,
+              "sha256": "f56357da2556433c018d3b8426fc60a7567bd97963c5f65c543895b044110ec7"
+            },
+            {
+              "url": "/images/anatomia/responsive/curl-femoral-tumbado-v1-960.webp",
+              "bytes": 13428,
+              "sha256": "eaed69be9f092603d2805d7037fd59a3ea2397c999b1f3d5b202ccee9cfcd480"
+            }
+          ]
+        }
+      ],
       "pendingVisualModels": [
-        "female",
         "male"
       ]
     },
@@ -1685,9 +1817,42 @@
         "sourceCheckedAt": "2026-12-15",
         "difficultyBasis": "editorial"
       },
-      "illustrations": [],
+      "illustrations": [
+        {
+          "exerciseId": "ex-25",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/curl-femoral-sentado-v1.png",
+            "bytes": 1947759,
+            "sha256": "7dbfe5b7e459aa8b96d19d1cf392ecc6fc8d18ed4fd47d5a1125f774fdc80973"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/curl-femoral-sentado-v1-160.webp",
+              "bytes": 1674,
+              "sha256": "8edb5240d572a74bb54e999b07cf81bc6c76a0df7ce61f3cf715fef09a1c5f38"
+            },
+            {
+              "url": "/images/anatomia/responsive/curl-femoral-sentado-v1-480.webp",
+              "bytes": 6820,
+              "sha256": "3e9cfea89f50556029afcbb7fabbbfaf9ccf3ecc1cd8853a1654ba815c47e8a7"
+            },
+            {
+              "url": "/images/anatomia/responsive/curl-femoral-sentado-v1-960.webp",
+              "bytes": 18944,
+              "sha256": "f627a73d2bc2a7fdba64d6a5708bfb4bf87d1cb25c0fc0883d4d50533d8da4fc"
+            }
+          ]
+        }
+      ],
       "pendingVisualModels": [
-        "female",
         "male"
       ]
     },
@@ -1723,9 +1888,42 @@
         "sourceCheckedAt": "2026-12-15",
         "difficultyBasis": "editorial"
       },
-      "illustrations": [],
+      "illustrations": [
+        {
+          "exerciseId": "ex-26",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/remo-polea-estrecho-v1.png",
+            "bytes": 1842946,
+            "sha256": "8feedb5f1d1f2b7be5dba5b4c078561360709ae8da97c54f396a0062ff828041"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/remo-polea-estrecho-v1-160.webp",
+              "bytes": 1700,
+              "sha256": "784ad9a76e4a5cbe701433064dab6f560ade775ca308d08ff219a1cc1b328298"
+            },
+            {
+              "url": "/images/anatomia/responsive/remo-polea-estrecho-v1-480.webp",
+              "bytes": 7162,
+              "sha256": "a80c7d540c300be2f8c2c12c68f9be16e8b1de50d19310bedc89091d188b06cd"
+            },
+            {
+              "url": "/images/anatomia/responsive/remo-polea-estrecho-v1-960.webp",
+              "bytes": 18320,
+              "sha256": "410e3fd531e6d0b3206c343b67483be8f2c4289919d3deecb34a51a2d5fcbbbf"
+            }
+          ]
+        }
+      ],
       "pendingVisualModels": [
-        "female",
         "male"
       ]
     },
@@ -1758,9 +1956,42 @@
         "sourceCheckedAt": "2026-12-15",
         "difficultyBasis": "editorial"
       },
-      "illustrations": [],
+      "illustrations": [
+        {
+          "exerciseId": "ex-27",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/press-pecho-maquina-v1.png",
+            "bytes": 2217098,
+            "sha256": "630cfc4facbfa1538bde9497ba6226cc5fa0808613a28d2c3ca2a3450873211f"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/press-pecho-maquina-v1-160.webp",
+              "bytes": 1966,
+              "sha256": "21157f1eca44ba27cd08fc0eb73b145587d5f8f0d941e9c8e7e01c71ca5cfcc6"
+            },
+            {
+              "url": "/images/anatomia/responsive/press-pecho-maquina-v1-480.webp",
+              "bytes": 8828,
+              "sha256": "af3bf5cedefc81e2202f1d3ff158ef7f372ff4b3067000508daf7e41d1014966"
+            },
+            {
+              "url": "/images/anatomia/responsive/press-pecho-maquina-v1-960.webp",
+              "bytes": 22994,
+              "sha256": "cfa97c36e3f780b75e1f45d90de17ad2ab0e090fb47caf8538352396caf8e6c6"
+            }
+          ]
+        }
+      ],
       "pendingVisualModels": [
-        "female",
         "male"
       ]
     },
@@ -1793,9 +2024,42 @@
         "sourceCheckedAt": "2026-12-15",
         "difficultyBasis": "editorial"
       },
-      "illustrations": [],
+      "illustrations": [
+        {
+          "exerciseId": "ex-28",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/elevacion-lateral-maquina-v1.png",
+            "bytes": 1987447,
+            "sha256": "2114009f5f56d2eefc95e1e526124ea1711c292c31cb2d5dc31d9fe628a4ea27"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/elevacion-lateral-maquina-v1-160.webp",
+              "bytes": 1774,
+              "sha256": "3affa3928fa5cc54834e93ad88ec108b4542de284b7c0dc714965c43a1aa5332"
+            },
+            {
+              "url": "/images/anatomia/responsive/elevacion-lateral-maquina-v1-480.webp",
+              "bytes": 7486,
+              "sha256": "bae6f7d30f5014e7ebdac600ebffeea47635c75a14b9a4f0776aaf8b0873a189"
+            },
+            {
+              "url": "/images/anatomia/responsive/elevacion-lateral-maquina-v1-960.webp",
+              "bytes": 19024,
+              "sha256": "e59b32505fb019d85b9cabc2400e3565f559aa5c21ceac2b34696279c68187d0"
+            }
+          ]
+        }
+      ],
       "pendingVisualModels": [
-        "female",
         "male"
       ]
     },
@@ -1829,9 +2093,42 @@
         "sourceCheckedAt": "2026-12-15",
         "difficultyBasis": "editorial"
       },
-      "illustrations": [],
+      "illustrations": [
+        {
+          "exerciseId": "ex-29",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/curl-martillo-v1.png",
+            "bytes": 1505303,
+            "sha256": "80e50e373704a084d6a7bc50728c8999d2e8f7b3975c19ef90936e5cdb0f6107"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/curl-martillo-v1-160.webp",
+              "bytes": 958,
+              "sha256": "d67981c8987d548d64e1e7a39eb5a1a2727be0251f0d40cf3c6a4ebbd10c7b1a"
+            },
+            {
+              "url": "/images/anatomia/responsive/curl-martillo-v1-480.webp",
+              "bytes": 3914,
+              "sha256": "560afbfacd026e996b2b4b873a3951c197a0f2b03a193471474b446b3668540b"
+            },
+            {
+              "url": "/images/anatomia/responsive/curl-martillo-v1-960.webp",
+              "bytes": 10516,
+              "sha256": "9f0c50732c38343e4325dfc063e0a3a7a48d9fc36e5418577110118b23b4b850"
+            }
+          ]
+        }
+      ],
       "pendingVisualModels": [
-        "female",
         "male"
       ]
     },
@@ -1863,9 +2160,42 @@
         "sourceCheckedAt": "2026-12-15",
         "difficultyBasis": "editorial"
       },
-      "illustrations": [],
+      "illustrations": [
+        {
+          "exerciseId": "ex-30",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/triceps-polea-barra-v1.png",
+            "bytes": 1618665,
+            "sha256": "7386f05c651be54dd0ec332dac8619896f4ab9f6a6cac98cd80dbdb6e2a72cb4"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/triceps-polea-barra-v1-160.webp",
+              "bytes": 1330,
+              "sha256": "c60a9ac2c254408f894f91c9ce0d2f9fdffc5bb79cb5543005528cb00290020e"
+            },
+            {
+              "url": "/images/anatomia/responsive/triceps-polea-barra-v1-480.webp",
+              "bytes": 5262,
+              "sha256": "2f768f85f30e15de660bed03f860354287407340fbc07d07358fbf63baa58f45"
+            },
+            {
+              "url": "/images/anatomia/responsive/triceps-polea-barra-v1-960.webp",
+              "bytes": 13886,
+              "sha256": "93a85a9e3753af8bdd9a9771fe4d4833948a6a5c2fd86fb8ebe2d3deca528e13"
+            }
+          ]
+        }
+      ],
       "pendingVisualModels": [
-        "female",
         "male"
       ]
     }

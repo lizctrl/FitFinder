@@ -1,9 +1,10 @@
+import { illustrationWidths } from '../data/illustration-widths';
 import { visualIllustration, VISUAL_MODEL_EVENT } from '../services/visual-model';
 /** Responsive derivatives of the curated PNG collection; the catalogue retains original paths for fallbacks. */
 export function illustrationSrcSet(source: string): string {
   const match = visualIllustration(source).source.match(/^\/images\/anatomia\/([a-z0-9-]+-v1)\.png$/);
   if (!match) return '';
-  return [160, 480, 960, 1536].map(width => `/images/anatomia/responsive/${match[1]}-${width}.webp ${width}w`).join(', ');
+  return (illustrationWidths[visualIllustration(source).source] ?? [160, 480, 960, 1536]).map(width => `/images/anatomia/responsive/${match[1]}-${width}.webp ${width}w`).join(', ');
 }
 
 // Only trusted catalog paths and constant sizes expressions are used in templates.

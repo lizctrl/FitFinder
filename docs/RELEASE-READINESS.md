@@ -1,5 +1,8 @@
 # FitFinder — revisión consolidada de lanzamiento
 
+> **Diez ilustraciones nuevas — local:** [láminas, integración y evidencias](exercise-library/ILLUSTRATIONS-BATCH-01.md).30 fichas ya ilustradas con modelo femenino,2 pilotos masculinos;28 variantes masculinas y210 áreas profesionales pendientes. JS inicial46,448 B y WebP2,484,950 B dentro de límites existentes. Se conserva la carga diferida de22e9b81. Sin publicar ni datos personales; R7 al final.
+
+
 > **Catálogo bajo demanda — etapa local:** [carga por lotes, compatibilidad, mediciones y evidencias](exercise-library/CATALOG-DEMAND.md). Base publicada y verificada `7a6c1a5`; la optimización posterior permanece sin publicar.30 fichas intactas, instrucciones en3 lotes diferidos; JS inicial48,428→45,789 B gzip, límites conservados. Sin datos personales; R7 al final. Las notas locales anteriores se conservan como historia y no describen el estado de publicación actual.
 
 

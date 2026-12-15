@@ -13,7 +13,7 @@ export interface ExerciseSummary {
   additionalEquipment?: Equipment[];
   primaryMuscles: string[];
   image: string;
-  illustration?: { kind: 'anatomical'; alt: string; note?: string };
+  illustration?: { kind: 'anatomical'; alt: string; note?: string; responsiveWidths?: readonly number[] };
 }
 export interface ExerciseContent { description: string; instructions: string[]; }
 export interface Exercise extends ExerciseSummary, ExerciseContent {}

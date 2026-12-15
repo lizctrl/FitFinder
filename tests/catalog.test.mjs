@@ -25,7 +25,7 @@ test('catálogo íntegro y recursos locales disponibles', () => {
     assert.equal(exercise.illustration?.kind,'anatomical');
     assert.ok(exercise.illustration.alt.length>30);
     assert.ok(exercise.image.startsWith('/images/anatomia/'));
-    } else { assert.equal(exercise.image,'/images/exercise-pending.svg'); assert.equal(exercise.illustration,undefined); }
+    } else { assert.ok(exercise.image.startsWith('/images/anatomia/')); assert.equal(exercise.illustration?.kind,'anatomical'); assert.ok(exercise.illustration.alt.length>30); }
     assert.ok(exercise.description.trim());
     assert.ok(muscleGroups.includes(exercise.muscleGroup));
     assert.ok(difficulties.includes(exercise.difficulty));
@@ -60,4 +60,4 @@ test('selección de varios grupos combina alternativas y conserva filtros de equ
   assert.equal(filterExercises(legacyExercises, { ...base, muscleGroups: [] }).length, 20);
 });
 
-test('expanded catalogue contains ten new stable identifiers with no fabricated illustration',()=>{assert.equal(filterExercises(exercises,base).length,30);assert.deepEqual(Array.from(exercises.slice(20),e=>e.id),Array.from({length:10},(_,i)=>`ex-${i+21}`));assert.ok(exercises.slice(20).every(e=>e.image==='/images/exercise-pending.svg'&&!e.illustration));});
+test('expanded catalogue contains ten stable identifiers and original exercise-specific illustrations',()=>{assert.equal(filterExercises(exercises,base).length,30);assert.deepEqual(Array.from(exercises.slice(20),e=>e.id),Array.from({length:10},(_,i)=>`ex-${i+21}`));assert.ok(exercises.slice(20).every(e=>e.image.startsWith('/images/anatomia/')&&e.illustration?.kind==='anatomical'));});

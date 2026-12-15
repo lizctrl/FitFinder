@@ -337,7 +337,16 @@ export const exercises: ExerciseSummary[] = [
       "Glúteos",
       "Aductores"
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/sentadilla-goblet-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración anatómica de sentadilla goblet con una mancuerna vertical junto al pecho: de pie y en sentadilla, con cuádriceps, glúteos y aductores resaltados en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   },
   {
     "id": "ex-22",
@@ -350,7 +359,16 @@ export const exercises: ExerciseSummary[] = [
       "Glúteos",
       "Aductores"
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/prensa-piernas-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración de prensa de piernas inclinada: piernas flexionadas y extendidas con los pies sobre la plataforma y la espalda apoyada; cuádriceps y glúteos en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   },
   {
     "id": "ex-23",
@@ -361,7 +379,16 @@ export const exercises: ExerciseSummary[] = [
     "primaryMuscles": [
       "Cuádriceps"
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/extension-rodillas-maquina-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración de extensión de rodillas en máquina: sentada con piernas flexionadas y extendidas contra el rodillo anterior de las espinillas; cuádriceps en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   },
   {
     "id": "ex-24",
@@ -372,7 +399,16 @@ export const exercises: ExerciseSummary[] = [
     "primaryMuscles": [
       "Isquiotibiales"
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/curl-femoral-tumbado-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración de curl femoral tumbado boca abajo: piernas extendidas y talones elevados contra el rodillo posterior de los tobillos; isquiotibiales en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   },
   {
     "id": "ex-25",
@@ -383,7 +419,16 @@ export const exercises: ExerciseSummary[] = [
     "primaryMuscles": [
       "Isquiotibiales"
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/curl-femoral-sentado-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración de curl femoral sentado: piernas extendidas y flexionadas hacia abajo con muslos sujetos y rodillo detrás de los tobillos; isquiotibiales en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   },
   {
     "id": "ex-26",
@@ -396,7 +441,16 @@ export const exercises: ExerciseSummary[] = [
       "Trapecios",
       "Deltoides posterior"
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/remo-polea-estrecho-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración de remo sentado en polea baja con agarre estrecho: brazos extendidos y asa hacia el abdomen, con dorsales, trapecios y deltoides posteriores en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   },
   {
     "id": "ex-27",
@@ -408,7 +462,16 @@ export const exercises: ExerciseSummary[] = [
       "Pectoral mayor",
       "Deltoides anterior"
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/press-pecho-maquina-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración de press de pecho en máquina: sentada con las asas cerca del pecho y empujadas hacia delante, espalda apoyada; pectorales y deltoides anteriores en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   },
   {
     "id": "ex-28",
@@ -419,7 +482,16 @@ export const exercises: ExerciseSummary[] = [
     "primaryMuscles": [
       "Deltoides lateral"
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/elevacion-lateral-maquina-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración de elevación lateral en máquina: brazos junto al tronco y elevados lateralmente contra almohadillas de codos; deltoides laterales en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   },
   {
     "id": "ex-29",
@@ -430,7 +502,16 @@ export const exercises: ExerciseSummary[] = [
     "primaryMuscles": [
       "Bíceps"
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/curl-martillo-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración de curl martillo simultáneo con dos mancuernas: brazos extendidos y codos flexionados con agarre neutro, bíceps y zona externa de los antebrazos en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   },
   {
     "id": "ex-30",
@@ -441,6 +522,15 @@ export const exercises: ExerciseSummary[] = [
     "primaryMuscles": [
       "Tríceps"
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/triceps-polea-barra-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración de extensión de tríceps en polea alta con barra recta: codos flexionados y extendidos junto al tronco, con tríceps resaltados en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   }
 ];

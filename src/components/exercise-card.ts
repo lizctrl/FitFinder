@@ -1,3 +1,4 @@
+import { metadataFor } from '../data/exercise-metadata';
 import { illustrationSource } from './responsive-illustration';
 import { favoriteButton } from './favorite-button';
 import { equipmentLabel, type ExerciseSummary } from '../types/exercise';
@@ -15,7 +16,7 @@ export function exerciseCard(exercise: ExerciseSummary, index: number, onOpen: (
       <span class="equipment-label">${equipmentLabel(exercise.equipment)}</span>
     </div>
     <div class="card-body">
-      <div class="card-meta"><span>${exercise.muscleGroup}</span><span class="level"><span class="level-dot ${exercise.difficulty.toLowerCase()}"></span>${exercise.difficulty}${anatomical?'':' · orientativo'}</span></div>
+      <div class="card-meta"><span>${exercise.muscleGroup}</span><span class="level"><span class="level-dot ${exercise.difficulty.toLowerCase()}"></span>${exercise.difficulty}${metadataFor(exercise.id)?.difficultyBasis==='editorial'?' · orientativo':''}</span></div>
       <h3>${exercise.name}</h3>
       <div class="card-footer"><i data-lucide="focus" aria-hidden="true"></i><span>${exercise.primaryMuscles.join(' · ')}</span></div>
     </div>`;

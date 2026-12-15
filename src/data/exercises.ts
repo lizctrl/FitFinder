@@ -467,7 +467,16 @@ export const exercises: Exercise[] = [
       "Flexiona caderas y rodillas hasta una profundidad que puedas controlar, manteniendo la carga cerca del tronco.",
       "Vuelve a la postura erguida con control y conserva el apoyo de los pies."
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/sentadilla-goblet-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración anatómica de sentadilla goblet con una mancuerna vertical junto al pecho: de pie y en sentadilla, con cuádriceps, glúteos y aductores resaltados en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   },
   {
     "id": "ex-22",
@@ -486,7 +495,16 @@ export const exercises: Exercise[] = [
       "Libera la máquina según sus instrucciones y flexiona las piernas dentro de un recorrido controlable.",
       "Empuja la plataforma para extender las piernas sin un bloqueo brusco de las rodillas."
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/prensa-piernas-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración de prensa de piernas inclinada: piernas flexionadas y extendidas con los pies sobre la plataforma y la espalda apoyada; cuádriceps y glúteos en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   },
   {
     "id": "ex-23",
@@ -503,7 +521,16 @@ export const exercises: Exercise[] = [
       "Extiende las rodillas de forma controlada manteniendo el tronco apoyado.",
       "Baja el rodillo sin dejar caer la carga."
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/extension-rodillas-maquina-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración de extensión de rodillas en máquina: sentada con piernas flexionadas y extendidas contra el rodillo anterior de las espinillas; cuádriceps en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   },
   {
     "id": "ex-24",
@@ -520,7 +547,16 @@ export const exercises: Exercise[] = [
       "Flexiona ambas rodillas manteniendo la pelvis apoyada.",
       "Extiende las piernas con control para regresar."
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/curl-femoral-tumbado-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración de curl femoral tumbado boca abajo: piernas extendidas y talones elevados contra el rodillo posterior de los tobillos; isquiotibiales en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   },
   {
     "id": "ex-25",
@@ -537,7 +573,16 @@ export const exercises: Exercise[] = [
       "Flexiona ambas rodillas para llevar el rodillo hacia abajo y atrás.",
       "Regresa con control conservando el apoyo del tronco y los muslos."
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/curl-femoral-sentado-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración de curl femoral sentado: piernas extendidas y flexionadas hacia abajo con muslos sujetos y rodillo detrás de los tobillos; isquiotibiales en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   },
   {
     "id": "ex-26",
@@ -556,7 +601,16 @@ export const exercises: Exercise[] = [
       "Tira del agarre hacia el abdomen manteniendo el tronco estable.",
       "Deja que los brazos se extiendan con control sin soltar la carga."
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/remo-polea-estrecho-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración de remo sentado en polea baja con agarre estrecho: brazos extendidos y asa hacia el abdomen, con dorsales, trapecios y deltoides posteriores en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   },
   {
     "id": "ex-27",
@@ -574,7 +628,16 @@ export const exercises: Exercise[] = [
       "Empuja los agarres hacia delante manteniendo el control del tronco.",
       "Vuelve al inicio sin dejar caer la carga."
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/press-pecho-maquina-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración de press de pecho en máquina: sentada con las asas cerca del pecho y empujadas hacia delante, espalda apoyada; pectorales y deltoides anteriores en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   },
   {
     "id": "ex-28",
@@ -591,7 +654,16 @@ export const exercises: Exercise[] = [
       "Eleva los brazos lateralmente hasta el recorrido que puedas controlar.",
       "Baja lentamente sin rebotes."
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/elevacion-lateral-maquina-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración de elevación lateral en máquina: brazos junto al tronco y elevados lateralmente contra almohadillas de codos; deltoides laterales en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   },
   {
     "id": "ex-29",
@@ -609,7 +681,16 @@ export const exercises: Exercise[] = [
       "Baja las mancuernas de forma controlada sin girar el agarre.",
       "Una flexión simultánea cuenta una repetición. En esta variante registra como carga externa la suma de las dos mancuernas."
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/curl-martillo-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración de curl martillo simultáneo con dos mancuernas: brazos extendidos y codos flexionados con agarre neutro, bíceps y zona externa de los antebrazos en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   },
   {
     "id": "ex-30",
@@ -626,6 +707,15 @@ export const exercises: Exercise[] = [
       "Extiende ambos codos para empujar la barra hacia abajo sin balancear el cuerpo.",
       "Permite que los codos se flexionen con control para volver."
     ],
-    "image": "/images/exercise-pending.svg"
+    "image": "/images/anatomia/triceps-polea-barra-v1.png",
+    "illustration": {
+      "kind": "anatomical",
+      "alt": "Ilustración de extensión de tríceps en polea alta con barra recta: codos flexionados y extendidos junto al tronco, con tríceps resaltados en rojo.",
+      "responsiveWidths": [
+        160,
+        480,
+        960
+      ]
+    }
   }
 ];

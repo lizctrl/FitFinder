@@ -1,0 +1,43 @@
+[WebServer] (node:69434) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 28 tests using 2 workers
+
+(node:69450) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:69449) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium-desktop] › e2e/catalog-demand.spec.ts:13:1 › deferred content failure preserves data and can be retried explicitly (805ms)
+  ✓   2 [chromium-desktop] › e2e/catalog-demand.spec.ts:5:1 › initial catalogue avoids instructional batches; detail loads only its batch and reuses it (1.1s)
+  ✓   4 [chromium-desktop] › e2e/catalog-demand.spec.ts:29:1 › cancelled slow detail cannot replace the more recent selection (435ms)
+  ✓   3 [chromium-desktop] › e2e/catalog-demand.spec.ts:19:1 › offline preparation includes every deferred batch, even unopened fichas (1.7s)
+  ✓   6 [chromium-desktop] › e2e/content-review.spec.ts:21:1 › notas de ilustración y conteo siguen legibles offline a 320 px con alto contraste (952ms)
+  ✓   7 [chromium-desktop] › e2e/content-review.spec.ts:32:1 › las propuestas locales cargadas bajo demanda siguen disponibles sin red y no escriben al previsualizar (819ms)
+  ✓   5 [chromium-desktop] › e2e/content-review.spec.ts:10:1 › las treinta fichas muestran sus instrucciones completas y notas sin reescribir datos anteriores (3.3s)
+  ✓   8 [chromium-desktop] › e2e/library-batch01.spec.ts:7:1 › treinta ejercicios: variantes distintas, fuente visible e ilustración propia (770ms)
+  ✓  10 [chromium-desktop] › e2e/library-batch01.spec.ts:20:1 › catálogo completo y recursos pendientes sobreviven offline y preferencia visual (914ms)
+  ✓   9 [chromium-desktop] › e2e/library-batch01.spec.ts:13:1 › nuevos IDs recorren rutina, PDF sin falsa ilustración, Live, analítica y respaldo (1.3s)
+  ✓  11 [chromium-desktop] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con optimized (305ms)
+  ✓  12 [chromium-desktop] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con missing-webp (429ms)
+  ✓  13 [chromium-desktop] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con corrupt-webp (367ms)
+  ✓  14 [chromium-desktop] › e2e/pdf-images.spec.ts:31:1 › si faltan variante y original explica el error sin descargar ni cambiar la rutina (304ms)
+(node:69491) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:69495) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  16 [webkit-mobile] › e2e/catalog-demand.spec.ts:13:1 › deferred content failure preserves data and can be retried explicitly (817ms)
+  ✓  15 [webkit-mobile] › e2e/catalog-demand.spec.ts:5:1 › initial catalogue avoids instructional batches; detail loads only its batch and reuses it (857ms)
+  ✓  18 [webkit-mobile] › e2e/catalog-demand.spec.ts:29:1 › cancelled slow detail cannot replace the more recent selection (464ms)
+  ✓  17 [webkit-mobile] › e2e/catalog-demand.spec.ts:19:1 › offline preparation includes every deferred batch, even unopened fichas (1.1s)
+  ✓  20 [webkit-mobile] › e2e/content-review.spec.ts:21:1 › notas de ilustración y conteo siguen legibles offline a 320 px con alto contraste (980ms)
+  ✓  21 [webkit-mobile] › e2e/content-review.spec.ts:32:1 › las propuestas locales cargadas bajo demanda siguen disponibles sin red y no escriben al previsualizar (828ms)
+  ✓  22 [webkit-mobile] › e2e/library-batch01.spec.ts:7:1 › treinta ejercicios: variantes distintas, fuente visible e ilustración propia (826ms)
+  ✓  19 [webkit-mobile] › e2e/content-review.spec.ts:10:1 › las treinta fichas muestran sus instrucciones completas y notas sin reescribir datos anteriores (4.0s)
+  ✓  23 [webkit-mobile] › e2e/library-batch01.spec.ts:13:1 › nuevos IDs recorren rutina, PDF sin falsa ilustración, Live, analítica y respaldo (1.6s)
+  ✓  24 [webkit-mobile] › e2e/library-batch01.spec.ts:20:1 › catálogo completo y recursos pendientes sobreviven offline y preferencia visual (1.1s)
+  ✓  25 [webkit-mobile] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con optimized (456ms)
+  ✓  26 [webkit-mobile] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con missing-webp (525ms)
+  ✓  27 [webkit-mobile] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con corrupt-webp (537ms)
+  ✓  28 [webkit-mobile] › e2e/pdf-images.spec.ts:31:1 › si faltan variante y original explica el error sin descargar ni cambiar la rutina (422ms)
+
+  28 passed (16.8s)
