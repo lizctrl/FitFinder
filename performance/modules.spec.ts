@@ -102,7 +102,11 @@ test('PDF: primera generación y repetición, 3 ejercicios con ilustraciones', a
     const bytes = await readFile(file);
     expect(bytes.subarray(0, 5).toString()).toBe('%PDF-');
     const report = await collect(page, info, label, checks, { exercises: 3, pdfBytes: (await stat(file)).size });
-    if (label === 'pdf-cold') expect(report.resources.some(resource => /\/assets\/routine-pdf-/.test(resource.path))).toBe(true);
+    if (label === 'pdf-cold') {
+      expect(report.resources.some(resource => /\/assets\/routine-pdf-/.test(resource.path))).toBe(true);
+      expect(report.resources.filter(resource => /\/images\/anatomia\/responsive\/.+-960\.webp$/.test(resource.path))).toHaveLength(3);
+      expect(report.resources.filter(resource => /\/images\/anatomia\/[^/]+\.png$/.test(resource.path))).toEqual([]);
+    }
     expect(await page.evaluate(() => localStorage.getItem('fitfinder.routines.v1'))).toBe(raw);
   }
 });

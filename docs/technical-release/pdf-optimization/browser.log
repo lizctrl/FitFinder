@@ -1,0 +1,23 @@
+[WebServer] (node:19872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 2 workers
+
+(node:19874) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19875) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium-desktop] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con optimized (585ms)
+  ✓  2 [chromium-desktop] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con missing-webp (585ms)
+  ✓  3 [chromium-desktop] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con corrupt-webp (369ms)
+  ✓  4 [chromium-desktop] › e2e/pdf-images.spec.ts:31:1 › si faltan variante y original explica el error sin descargar ni cambiar la rutina (385ms)
+(node:19887) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19889) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [webkit-mobile] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con optimized (992ms)
+  ✓  6 [webkit-mobile] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con missing-webp (1.0s)
+  ✓  8 [webkit-mobile] › e2e/pdf-images.spec.ts:31:1 › si faltan variante y original explica el error sin descargar ni cambiar la rutina (502ms)
+  ✓  7 [webkit-mobile] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con corrupt-webp (619ms)
+
+  8 passed (4.4s)

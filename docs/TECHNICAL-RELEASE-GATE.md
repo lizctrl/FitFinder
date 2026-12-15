@@ -179,3 +179,29 @@ El servicio ya reduce las imágenes en canvas a 640 px antes de insertarlas, per
 Presupuestos existentes conservados: JS inicial 49.747/50.000 bytes gzip; CSS 21.942/22.000; chunks ≤160.000 bytes gzip. El límite de 1 MB es para **carga inicial**, no para exportar PDF; no se amplió ni se declara infringido por una descarga posterior. Estas mediciones añaden una línea base; no se inventa un umbral nuevo de latencia a partir de tres muestras. Las aserciones comprueban disponibilidad, carga diferida y conservación de datos, no una garantía de rapidez universal.
 
 La configuración de performance existente y `validate:release` descubren el archivo nuevo automáticamente; no hay otro workflow/sistema. No se reejecutaron unidad/E2E completos sin cambio de producto: el recibo completo anterior sigue identificado con 10957af, y el nuevo commit de medición/documentación no hereda su SHA. Antes de publicar, fijar y validar el candidato exacto. Sin publicación, IA externa, datos personales o pruebas físicas. Correo/suplencia pendientes; R7 al final.
+
+## Optimización de imágenes del PDF — 15 de diciembre
+
+Se sustituye la descarga normal del PNG por la variante WebP de 960 px ya existente del mismo catálogo. El canvas conserva el máximo de 640 px y JPEG 0,88 anteriores; la maquetación, texto, colores, orden, unidades y grupos no cambian. No se crean o editan ilustraciones originales. Ruta optimizada solo para nombres de catálogo reconocidos; ante 404, formato no decodificable o fallo de variante se intenta el PNG original. Si ambos fallan, se muestra el error existente sin descargar un PDF incompleto ni escribir la rutina. No añade cache persistente ni modifica datos guardados.
+
+[Evidencia comparativa y muestras](technical-release/pdf-optimization/report.json) · [8 pruebas dirigidas Chromium/WebKit](technical-release/pdf-optimization/browser.log) · [24 casos de rendimiento](technical-release/pdf-optimization/performance.log) · [presupuestos intactos](technical-release/pdf-optimization/resources.log).
+
+| Caso sintético de tres ejercicios | Antes | Después |
+| --- | --- | --- |
+| Recursos decodificados primera generación | 4.746.841 bytes | 467.130 bytes, aproximadamente 90 % menos |
+| Imágenes decodificadas | 4.352.157 bytes PNG | 72.270 bytes WebP, aproximadamente 98 % menos |
+| PDF final | 92.056 bytes | 77.316 bytes, aproximadamente 16 % menos |
+| Mediana escritorio, tres muestras locales | 94,3 ms | 77,4 ms |
+| Mediana móvil emulado, tres muestras locales | 94,2 ms | 79,1 ms |
+
+Las medianas tienen la frontera de instrumentación documentada en la etapa anterior: incluyen automatización y dos frames; no INP o rendimiento físico. La transferencia observada depende de la cache previa: 174.181 bytes en escritorio y 147.317 bytes en móvil; no confundir con bytes decodificados. En repetición se vuelven a procesar 72.270 bytes de imágenes y se observan 900 bytes transferidos por revalidación local. No se promete esa velocidad o ahorro de transferencia en todas las redes/navegadores. El fallback PNG conserva la ruta más pesada cuando sea necesario.
+
+### Conservación de contenido y revisión visual
+
+Se generaron una referencia antes del cambio y un PDF optimizado desde la misma rutina sintética de dos grupos/cinco ejercicios: Sentadilla, Plancha 30 s, Abducción 8 rep/lado, Remo 10 rep izq. y Plancha lateral 40 s. Ambos tienen dos páginas A4, y `pdftotext -layout` produjo texto idéntico (hash en el informe). Se renderizaron e inspeccionaron las cuatro páginas con Poppler a 140 dpi: no se observaron recortes, cambios de alineación o pérdida de legibilidad al tamaño de uso. Los píxeles de ilustración difieren por compresión; no se declara identidad visual exacta, revisión anatómica acreditada o prueba de impresión física.
+
+[Referencia anterior](technical-release/pdf-optimization/before.pdf) · [PDF optimizado de muestra](../output/pdf/fitfinder-rutina-optimizada.pdf) · [primera página optimizada](technical-release/pdf-optimization/after-1.png) · [segunda página optimizada](technical-release/pdf-optimization/after-2.png). La muestra de cinco ejercicios pasa de 163.169 a 137.673 bytes; no mezclarla con el escenario de tres usado en performance.
+
+Pruebas dirigidas cubren variante normal sin solicitar PNG, variante ausente, variante con bytes ilegibles y fallo de ambos recursos; verifican archivo, estado y rutina sin cambios en Chromium/WebKit. Las mediciones se actualizaron para exigir tres WebP 960 y cero PNG en el caso normal. Los 24 casos de performance pasaron; no se aumentan presupuestos ni se altera el límite inicial de 1 MB. No se garantiza PDF offline: su módulo y variantes no forman parte de la promesa de descarga offline existente.
+
+La puerta completa posterior al commit identifica su candidato y resultados en `validation-results/release/report.json`; los 8/24 anteriores son ejecuciones dirigidas reales previas, no todo el conjunto ni evidencia de producción. No se publican cambios ni se usan respaldos/personas reales. Correo/suplencia pendientes; R7 sigue al final.

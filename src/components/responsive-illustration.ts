@@ -1,4 +1,4 @@
-/** Responsive derivatives of the curated PNG collection; PDFs keep the original paths. */
+/** Responsive derivatives of the curated PNG collection; the catalogue retains original paths for fallbacks. */
 export function illustrationSrcSet(source: string): string {
   const match = source.match(/^\/images\/anatomia\/([a-z0-9-]+-v1)\.png$/);
   if (!match) return '';

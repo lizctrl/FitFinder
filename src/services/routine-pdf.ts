@@ -123,6 +123,17 @@ function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
 }
 
 async function loadIllustration(path: string): Promise<Pick<PdfRow, 'image' | 'imageRatio'>> {
+  // Existing 960px derivatives exceed the final 640px canvas resolution.
+  // Only known catalog paths are rewritten; retain the original as a fallback.
+  const match = path.match(/^\/images\/anatomia\/([a-z0-9-]+-v1)\.png$/);
+  if (match) {
+    try { return await decodeIllustration(`/images/anatomia/responsive/${match[1]}-960.webp`); }
+    catch { /* Missing, unsupported or undecodable derivative: try the original. */ }
+  }
+  return decodeIllustration(path);
+}
+
+async function decodeIllustration(path: string): Promise<Pick<PdfRow, 'image' | 'imageRatio'>> {
   const response = await fetch(path, { signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw new Error('No se pudo cargar una ilustración.');
   const bitmap = await createImageBitmap(await response.blob());

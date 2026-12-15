@@ -1,5 +1,8 @@
 # FitFinder — revisión consolidada de lanzamiento
 
+> **PDF optimizado localmente:** [WebP existentes con fallback PNG y comparación visual/textual](TECHNICAL-RELEASE-GATE.md#optimización-de-imágenes-del-pdf--15-de-diciembre). Caso de tres ejercicios: recursos 4,75 MB→467 KB y PDF 92 KB→77 KB. Ocho pruebas dirigidas y 24 casos de rendimiento aprobados; sin publicación/datos personales, correo/suplencia pendientes y R7 al final.
+
+
 > **Mediciones locales de Live, Progress/Body y PDF:** [24 casos aprobados, método y resultados](TECHNICAL-RELEASE-GATE.md#rendimiento-de-módulos-diferidos--15-de-diciembre). Fuente 10957af; no app modificada. Hallazgo: primera exportación de tres ejercicios procesa 4,75 MB decodificados para un PDF de 92 KB. Próxima mejora técnica propuesta: imágenes adecuadas para PDF con validación de calidad, sin ampliar presupuestos. Correo/suplencia pendientes y R7 al final.
 
 
