@@ -1,0 +1,33 @@
+[WebServer] (node:33358) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 18 tests using 2 workers
+
+(node:33361) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [chromium-desktop] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con missing-webp (688ms)
+  ✓   1 [chromium-desktop] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con optimized (700ms)
+  ✓   4 [chromium-desktop] › e2e/pdf-images.spec.ts:31:1 › si faltan variante y original explica el error sin descargar ni cambiar la rutina (407ms)
+  ✓   3 [chromium-desktop] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con corrupt-webp (410ms)
+  ✓   6 [chromium-desktop] › e2e/supersets.spec.ts:19:1 › Live alterna A1 y A2, pausa/recarga, descansa tras ambos y guarda cuatro series reales (1.4s)
+  ✓   5 [chromium-desktop] › e2e/supersets.spec.ts:10:1 › rutina crea biserie, conserva ambos al recargar y exporta PDF y respaldo con su estructura (1.5s)
+  ✓   8 [chromium-desktop] › e2e/supersets.spec.ts:44:1 › una biserie incompleta guarda solo la serie realizada del primer ejercicio (595ms)
+  ✓   7 [chromium-desktop] › e2e/supersets.spec.ts:35:1 › crear y separar biserie funciona offline con teclado y reflujo a 320 px (809ms)
+(node:33401) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [chromium-desktop] › e2e/supersets.spec.ts:48:1 › PDF mantiene juntos los dos miembros cuando la biserie cae al borde de página (433ms)
+(node:33410) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [webkit-mobile] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con optimized (1.2s)
+  ✓  11 [webkit-mobile] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con missing-webp (1.2s)
+  ✓  13 [webkit-mobile] › e2e/pdf-images.spec.ts:31:1 › si faltan variante y original explica el error sin descargar ni cambiar la rutina (446ms)
+  ✓  12 [webkit-mobile] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con corrupt-webp (557ms)
+  ✓  15 [webkit-mobile] › e2e/supersets.spec.ts:19:1 › Live alterna A1 y A2, pausa/recarga, descansa tras ambos y guarda cuatro series reales (1.3s)
+  ✓  14 [webkit-mobile] › e2e/supersets.spec.ts:10:1 › rutina crea biserie, conserva ambos al recargar y exporta PDF y respaldo con su estructura (1.3s)
+  ✓  17 [webkit-mobile] › e2e/supersets.spec.ts:44:1 › una biserie incompleta guarda solo la serie realizada del primer ejercicio (851ms)
+  ✓  16 [webkit-mobile] › e2e/supersets.spec.ts:35:1 › crear y separar biserie funciona offline con teclado y reflujo a 320 px (1.0s)
+  ✓  18 [webkit-mobile] › e2e/supersets.spec.ts:48:1 › PDF mantiene juntos los dos miembros cuando la biserie cae al borde de página (650ms)
+
+  18 passed (10.0s)

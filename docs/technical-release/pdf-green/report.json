@@ -1,0 +1,9 @@
+{
+  "baseCommit": "50357ede2c403791ef680fdaf61159cfb5ac1433",
+  "node": "22.24.0",
+  "browserTests": 18,
+  "textUnchangedIgnoringWhitespace": true,
+  "sampleBytes": 59852,
+  "sampleSha256": "bd7e08a39bed3956f979b71083b0331d9496ffc85475111e8cb4b29803831c6c",
+  "scope": "Local synthetic PDF export; no personal data or publication; directed checks only, not a new full release gate"
+}

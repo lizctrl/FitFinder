@@ -17,8 +17,8 @@ interface PdfSection {
   rows: readonly PdfRow[];
 }
 
-const ink = '#193458';
-const pink = '#AA3569';
+const ink = '#F5F7FA';
+const accent = '#BDFB45';
 const left = 11;
 const right = 199;
 const tableTop = 51;
@@ -44,17 +44,17 @@ function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
     for (const pageRows of pages(rows)) {
       if (sectionIndex > 0 || offset > 0) pdf.addPage();
 
-      pdf.setFillColor('#FFFEFB');
+      pdf.setFillColor('#090B0A');
       pdf.rect(0, 0, 210, 297, 'F');
-      pdf.setDrawColor('#E6EEF3');
+      pdf.setDrawColor('#202820');
       pdf.setLineWidth(0.18);
       for (let y = 8; y < 292; y += 6) pdf.line(left, y, right, y);
 
-      pdf.setFont('times', 'bolditalic');
+      pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(26);
       pdf.setTextColor(ink);
       pdf.text(heading, left + 5, 23);
-      pdf.setDrawColor(pink);
+      pdf.setDrawColor(accent);
       pdf.setLineWidth(0.45);
       pdf.line(left, 18, left + 3, 20);
       pdf.line(left, 23, left + 3, 23);
@@ -62,7 +62,7 @@ function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
 
       pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(10);
-      pdf.setTextColor(pink);
+      pdf.setTextColor(accent);
       pdf.text('FITFINDER', right, 17, { align: 'right' });
       pdf.setFontSize(17);
       pdf.setTextColor(ink);
@@ -74,7 +74,7 @@ function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
         pdf.text('Continuación', right, 47, { align: 'right' });
       }
 
-      pdf.setFillColor('#FAEAF0');
+      pdf.setFillColor('#233016');
       pdf.rect(left, tableTop, right - left, 8, 'F');
       pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(9);
@@ -87,24 +87,24 @@ function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
       pageRows.forEach((row, index) => {
         const y = tableTop + 8 + index * rowHeight;
         const center = y + rowHeight / 2;
-        pdf.setDrawColor('#D5E3EB');
+        pdf.setDrawColor('#384438');
         pdf.setLineWidth(0.24);
         pdf.line(left, y + rowHeight, right, y + rowHeight);
         for (const x of [67, 132, 162]) pdf.line(x, y, x, y + rowHeight);
 
-        pdf.setDrawColor(pink);
+        pdf.setDrawColor(accent);
         pdf.circle(16, center, 3.4);
         pdf.setFont('helvetica', 'bold');
         pdf.setFontSize(8.5);
-        pdf.setTextColor(pink);
+        pdf.setTextColor(accent);
         pdf.text(row.pairLabel ? `${row.pairLabel}${row.superset==='first'?1:2}` : String(offset + index + 1), 16, center + 1, { align: 'center' });
 
         if(row.superset){
-          pdf.setDrawColor(pink);pdf.line(left,y,left,y+rowHeight);
+          pdf.setDrawColor(accent);pdf.line(left,y,left,y+rowHeight);
           if(row.superset==='first'){pdf.line(left,y,right,y);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text(`Biserie ${row.pairLabel} - ${row.sets} rondas`,22,y+4);}
           else pdf.line(left,y+rowHeight,right,y+rowHeight);
         }
-        pdf.setFont('times', 'bolditalic');
+        pdf.setFont('helvetica', 'bold');
         pdf.setFontSize(12);
         pdf.setTextColor(ink);
         const label: string[] = pdf.splitTextToSize(row.exercise.name, 41);
@@ -121,7 +121,7 @@ function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
 
         pdf.setFont('helvetica', 'bold');
         pdf.setFontSize(14);
-        pdf.setTextColor(pink);
+        pdf.setTextColor(accent);
         pdf.text(String(row.sets), 147, center + 1.7, { align: 'center' });
         pdf.setTextColor(ink);
         if(row.repSide)pdf.setFontSize(10);

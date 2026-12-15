@@ -32,3 +32,9 @@ Etiqueta A1/A2, rondas, conexión visual y texto «Sin descanso» / «Tras ambos
 - La puerta completa identifica candidato y resultados exactos en `validation-results/release/report.json`; las ejecuciones dirigidas guardadas aquí no la sustituyen.
 
 Correo/suplencia pendientes; sin contratación o revisión profesional acreditada. No publicación ni activación de servicios externos.
+
+### PDF verde y negro — actualización local
+
+Por solicitud posterior de la propietaria, el PDF ahora comparte fondo negro, acentos lima, texto claro y tipografía sans con la app. Se mantienen las ilustraciones originales sobre blanco, sus recursos WebP/fallback y las biseries inseparables entre páginas. Texto, valores, unidades, descansos y orden no cambian; se verificó el texto extraído ignorando saltos de línea/espacios debidos al cambio de fuente. [Muestra sintética](../output/pdf/fitfinder-biserie-verde-negro.pdf) · [vista renderizada](technical-release/pdf-green/preview.png) · [evidencia](technical-release/pdf-green/report.json).
+
+18 pruebas dirigidas aprobadas con Node 22 (PDF/imágenes y biseries en Chromium y WebKit emulado), TypeScript/build, presupuestos y paquete de revisión vigentes. Se inspeccionaron visualmente la muestra y ambas páginas del caso límite: A1/A2 permanecen juntas. No se repitió la puerta completa ni se probó impresión física. Sin cambios de dependencias o datos; sin publicar. Correo/suplencia pendientes y R7 al final.
