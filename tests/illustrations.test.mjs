@@ -4,14 +4,14 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
 
-function load(file) {
-  const exports = {};
-  const code = ts.transpileModule(fs.readFileSync(new URL(file, import.meta.url), 'utf8'), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-  }).outputText;
-  vm.runInNewContext(code, { exports });
-  return exports;
+const modules = new Map();
+function moduleAt(url) {
+  if(modules.has(url.href))return modules.get(url.href);
+  const exports={};modules.set(url.href,exports);
+  const code=ts.transpileModule(fs.readFileSync(url,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+  vm.runInNewContext(code,{exports,require:path=>moduleAt(new URL(path+'.ts',url))});return exports;
 }
+const load=file=>moduleAt(new URL(file,import.meta.url));
 const { exercises } = load('../src/data/exercises.ts');
 const { illustrationSrcSet } = load('../src/components/responsive-illustration.ts');
 
@@ -39,5 +39,16 @@ test('las variantes de todo el catálogo existen, son WebP con dimensiones propo
 test('los recursos ajenos a la colección conservan el fallback sin inventar variantes', () => {
   for (const source of ['/images/custom.svg', '/images/custom.png', 'https://example.org/a.png']) {
     assert.equal(illustrationSrcSet(source), '');
+  }
+});
+
+test('el piloto masculino resuelve variantes reales del mismo ejercicio y conserva el original cuando faltan',()=>{
+  load('../src/services/visual-model.ts').configureVisualModel(()=> 'male',()=>true);
+  for(const exercise of exercises){
+    const candidates=illustrationSrcSet(exercise.image).split(', ');
+    const male=['ex-01','ex-18'].includes(exercise.id);
+    assert.equal(candidates.length,4);
+    for(const candidate of candidates){const [path,descriptor]=candidate.split(' ');assert.equal(path.includes('-masculina-v1-'),male);const bytes=fs.readFileSync(new URL('../public'+path,import.meta.url));assert.equal(bytes.toString('ascii',8,16),'WEBPVP8 ');assert.equal(bytes.readUInt16LE(26)&0x3fff,Number(descriptor.slice(0,-1)));}
+    if(!male)assert.ok(candidates.every(c=>c.includes(exercise.image.split('/').at(-1).replace('.png','-'))),'Same exercise fallback');
   }
 });
