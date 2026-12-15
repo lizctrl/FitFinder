@@ -25,13 +25,13 @@ test('mapa, controles equivalentes y filtros se sincronizan con teclado', async 
   await chest.press('Enter');
   await expect(chest).toBeFocused();
   await expect(chest).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('checkbox', { name: 'Pecho 3 en catálogo', exact: true })).toBeChecked();
-  await expect(page.locator('#result-count')).toHaveText('3 ejercicios disponibles');
+  await expect(page.getByRole('checkbox', { name: 'Pecho 4 en catálogo', exact: true })).toBeChecked();
+  await expect(page.locator('#result-count')).toHaveText('4 ejercicios disponibles');
   await page.getByRole('button', { name: 'Vista posterior', exact: true }).click();
   const glutes = page.locator('#muscle-map-back').getByRole('button', { name: 'Glúteos', exact: true });
   await glutes.press('Space');
-  await page.getByRole('checkbox', { name: 'Espalda 3 en catálogo', exact: true }).check();
-  await expect(page.locator('#result-count')).toHaveText('9 ejercicios disponibles');
+  await page.getByRole('checkbox', { name: 'Espalda 4 en catálogo', exact: true }).check();
+  await expect(page.locator('#result-count')).toHaveText('11 ejercicios disponibles');
   await expect(page.locator('.muscle-map-status')).toContainText('Pecho, Glúteos, Espalda');
   await page.getByRole('button', { name: 'Limpiar filtros', exact: true }).click();
   await expect(page.locator('#result-count')).toHaveText('30 ejercicios disponibles');
