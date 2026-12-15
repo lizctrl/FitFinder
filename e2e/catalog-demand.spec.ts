@@ -1,6 +1,8 @@
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import {test,expect} from '@playwright/test';
 import {mkdir} from 'node:fs/promises';
-const out='/private/tmp/fitfinder-catalog-demand';
+const out=join(tmpdir(),'fitfinder-catalog-demand');
 test.use({reducedMotion:'reduce'});
 test('initial catalogue avoids instructional batches; detail loads only its batch and reuses it',async({page},info)=>{
  const batches:string[]=[];page.on('request',r=>{if(/\/assets\/batch-\d+-/.test(r.url()))batches.push(new URL(r.url()).pathname);});

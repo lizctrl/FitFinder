@@ -1,6 +1,8 @@
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import {test,expect} from '@playwright/test';
 import {mkdir,readFile} from 'node:fs/promises';
-const out='/private/tmp/fitfinder-illustrations-batch01';
+const out=join(tmpdir(),'fitfinder-illustrations-batch01');
 test.use({reducedMotion:'reduce'});
 const names=['Sentadilla goblet con mancuerna','Prensa de piernas','Extensión de rodillas en máquina','Curl femoral tumbado','Curl femoral sentado','Remo sentado en polea con agarre estrecho','Press de pecho en máquina','Elevación lateral en máquina','Curl martillo con mancuernas','Extensión de tríceps en polea con barra'];
 test('ten new movement-specific illustrations decode with accurate alt text and real compact variants',async({page},info)=>{
