@@ -2,7 +2,7 @@
 
 11 de diciembre de 2026 · base local `24a3ca5` · sin publicar ni invitar participantes.
 
-Abrir [las 20 fichas](index.html) en un navegador. Incluyen imágenes actuales, instrucciones, equipo, dificultad, músculos declarados y convenciones operativas. Es una captura de contenido pendiente de validación, no una prescripción ni una certificación anatómica. La ilustración de 480 px permite revisar el recorrido; para un dictamen anatómico detallado consultar también el PNG original en `public/images/anatomia/`.
+Abrir [las 30 fichas](index.html) en un navegador. Incluyen imágenes actuales, instrucciones, equipo, dificultad, músculos declarados y convenciones operativas. Es una captura de contenido pendiente de validación, no una prescripción ni una certificación anatómica. La ilustración de 480 px permite revisar el recorrido; para un dictamen anatómico detallado consultar también el PNG original en `public/images/anatomia/`.
 
 ## Preparar y comprobar
 
@@ -12,7 +12,7 @@ El manifiesto contiene SHA-256 del catálogo, tipos, estados centrales, preparac
 
 ## Revisión profesional pendiente
 
-Responsable y credenciales: **sin asignar**. Copiar [revision.csv](revision.csv): 20 ejercicios × 7 áreas, todas pendientes. Revisar técnica, material, músculos, dificultad, ilustración, conteo y prescripción por separado; incluso si se acepta la ilustración, eso no aprueba la dosificación. En prescripción, revisar valores de preparación, límites del formato, propuestas locales y su comunicación en la app; la ficha no enumera todas sus combinaciones ni sustituye probar esos flujos. El material declarado tampoco es inventario exhaustivo de accesorios o montaje.
+Responsable y credenciales: **sin asignar**. Copiar [revision.csv](revision.csv): 30 ejercicios × 7 áreas, todas pendientes. Revisar técnica, material, músculos, dificultad, ilustración, conteo y prescripción por separado; incluso si se acepta la ilustración, eso no aprueba la dosificación. En prescripción, revisar valores de preparación, límites del formato, propuestas locales y su comunicación en la app; la ficha no enumera todas sus combinaciones ni sustituye probar esos flujos. El material declarado tampoco es inventario exhaustivo de accesorios o montaje.
 
 Registrar revisor, credencial verificable, fecha ISO, evidencia concreta, estado (pendiente / requiere corrección / aceptado para alcance indicado), corrección y verificación posterior. Los IDs permiten enlazar hallazgos sin renombrar ejercicios o tocar historia. Conservar la huella y alcance del dictamen. Un bloqueo de seguridad impide recomendar el contenido afectado; no se resuelve con una captura o una prueba automática. La revisión debe confirmar también la definición de una repetición alterna y el lado de las planchas.
 
@@ -35,8 +35,10 @@ Sin VoiceOver. Teclado virtual de iPhone, rotación y pinza siguen omitidos por 
 
 Sin observaciones: todos los resultados son **desconocidos**. Aplicar umbrales propuestos del plan, no declararlos obtenidos. Informar numerador/denominador: activación sin ayuda entre quienes intentaron el circuito; guardado durable entre guardados confirmados; restauración entre intentos autorizados; comprensión local entre quienes respondieron; retorno entre participantes con seguimiento disponible. Excluir omitidos de tareas intentadas y mostrar su cantidad; bloquear por cualquier pérdida silenciosa. Mediana de preparación solo con tiempos completos, reportando n. Retorno semanal requiere observación posterior, no puede inferirse de una sesión de prueba. Documentar bloqueos, correcciones, repetición de la tarea y decisión humana antes de abrir beta.
 
-MR3 permanece abierto. Próximo paso: asignar profesional y responsables, aprobar protocolo/privacidad y autorizar observación. No avanzar a monetización, Cloud o expansión social por haber generado el paquete.
+MR3 permanece abierto. La decisión posterior de la propietaria es no contratar revisor; la revisión profesional continúa pendiente. El soporte inicial lo atiende la propietaria; correo y suplencia pendientes. La prueba guiada R7 se mantiene al final. No avanzar a monetización, Cloud o expansión social por haber generado el paquete.
 
 Actualización local MR3.11: se regeneró la referencia técnica para incluir la interfaz de preparación de Live y Mi espacio en la huella. Las 140 áreas profesionales permanecen pendientes; los formularios de observación siguen vacíos. Los resultados históricos de VALIDATION.md corresponden a MR3.10; la evidencia de la mejora posterior está en [primera sesión simplificada](../FIRST-SESSION-SIMPLIFIED.md).
 
 Actualización local MR3.12: se inspeccionaron las 20 fichas e ilustraciones y se añadieron aclaraciones en 11. El paquete incluye las notas específicas de imagen y vigila también el componente de ficha y el [inventario con fuentes](../EXERCISE-CONTENT-REVIEW-MR3.12.md). No cambia ninguna de las 140 decisiones profesionales pendientes ni crea observaciones humanas. La semántica de registros previos se conserva.
+
+Actualización Lote01:30 fichas y210 áreas pendientes.20 fichas conservan lámina femenina,2 incorporan también el piloto masculino y10 nuevas carecen de demostración visual. Las fuentes de las nuevas fichas se enlazan explícitamente; la consulta no certifica su revisión profesional. El paquete no carga recursos remotos al abrirse. [Fuentes y límites](../exercise-library/BATCH-01-SOURCES.md).

@@ -16,7 +16,7 @@ const { exercises } = load('../src/data/exercises.ts');
 const { illustrationSrcSet } = load('../src/components/responsive-illustration.ts');
 
 test('las variantes de todo el catálogo existen, son WebP con dimensiones proporcionales y pesan menos que los originales', () => {
-  for (const exercise of exercises) {
+  for (const exercise of exercises.slice(0,20)) {
     const original = fs.readFileSync(new URL('../public' + exercise.image, import.meta.url));
     const originalWidth = original.readUInt32BE(16), originalHeight = original.readUInt32BE(20);
     const candidates = illustrationSrcSet(exercise.image).split(', ');
@@ -44,7 +44,7 @@ test('los recursos ajenos a la colección conservan el fallback sin inventar var
 
 test('el piloto masculino resuelve variantes reales del mismo ejercicio y conserva el original cuando faltan',()=>{
   load('../src/services/visual-model.ts').configureVisualModel(()=> 'male',()=>true);
-  for(const exercise of exercises){
+  for(const exercise of exercises.slice(0,20)){
     const candidates=illustrationSrcSet(exercise.image).split(', ');
     const male=['ex-01','ex-18'].includes(exercise.id);
     assert.equal(candidates.length,4);
@@ -52,3 +52,5 @@ test('el piloto masculino resuelve variantes reales del mismo ejercicio y conser
     if(!male)assert.ok(candidates.every(c=>c.includes(exercise.image.split('/').at(-1).replace('.png','-'))),'Same exercise fallback');
   }
 });
+
+test('new unillustrated exercises never request fabricated responsive variants',()=>{for(const exercise of exercises.slice(20)){assert.equal(exercise.image,'/images/exercise-pending.svg');assert.equal(illustrationSrcSet(exercise.image),'');}});

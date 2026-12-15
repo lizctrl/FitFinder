@@ -38,13 +38,13 @@ export function refreshVisualIllustrations(): void {
  document.querySelectorAll<HTMLPictureElement>('picture.responsive-illustration').forEach(picture=>{
   const image=picture.querySelector('img');if(!image)return;
   const source=picture.dataset.originalSource??image.getAttribute('src')??'';
-  if(!source.startsWith('/images/anatomia/'))return;
+  if(!source.startsWith('/images/anatomia/') && source!=='/images/exercise-pending.svg')return;
   picture.dataset.originalSource=source;
   const visual=visualIllustration(source);image.src=visual.source;if(image.alt)image.title=visual.note;else image.removeAttribute('title');
   if(!image.dataset.originalAlt)image.dataset.originalAlt=image.alt;
   image.alt=visual.male && image.dataset.originalAlt?'Ilustración orientativa masculina del mismo ejercicio; músculos destacados en rojo. Pendiente de revisión profesional.':image.dataset.originalAlt;
   const variant=picture.querySelector('source');if(variant)variant.srcset=illustrationSrcSet(source);
-  const badge=picture.closest('.card-image')?.querySelector('.image-label');if(badge)badge.textContent=visual.male?'Masculina · piloto IA':visual.note.includes('pendiente')?'Femenina · alternativa':'Femenina · IA';
+  const badge=picture.closest('.card-image')?.querySelector('.image-label');if(badge)badge.textContent=source==='/images/exercise-pending.svg'?'Ilustración pendiente':visual.male?'Masculina · piloto IA':visual.note.includes('pendiente')?'Femenina · alternativa':'Femenina · IA';
  });
 }
 if(typeof window!=='undefined')window.addEventListener(VISUAL_MODEL_EVENT,refreshVisualIllustrations);

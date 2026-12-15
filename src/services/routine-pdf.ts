@@ -103,7 +103,7 @@ function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
 
         if(row.superset){
           pdf.setDrawColor(accent);pdf.line(left,y,left,y+rowHeight);
-          if(row.superset==='first'){pdf.line(left,y,right,y);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text(`Biserie ${row.pairLabel} - ${row.sets} rondas`,22,y+4);}
+          if(row.superset==='first'){pdf.line(left,y,right,y);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text(`Biserie ${row.pairLabel} - ${row.sets} ${row.sets===1?'ronda':'rondas'}`,22,y+4);}
           else pdf.line(left,y+rowHeight,right,y+rowHeight);
         }
         pdf.setFont('helvetica', 'bold');
@@ -118,8 +118,9 @@ function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
 
         const imageWidth = Math.min(61, (rowHeight - 7) * row.imageRatio);
         const imageHeight = imageWidth / row.imageRatio;
-        pdf.addImage(row.image, 'JPEG', 99 - imageWidth / 2, center - imageHeight / 2,
+        if(row.image)pdf.addImage(row.image, 'JPEG', 99 - imageWidth / 2, center - imageHeight / 2,
           imageWidth, imageHeight, row.exerciseId);
+        if(!row.image){pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(ink);pdf.text(['Ilustración','pendiente'],99,center,{align:'center'});}
         pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(ink);
         pdf.text(row.visualNote??'Femenina - IA sin revisión',99,y+rowHeight-1.5,{align:'center'});
 
@@ -144,6 +145,7 @@ function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
 }
 
 async function loadIllustration(path: string): Promise<Pick<PdfRow, 'image' | 'imageRatio'>> {
+  if(path==='/images/exercise-pending.svg')return {image:'',imageRatio:1.5};
   path=visualIllustration(path).source;
   // Existing 960px derivatives exceed the final 640px canvas resolution.
   // Only known catalog paths are rewritten; retain the original as a fallback.
@@ -191,7 +193,7 @@ export async function downloadRoutinePdf(routine: Routine, days: readonly string
       if (!exercise) throw new Error('No se encontró un ejercicio de la rutina.');
       const illustration = illustrations.get(exercise.id) ?? loadIllustration(exercise.image);
       illustrations.set(exercise.id, illustration);
-      return { ...item, pairLabel:supersetLabel(items,index)||undefined, exercise, visualNote:visualIllustration(exercise.image).male?'Masculina - piloto IA':visualIllustration(exercise.image).note.includes('pendiente')?'Femenina - alternativa':'Femenina - IA sin revisión', ...await illustration };
+      return { ...item, pairLabel:supersetLabel(items,index)||undefined, exercise, visualNote:!exercise.illustration?'Ambos modelos pendientes':visualIllustration(exercise.image).male?'Masculina - piloto IA':visualIllustration(exercise.image).note.includes('pendiente')?'Femenina - alternativa':'Femenina - IA sin revisión', ...await illustration };
     }));
     return { heading, title, rows };
   }));

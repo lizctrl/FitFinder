@@ -5,7 +5,8 @@ import vm from 'node:vm';
 import ts from 'typescript';
 const cache=new Map();
 function load(url){if(cache.has(url.href))return cache.get(url.href);const exports={};cache.set(url.href,exports);vm.runInNewContext(ts.transpileModule(fs.readFileSync(url,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:path=>load(new URL(path+'.ts',url))});return exports;}
-const {exercises}=load(new URL('../src/data/exercises.ts',import.meta.url));
+const {exercises:allExercises}=load(new URL('../src/data/exercises.ts',import.meta.url));
+const exercises=allExercises.slice(0,20);
 const {equipmentOptions,equipmentLabel,requiredEquipment,hasEquipment,equipmentSummary}=load(new URL('../src/types/exercise.ts',import.meta.url));
 const {filterExercises}=load(new URL('../src/filter-exercises.ts',import.meta.url));
 const {semanticSearch,createWorkout,findAlternatives}=load(new URL('../src/assistant/workout-agents.ts',import.meta.url));

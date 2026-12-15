@@ -26,7 +26,7 @@ test('galería de pantallas y estados de Signature', async ({ page }, info) => {
  await page.goto('/'); await expect(page.locator('.hero')).toBeVisible(); await shot('01-welcome');
  await page.getByRole('link',{name:'Buscar un ejercicio',exact:true}).click(); await expect(page.locator('#search')).toBeFocused();
  await shot('02-library',page.locator('#catalog-title'));
- await page.locator('#search').fill('sentadilla'); await expect(page.locator('#result-count')).toHaveText('1 ejercicio disponible'); await shot('03-search',page.locator('.filter-panel'));
+ await page.locator('#search').fill('sentadilla'); await expect(page.locator('#result-count')).toHaveText('2 ejercicios disponibles'); await shot('03-search',page.locator('.filter-panel'));
  await page.locator('#search').fill('sin-coincidencia-qa'); await shot('04-empty',page.locator('#empty-state')); await page.locator('#search').fill('');
  await page.locator('.advanced-filters > summary').click(); await page.locator('#equipment').selectOption('Mancuernas'); expect(await page.locator('#equipment').evaluate(el=>el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44); await shot('05-filters',page.locator('.filter-panel')); await page.getByRole('button',{name:'Limpiar filtros',exact:true}).click();
  await page.locator('.muscle-map > summary').click(); await shot('06-catalog-atlas',page.locator('.muscle-map')); await page.locator('.muscle-map > summary').click();

@@ -34,7 +34,7 @@ test('mapa, controles equivalentes y filtros se sincronizan con teclado', async 
   await expect(page.locator('#result-count')).toHaveText('9 ejercicios disponibles');
   await expect(page.locator('.muscle-map-status')).toContainText('Pecho, Glúteos, Espalda');
   await page.getByRole('button', { name: 'Limpiar filtros', exact: true }).click();
-  await expect(page.locator('#result-count')).toHaveText('20 ejercicios disponibles');
+  await expect(page.locator('#result-count')).toHaveText('30 ejercicios disponibles');
   await expect(page.getByRole('searchbox', { name: 'Buscar por nombre', exact: true })).toBeFocused();
   await expect(page.locator('.muscle-map input:checked')).toHaveCount(0);
 });

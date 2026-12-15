@@ -1,5 +1,7 @@
 # FitFinder — revisión consolidada de lanzamiento
 
+> **Lote01 local — catálogo20→30:** [diez variantes, fuentes consultadas, integración y límites](exercise-library/BATCH-01.md). IDs anteriores conservados,210 áreas pendientes y nuevas ilustraciones ausentes explícitas; no aprobación profesional. Sin publicación/datos personales; R7 al final. La revisión de la etapa de20 ejercicios permanece como evidencia histórica.
+
 > **Exercise Library Pro / Anatomy2.0 — piloto local:** [alcance, evidencia y fases](EXERCISE-LIBRARY-PRO.md).20 ejercicios preservados, búsqueda por alias/patrón, modelos visuales compartidos y dos ejercicios con ambas ilustraciones.18 variantes masculinas y ampliación150 pendientes; sin acreditación profesional. Preferencia respaldable sin cambiar historia. No publicación/datos personales; R7 sigue al final. La última puerta completa histórica no acredita este candidato: consultar el recibo posterior al commit.
 
 > **PDF negro/lima actualizado localmente:** [muestra, conservación de biseries y 18 pruebas dirigidas](BISERIES.md#pdf-verde-y-negro--actualización-local). Sin publicar ni tocar datos personales; R7 al final. La puerta completa anterior corresponde a `50357ed`, no a este ajuste posterior.

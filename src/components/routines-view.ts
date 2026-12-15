@@ -185,7 +185,7 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
         for (const [index, item] of items.entries()) {
           if (item.superset === 'first') {
             pair = document.createElement('section'); pair.className = 'routine-group'; pair.setAttribute('role','group'); pair.setAttribute('aria-label',`Biserie ${supersetLabel(items,index)}`);
-            const heading=document.createElement('h4'); heading.className='routine-group-title'; heading.textContent=`Biserie ${supersetLabel(items,index)} · ${item.sets} rondas`;
+            const heading=document.createElement('h4'); heading.className='routine-group-title'; heading.textContent=`Biserie ${supersetLabel(items,index)} · ${item.sets} ${item.sets===1?'ronda':'rondas'}`;
             const note=document.createElement('p'); note.textContent=`Dos ejercicios seguidos sin descanso entre ellos. Descansa ${item.restSeconds ?? 60} s al terminar cada ronda. Las series se registran por ejercicio.`;
             pair.append(heading,note,action('Separar biserie',()=>{report(store.unlinkSuperset(routine.id,item.exerciseId,group?.id));render(routine.id,group?.id);}));target.append(pair);
           }

@@ -10,12 +10,12 @@ export function exerciseCard(exercise: Exercise, index: number, onOpen: (exercis
   // This template contains only the trusted, local catalog; search input is never inserted here.
   card.innerHTML = `
     <div class="card-image${anatomical ? ' anatomy-image' : ''}">
-      <picture class="responsive-illustration">${illustrationSource(exercise.image, '(max-width: 480px) 320px, (max-width: 900px) 50vw, (max-width: 1200px) 50vw, (min-width: 1500px) 25vw, 33vw')}<img src="${exercise.image}" alt="" decoding="async" loading="lazy" width="${anatomical ? 1536 : 260}" height="${anatomical ? 1024 : 210}" /></picture>
+      <picture class="responsive-illustration">${illustrationSource(exercise.image, '(max-width: 480px) 320px, (max-width: 900px) 50vw, (max-width: 1200px) 50vw, (min-width: 1500px) 25vw, 33vw')}<img src="${exercise.image}" alt="" decoding="async" loading="lazy" width="${anatomical ? 1536 : 480}" height="${anatomical ? 1024 : 320}" /></picture>
       <span class="image-label">${anatomical ? 'Anatomía' : 'Ilustración'} · ${String(index + 1).padStart(2, '0')}</span>
       <span class="equipment-label">${equipmentLabel(exercise.equipment)}</span>
     </div>
     <div class="card-body">
-      <div class="card-meta"><span>${exercise.muscleGroup}</span><span class="level"><span class="level-dot ${exercise.difficulty.toLowerCase()}"></span>${exercise.difficulty}</span></div>
+      <div class="card-meta"><span>${exercise.muscleGroup}</span><span class="level"><span class="level-dot ${exercise.difficulty.toLowerCase()}"></span>${exercise.difficulty}${anatomical?'':' · orientativo'}</span></div>
       <h3>${exercise.name}</h3>
       <div class="card-footer"><i data-lucide="focus" aria-hidden="true"></i><span>${exercise.primaryMuscles.join(' · ')}</span></div>
     </div>`;

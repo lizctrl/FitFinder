@@ -107,14 +107,18 @@ export function createExerciseDetail(container: HTMLElement, favorites: {
       text('#detail-difficulty', exercise.difficulty);
       text('#detail-equipment', equipmentSummary(exercise));
       const image = dialog.querySelector<HTMLImageElement>('img')!;
-      image.alt = exercise.illustration?.alt ?? '';
+      image.alt = exercise.illustration?.alt ?? 'Ilustración pendiente de este ejercicio.';
       responsiveIllustration(image, exercise.image, '(max-width: 600px) 100vw, 540px');
       image.decoding = 'async';
       const metadata=metadataFor(exercise.id);
+      dialog.querySelector('.detail-sources')?.remove();
+      if(metadata?.professionalSources.length){const sources=document.createElement('p');sources.className='detail-sources';sources.textContent=`Fuente consultada ${metadata.sourceCheckedAt??''}. Nivel orientativo editorial; revisión profesional pendiente. `;for(const url of metadata.professionalSources){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Consultar ficha de referencia (en línea)';sources.append(a);}dialog.querySelector('figcaption')!.after(sources);}
       if(metadata){const note=dialog.querySelector<HTMLElement>('.detail-metadata');if(note)note.remove();const line=document.createElement('p');line.className='detail-metadata';line.textContent=`${metadata.englishName} · ${metadata.movementPattern} · Contenido provisional, sin revisión profesional acreditada.`;dialog.querySelector('figcaption')!.after(line);}
       const anatomical = exercise.illustration?.kind === 'anatomical';
       dialog.querySelector('.detail-figure')!.classList.toggle('anatomy-figure', anatomical);
-      text('figcaption', visualIllustration(exercise.image).note + '. ' + (anatomical ? `Ilustración anatómica orientativa de ${exercise.name.toLowerCase()} · Músculos destacados en rojo.` : 'Ilustración del grupo muscular · No representa la técnica del ejercicio.') + (exercise.illustration?.note ? ` ${exercise.illustration.note}` : ''));
+      dialog.querySelector('.detail-figure')!.classList.toggle('pending-figure', !exercise.illustration);
+      text('.detail-footnote', exercise.illustration?'Guía orientativa e ilustración generada con IA, sin revisión profesional acreditada. No sustituye aprender la técnica con un profesional.':'Guía orientativa basada en la fuente enlazada; revisión profesional e ilustraciones pendientes. No sustituye aprender la técnica con un profesional.');
+      text('figcaption', exercise.illustration ? visualIllustration(exercise.image).note + '. ' + (anatomical ? `Ilustración anatómica orientativa de ${exercise.name.toLowerCase()} · Músculos destacados en rojo.` : 'Ilustración del grupo muscular · No representa la técnica del ejercicio.') + (exercise.illustration?.note ? ` ${exercise.illustration.note}` : '') : 'Ilustración pendiente para ambos modelos. Lee los pasos y consulta la fuente de esta variante.');
       const populate = (selector: string, values: string[]): void => {
         dialog.querySelector(selector)!.replaceChildren(...values.map(value => {
           const item = document.createElement('li');

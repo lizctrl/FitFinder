@@ -1,0 +1,49 @@
+[WebServer] (node:50146) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 34 tests using 2 workers
+
+(node:50149) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:50150) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [chromium-desktop] › e2e/content-review.spec.ts:21:1 › notas de ilustración y conteo siguen legibles offline a 320 px con alto contraste (1.0s)
+  ✓   3 [chromium-desktop] › e2e/content-review.spec.ts:32:1 › las propuestas locales cargadas bajo demanda siguen disponibles sin red y no escriben al previsualizar (672ms)
+  ✓   4 [chromium-desktop] › e2e/library-batch01.spec.ts:7:1 › treinta ejercicios: variantes distintas, fuente visible y placeholder honesto (707ms)
+  ✓   1 [chromium-desktop] › e2e/content-review.spec.ts:10:1 › las treinta fichas muestran sus instrucciones completas y notas sin reescribir datos anteriores (2.8s)
+  ✓   6 [chromium-desktop] › e2e/library-batch01.spec.ts:20:1 › catálogo completo y recursos pendientes sobreviven offline y preferencia visual (724ms)
+  ✓   5 [chromium-desktop] › e2e/library-batch01.spec.ts:13:1 › nuevos IDs recorren rutina, PDF sin falsa ilustración, Live, analítica y respaldo (1.3s)
+  ✓   8 [chromium-desktop] › e2e/library-models.spec.ts:15:1 › patrón filtra sin duplicar catálogo y ambos modelos comparten atlas y actividad (1.0s)
+  ✓   7 [chromium-desktop] › e2e/library-models.spec.ts:7:1 › modelo visual conserva historia, persiste y restaura respaldo sin perfil obligatorio (1.4s)
+  ✓   9 [chromium-desktop] › e2e/library-models.spec.ts:21:1 › Live y PDF usan recursos del modelo masculino del mismo ejercicio (511ms)
+  ✓  11 [chromium-desktop] › e2e/library-models.spec.ts:30:1 › preferencia y dibujos sobreviven offline con teclado, colores forzados y 320 px (728ms)
+  ✓  12 [chromium-desktop] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con optimized (295ms)
+  ✓  13 [chromium-desktop] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con missing-webp (333ms)
+  ✓  10 [chromium-desktop] › e2e/library-models.spec.ts:25:1 › pestaña lectora y navegador sin Web Locks no escriben preferencia (1.8s)
+  ✓  14 [chromium-desktop] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con corrupt-webp (380ms)
+  ✓  15 [chromium-desktop] › e2e/pdf-images.spec.ts:31:1 › si faltan variante y original explica el error sin descargar ni cambiar la rutina (371ms)
+  ✓  16 [chromium-desktop] › e2e/signature.spec.ts:15:1 › galería de pantallas y estados de Signature (1.4s)
+(node:50201) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  17 [chromium-desktop] › e2e/signature.spec.ts:52:1 › composiciones de las vistas principales respetan ocho anchos y navegación (2.7s)
+(node:50223) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  19 [webkit-mobile] › e2e/content-review.spec.ts:21:1 › notas de ilustración y conteo siguen legibles offline a 320 px con alto contraste (1.4s)
+  ✓  20 [webkit-mobile] › e2e/content-review.spec.ts:32:1 › las propuestas locales cargadas bajo demanda siguen disponibles sin red y no escriben al previsualizar (837ms)
+  ✓  21 [webkit-mobile] › e2e/library-batch01.spec.ts:7:1 › treinta ejercicios: variantes distintas, fuente visible y placeholder honesto (834ms)
+  ✓  22 [webkit-mobile] › e2e/library-batch01.spec.ts:13:1 › nuevos IDs recorren rutina, PDF sin falsa ilustración, Live, analítica y respaldo (1.4s)
+  ✓  18 [webkit-mobile] › e2e/content-review.spec.ts:10:1 › las treinta fichas muestran sus instrucciones completas y notas sin reescribir datos anteriores (6.0s)
+  ✓  23 [webkit-mobile] › e2e/library-batch01.spec.ts:20:1 › catálogo completo y recursos pendientes sobreviven offline y preferencia visual (918ms)
+  ✓  25 [webkit-mobile] › e2e/library-models.spec.ts:15:1 › patrón filtra sin duplicar catálogo y ambos modelos comparten atlas y actividad (1.2s)
+  ✓  24 [webkit-mobile] › e2e/library-models.spec.ts:7:1 › modelo visual conserva historia, persiste y restaura respaldo sin perfil obligatorio (1.6s)
+  ✓  26 [webkit-mobile] › e2e/library-models.spec.ts:21:1 › Live y PDF usan recursos del modelo masculino del mismo ejercicio (616ms)
+  ✓  28 [webkit-mobile] › e2e/library-models.spec.ts:30:1 › preferencia y dibujos sobreviven offline con teclado, colores forzados y 320 px (799ms)
+  ✓  29 [webkit-mobile] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con optimized (408ms)
+  ✓  27 [webkit-mobile] › e2e/library-models.spec.ts:25:1 › pestaña lectora y navegador sin Web Locks no escriben preferencia (2.2s)
+  ✓  30 [webkit-mobile] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con missing-webp (528ms)
+  ✓  32 [webkit-mobile] › e2e/pdf-images.spec.ts:31:1 › si faltan variante y original explica el error sin descargar ni cambiar la rutina (443ms)
+  ✓  31 [webkit-mobile] › e2e/pdf-images.spec.ts:13:3 › PDF conserva rutina y genera archivo con corrupt-webp (545ms)
+  ✓  33 [webkit-mobile] › e2e/signature.spec.ts:15:1 › galería de pantallas y estados de Signature (1.8s)
+  ✓  34 [webkit-mobile] › e2e/signature.spec.ts:52:1 › composiciones de las vistas principales respetan ocho anchos y navegación (3.6s)
+
+  34 passed (24.4s)

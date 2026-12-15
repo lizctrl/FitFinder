@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 export async function buildOffline(root, responseHeaders) {
   const headers = responseHeaders ?? JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8')).headers;
   const manifest = JSON.parse(await readFile(join(root, '.vite/manifest.json'), 'utf8'));
-  const files = new Set(['index.html', 'favicon.svg', 'app-icon.svg', 'app.webmanifest', 'images/brand/training-editorial.webp']);
+  const files = new Set(['index.html', 'favicon.svg', 'app-icon.svg', 'app.webmanifest', 'images/brand/training-editorial.webp', 'images/exercise-pending.svg']);
   for (const file of await fontAssets(root)) files.add(file);
   const visited = new Set();
   function visit(key) {

@@ -16,6 +16,7 @@ const pilot: Record<string,string> = {
  '/images/anatomia/plancha-v1.png':'/images/anatomia/plancha-masculina-v1.png',
 };
 export function visualIllustration(source: string): {source:string; note:string; male:boolean} {
+  if(source==='/images/exercise-pending.svg')return {source,note:'Ilustración pendiente · ambos modelos',male:false};
   const male=visualModel()==='male' && !!pilot[source];
   return {source:male?pilot[source]:source,male,note:male?'Modelo masculino · piloto IA sin revisión profesional':visualModel()==='male'?'Variante masculina pendiente · ilustración femenina del mismo ejercicio':'Ilustración femenina · IA sin revisión profesional'};
 }

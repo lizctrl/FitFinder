@@ -1,17 +1,17 @@
 import {test,expect,type Page} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 const source=await readFile(new URL('../src/data/exercises.ts',import.meta.url),'utf8');
-const catalogue=JSON.parse(source.slice(source.indexOf('= [')+2).trim().replace(/;$/,'')) as {id:string;name:string;instructions:string[];illustration:{note?:string}}[];
+const catalogue=JSON.parse(source.slice(source.indexOf('= [')+2).trim().replace(/;$/,'')) as {id:string;name:string;instructions:string[];illustration?:{note?:string}}[];
 const oldTraining={version:1,preferences:null,sessions:[{id:'content-old',date:'2026-12-01',name:'Antes de la revisión',minutes:15,items:[{exerciseId:'ex-19',sets:1,reps:6,loadKg:0,setDetails:[{reps:6,loadKg:0,kind:'work',repSide:'left',note:'Lado sin referencia anatómica'}]},{exerciseId:'ex-20',sets:2,reps:12,loadKg:0}]}]};
 const oldRoutines=[{id:'content-plan',name:'Plan anterior',items:[{exerciseId:'ex-20',sets:2,reps:12}],groups:[]}];
 const snapshot=(p:Page)=>p.evaluate(()=>Object.fromEntries(['fitfinder.training.v1','fitfinder.routines.v1','fitfinder.favorites.v1'].map(k=>[k,localStorage.getItem(k)])));
 test.beforeEach(async({page})=>{await page.route('https://fonts.googleapis.com/**',r=>r.abort());await page.route('https://fonts.gstatic.com/**',r=>r.abort());await page.addInitScript(({training,routines})=>{if(!localStorage.getItem('fitfinder.training.v1')){localStorage.setItem('fitfinder.training.v1',JSON.stringify(training));localStorage.setItem('fitfinder.routines.v1',JSON.stringify(routines));localStorage.setItem('fitfinder.favorites.v1','["ex-09"]');}},{training:oldTraining,routines:oldRoutines});});
 
-test('las veinte fichas muestran sus instrucciones completas y notas sin reescribir datos anteriores',async({page})=>{
+test('las treinta fichas muestran sus instrucciones completas y notas sin reescribir datos anteriores',async({page})=>{
  await page.goto('/#catalog');const before=await snapshot(page);
  for(const exercise of catalogue){
   const opener=page.getByRole('button',{name:`Ver detalle de ${exercise.name}`,exact:true});await opener.click();const detail=page.locator('#exercise-detail');await expect(detail).toBeVisible();await expect(detail.locator('.detail-steps li')).toHaveText(exercise.instructions);
-  await expect(detail).toContainText('sin revisión profesional acreditada');if(exercise.illustration.note)await expect(detail.locator('figcaption')).toContainText(exercise.illustration.note);
+  await expect(detail).toContainText('sin revisión profesional acreditada');if(exercise.illustration?.note)await expect(detail.locator('figcaption')).toContainText(exercise.illustration.note);
   await page.keyboard.press('Escape');await expect(opener).toBeFocused();
  }
  expect(await snapshot(page)).toEqual(before);

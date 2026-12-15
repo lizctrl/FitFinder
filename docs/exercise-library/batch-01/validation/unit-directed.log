@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: catálogo íntegro y recursos locales disponibles
+ok 1 - catálogo íntegro y recursos locales disponibles
+  ---
+  duration_ms: 0.877959
+  type: 'test'
+  ...
+# Subtest: búsqueda tolera tildes, mayúsculas y espacios
+ok 2 - búsqueda tolera tildes, mayúsculas y espacios
+  ---
+  duration_ms: 0.233667
+  type: 'test'
+  ...
+# Subtest: filtros combinados y estados vacíos sin modificar el catálogo
+ok 3 - filtros combinados y estados vacíos sin modificar el catálogo
+  ---
+  duration_ms: 0.178208
+  type: 'test'
+  ...
+# Subtest: selección de varios grupos combina alternativas y conserva filtros de equipo
+ok 4 - selección de varios grupos combina alternativas y conserva filtros de equipo
+  ---
+  duration_ms: 0.085167
+  type: 'test'
+  ...
+# Subtest: expanded catalogue contains ten new stable identifiers with no fabricated illustration
+ok 5 - expanded catalogue contains ten new stable identifiers with no fabricated illustration
+  ---
+  duration_ms: 0.305166
+  type: 'test'
+  ...
+# Subtest: la revisión editorial conserva identidad, agrupación y material de los ejercicios anteriores
+ok 6 - la revisión editorial conserva identidad, agrupación y material de los ejercicios anteriores
+  ---
+  duration_ms: 3.621
+  type: 'test'
+  ...
+# Subtest: metadata covers stable catalogue IDs without claiming sources or professional approval
+ok 7 - metadata covers stable catalogue IDs without claiming sources or professional approval
+  ---
+  duration_ms: 0.66925
+  type: 'test'
+  ...
+# Subtest: search finds English and aliases, pattern combines with existing filters
+ok 8 - search finds English and aliases, pattern combines with existing filters
+  ---
+  duration_ms: 0.591584
+  type: 'test'
+  ...
+# Subtest: las variantes de todo el catálogo existen, son WebP con dimensiones proporcionales y pesan menos que los originales
+ok 9 - las variantes de todo el catálogo existen, son WebP con dimensiones proporcionales y pesan menos que los originales
+  ---
+  duration_ms: 6.568292
+  type: 'test'
+  ...
+# Subtest: los recursos ajenos a la colección conservan el fallback sin inventar variantes
+ok 10 - los recursos ajenos a la colección conservan el fallback sin inventar variantes
+  ---
+  duration_ms: 0.066917
+  type: 'test'
+  ...
+# Subtest: el piloto masculino resuelve variantes reales del mismo ejercicio y conserva el original cuando faltan
+ok 11 - el piloto masculino resuelve variantes reales del mismo ejercicio y conserva el original cuando faltan
+  ---
+  duration_ms: 1.9505
+  type: 'test'
+  ...
+# Subtest: new unillustrated exercises never request fabricated responsive variants
+ok 12 - new unillustrated exercises never request fabricated responsive variants
+  ---
+  duration_ms: 0.061
+  type: 'test'
+  ...
+# Subtest: review kit escapes catalogue text and spreadsheet formulas
+ok 13 - review kit escapes catalogue text and spreadsheet formulas
+  ---
+  duration_ms: 0.643292
+  type: 'test'
+  ...
+# Subtest: review kit covers real catalogue, blank human gates and detects edited artifacts or sources
+ok 14 - review kit covers real catalogue, blank human gates and detects edited artifacts or sources
+  ---
+  duration_ms: 345.05425
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 599.350291

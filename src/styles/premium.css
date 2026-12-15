@@ -716,3 +716,6 @@ footer { min-height: 80px; color: var(--color-secondary); font-size: 11px; }
 @media(max-width:600px) { .visual-model-control select { font-size: 16px; } }
 
 svg[data-visual-model=male] .muscle-map-details,svg[data-visual-model=female] .muscle-map-details { opacity: .7; }
+
+.detail-sources a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.detail-figure.pending-figure img { height: 150px; object-fit: contain; background: var(--color-field); }

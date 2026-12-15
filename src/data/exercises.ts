@@ -449,5 +449,183 @@ export const exercises: Exercise[] = [
       "kind": "anatomical",
       "alt": "Ilustración anatómica de plancha lateral desde dos ángulos, con apoyo en antebrazo y pies y la cadera elevada, oblicuos destacados en rojo."
     }
+  },
+  {
+    "id": "ex-21",
+    "name": "Sentadilla goblet con mancuerna",
+    "muscleGroup": "Piernas",
+    "difficulty": "Intermedio",
+    "equipment": "Mancuernas",
+    "primaryMuscles": [
+      "Cuádriceps",
+      "Glúteos",
+      "Aductores"
+    ],
+    "description": "Sentadilla con una mancuerna sostenida frente al pecho.",
+    "instructions": [
+      "Sujeta una mancuerna con ambas manos junto al pecho y apoya los pies de forma estable.",
+      "Flexiona caderas y rodillas hasta una profundidad que puedas controlar, manteniendo la carga cerca del tronco.",
+      "Vuelve a la postura erguida con control y conserva el apoyo de los pies."
+    ],
+    "image": "/images/exercise-pending.svg"
+  },
+  {
+    "id": "ex-22",
+    "name": "Prensa de piernas",
+    "muscleGroup": "Piernas",
+    "difficulty": "Intermedio",
+    "equipment": "Máquina",
+    "primaryMuscles": [
+      "Cuádriceps",
+      "Glúteos",
+      "Aductores"
+    ],
+    "description": "Empuje bilateral de la plataforma de una prensa de piernas.",
+    "instructions": [
+      "Ajusta el asiento y apoya ambos pies en la plataforma con la espalda y la pelvis apoyadas.",
+      "Libera la máquina según sus instrucciones y flexiona las piernas dentro de un recorrido controlable.",
+      "Empuja la plataforma para extender las piernas sin un bloqueo brusco de las rodillas."
+    ],
+    "image": "/images/exercise-pending.svg"
+  },
+  {
+    "id": "ex-23",
+    "name": "Extensión de rodillas en máquina",
+    "muscleGroup": "Piernas",
+    "difficulty": "Intermedio",
+    "equipment": "Máquina",
+    "primaryMuscles": [
+      "Cuádriceps"
+    ],
+    "description": "Extensión de ambas rodillas desde el asiento de una máquina específica.",
+    "instructions": [
+      "Ajusta asiento y rodillo para alinear las rodillas con el eje de la máquina.",
+      "Extiende las rodillas de forma controlada manteniendo el tronco apoyado.",
+      "Baja el rodillo sin dejar caer la carga."
+    ],
+    "image": "/images/exercise-pending.svg"
+  },
+  {
+    "id": "ex-24",
+    "name": "Curl femoral tumbado",
+    "muscleGroup": "Piernas",
+    "difficulty": "Intermedio",
+    "equipment": "Máquina",
+    "primaryMuscles": [
+      "Isquiotibiales"
+    ],
+    "description": "Flexión de rodillas tumbado boca abajo en una máquina de curl femoral.",
+    "instructions": [
+      "Ajusta la máquina y coloca el rodillo sobre la parte baja de las piernas, por encima de los talones.",
+      "Flexiona ambas rodillas manteniendo la pelvis apoyada.",
+      "Extiende las piernas con control para regresar."
+    ],
+    "image": "/images/exercise-pending.svg"
+  },
+  {
+    "id": "ex-25",
+    "name": "Curl femoral sentado",
+    "muscleGroup": "Piernas",
+    "difficulty": "Intermedio",
+    "equipment": "Máquina",
+    "primaryMuscles": [
+      "Isquiotibiales"
+    ],
+    "description": "Flexión de rodillas sentado, con los muslos sujetos en una máquina específica.",
+    "instructions": [
+      "Ajusta asiento, sujeción de muslos y rodillo de las piernas.",
+      "Flexiona ambas rodillas para llevar el rodillo hacia abajo y atrás.",
+      "Regresa con control conservando el apoyo del tronco y los muslos."
+    ],
+    "image": "/images/exercise-pending.svg"
+  },
+  {
+    "id": "ex-26",
+    "name": "Remo sentado en polea con agarre estrecho",
+    "muscleGroup": "Espalda",
+    "difficulty": "Intermedio",
+    "equipment": "Máquina",
+    "primaryMuscles": [
+      "Dorsal ancho",
+      "Trapecios",
+      "Deltoides posterior"
+    ],
+    "description": "Tracción horizontal sentada con un agarre estrecho conectado a una polea.",
+    "instructions": [
+      "Siéntate con los pies apoyados, rodillas ligeramente flexionadas y el agarre sujeto con ambas manos.",
+      "Tira del agarre hacia el abdomen manteniendo el tronco estable.",
+      "Deja que los brazos se extiendan con control sin soltar la carga."
+    ],
+    "image": "/images/exercise-pending.svg"
+  },
+  {
+    "id": "ex-27",
+    "name": "Press de pecho en máquina",
+    "muscleGroup": "Pecho",
+    "difficulty": "Intermedio",
+    "equipment": "Máquina",
+    "primaryMuscles": [
+      "Pectoral mayor",
+      "Deltoides anterior"
+    ],
+    "description": "Empuje bilateral desde el asiento de una máquina de press de pecho.",
+    "instructions": [
+      "Ajusta el asiento para situar los agarres a la altura del pecho y apoya la espalda.",
+      "Empuja los agarres hacia delante manteniendo el control del tronco.",
+      "Vuelve al inicio sin dejar caer la carga."
+    ],
+    "image": "/images/exercise-pending.svg"
+  },
+  {
+    "id": "ex-28",
+    "name": "Elevación lateral en máquina",
+    "muscleGroup": "Hombros",
+    "difficulty": "Intermedio",
+    "equipment": "Máquina",
+    "primaryMuscles": [
+      "Deltoides lateral"
+    ],
+    "description": "Elevación lateral de ambos brazos con los apoyos de una máquina específica.",
+    "instructions": [
+      "Ajusta el asiento y coloca los brazos en los apoyos de la máquina.",
+      "Eleva los brazos lateralmente hasta el recorrido que puedas controlar.",
+      "Baja lentamente sin rebotes."
+    ],
+    "image": "/images/exercise-pending.svg"
+  },
+  {
+    "id": "ex-29",
+    "name": "Curl martillo con mancuernas",
+    "muscleGroup": "Brazos",
+    "difficulty": "Intermedio",
+    "equipment": "Mancuernas",
+    "primaryMuscles": [
+      "Bíceps"
+    ],
+    "description": "Flexión de codos con agarre neutro; esta ficha registra ambos brazos simultáneamente.",
+    "instructions": [
+      "Sujeta una mancuerna en cada mano con las palmas mirando hacia el cuerpo.",
+      "Flexiona ambos codos a la vez, manteniendo los brazos cerca del tronco.",
+      "Baja las mancuernas de forma controlada sin girar el agarre.",
+      "Una flexión simultánea cuenta una repetición. En esta variante registra como carga externa la suma de las dos mancuernas."
+    ],
+    "image": "/images/exercise-pending.svg"
+  },
+  {
+    "id": "ex-30",
+    "name": "Extensión de tríceps en polea con barra",
+    "muscleGroup": "Brazos",
+    "difficulty": "Intermedio",
+    "equipment": "Máquina",
+    "primaryMuscles": [
+      "Tríceps"
+    ],
+    "description": "Extensión de ambos codos con una barra conectada a una polea alta.",
+    "instructions": [
+      "Sujeta la barra de la polea alta y sitúa los brazos cerca del tronco.",
+      "Extiende ambos codos para empujar la barra hacia abajo sin balancear el cuerpo.",
+      "Permite que los codos se flexionen con control para volver."
+    ],
+    "image": "/images/exercise-pending.svg"
   }
 ];

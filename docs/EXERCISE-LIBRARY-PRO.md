@@ -1,5 +1,7 @@
 # Exercise Library Pro & Anatomy 2.0 — primera entrega local
 
+> **Lote01 local — catálogo20→30:** [diez variantes, fuentes consultadas, integración y límites](exercise-library/BATCH-01.md). IDs anteriores conservados,210 áreas pendientes y nuevas ilustraciones ausentes explícitas; no aprobación profesional. Sin publicación/datos personales; R7 al final. La revisión de la etapa de20 ejercicios permanece como evidencia histórica.
+
 15 de diciembre de 2026. Alcance progresivo A/B/C/E/F/G sobre el catálogo existente. **20 ejercicios iniciales y 20 finales**, sin renumeración, eliminación o migración automática. Sin publicar, datos personales, proveedores de IA de pago, servicios contratados o prueba guiada. R7 sigue al final.
 
 ## Qué está operativo

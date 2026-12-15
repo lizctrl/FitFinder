@@ -10,18 +10,22 @@ function load(path) {
   return exports;
 }
 const { exercises } = load('../src/data/exercises.ts');
+const legacyExercises = exercises.slice(0,20);
 const { filterExercises } = load('../src/filter-exercises.ts');
 const { muscleGroups, difficulties, equipmentOptions } = load('../src/types/exercise.ts');
 const base = {query:'',muscleGroup:'',difficulty:'',equipment:''};
 test('catálogo íntegro y recursos locales disponibles', () => {
-  assert.equal(exercises.length,20);
+  assert.equal(exercises.length,30);
+  assert.deepEqual(Array.from(legacyExercises,e=>e.id),Array.from({length:20},(_,i)=>`ex-${String(i+1).padStart(2,'0')}`));
   assert.equal(new Set(exercises.map(exercise=>exercise.id)).size,exercises.length);
-  assert.equal(new Set(exercises.map(exercise=>exercise.image)).size,exercises.length);
+  assert.equal(new Set(legacyExercises.map(exercise=>exercise.image)).size,20);
   for (const exercise of exercises) {
     assert.ok(exercise.name.trim());
+    if (legacyExercises.includes(exercise)) {
     assert.equal(exercise.illustration?.kind,'anatomical');
     assert.ok(exercise.illustration.alt.length>30);
     assert.ok(exercise.image.startsWith('/images/anatomia/'));
+    } else { assert.equal(exercise.image,'/images/exercise-pending.svg'); assert.equal(exercise.illustration,undefined); }
     assert.ok(exercise.description.trim());
     assert.ok(muscleGroups.includes(exercise.muscleGroup));
     assert.ok(difficulties.includes(exercise.difficulty));
@@ -33,25 +37,27 @@ test('catálogo íntegro y recursos locales disponibles', () => {
   }
 });
 test('búsqueda tolera tildes, mayúsculas y espacios', () => {
-  assert.equal(filterExercises(exercises,{...base,query:'  BICEPS  '})[0].name,'Curl de bíceps');
-  assert.equal(filterExercises(exercises,{...base,query:'ELEVACIÓN'}).length,2);
+  assert.equal(filterExercises(legacyExercises,{...base,query:'  BICEPS  '})[0].name,'Curl de bíceps');
+  assert.equal(filterExercises(legacyExercises,{...base,query:'ELEVACIÓN'}).length,2);
 });
 test('filtros combinados y estados vacíos sin modificar el catálogo', () => {
   const original = JSON.stringify(exercises);
-  assert.equal(filterExercises(exercises,base).length,20);
-  assert.equal(filterExercises(exercises,{...base,muscleGroup:'Piernas'}).length,4);
+  assert.equal(filterExercises(legacyExercises,base).length,20);
+  assert.equal(filterExercises(legacyExercises,{...base,muscleGroup:'Piernas'}).length,4);
   const combined = {...base,muscleGroup:'Piernas',difficulty:'Intermedio',equipment:'Mancuernas'};
-  assert.equal(filterExercises(exercises,combined)[0].name,'Peso muerto rumano');
-  assert.equal(filterExercises(exercises,{...combined,equipment:'Peso corporal'}).length,0);
-  assert.equal(filterExercises(exercises,{...base,query:'<script>'}).length,0);
+  assert.equal(filterExercises(legacyExercises,combined)[0].name,'Peso muerto rumano');
+  assert.equal(filterExercises(legacyExercises,{...combined,equipment:'Peso corporal'}).length,0);
+  assert.equal(filterExercises(legacyExercises,{...base,query:'<script>'}).length,0);
   assert.equal(JSON.stringify(exercises),original);
 });
 
 test('selección de varios grupos combina alternativas y conserva filtros de equipo', () => {
-  const combined = filterExercises(exercises, { ...base, muscleGroups: ['Piernas', 'Core'], equipment: 'Peso corporal' });
+  const combined = filterExercises(legacyExercises, { ...base, muscleGroups: ['Piernas', 'Core'], equipment: 'Peso corporal' });
   assert.ok(combined.length > 1);
   assert.ok(combined.every(exercise => ['Piernas', 'Core'].includes(exercise.muscleGroup) && exercise.equipment === 'Peso corporal'));
   assert.ok(combined.some(exercise => exercise.muscleGroup === 'Piernas'));
   assert.ok(combined.some(exercise => exercise.muscleGroup === 'Core'));
-  assert.equal(filterExercises(exercises, { ...base, muscleGroups: [] }).length, 20);
+  assert.equal(filterExercises(legacyExercises, { ...base, muscleGroups: [] }).length, 20);
 });
+
+test('expanded catalogue contains ten new stable identifiers with no fabricated illustration',()=>{assert.equal(filterExercises(exercises,base).length,30);assert.deepEqual(Array.from(exercises.slice(20),e=>e.id),Array.from({length:10},(_,i)=>`ex-${i+21}`));assert.ok(exercises.slice(20).every(e=>e.image==='/images/exercise-pending.svg'&&!e.illustration));});

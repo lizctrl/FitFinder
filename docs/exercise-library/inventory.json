@@ -1,29 +1,37 @@
 {
   "format": 1,
   "updatedAt": "2026-12-15",
-  "scope": "Local staged library architecture and two-exercise visual pilot; not professional approval",
+  "scope": "First expansion batch:30 exercises,22 illustration sets,10 source-checked entries; professional review pending",
   "sourceHashes": {
-    "catalogue": "d2137229a588e2a5b2566bb3afaa8fc785f9cc3b2c197e9d2d7f01b30d971b69",
-    "metadata": "6b4a765e169f157b8757fdd4af8c986b06908ac04a36dce9a2a38ebf73070c76",
-    "visualResolver": "d8320ff1224dcd0137855d390b27e6add2fa0607ca17e898994f3a05089cc1c1"
+    "catalogue": "e94b713445b1c4678f91c4043da1da916781c8de80c1c83ee66513c1b5e794bb",
+    "metadata": "84f6379dc994b712e07208cc0c8f52aa869afcbde7348ff1fcb99b1e494b68b0",
+    "visualResolver": "d4ee9da3cff6ef57a56888e6de7e229befd46cac1e5eae6931f78481a37cbb6a"
+  },
+  "missingMediaPlaceholder": {
+    "url": "/images/exercise-pending.svg",
+    "bytes": 731,
+    "sha256": "8dec7b70e93fbae70d0b6e7323e97a65bd97fa637ede109c8f2c3bc81ab41f38",
+    "origin": "original-repository-svg",
+    "purpose": "Text-only placeholder, not a movement demonstration"
   },
   "summary": {
-    "exerciseCount": 20,
+    "exerciseCount": 30,
+    "sourceVerifiedExercises": 10,
     "groups": {
-      "Brazos": 2,
+      "Brazos": 4,
       "Core": 3,
-      "Espalda": 3,
+      "Espalda": 4,
       "Glúteos": 3,
-      "Hombros": 2,
-      "Pecho": 3,
-      "Piernas": 4
+      "Hombros": 3,
+      "Pecho": 4,
+      "Piernas": 9
     },
     "primaryEquipment": {
       "Banda elástica": 1,
       "Barra": 2,
       "Barra fija": 1,
-      "Mancuernas": 7,
-      "Máquina": 1,
+      "Mancuernas": 9,
+      "Máquina": 9,
       "Peso corporal": 8
     },
     "requiredEquipment": {
@@ -31,14 +39,15 @@
       "Banda elástica": 1,
       "Barra": 2,
       "Barra fija": 1,
-      "Mancuernas": 7,
-      "Máquina": 1,
+      "Mancuernas": 9,
+      "Máquina": 9,
       "Peso corporal": 8,
       "Soportes de seguridad": 1
     },
     "femaleIllustrations": 20,
     "maleIllustrations": 2,
-    "maleVariantsPending": 18,
+    "maleVariantsPending": 28,
+    "femaleVariantsPending": 10,
     "professionalApprovals": 0
   },
   "anatomyModels": [
@@ -1505,6 +1514,358 @@
         }
       ],
       "pendingVisualModels": [
+        "male"
+      ]
+    },
+    {
+      "id": "ex-21",
+      "name": "Sentadilla goblet con mancuerna",
+      "group": "Piernas",
+      "equipment": [
+        "Mancuernas"
+      ],
+      "metadata": {
+        "englishName": "Dumbbell goblet squat",
+        "aliases": [
+          "Goblet squat",
+          "Sentadilla copa"
+        ],
+        "movementPattern": "Sentadilla",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": [
+          "Zona lumbar",
+          "Pantorrillas"
+        ],
+        "professionalSources": [
+          "https://www.strengthlog.com/goblet-squat/"
+        ],
+        "editorialSource": "src/data/exercises.ts#ex-21",
+        "sourceStatus": "verified-source",
+        "sourceCheckedAt": "2026-12-15",
+        "difficultyBasis": "editorial"
+      },
+      "illustrations": [],
+      "pendingVisualModels": [
+        "female",
+        "male"
+      ]
+    },
+    {
+      "id": "ex-22",
+      "name": "Prensa de piernas",
+      "group": "Piernas",
+      "equipment": [
+        "Máquina"
+      ],
+      "metadata": {
+        "englishName": "Leg press",
+        "aliases": [
+          "Prensa",
+          "Prensa bilateral"
+        ],
+        "movementPattern": "Empuje de piernas",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": [
+          "Isquiotibiales"
+        ],
+        "professionalSources": [
+          "https://www.strengthlog.com/leg-press/"
+        ],
+        "editorialSource": "src/data/exercises.ts#ex-22",
+        "sourceStatus": "verified-source",
+        "sourceCheckedAt": "2026-12-15",
+        "difficultyBasis": "editorial"
+      },
+      "illustrations": [],
+      "pendingVisualModels": [
+        "female",
+        "male"
+      ]
+    },
+    {
+      "id": "ex-23",
+      "name": "Extensión de rodillas en máquina",
+      "group": "Piernas",
+      "equipment": [
+        "Máquina"
+      ],
+      "metadata": {
+        "englishName": "Leg extension",
+        "aliases": [
+          "Extensión de piernas",
+          "Extensión de cuádriceps"
+        ],
+        "movementPattern": "Extensión de rodilla",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [
+          "https://www.strengthlog.com/leg-extension/"
+        ],
+        "editorialSource": "src/data/exercises.ts#ex-23",
+        "sourceStatus": "verified-source",
+        "sourceCheckedAt": "2026-12-15",
+        "difficultyBasis": "editorial"
+      },
+      "illustrations": [],
+      "pendingVisualModels": [
+        "female",
+        "male"
+      ]
+    },
+    {
+      "id": "ex-24",
+      "name": "Curl femoral tumbado",
+      "group": "Piernas",
+      "equipment": [
+        "Máquina"
+      ],
+      "metadata": {
+        "englishName": "Lying leg curl",
+        "aliases": [
+          "Curl femoral acostado",
+          "Prone leg curl"
+        ],
+        "movementPattern": "Flexión de rodilla",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [
+          "https://www.strengthlog.com/lying-leg-curl/"
+        ],
+        "editorialSource": "src/data/exercises.ts#ex-24",
+        "sourceStatus": "verified-source",
+        "sourceCheckedAt": "2026-12-15",
+        "difficultyBasis": "editorial"
+      },
+      "illustrations": [],
+      "pendingVisualModels": [
+        "female",
+        "male"
+      ]
+    },
+    {
+      "id": "ex-25",
+      "name": "Curl femoral sentado",
+      "group": "Piernas",
+      "equipment": [
+        "Máquina"
+      ],
+      "metadata": {
+        "englishName": "Seated leg curl",
+        "aliases": [
+          "Curl de piernas sentado"
+        ],
+        "movementPattern": "Flexión de rodilla",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [
+          "https://www.strengthlog.com/seated-leg-curl/"
+        ],
+        "editorialSource": "src/data/exercises.ts#ex-25",
+        "sourceStatus": "verified-source",
+        "sourceCheckedAt": "2026-12-15",
+        "difficultyBasis": "editorial"
+      },
+      "illustrations": [],
+      "pendingVisualModels": [
+        "female",
+        "male"
+      ]
+    },
+    {
+      "id": "ex-26",
+      "name": "Remo sentado en polea con agarre estrecho",
+      "group": "Espalda",
+      "equipment": [
+        "Máquina"
+      ],
+      "metadata": {
+        "englishName": "Cable close-grip seated row",
+        "aliases": [
+          "Seated cable row",
+          "Remo bajo en polea"
+        ],
+        "movementPattern": "Tracción horizontal",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": [
+          "Bíceps",
+          "Flexores de antebrazo",
+          "Manguito rotador"
+        ],
+        "professionalSources": [
+          "https://www.strengthlog.com/cable-close-grip-seated-row/"
+        ],
+        "editorialSource": "src/data/exercises.ts#ex-26",
+        "sourceStatus": "verified-source",
+        "sourceCheckedAt": "2026-12-15",
+        "difficultyBasis": "editorial"
+      },
+      "illustrations": [],
+      "pendingVisualModels": [
+        "female",
+        "male"
+      ]
+    },
+    {
+      "id": "ex-27",
+      "name": "Press de pecho en máquina",
+      "group": "Pecho",
+      "equipment": [
+        "Máquina"
+      ],
+      "metadata": {
+        "englishName": "Machine chest press",
+        "aliases": [
+          "Chest press machine"
+        ],
+        "movementPattern": "Empuje horizontal",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": [
+          "Tríceps"
+        ],
+        "professionalSources": [
+          "https://www.strengthlog.com/machine-chest-press/"
+        ],
+        "editorialSource": "src/data/exercises.ts#ex-27",
+        "sourceStatus": "verified-source",
+        "sourceCheckedAt": "2026-12-15",
+        "difficultyBasis": "editorial"
+      },
+      "illustrations": [],
+      "pendingVisualModels": [
+        "female",
+        "male"
+      ]
+    },
+    {
+      "id": "ex-28",
+      "name": "Elevación lateral en máquina",
+      "group": "Hombros",
+      "equipment": [
+        "Máquina"
+      ],
+      "metadata": {
+        "englishName": "Machine lateral raise",
+        "aliases": [
+          "Elevaciones laterales en máquina"
+        ],
+        "movementPattern": "Abducción de hombro",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": [
+          "Deltoides anterior"
+        ],
+        "professionalSources": [
+          "https://www.strengthlog.com/machine-lateral-raise/"
+        ],
+        "editorialSource": "src/data/exercises.ts#ex-28",
+        "sourceStatus": "verified-source",
+        "sourceCheckedAt": "2026-12-15",
+        "difficultyBasis": "editorial"
+      },
+      "illustrations": [],
+      "pendingVisualModels": [
+        "female",
+        "male"
+      ]
+    },
+    {
+      "id": "ex-29",
+      "name": "Curl martillo con mancuernas",
+      "group": "Brazos",
+      "equipment": [
+        "Mancuernas"
+      ],
+      "metadata": {
+        "englishName": "Hammer curl",
+        "aliases": [
+          "Curl de martillo"
+        ],
+        "movementPattern": "Flexión de codo",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": [
+          "Flexores de antebrazo"
+        ],
+        "loadConvention": "Dos mancuernas: registra la suma de sus kg. Una flexión simultánea cuenta una repetición.",
+        "professionalSources": [
+          "https://www.strengthlog.com/hammer-curl/"
+        ],
+        "editorialSource": "src/data/exercises.ts#ex-29",
+        "sourceStatus": "verified-source",
+        "sourceCheckedAt": "2026-12-15",
+        "difficultyBasis": "editorial"
+      },
+      "illustrations": [],
+      "pendingVisualModels": [
+        "female",
+        "male"
+      ]
+    },
+    {
+      "id": "ex-30",
+      "name": "Extensión de tríceps en polea con barra",
+      "group": "Brazos",
+      "equipment": [
+        "Máquina"
+      ],
+      "metadata": {
+        "englishName": "Tricep pushdown with bar",
+        "aliases": [
+          "Triceps pushdown",
+          "Jalón de tríceps con barra"
+        ],
+        "movementPattern": "Extensión de codo",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [
+          "https://www.strengthlog.com/tricep-pushdown-with-bar/"
+        ],
+        "editorialSource": "src/data/exercises.ts#ex-30",
+        "sourceStatus": "verified-source",
+        "sourceCheckedAt": "2026-12-15",
+        "difficultyBasis": "editorial"
+      },
+      "illustrations": [],
+      "pendingVisualModels": [
+        "female",
         "male"
       ]
     }
