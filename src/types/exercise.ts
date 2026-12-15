@@ -4,19 +4,19 @@ export const equipmentOptions = ['Peso corporal', 'Mancuernas', 'Barra', 'Máqui
 export type MuscleGroup = typeof muscleGroups[number];
 export type Difficulty = typeof difficulties[number];
 export type Equipment = typeof equipmentOptions[number];
-export interface Exercise {
+export interface ExerciseSummary {
   id: string;
   name: string;
-  description: string;
   muscleGroup: MuscleGroup;
   difficulty: Difficulty;
   equipment: Equipment;
   additionalEquipment?: Equipment[];
   primaryMuscles: string[];
-  instructions: string[];
   image: string;
   illustration?: { kind: 'anatomical'; alt: string; note?: string };
 }
+export interface ExerciseContent { description: string; instructions: string[]; }
+export interface Exercise extends ExerciseSummary, ExerciseContent {}
 export interface ExerciseFilters {
   query: string;
   muscleGroup: MuscleGroup | '';
@@ -28,7 +28,7 @@ export interface ExerciseFilters {
 
 /** Stored legacy value “Barra” remains a barbell; display labels may be clearer. */
 export const equipmentLabel = (value: string): string => value === 'Barra' ? 'Barra de pesas' : value;
-export const requiredEquipment = (exercise: Exercise): Equipment[] => [exercise.equipment, ...(exercise.additionalEquipment ?? [])];
-export const equipmentSummary = (exercise: Exercise): string => requiredEquipment(exercise).map(equipmentLabel).join(' + ');
-export const usesEquipment = (exercise: Exercise, value: string): boolean => requiredEquipment(exercise).some(item => item === value);
-export const hasEquipment = (exercise: Exercise, available: readonly Equipment[]): boolean => requiredEquipment(exercise).every(item => available.includes(item));
+export const requiredEquipment = (exercise: ExerciseSummary): Equipment[] => [exercise.equipment, ...(exercise.additionalEquipment ?? [])];
+export const equipmentSummary = (exercise: ExerciseSummary): string => requiredEquipment(exercise).map(equipmentLabel).join(' + ');
+export const usesEquipment = (exercise: ExerciseSummary, value: string): boolean => requiredEquipment(exercise).some(item => item === value);
+export const hasEquipment = (exercise: ExerciseSummary, available: readonly Equipment[]): boolean => requiredEquipment(exercise).every(item => available.includes(item));

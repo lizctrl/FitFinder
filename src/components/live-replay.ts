@@ -1,6 +1,6 @@
 import { setMeasurement } from '../types/training';
 import type { TrainingStore } from '../state/training';
-import type { Exercise } from '../types/exercise';
+import type { ExerciseSummary } from '../types/exercise';
 import type { Session } from '../types/training';
 import { routineDateLabel } from '../types/routine';
 
@@ -9,7 +9,7 @@ const node = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '') => {
 };
 
 /** Read-only preview; preparing is always an explicit, separate action. */
-export function createLiveReplay(training: TrainingStore, catalogue: Exercise[], prepare: (session: Session) => void, initialId?: string) {
+export function createLiveReplay(training: TrainingStore, catalogue: ExerciseSummary[], prepare: (session: Session) => void, initialId?: string) {
   const root = node('details'); root.className = 'live-replay';
   root.append(node('summary', 'Repetir un entrenamiento'));
   const sessions = training.data.sessions.slice().sort((a, b) => b.date.localeCompare(a.date));

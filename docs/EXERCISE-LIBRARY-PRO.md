@@ -1,5 +1,8 @@
 # Exercise Library Pro & Anatomy 2.0 — primera entrega local
 
+> **Catálogo bajo demanda — etapa local:** [carga por lotes, compatibilidad, mediciones y evidencias](exercise-library/CATALOG-DEMAND.md). Base publicada y verificada `7a6c1a5`; la optimización posterior permanece sin publicar.30 fichas intactas, instrucciones en3 lotes diferidos; JS inicial48,428→45,789 B gzip, límites conservados. Sin datos personales; R7 al final. Las notas locales anteriores se conservan como historia y no describen el estado de publicación actual.
+
+
 > **Lote01 local — catálogo20→30:** [diez variantes, fuentes consultadas, integración y límites](exercise-library/BATCH-01.md). IDs anteriores conservados,210 áreas pendientes y nuevas ilustraciones ausentes explícitas; no aprobación profesional. Sin publicación/datos personales; R7 al final. La revisión de la etapa de20 ejercicios permanece como evidencia histórica.
 
 15 de diciembre de 2026. Alcance progresivo A/B/C/E/F/G sobre el catálogo existente. **20 ejercicios iniciales y 20 finales**, sin renumeración, eliminación o migración automática. Sin publicar, datos personales, proveedores de IA de pago, servicios contratados o prueba guiada. R7 sigue al final.

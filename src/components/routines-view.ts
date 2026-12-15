@@ -8,11 +8,11 @@ import { estimateMinutes } from '../assistant/workout-agents';
 import { createRoutineExercisePalette } from './routine-exercise-palette';
 import { createRoutinePdfExport } from './routine-pdf-export';
 import { createRoutineCalendar } from './routine-calendar';
-import type { Exercise } from '../types/exercise';
+import type { ExerciseSummary } from '../types/exercise';
 import type { RoutinesStore } from '../state/routines';
 import { weekdays, isRoutineDate, routineDateDay, routineDateLabel, type Routine, type RoutineGroup, type RoutineResult } from '../types/routine';
 
-export function createRoutinesView(container: HTMLElement, store: RoutinesStore, exercises: Exercise[], onChange: () => void, onOpen: (exercise: Exercise, trigger: HTMLButtonElement) => void, onTrain?: (value: LivePreparation) => void, sessions: () => readonly Session[] = () => []) {
+export function createRoutinesView(container: HTMLElement, store: RoutinesStore, exercises: ExerciseSummary[], onChange: () => void, onOpen: (exercise: ExerciseSummary, trigger: HTMLButtonElement) => void, onTrain?: (value: LivePreparation) => void, sessions: () => readonly Session[] = () => []) {
   container.innerHTML = `
     <div class="section-heading"><div><span class="eyebrow muted">UN PLAN QUE SE ADAPTA A TI</span><h1 id="routines-title" tabindex="-1">Tu plan. Tus reglas<span>.</span></h1><p class="section-subtitle">Organiza tus meses, crea grupos por día y haz espacio para tu progreso.</p></div><span class="routine-kicker">TU ESPACIO PARA ENTRENAR</span></div>
     <form class="routine-create"><div><label for="routine-name">Crea tu próxima rutina</label><input id="routine-name" name="name" required maxlength="60" placeholder="Ej. Fuerza de cuerpo completo" /></div><button class="primary-button" type="submit">Crear rutina <span aria-hidden="true">↗</span></button></form>
@@ -175,7 +175,7 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
       nameOptions.append(nameSummary, rename);
       cardHeader.append(label, heading, meta);
       card.append(cardHeader, nameOptions, localStatus);
-      function addExercise(exercise: Exercise, group?: RoutineGroup): void {
+      function addExercise(exercise: ExerciseSummary, group?: RoutineGroup): void {
         const result = store.add(routine.id, exercise.id, 3, isTimedExercise(exercise.id)?0:12, group?.id, isTimedExercise(exercise.id)?30:undefined);
         report(result);
         if (result.ok) render(routine.id, group?.id);

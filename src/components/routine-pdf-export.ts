@@ -1,7 +1,7 @@
-import type { Exercise } from '../types/exercise';
+import type { ExerciseSummary } from '../types/exercise';
 import { weekdays, type Routine } from '../types/routine';
 
-export function createRoutinePdfExport(getRoutine: () => Routine | undefined, exercises: readonly Exercise[], grouped: boolean): HTMLElement {
+export function createRoutinePdfExport(getRoutine: () => Routine | undefined, exercises: readonly ExerciseSummary[], grouped: boolean): HTMLElement {
   const panel = document.createElement('details');
   panel.className = 'routine-pdf-export';
   panel.innerHTML = `

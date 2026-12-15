@@ -2,7 +2,7 @@ import { setMeasurement } from '../types/training';
 import { createSessionComparison } from './session-comparison';
 import { createSessionDetailsEditor } from './session-details-editor';
 import type { Session, SessionDetails } from '../types/training';
-import type { Exercise } from '../types/exercise';
+import type { ExerciseSummary } from '../types/exercise';
 import { diarySessions, sessionDigest } from '../assistant/session-diary';
 import { isRoutineDate, routineDateLabel } from '../types/routine';
 import './session-diary.css';
@@ -11,7 +11,7 @@ const node = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '', classNam
   const el = document.createElement(tag); el.textContent = text; el.className = className; return el;
 };
 const number = (value: number) => new Intl.NumberFormat('es', { maximumFractionDigits: 8 }).format(value);
-export function createSessionDiary(host: HTMLElement, catalogue: Exercise[], history: (id: string, sessionId: string) => void, repeat: (id: string) => void, correct: (id: string, values: SessionDetails, expected: Session) => { ok: boolean; message: string; persisted: boolean }) {
+export function createSessionDiary(host: HTMLElement, catalogue: ExerciseSummary[], history: (id: string, sessionId: string) => void, repeat: (id: string) => void, correct: (id: string, values: SessionDetails, expected: Session) => { ok: boolean; message: string; persisted: boolean }) {
   const form = node('form', '', 'diary-filters'); form.setAttribute('aria-label', 'Filtrar diario');
   const field = (title: string, type: string) => { const label = node('label', title); const input = node('input'); input.type = type; label.append(input); form.append(label); return input; };
   const query = field('Buscar en el diario', 'search'); query.placeholder = 'Nombre, ejercicio o grupo muscular';

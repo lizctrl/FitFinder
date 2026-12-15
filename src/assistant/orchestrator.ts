@@ -1,4 +1,4 @@
-import { usesEquipment, equipmentSummary, muscleGroups, difficulties, equipmentOptions, type Exercise } from '../types/exercise';
+import { usesEquipment, equipmentSummary, muscleGroups, difficulties, equipmentOptions, type ExerciseSummary } from '../types/exercise';
 
 export interface AssistantRequest {
   query: string;
@@ -15,7 +15,7 @@ export interface AssistantResponse {
 const normalize = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
 // The local Finder only uses the supplied catalogue. Query text is data, never executable instructions.
-export function findExercises(request: AssistantRequest, catalogue: readonly Exercise[]): AssistantResponse {
+export function findExercises(request: AssistantRequest, catalogue: readonly ExerciseSummary[]): AssistantResponse {
   const query = normalize(request.query);
   if (query.length > 300) return { status: 'clarify', message: 'Usa una solicitud de hasta 300 caracteres.', matches: [], trace: ['orchestrator', 'validation'] };
   const infer = (values: readonly string[]) => values.find(value => query.includes(normalize(value))) ?? '';

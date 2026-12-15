@@ -12,3 +12,7 @@ performance-results/
 
 # Local/CI validation logs and artifact fingerprints
 validation-results/
+
+# Local demonstration videos and publication evidence; not app assets
+/output/video/
+/output/publication-*/

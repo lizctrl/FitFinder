@@ -17,7 +17,7 @@ import { createLiveBackup } from './live-backup';
 import { createLiveWorkout, nextSupersetSet, loadFromKg, loadToKg, completedLiveSession } from '../state/live-workout';
 import { isUnilateralExercise, setRepCount, itemBestWorkSet, isTimedExercise, setMeasurement } from '../types/training';
 import type { LivePreparation } from '../types/live-workout';
-import type { Exercise } from '../types/exercise';
+import type { ExerciseSummary } from '../types/exercise';
 import type { TrainingStore } from '../state/training';
 import type { RoutinesStore } from '../state/routines';
 import { routineDateLabel } from '../types/routine';
@@ -28,7 +28,7 @@ import './live-workout.css';
 const node = <K extends keyof HTMLElementTagNameMap>(tag:K,text='',className='') => {const el=document.createElement(tag);el.textContent=text;el.className=className;return el;};
 const duration = (ms:number) => {const seconds=Math.floor(ms/1000);return `${Math.floor(seconds/60).toString().padStart(2,'0')}:${(seconds%60).toString().padStart(2,'0')}`;};
 const number = (v:number) => new Intl.NumberFormat('es',{maximumFractionDigits:2}).format(v);
-export function createLiveWorkoutPanel(host:HTMLElement,catalogue:Exercise[],training:TrainingStore,routines:RoutinesStore,onChange:()=>void,onDetail:(ex:Exercise,button:HTMLButtonElement)=>void,onExplore?:(ex:Exercise,mode:'history'|'body')=>void) {
+export function createLiveWorkoutPanel(host:HTMLElement,catalogue:ExerciseSummary[],training:TrainingStore,routines:RoutinesStore,onChange:()=>void,onDetail:(ex:ExerciseSummary,button:HTMLButtonElement)=>void,onExplore?:(ex:ExerciseSummary,mode:'history'|'body')=>void) {
  const ids=catalogue.map(ex=>ex.id);const store=createLiveWorkout(ids);let replayId:string|undefined;let selected=0;let guidedId='';let review=false;let message='';let alertedRest:string|null=null;let sound=false;let editingField=false;let audio:AudioContext|undefined;const seriesAlert=createSeriesAlert();let silentAlarmId:string|undefined;
  const heading=node('div','','section-heading');heading.innerHTML='<div><span class="eyebrow muted">LIVE WORKOUT · A TU RITMO</span><h1 id="live-title" tabindex="-1">Aquí. Ahora.<span> Contigo.</span></h1><p class="section-subtitle">Una serie a la vez. Guarda lo que realmente hiciste.</p></div>';
  const feedback=node('p','','live-feedback');feedback.setAttribute('role','status');

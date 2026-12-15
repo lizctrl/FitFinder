@@ -3,7 +3,7 @@ export type LoadMode = 'unspecified' | RepSide;
 export const loadModes: readonly LoadMode[] = ['unspecified','each','left','right'];
 export const loadModeLabel = (mode:LoadMode): string => ({unspecified:'Sin lado especificado',each:'Por cada lado (ambos iguales)',left:'Solo lado izquierdo',right:'Solo lado derecho'})[mode];
 import { validItemMeasurement, itemDurationSeconds, validSetDetails, copySessionItem, itemRepCount, itemVolumeKg, itemBestWorkSet, type SessionItem } from '../types/training';
-import { muscleGroups, type Exercise, type MuscleGroup } from '../types/exercise';
+import { muscleGroups, type ExerciseSummary, type MuscleGroup } from '../types/exercise';
 import { isRoutineDate } from '../types/routine';
 
 export type ProgressPeriod = '7' | '30' | '90' | 'all';
@@ -100,7 +100,7 @@ function bucket(sessions: readonly Session[], key: (date: string) => string) {
 }
 
 /** Canonical validation shared by Progress and Body Intelligence. */
-export function normalizeProgressSessions(input: readonly unknown[], catalogue: readonly Exercise[], referenceDate: string): { sessions: Session[]; quality: ProgressAnalytics['quality'] } {
+export function normalizeProgressSessions(input: readonly unknown[], catalogue: readonly ExerciseSummary[], referenceDate: string): { sessions: Session[]; quality: ProgressAnalytics['quality'] } {
   if (!isRoutineDate(referenceDate)) throw new Error('La fecha de referencia no es válida.');
   const quality: ProgressAnalytics['quality'] = { excludedSessions: 0, excludedItems: 0, unknownExerciseItems: 0, duplicateSessionIds: 0, futureSessions: 0 };
   const allowed = new Map(catalogue.map(exercise => [exercise.id, exercise]));
@@ -128,7 +128,7 @@ export function normalizeProgressSessions(input: readonly unknown[], catalogue: 
 }
 
 /** Only completed-session records enter analytics; plans and future dates never do. */
-export function buildProgressAnalytics(input: readonly unknown[], catalogue: readonly Exercise[], period: ProgressPeriod, referenceDate: string, loadMode: LoadMode = 'unspecified'): ProgressAnalytics {
+export function buildProgressAnalytics(input: readonly unknown[], catalogue: readonly ExerciseSummary[], period: ProgressPeriod, referenceDate: string, loadMode: LoadMode = 'unspecified'): ProgressAnalytics {
   if (!isRoutineDate(referenceDate)) throw new Error('La fecha de referencia no es válida.');
   if(!loadModes.includes(loadMode))throw new Error('La modalidad de carga no es válida.');
   const bestWorkSet=(item:SessionItem)=>itemBestWorkSet(item,loadMode==='unspecified'?undefined:loadMode);

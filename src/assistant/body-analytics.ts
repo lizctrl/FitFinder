@@ -1,4 +1,4 @@
-import { muscleGroups, type Exercise, type MuscleGroup } from '../types/exercise';
+import { muscleGroups, type ExerciseSummary, type MuscleGroup } from '../types/exercise';
 import { isRoutineDate } from '../types/routine';
 import { buildProgressAnalytics, normalizeProgressSessions, type ExerciseProgress, type ProgressAnalytics, type ProgressPeriod, type ProgressRange, type ProgressSummary } from './progress-analytics';
 
@@ -28,7 +28,7 @@ const daysBetween = (start: string, end: string) => Math.round((new Date(`${end}
  * muscleGroup. primaryMuscles are descriptive catalogue labels, not a second
  * allocation model. No recovery, fatigue or physiological load is inferred.
  */
-export function buildBodyAnalytics(input: readonly unknown[], catalogue: readonly Exercise[], selection: BodySelection, referenceDate: string): BodyAnalytics {
+export function buildBodyAnalytics(input: readonly unknown[], catalogue: readonly ExerciseSummary[], selection: BodySelection, referenceDate: string): BodyAnalytics {
   const safeDate = isRoutineDate(referenceDate) ? referenceDate : '1970-01-01';
   let error: string | undefined;
   if (!isRoutineDate(referenceDate)) error = 'La fecha de referencia no es válida.';

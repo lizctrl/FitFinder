@@ -1,12 +1,12 @@
-import type { Exercise } from '../types/exercise';
+import type { ExerciseSummary } from '../types/exercise';
 
-export function updateFavoriteButton(button: HTMLButtonElement, exercise: Exercise, active: boolean): void {
+export function updateFavoriteButton(button: HTMLButtonElement, exercise: ExerciseSummary, active: boolean): void {
   button.setAttribute('aria-pressed', String(active));
   button.setAttribute('aria-label', `${active ? 'Quitar de' : 'Guardar en'} favoritos: ${exercise.name}`);
   button.title = active ? 'Quitar de favoritos' : 'Guardar en favoritos';
   button.classList.toggle('is-favorite', active);
 }
-export function favoriteButton(exercise: Exercise, active: boolean, onToggle: () => void): HTMLButtonElement {
+export function favoriteButton(exercise: ExerciseSummary, active: boolean, onToggle: () => void): HTMLButtonElement {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'favorite-button';

@@ -1,0 +1,29 @@
+[WebServer] (node:65005) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 2 workers
+
+(node:65010) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:65009) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [chromium-desktop] › e2e/catalog-demand.spec.ts:12:1 › deferred content failure preserves data and can be retried explicitly (648ms)
+  ✓   1 [chromium-desktop] › e2e/catalog-demand.spec.ts:4:1 › initial catalogue avoids instructional batches; detail loads only its batch and reuses it (752ms)
+  ✓   4 [chromium-desktop] › e2e/catalog-demand.spec.ts:28:1 › cancelled slow detail cannot replace the more recent selection (356ms)
+  ✓   5 [chromium-desktop] › e2e/library-batch01.spec.ts:7:1 › treinta ejercicios: variantes distintas, fuente visible y placeholder honesto (775ms)
+  ✓   3 [chromium-desktop] › e2e/catalog-demand.spec.ts:18:1 › offline preparation includes every deferred batch, even unopened fichas (1.6s)
+  ✓   7 [chromium-desktop] › e2e/library-batch01.spec.ts:20:1 › catálogo completo y recursos pendientes sobreviven offline y preferencia visual (760ms)
+(node:65033) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [chromium-desktop] › e2e/library-batch01.spec.ts:13:1 › nuevos IDs recorren rutina, PDF sin falsa ilustración, Live, analítica y respaldo (1.4s)
+(node:65035) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [webkit-mobile] › e2e/catalog-demand.spec.ts:12:1 › deferred content failure preserves data and can be retried explicitly (875ms)
+  ✓   8 [webkit-mobile] › e2e/catalog-demand.spec.ts:4:1 › initial catalogue avoids instructional batches; detail loads only its batch and reuses it (1.2s)
+  ✓  11 [webkit-mobile] › e2e/catalog-demand.spec.ts:28:1 › cancelled slow detail cannot replace the more recent selection (715ms)
+  ✓  10 [webkit-mobile] › e2e/catalog-demand.spec.ts:18:1 › offline preparation includes every deferred batch, even unopened fichas (1.7s)
+  ✓  12 [webkit-mobile] › e2e/library-batch01.spec.ts:7:1 › treinta ejercicios: variantes distintas, fuente visible y placeholder honesto (835ms)
+  ✓  14 [webkit-mobile] › e2e/library-batch01.spec.ts:20:1 › catálogo completo y recursos pendientes sobreviven offline y preferencia visual (826ms)
+  ✓  13 [webkit-mobile] › e2e/library-batch01.spec.ts:13:1 › nuevos IDs recorren rutina, PDF sin falsa ilustración, Live, analítica y respaldo (1.5s)
+
+  14 passed (8.6s)

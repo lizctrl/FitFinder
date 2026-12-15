@@ -1,5 +1,5 @@
 import type { Session } from '../types/training';
-import type { Exercise } from '../types/exercise';
+import type { ExerciseSummary } from '../types/exercise';
 import { compareSessions } from '../assistant/session-comparison';
 import { diarySessions } from '../assistant/session-diary';
 import { routineDateLabel } from '../types/routine';
@@ -17,7 +17,7 @@ function table(title: string, rows: { name: string; a: number | null; b: number 
   for (const row of rows) { const tr = node('tr'), th = node('th', row.name); th.scope = 'row'; tr.append(th, node('td', row.a === null ? '—' : number(row.a)), node('td', row.b === null ? '—' : number(row.b)), node('td', delta(row.delta))); body.append(tr); }
   table.append(head, body); region.append(table); return region;
 }
-export function createSessionComparison(host: HTMLElement, catalogue: Exercise[], onClose: (id?: string) => void) {
+export function createSessionComparison(host: HTMLElement, catalogue: ExerciseSummary[], onClose: (id?: string) => void) {
   host.className = 'session-compare'; host.hidden = true;
   const title = node('h3', 'Comparar sesiones'); title.tabIndex = -1;
   const intro = node('p', 'Elige una sesión B y confirma. Las diferencias muestran B − A, sin asumir un orden horario ni recomendar aumentos.');

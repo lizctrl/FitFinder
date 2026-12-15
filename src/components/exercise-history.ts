@@ -1,14 +1,14 @@
 import { isUnilateralExercise, setMeasurement } from '../types/training';
 import { exerciseHistory } from '../assistant/exercise-history';
 import { routineDateLabel } from '../types/routine';
-import type { Exercise } from '../types/exercise';
+import type { ExerciseSummary } from '../types/exercise';
 import { copySessionItem, type CompletedSet, type SessionItem, type Session } from '../types/training';
 
 interface RecordValues { sets: number; reps: number; loadKg: number; setDetails?: CompletedSet[] }
 interface Correction extends RecordValues { sessionId: string; exerciseId: string; mode?: 'series' | 'aggregate'; expected?: SessionItem }
 interface CorrectionResult { ok: boolean; message: string; persisted: boolean }
 
-export function createExerciseHistory(container: HTMLElement, catalogue: readonly Exercise[], onCorrect: (record: Correction) => CorrectionResult) {
+export function createExerciseHistory(container: HTMLElement, catalogue: readonly ExerciseSummary[], onCorrect: (record: Correction) => CorrectionResult) {
   container.innerHTML = `<p class="hub-history-summary" role="status"></p><label class="hub-history-filter">Ejercicio del historial<select></select></label><p class="hub-history-note">Compara las cargas junto con sus series y repeticiones. Los registros del mismo día no indican un orden horario.</p><div class="hub-history-scroll" role="region" aria-label="Registros del ejercicio" tabindex="0"><table><caption tabindex="-1"></caption><thead><tr><th scope="col">Fecha</th><th scope="col">Sesión</th><th scope="col">Series</th><th scope="col">Repeticiones</th><th scope="col">Carga (kg)</th></tr></thead><tbody></tbody></table></div><div class="hub-history-pages"><button type="button" class="secondary-button">Registros más recientes</button><button type="button" class="secondary-button">Registros anteriores</button></div>`;
   const select = container.querySelector('select')!; select.setAttribute('aria-label', 'Ejercicio del historial');
   const summary = container.querySelector<HTMLElement>('.hub-history-summary')!;

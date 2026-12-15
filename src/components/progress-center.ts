@@ -3,7 +3,7 @@ import type { MuscleGroup } from '../types/exercise';
 import { buildProgressAnalytics, type ProgressAnalytics, type ProgressPeriod, type ExerciseProgress } from '../assistant/progress-analytics';
 import { localDate } from '../state/training';
 import { routineDateLabel } from '../types/routine';
-import type { Exercise } from '../types/exercise';
+import type { ExerciseSummary } from '../types/exercise';
 import type { Session } from '../types/training';
 
 const number = (value: number, digits = 0) => new Intl.NumberFormat('es', digits === 2 ? { maximumSignificantDigits: 15 } : value !== 0 && Math.abs(value) < .01 ? { maximumSignificantDigits: 6 } : { maximumFractionDigits: digits }).format(value);
@@ -40,7 +40,7 @@ function svgNode(tag: string, attributes: Record<string, string>, text?: string)
 }
 
 /** No chart dependencies, tracking, or extra persistent state. Rebuilt from current sessions. */
-export function createProgressCenter(container: HTMLElement, catalogue: readonly Exercise[], onHistory: (exerciseId?: string) => void, onBody?: (group: MuscleGroup, period: ProgressPeriod) => void) {
+export function createProgressCenter(container: HTMLElement, catalogue: readonly ExerciseSummary[], onHistory: (exerciseId?: string) => void, onBody?: (group: MuscleGroup, period: ProgressPeriod) => void) {
   container.className = 'ff-progress'; container.id = 'fitfinder-progress'; container.setAttribute('aria-labelledby', 'ff-progress-title');
   container.innerHTML = `<header class="ff-progress-header"><div><span class="eyebrow">FITFINDER / PROGRESS</span><h2 id="ff-progress-title" tabindex="-1">Tu esfuerzo,<br /><em>en perspectiva.</em></h2><p>Tus sesiones cuentan una historia. Descubre la tuya.</p></div><div class="ff-progress-periods" role="group" aria-label="Período de progreso"></div></header><p class="ff-progress-range" role="status"></p><div class="ff-progress-content"></div>`;
   const periods = container.querySelector<HTMLElement>('.ff-progress-periods')!;

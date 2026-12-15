@@ -1,6 +1,6 @@
 import { createRepSideControl } from './rep-side-control';
 import { isUnilateralExercise, type RepSide, isTimedExercise } from '../types/training';
-import type { Exercise } from '../types/exercise';
+import type { ExerciseSummary } from '../types/exercise';
 import type { RoutinesStore } from '../state/routines';
 
 /** Inline form inside the exercise dialog avoids stacking modals. */
@@ -23,7 +23,7 @@ export function createAddToRoutine(container: HTMLElement, store: RoutinesStore,
   const sets = section.querySelector<HTMLInputElement>('#add-sets')!;
   const reps = section.querySelector<HTMLInputElement>('#add-reps')!;
   const status = section.querySelector<HTMLParagraphElement>('.add-routine-status')!;
-  let current: Exercise | null = null;let repSide:RepSide|undefined;let sideControl:HTMLElement|undefined;
+  let current: ExerciseSummary | null = null;let repSide:RepSide|undefined;let sideControl:HTMLElement|undefined;
   const updateDestination = (selectedGroup = ''): void => {
     newField.hidden = select.value !== 'new';
     name.required = select.value === 'new';
@@ -51,7 +51,7 @@ export function createAddToRoutine(container: HTMLElement, store: RoutinesStore,
     onChange();
   });
   return {
-    reset(exercise: Exercise): void {
+    reset(exercise: ExerciseSummary): void {
       repSide=undefined;sideControl?.remove();if(isUnilateralExercise(exercise.id)){sideControl=createRepSideControl(undefined,value=>{repSide=value;});section.querySelector('.add-prescription')?.append(sideControl);}current = exercise; populate(select.value); name.value = ''; sets.value = '3'; reps.value = isTimedExercise(exercise.id)?'30':'12'; reps.max=isTimedExercise(exercise.id)?'3600':'100'; reps.parentElement!.firstChild!.textContent=isTimedExercise(exercise.id)?'Duración por serie (segundos)':'Repeticiones'; status.textContent = store.warning;
     },
   };

@@ -1,8 +1,8 @@
 import { exerciseSearchTerms, metadataFor } from './data/exercise-metadata';
 import { usesEquipment } from './types/exercise';
-import type { Exercise, ExerciseFilters } from './types/exercise';
+import type { ExerciseSummary, ExerciseFilters } from './types/exercise';
 const normalize = (value: string): string => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-export function filterExercises(exercises: Exercise[], filters: ExerciseFilters): Exercise[] {
+export function filterExercises(exercises: ExerciseSummary[], filters: ExerciseFilters): ExerciseSummary[] {
   const query = normalize(filters.query);
   return exercises.filter(exercise =>
     normalize([exercise.name,...exerciseSearchTerms(exercise.id)].join(' ')).includes(query) &&

@@ -19,12 +19,13 @@ export function catalogue(source) {
   return exercises;
 }
 export async function inputs(base = root) {
-  const files = ['src/data/exercises.ts', 'src/data/exercise-metadata.ts', 'src/types/visual-model.ts', 'src/services/visual-model.ts', 'src/data/muscle-map.ts', 'src/main.ts', 'src/components/training-delete-review.ts', 'src/services/training-export.ts', 'src/components/training-import-review.ts', 'src/components/write-access-panel.ts', 'src/components/write-access-dialog.ts', 'src/offline/session-guard.ts', 'src/components/offline-panel.ts', 'src/services/pending-exit.ts', 'src/components/assistant-panel.ts', 'src/types/exercise.ts', 'src/types/training.ts', 'src/types/routine.ts', 'src/types/superset.ts',
+  const files = ['src/data/exercises.ts', 'src/data/catalog-index.ts', 'src/data/catalog-content.ts', 'src/services/exercise-content.ts', 'scripts/build-catalog-runtime.mjs', 'scripts/build-offline.mjs', 'src/data/exercise-metadata.ts', 'src/types/visual-model.ts', 'src/services/visual-model.ts', 'src/data/muscle-map.ts', 'src/main.ts', 'src/components/training-delete-review.ts', 'src/services/training-export.ts', 'src/components/training-import-review.ts', 'src/components/write-access-panel.ts', 'src/components/write-access-dialog.ts', 'src/offline/session-guard.ts', 'src/components/offline-panel.ts', 'src/services/pending-exit.ts', 'src/components/assistant-panel.ts', 'src/types/exercise.ts', 'src/types/training.ts', 'src/types/routine.ts', 'src/types/superset.ts',
     'src/state/live-workout.ts', 'src/state/training.ts', 'src/state/routines.ts',
     'src/components/live-review-coverage.ts','src/components/live-set-removal.ts','src/components/live-duration-correction.ts','src/components/live-exercise-replacement.ts','src/components/live-cancellation.ts','src/components/live-backup.ts','src/services/live-backup.ts','src/services/recovery-originals.ts','src/components/backup-panel.ts','src/components/support-diagnostics.ts','src/services/support-diagnostics.ts','src/components/backup-conflicts.ts','src/components/pending-data-saves.ts', 'src/components/exercise-detail.ts', 'docs/EXERCISE-CONTENT-REVIEW-MR3.12.md', 'src/components/live-workout.ts', 'src/components/training-hub.ts', 'src/assistant/hybrid.ts', 'src/components/proposal-undo.ts', 'docs/DURATION-PER-SET.md',
     'docs/REPETITIONS-BY-SIDE.md', 'docs/LOAD-MODE-ANALYTICS.md',
     'scripts/build-review-kit.mjs', 'docs/review-kit/README.md', 'docs/BETA-LAUNCH-PLAN.md'];
   const exercises = catalogue(await readFile(resolve(base, files[0]), 'utf8'));
+  for (let i=0;i<exercises.length;i+=10) files.push(`src/data/catalog-content/batch-${String(i/10+1).padStart(2,'0')}.ts`);
   for (const e of exercises) {
     if(e.image==='/images/exercise-pending.svg'&&!e.illustration){files.push('public/images/exercise-pending.svg');continue;}
     if (!/^\/images\/anatomia\/[a-z0-9-]+\.png$/.test(e.image)) throw new Error('Imagen fuera de la lista pública permitida');

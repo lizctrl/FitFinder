@@ -1,6 +1,6 @@
 import { createVisualModelSelector } from './visual-model-selector';
 import { visualModel, VISUAL_MODEL_EVENT } from '../services/visual-model';
-import { equipmentLabel, equipmentSummary, usesEquipment, muscleGroups, equipmentOptions, type Exercise, type MuscleGroup, type Equipment } from '../types/exercise';
+import { equipmentLabel, equipmentSummary, usesEquipment, muscleGroups, equipmentOptions, type ExerciseSummary, type MuscleGroup, type Equipment } from '../types/exercise';
 import { bodyOutline, muscleViews, bodyDetails, getBodyArtwork } from '../data/muscle-map';
 import { buildBodyAnalytics, type BodySelection, type BodyPeriod } from '../assistant/body-analytics';
 import { localDate } from '../state/training';
@@ -9,14 +9,14 @@ import type { Session } from '../types/training';
 
 export interface BodyActions {
   navigate(target: 'catalog' | 'assistant' | 'routines', group: MuscleGroup, equipment: Equipment | '', exerciseId?: string): void;
-  detail(exercise: Exercise, opener: HTMLButtonElement): void;
+  detail(exercise: ExerciseSummary, opener: HTMLButtonElement): void;
   history(exerciseId?: string): void;
   progress(): void;
 }
 const node = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '', className = '') => { const value = document.createElement(tag); value.textContent = text; value.className = className; return value; };
 const number = (value: number, digits = 1) => value.toLocaleString('es-CR', value !== 0 && Math.abs(value) < .01 ? { maximumSignificantDigits: 6 } : { maximumFractionDigits: digits });
 
-export function createBodyIntelligence(container: HTMLElement, catalogue: readonly Exercise[], actions: BodyActions) {
+export function createBodyIntelligence(container: HTMLElement, catalogue: readonly ExerciseSummary[], actions: BodyActions) {
   container.className = 'body-intelligence'; container.setAttribute('aria-labelledby', 'body-title');
   container.innerHTML = `<header class="body-heading"><div><span class="eyebrow muted">FITFINDER BODY INTELLIGENCE</span><h2 id="body-title" tabindex="-1">Tu cuerpo. Tu movimiento.</h2><p>Explora tu anatomía y descubre cómo se distribuye el trabajo que registras.</p></div></header>
     <div class="body-modes" role="group" aria-label="Modo del mapa muscular"></div>

@@ -1,0 +1,23 @@
+[WebServer] (node:65611) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 2 workers
+
+(node:65618) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:65617) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [chromium-desktop] › e2e/catalog-demand.spec.ts:13:1 › deferred content failure preserves data and can be retried explicitly (625ms)
+  ✓  1 [chromium-desktop] › e2e/catalog-demand.spec.ts:5:1 › initial catalogue avoids instructional batches; detail loads only its batch and reuses it (761ms)
+  ✓  4 [chromium-desktop] › e2e/catalog-demand.spec.ts:29:1 › cancelled slow detail cannot replace the more recent selection (357ms)
+(node:65634) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [chromium-desktop] › e2e/catalog-demand.spec.ts:19:1 › offline preparation includes every deferred batch, even unopened fichas (1.1s)
+(node:65648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [webkit-mobile] › e2e/catalog-demand.spec.ts:5:1 › initial catalogue avoids instructional batches; detail loads only its batch and reuses it (853ms)
+  ✓  6 [webkit-mobile] › e2e/catalog-demand.spec.ts:13:1 › deferred content failure preserves data and can be retried explicitly (554ms)
+  ✓  8 [webkit-mobile] › e2e/catalog-demand.spec.ts:29:1 › cancelled slow detail cannot replace the more recent selection (439ms)
+  ✓  7 [webkit-mobile] › e2e/catalog-demand.spec.ts:19:1 › offline preparation includes every deferred batch, even unopened fichas (1.0s)
+
+  8 passed (4.6s)

@@ -2,12 +2,12 @@ import { visualIllustration } from './visual-model';
 import { supersetLabel } from '../types/superset';
 import { setMeasurement } from '../types/training';
 import { jsPDF } from 'jspdf';
-import type { Exercise } from '../types/exercise';
+import type { ExerciseSummary } from '../types/exercise';
 import { weekdays, type Routine, type RoutineItem } from '../types/routine';
 
 interface PdfRow extends RoutineItem {
   pairLabel?: string;
-  exercise: Exercise;
+  exercise: ExerciseSummary;
   image: string;
   imageRatio: number;
   visualNote?: string;
@@ -176,7 +176,7 @@ async function decodeIllustration(path: string): Promise<Pick<PdfRow, 'image' | 
   }
 }
 
-export async function downloadRoutinePdf(routine: Routine, days: readonly string[], exercises: readonly Exercise[]): Promise<void> {
+export async function downloadRoutinePdf(routine: Routine, days: readonly string[], exercises: readonly ExerciseSummary[]): Promise<void> {
   const groups = (routine.groups ?? []).filter(group => group.items.length)
     .sort((a, b) => a.scheduledDate && b.scheduledDate ? a.scheduledDate.localeCompare(b.scheduledDate) : a.scheduledDate ? -1 : b.scheduledDate ? 1 : weekdays.indexOf(a.day) - weekdays.indexOf(b.day));
   const sections: { heading: string; title: string; items: RoutineItem[] }[] = groups.map(group => ({ heading: group.scheduledDate ? `${group.day} ${group.scheduledDate.split('-').reverse().join('/')}` : group.day, title: group.name, items: group.items }));

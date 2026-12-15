@@ -21,6 +21,8 @@ export async function buildOffline(root, responseHeaders) {
     for (const dependency of entry.imports ?? []) visit(dependency);
   }
   for (const key of ['index.html', 'src/components/routines-view.ts', 'src/components/assistant-panel.ts', 'src/assistant/hybrid.ts', 'src/components/live-workout.ts', 'src/components/rep-side-control.ts', 'src/components/record-reference.ts', 'src/components/exercise-detail.ts', 'src/components/body-intelligence.ts', 'src/components/progress-center.ts', 'src/components/offline-panel.ts', 'src/components/series-record-editor.ts', 'src/components/session-diary.ts', 'src/components/backup-panel.ts', 'src/components/support-diagnostics.ts', 'src/components/proposal-undo.ts', 'src/components/training-import-review.ts', 'src/components/training-delete-review.ts', 'src/services/training-export.ts', 'src/components/write-access-dialog.ts']) visit(key);
+  // Include every generated content batch so unopened fichas work after offline preparation.
+  for (const key of Object.keys(manifest).filter(key => key.startsWith('src/data/catalog-content/'))) visit(key);
   for (const file of await readdir(join(root, 'images/anatomia/responsive'))) if (/^[a-z0-9-]+\.webp$/.test(file)) files.add(`images/anatomia/responsive/${file}`);
   const entries = [];
   for (const file of [...files].sort()) {

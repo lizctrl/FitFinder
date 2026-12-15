@@ -1,8 +1,8 @@
-import type { Exercise } from '../types/exercise';
+import type { ExerciseSummary } from '../types/exercise';
 import type { LiveWorkout } from '../types/live-workout';
 const node=<K extends keyof HTMLElementTagNameMap>(tag:K,text='')=>{const element=document.createElement(tag);element.textContent=text;return element;};
 /** Read-only projection: pending sets are never marked performed or added to history. */
-export function createLiveReviewCoverage(workout:LiveWorkout,catalogue:readonly Exercise[],onReview?:(exerciseId:string,setId:string)=>void):HTMLElement {
+export function createLiveReviewCoverage(workout:LiveWorkout,catalogue:readonly ExerciseSummary[],onReview?:(exerciseId:string,setId:string)=>void):HTMLElement {
  const section=node('section');section.className='live-review-coverage';section.setAttribute('aria-labelledby','live-coverage-title');
  const finished=workout.status==='completed';const total=workout.exercises.reduce((n,ex)=>n+ex.sets.length,0);const done=workout.exercises.reduce((n,ex)=>n+ex.sets.filter(set=>set.completed).length,0);const pending=total-done;
  const title=node('h3',finished?'Qué quedó en tu historial':'Qué pasará al guardar');title.id='live-coverage-title';

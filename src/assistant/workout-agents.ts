@@ -1,6 +1,6 @@
 import { exerciseSearchTerms } from '../data/exercise-metadata';
 import { validRepSide, isUnilateralExercise, setRepCount, isTimedExercise, validMeasurement } from '../types/training';
-import { hasEquipment, difficulties, type Exercise } from '../types/exercise';
+import { hasEquipment, difficulties, type ExerciseSummary } from '../types/exercise';
 import { weekdays, routineDateLabel, type RoutineItem, type Weekday } from '../types/routine';
 import { itemBestWorkSet, type Preferences, type Session, type WorkoutProposal } from '../types/training';
 
@@ -14,7 +14,7 @@ const concepts: Record<string, string[]> = {
   brazos: ['brazo', 'biceps', 'triceps'],
   hombros: ['hombro', 'deltoides'],
 };
-export function semanticSearch(query: string, catalogue: readonly Exercise[], preferences: Preferences | null): Exercise[] {
+export function semanticSearch(query: string, catalogue: readonly ExerciseSummary[], preferences: Preferences | null): ExerciseSummary[] {
   const words = normalize(query).split(/[^a-z0-9]+/).filter(word => word.length > 2);
   const targets = Object.entries(concepts).filter(([, aliases]) => aliases.some(alias => words.some(word => word.startsWith(alias)))).map(([key]) => key);
   const level = preferences ? difficulties.indexOf(preferences.level) : difficulties.length - 1;
@@ -29,7 +29,7 @@ export function semanticSearch(query: string, catalogue: readonly Exercise[], pr
       return { exercise, score };
     }).filter(entry => !query.trim() || entry.score > 0).sort((a, b) => b.score - a.score).map(entry => entry.exercise);
 }
-export function findAlternatives(exerciseId: string, catalogue: readonly Exercise[], preferences: Preferences | null): Exercise[] {
+export function findAlternatives(exerciseId: string, catalogue: readonly ExerciseSummary[], preferences: Preferences | null): ExerciseSummary[] {
   const original = catalogue.find(exercise => exercise.id === exerciseId);
   if (!original) return [];
   return semanticSearch('', catalogue, preferences).filter(exercise => exercise.id !== exerciseId &&
@@ -39,7 +39,7 @@ export function estimateMinutes(items: readonly RoutineItem[]): number {
   // Approximation displayed to the user. Four seconds per repetition plus between-set rest.
   return Math.ceil(items.reduce((sum, item) => sum + item.sets * (item.durationSeconds ?? setRepCount(item) * 4) + Math.max(0, item.sets - 1) * (item.restSeconds ?? 60), 0) / 60);
 }
-export function createWorkout(query: string, catalogue: readonly Exercise[], preferences: Preferences | null): WorkoutProposal {
+export function createWorkout(query: string, catalogue: readonly ExerciseSummary[], preferences: Preferences | null): WorkoutProposal {
   const fullBody = !query.trim() || /(cuerpo completo|full body|general)/.test(normalize(query));
   const matches = semanticSearch(fullBody ? '' : query, catalogue, preferences);
   if (fullBody && !preferences?.focus) {

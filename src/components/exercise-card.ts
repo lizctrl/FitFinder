@@ -1,8 +1,8 @@
 import { illustrationSource } from './responsive-illustration';
 import { favoriteButton } from './favorite-button';
-import { equipmentLabel, type Exercise } from '../types/exercise';
+import { equipmentLabel, type ExerciseSummary } from '../types/exercise';
 
-export function exerciseCard(exercise: Exercise, index: number, onOpen: (exercise: Exercise, trigger: HTMLButtonElement) => void, isFavorite: boolean, onToggle: () => void): HTMLElement {
+export function exerciseCard(exercise: ExerciseSummary, index: number, onOpen: (exercise: ExerciseSummary, trigger: HTMLButtonElement) => void, isFavorite: boolean, onToggle: () => void): HTMLElement {
   const card = document.createElement('article');
   card.className = 'exercise-card';
   const anatomical = exercise.illustration?.kind === 'anatomical';

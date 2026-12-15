@@ -1,7 +1,7 @@
 import { createVisualModelSelector } from './visual-model-selector';
 import { isUnilateralExercise, setMeasurement } from '../types/training';
 import { goals, isTimedExercise, type Preferences, type Session, type WorkoutProposal } from '../types/training';
-import { equipmentLabel, equipmentSummary, hasEquipment, difficulties, equipmentOptions, muscleGroups, type Exercise } from '../types/exercise';
+import { equipmentLabel, equipmentSummary, hasEquipment, difficulties, equipmentOptions, muscleGroups, type ExerciseSummary } from '../types/exercise';
 import { weekdays, routineDateLabel, type RoutineItem } from '../types/routine';
 import { weeklySchedule } from '../assistant/training-schedule';
 import { createExerciseHistory } from './exercise-history';
@@ -14,7 +14,7 @@ import { localDate } from '../state/training';
 import type { RoutinesStore } from '../state/routines';
 import { analyzeProgress, coachMessage, createTrainingPlan, estimateMinutes, findAlternatives, reviewRecovery, validateProposal } from '../assistant/workout-agents';
 
-export function createTrainingHub(container: HTMLElement, catalogue: Exercise[], training: TrainingStore, routines: RoutinesStore, favoriteCount: () => number, onChange: () => void, bodyNavigation: Pick<BodyActions, 'navigate' | 'detail'>, repeatSession: (id: string) => void) {
+export function createTrainingHub(container: HTMLElement, catalogue: ExerciseSummary[], training: TrainingStore, routines: RoutinesStore, favoriteCount: () => number, onChange: () => void, bodyNavigation: Pick<BodyActions, 'navigate' | 'detail'>, repeatSession: (id: string) => void) {
   container.innerHTML = `<div class="section-heading"><div><span class="eyebrow muted">TU ENTRENAMIENTO, CON CONTEXTO</span><h1 id="hub-title" tabindex="-1">Cada sesión cuenta<span>.</span></h1><p class="section-subtitle">Tu plan, tu actividad y tu siguiente paso. Todo en un mismo lugar.</p></div></div>
     <div class="hub-metrics" aria-label="Resumen de actividad"></div>
     <p class="hub-feedback" role="status" aria-live="polite"></p>

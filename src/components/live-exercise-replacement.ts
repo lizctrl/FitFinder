@@ -1,8 +1,8 @@
-import { equipmentSummary, type Exercise } from '../types/exercise';
+import { equipmentSummary, type ExerciseSummary } from '../types/exercise';
 import { setMeasurement } from '../types/training';
 import { previewLiveReplacement, type LiveWorkoutStore } from '../state/live-workout';
 
-export function createLiveExerciseReplacement(store: LiveWorkoutStore, exercise: Exercise, alternatives: Exercise[], apply: (id: string) => void, detail: (exercise: Exercise, opener: HTMLButtonElement) => void): HTMLElement {
+export function createLiveExerciseReplacement(store: LiveWorkoutStore, exercise: ExerciseSummary, alternatives: ExerciseSummary[], apply: (id: string) => void, detail: (exercise: ExerciseSummary, opener: HTMLButtonElement) => void): HTMLElement {
   const root = document.createElement('section'); root.className = 'live-replacement';
   const label = document.createElement('label'); label.textContent = 'Alternativa del mismo grupo muscular';
   const select = document.createElement('select'); select.setAttribute('aria-label', 'Alternativa del mismo grupo muscular');

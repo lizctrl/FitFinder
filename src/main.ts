@@ -1,5 +1,6 @@
 import { configureVisualModel, VISUAL_MODEL_EVENT } from './services/visual-model';
 import { createVisualModelSelector } from './components/visual-model-selector';
+import { loadExerciseContent } from './services/exercise-content';
 import { movementPatterns } from './data/exercise-metadata';
 import { protectPendingExit } from './services/pending-exit';
 import type { LivePreparation } from './types/live-workout';
@@ -12,7 +13,7 @@ import { initializeWriteAccess, writeAccessReady } from './services/write-access
 import { createWriteAccessPanel } from './components/write-access-panel';
 import { createRoutines } from './state/routines';
 import { createFavorites } from './state/favorites';
-import { exercises } from './data/exercises';
+import { exercises } from './data/catalog-index';
 import { exerciseCard } from './components/exercise-card';
 import { filtersMarkup } from './components/filters';
 import { filterExercises } from './filter-exercises';
@@ -90,18 +91,21 @@ let detailLoading: Promise<DetailPanel> | undefined;
 let detailRequest = 0;
 const detail = {
   get isOpen() { return detailPanel?.isOpen ?? false; },
-  close() { detailRequest++; detailPanel?.close(); },
+  close() { detailRequest++; document.querySelector<HTMLElement>('#favorite-feedback')!.textContent=''; detailPanel?.close(); },
   open(exercise: typeof exercises[number], opener: HTMLButtonElement) {
     const request = ++detailRequest;
-    void loadDetail().then(panel => { if(request === detailRequest && opener.isConnected)panel.open(exercise,opener); }).catch(() => {
+    const status = document.querySelector<HTMLElement>('#favorite-feedback')!;
+    status.textContent = `Cargando ficha de ${exercise.name}…`;
+    void Promise.all([loadDetail(), loadExerciseContent(exercise.id)]).then(([panel, content]) => { if(request === detailRequest && opener.isConnected){ status.textContent=''; const warning=document.querySelector<HTMLElement>('#save-warning')!; if(warning.textContent?.startsWith('No se pudo cargar el detalle.')) { warning.hidden=true; warning.textContent=''; showWarning(); } panel.open(content,opener); } }).catch(() => {
       if(request!==detailRequest)return;
+      status.textContent='';
       const feedback=document.querySelector<HTMLParagraphElement>('#save-warning')!;
-      feedback.textContent='No se pudo cargar el detalle. Revisa la conexión y recarga para volver a intentarlo.';feedback.hidden=false;
+      feedback.textContent='No se pudo cargar el detalle. Revisa la conexión y vuelve a pulsar el ejercicio para reintentar.';feedback.hidden=false;
       if(opener.isConnected)opener.focus();
     });
   },
 };
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!detail.isOpen)detailRequest++;});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!detail.isOpen)detail.close();});
 function loadDetail(): Promise<DetailPanel> {
   return detailLoading ??= import('./components/exercise-detail').then(({createExerciseDetail}) => {
 detailPanel = createExerciseDetail(app!, {

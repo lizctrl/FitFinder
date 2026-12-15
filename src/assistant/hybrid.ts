@@ -1,8 +1,8 @@
 import { createWorkout, validateProposal, semanticSearch, estimateMinutes, normalize } from './workout-agents';
-import type { Exercise } from '../types/exercise';
+import type { ExerciseSummary } from '../types/exercise';
 import type { Preferences, WorkoutProposal } from '../types/training';
 
-export async function generateWorkout(query: string, catalogue: readonly Exercise[], preferences: Preferences | null, remote: { enabled: boolean; token: string }, signal?: AbortSignal): Promise<{ proposal: WorkoutProposal; message: string }> {
+export async function generateWorkout(query: string, catalogue: readonly ExerciseSummary[], preferences: Preferences | null, remote: { enabled: boolean; token: string }, signal?: AbortSignal): Promise<{ proposal: WorkoutProposal; message: string }> {
   if (signal?.aborted) throw new Error('Preparación cancelada');
   if (preferences?.precaution || /(dolor|lesion|rehabilit|diagnos|embaraz|cirug)/.test(normalize(query))) {
     return { proposal: { name: 'Revisión profesional', items: [], source: 'local' }, message: 'Esta solicitud necesita revisión profesional. La generación automática se ha detenido.' };

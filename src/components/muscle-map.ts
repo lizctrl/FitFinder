@@ -1,9 +1,9 @@
 import { createVisualModelSelector } from './visual-model-selector';
 import { visualModel, VISUAL_MODEL_EVENT } from '../services/visual-model';
-import { muscleGroups, type Exercise, type MuscleGroup } from '../types/exercise';
+import { muscleGroups, type ExerciseSummary, type MuscleGroup } from '../types/exercise';
 import { bodyOutline, muscleViews, bodyDetails, getBodyArtwork } from '../data/muscle-map';
 
-export function createMuscleMap(exercises: readonly Exercise[], onToggle: (group: MuscleGroup) => void) {
+export function createMuscleMap(exercises: readonly ExerciseSummary[], onToggle: (group: MuscleGroup) => void) {
   const panel = document.createElement('details');
   panel.className = 'muscle-map';
   panel.innerHTML = `<summary><span>Explora desde el mapa muscular</span><span class="muscle-map-summary-note">Frente y espalda</span></summary>

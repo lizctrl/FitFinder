@@ -1,10 +1,10 @@
 import { illustrationSource } from './responsive-illustration';
-import { equipmentLabel, difficulties, equipmentOptions, muscleGroups, type Exercise } from '../types/exercise';
+import { equipmentLabel, difficulties, equipmentOptions, muscleGroups, type ExerciseSummary } from '../types/exercise';
 
 function options(items: readonly string[]): string {
   return items.map(item => `<option value="${item}">${equipmentLabel(item)}</option>`).join('');
 }
-export function filtersMarkup(exercises: readonly Exercise[] = []): string {
+export function filtersMarkup(exercises: readonly ExerciseSummary[] = []): string {
   return `<section class="filter-panel" aria-label="Buscar y filtrar ejercicios">
     <div class="search-field"><i data-lucide="search" aria-hidden="true"></i><label class="sr-only" for="search">Buscar por nombre</label><input id="search" type="search" placeholder="Busca un ejercicio" autocomplete="off" maxlength="100" aria-keyshortcuts="Control+k Meta+k" aria-describedby="search-shortcut-hint" /><kbd aria-hidden="true">⌘ / Ctrl K</kbd><span id="search-shortcut-hint" class="sr-only">Atajo: Control más K, o Comando más K en Mac, cuando no estás editando un campo.</span></div>
     <details class="advanced-filters"><summary><i data-lucide="sliders-horizontal" aria-hidden="true"></i><span id="filter-toggle-label">Filtros</span></summary>

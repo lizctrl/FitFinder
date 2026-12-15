@@ -1,8 +1,8 @@
 import { responsiveIllustration } from './responsive-illustration';
 import { filterExercises } from '../filter-exercises';
-import type { Exercise } from '../types/exercise';
+import type { ExerciseSummary } from '../types/exercise';
 
-export function createRoutineExercisePalette(exercises: Exercise[], board: HTMLElement) {
+export function createRoutineExercisePalette(exercises: ExerciseSummary[], board: HTMLElement) {
   const panel = document.createElement('aside');
   panel.className = 'routine-palette';
   panel.setAttribute('aria-labelledby', 'routine-palette-title');
@@ -18,8 +18,8 @@ export function createRoutineExercisePalette(exercises: Exercise[], board: HTMLE
   const selection = panel.querySelector<HTMLParagraphElement>('.routine-palette-selection')!;
   const list = panel.querySelector<HTMLUListElement>('ul')!;
   const empty = panel.querySelector<HTMLParagraphElement>('.routine-palette-empty')!;
-  let selected: Exercise | undefined;
-  let dragged: Exercise | undefined;
+  let selected: ExerciseSummary | undefined;
+  let dragged: ExerciseSummary | undefined;
 
   function updateSelection(): void {
     selection.textContent = selected ? `Seleccionado: ${selected.name}` : 'Ningún ejercicio seleccionado.';
@@ -82,7 +82,7 @@ export function createRoutineExercisePalette(exercises: Exercise[], board: HTMLE
   search.addEventListener('input', render);
   render();
 
-  function addTarget(target: HTMLElement, destination: string, onAdd: (exercise: Exercise) => void): HTMLElement {
+  function addTarget(target: HTMLElement, destination: string, onAdd: (exercise: ExerciseSummary) => void): HTMLElement {
     const zone = document.createElement('div');
     zone.className = 'routine-drop-zone';
     const hint = document.createElement('span');

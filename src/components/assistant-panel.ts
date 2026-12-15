@@ -1,13 +1,13 @@
 import { isTimedExercise } from '../types/training';
 import { responsiveIllustration } from './responsive-illustration';
 import { findExercises } from '../assistant/orchestrator';
-import { equipmentLabel, muscleGroups, equipmentOptions, difficulties, type Exercise } from '../types/exercise';
+import { equipmentLabel, muscleGroups, equipmentOptions, difficulties, type ExerciseSummary } from '../types/exercise';
 import { weekdays } from '../types/routine';
 import type { RoutinesStore } from '../state/routines';
 import { canWriteData, writeAccessMessage, removeStoredValue, readStoredValue, writeStoredValue } from '../services/storage';
 
 const historyKey = 'fitfinder.assistant-history.v1';
-export function createAssistantPanel(container: HTMLElement, exercises: Exercise[], store: RoutinesStore, onChange: () => void) {
+export function createAssistantPanel(container: HTMLElement, exercises: ExerciseSummary[], store: RoutinesStore, onChange: () => void) {
   container.innerHTML = `<details class="assistant-panel"><summary><span class="assistant-sigil" aria-hidden="true">✦</span> Buscador guiado</summary>
     <div class="assistant-intro"><span class="assistant-mode">Tu guía de movimiento</span><p>Elige tu enfoque. Encuentra movimientos y llévalos a tu plan.</p></div>
     <form class="assistant-search"><label>¿Qué quieres encontrar?<input name="query" maxlength="300" placeholder="Ej. glúteos sin equipo" /></label>

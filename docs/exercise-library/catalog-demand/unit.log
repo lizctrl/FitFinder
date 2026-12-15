@@ -1,0 +1,1908 @@
+
+> fitfinder@0.1.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: la búsqueda interpreta glúteos sin equipo y explica cada coincidencia
+ok 1 - la búsqueda interpreta glúteos sin equipo y explica cada coincidencia
+  ---
+  duration_ms: 1.22975
+  type: 'test'
+  ...
+# Subtest: filtros explícitos, resultado vacío y entrada excesiva
+ok 2 - filtros explícitos, resultado vacío y entrada excesiva
+  ---
+  duration_ms: 0.185125
+  type: 'test'
+  ...
+# Subtest: texto arbitrario no ejecuta herramientas ni inventa ejercicios
+ok 3 - texto arbitrario no ejecuta herramientas ni inventa ejercicios
+  ---
+  duration_ms: 0.100208
+  type: 'test'
+  ...
+# Subtest: background alerts are opt-in per visit, generic and separate from offline cache
+ok 4 - background alerts are opt-in per visit, generic and separate from offline cache
+  ---
+  duration_ms: 82.8385
+  type: 'test'
+  ...
+# Subtest: unsupported, denied and rejected delivery preserve visual fallback without repeated prompts
+ok 5 - unsupported, denied and rejected delivery preserve visual fallback without repeated prompts
+  ---
+  duration_ms: 26.994875
+  type: 'test'
+  ...
+# Subtest: async delivery rechecks validity and invalidation before showing
+ok 6 - async delivery rechecks validity and invalidation before showing
+  ---
+  duration_ms: 8.166792
+  type: 'test'
+  ...
+# Subtest: only deadlines up to five seconds late qualify; paused, old and backward clock do not
+ok 7 - only deadlines up to five seconds late qualify; paused, old and backward clock do not
+  ---
+  duration_ms: 6.033959
+  type: 'test'
+  ...
+# Subtest: notification click focuses a same-origin app or opens Live; no storage or scheduled tasks
+ok 8 - notification click focuses a same-origin app or opens Live; no storage or scheduled tasks
+  ---
+  duration_ms: 7.255917
+  type: 'test'
+  ...
+# Subtest: un respaldo conserva los grupos y distingue sus días al importar
+ok 9 - un respaldo conserva los grupos y distingue sus días al importar
+  ---
+  duration_ms: 420.36675
+  type: 'test'
+  ...
+# Subtest: exportación independiente del estado y validación completa
+ok 10 - exportación independiente del estado y validación completa
+  ---
+  duration_ms: 108.501792
+  type: 'test'
+  ...
+# Subtest: rechaza archivo dañado, versión desconocida, tamaño y estructuras inválidas
+ok 11 - rechaza archivo dañado, versión desconocida, tamaño y estructuras inválidas
+  ---
+  duration_ms: 137.759542
+  type: 'test'
+  ...
+# Subtest: importación aditiva e idempotente conserva datos y evita colisiones de ID
+ok 12 - importación aditiva e idempotente conserva datos y evita colisiones de ID
+  ---
+  duration_ms: 92.473292
+  type: 'test'
+  ...
+# Subtest: diferencias en orden o prescripción se conservan como otra rutina
+ok 13 - diferencias en orden o prescripción se conservan como otra rutina
+  ---
+  duration_ms: 140.655333
+  type: 'test'
+  ...
+# Subtest: fallos de almacenamiento conservan datos en memoria y notifican
+ok 14 - fallos de almacenamiento conservan datos en memoria y notifican
+  ---
+  duration_ms: 75.433375
+  type: 'test'
+  ...
+# Subtest: respaldo conserva descansos y plantillas y distingue sus prescripciones
+ok 15 - respaldo conserva descansos y plantillas y distingue sus prescripciones
+  ---
+  duration_ms: 67.901416
+  type: 'test'
+  ...
+# Subtest: respaldo conserva fechas y no deduplica entrenamientos programados en fechas distintas
+ok 16 - respaldo conserva fechas y no deduplica entrenamientos programados en fechas distintas
+  ---
+  duration_ms: 74.440042
+  type: 'test'
+  ...
+# Subtest: respaldo integral conserva perfil, sesiones, agenda y copias independientes; v1 sigue compatible
+ok 17 - respaldo integral conserva perfil, sesiones, agenda y copias independientes; v1 sigue compatible
+  ---
+  duration_ms: 50.726458
+  type: 'test'
+  ...
+# Subtest: v2 rechaza entrenamiento incompleto, sesiones duplicadas, futuros y elementos corruptos antes de importar
+ok 18 - v2 rechaza entrenamiento incompleto, sesiones duplicadas, futuros y elementos corruptos antes de importar
+  ---
+  duration_ms: 64.323292
+  type: 'test'
+  ...
+# Subtest: vista previa distingue nuevas, idénticas y conflictos sin sustituir correcciones; importar es idempotente
+ok 19 - vista previa distingue nuevas, idénticas y conflictos sin sustituir correcciones; importar es idempotente
+  ---
+  duration_ms: 104.216625
+  type: 'test'
+  ...
+# Subtest: prevalidación detecta capacidad y datos protegidos sin escribir; fallo de cuota conserva copia en memoria
+ok 20 - prevalidación detecta capacidad y datos protegidos sin escribir; fallo de cuota conserva copia en memoria
+  ---
+  duration_ms: 298.012042
+  type: 'test'
+  ...
+# Subtest: respaldo integral conserva series variables, esfuerzo y notas sin compartir referencias
+ok 21 - respaldo integral conserva series variables, esfuerzo y notas sin compartir referencias
+  ---
+  duration_ms: 102.967209
+  type: 'test'
+  ...
+# Subtest: conflictos de respaldo identifican solo IDs compartidos diferentes y devuelven copias independientes
+ok 22 - conflictos de respaldo identifican solo IDs compartidos diferentes y devuelven copias independientes
+  ---
+  duration_ms: 101.416666
+  type: 'test'
+  ...
+# Subtest: comparación canónica ignora orden de propiedades y detecta cambios de segundos, conteo, esfuerzo y notas
+ok 23 - comparación canónica ignora orden de propiedades y detecta cambios de segundos, conteo, esfuerzo y notas
+  ---
+  duration_ms: 68.355291
+  type: 'test'
+  ...
+# Subtest: exportación independiente rechaza originales ilegibles y datos inválidos sin simular una copia vacía
+ok 24 - exportación independiente rechaza originales ilegibles y datos inválidos sin simular una copia vacía
+  ---
+  duration_ms: 80.845958
+  type: 'test'
+  ...
+# Subtest: exportación independiente conserva perfil y series exactos sin mutar y permite validar la reimportación
+ok 25 - exportación independiente conserva perfil y series exactos sin mutar y permite validar la reimportación
+  ---
+  duration_ms: 109.6175
+  type: 'test'
+  ...
+# Subtest: exportación independiente mide bytes UTF-8 reales y rechaza crecimiento válido sin truncar
+ok 26 - exportación independiente mide bytes UTF-8 reales y rechaza crecimiento válido sin truncar
+  ---
+  duration_ms: 183.432
+  type: 'test'
+  ...
+# Subtest: series se atribuyen una vez al grupo del catálogo, sin inventar secundarios
+ok 27 - series se atribuyen una vez al grupo del catálogo, sin inventar secundarios
+  ---
+  duration_ms: 15.3995
+  type: 'test'
+  ...
+# Subtest: filtros 7/30/90/todo y rango personalizado son inclusivos y coherentes con Progress
+ok 28 - filtros 7/30/90/todo y rango personalizado son inclusivos y coherentes con Progress
+  ---
+  duration_ms: 6.457166
+  type: 'test'
+  ...
+# Subtest: validación canónica conserva datos parciales y deduplica IDs antes de separar regiones
+ok 29 - validación canónica conserva datos parciales y deduplica IDs antes de separar regiones
+  ---
+  duration_ms: 0.835541
+  type: 'test'
+  ...
+# Subtest: corrección y deshacer recalculan región, ranking y porcentajes sin mutar las sesiones
+ok 30 - corrección y deshacer recalculan región, ranking y porcentajes sin mutar las sesiones
+  ---
+  duration_ms: 2.8825
+  type: 'test'
+  ...
+# Subtest: vacío e intervalos inválidos devuelven ceros honestos y un rango seguro
+ok 31 - vacío e intervalos inválidos devuelven ceros honestos y un rango seguro
+  ---
+  duration_ms: 0.735042
+  type: 'test'
+  ...
+# Subtest: fecha mínima, año bisiesto y cambio de año no desplazan el intervalo
+ok 32 - fecha mínima, año bisiesto y cambio de año no desplazan el intervalo
+  ---
+  duration_ms: 0.6665
+  type: 'test'
+  ...
+# Subtest: las zonas horarias y DST no cambian actividad ni rangos personalizados
+ok 33 - las zonas horarias y DST no cambian actividad ni rangos personalizados
+  ---
+  duration_ms: 2107.811084
+  type: 'test'
+  ...
+# Subtest: el atlas cubre todos los grupos del catálogo sin duplicar botones por orientación
+ok 34 - el atlas cubre todos los grupos del catálogo sin duplicar botones por orientación
+  ---
+  duration_ms: 6.945917
+  type: 'test'
+  ...
+# Subtest: runtime index and deferred content reconstruct every unchanged source record
+ok 35 - runtime index and deferred content reconstruct every unchanged source record
+  ---
+  duration_ms: 21.049125
+  type: 'test'
+  ...
+# Subtest: content loader deduplicates, rejects unknown IDs and retries failures without mutating summaries
+ok 36 - content loader deduplicates, rejects unknown IDs and retries failures without mutating summaries
+  ---
+  duration_ms: 0.489958
+  type: 'test'
+  ...
+# Subtest: catálogo íntegro y recursos locales disponibles
+ok 37 - catálogo íntegro y recursos locales disponibles
+  ---
+  duration_ms: 1.484417
+  type: 'test'
+  ...
+# Subtest: búsqueda tolera tildes, mayúsculas y espacios
+ok 38 - búsqueda tolera tildes, mayúsculas y espacios
+  ---
+  duration_ms: 1.062541
+  type: 'test'
+  ...
+# Subtest: filtros combinados y estados vacíos sin modificar el catálogo
+ok 39 - filtros combinados y estados vacíos sin modificar el catálogo
+  ---
+  duration_ms: 0.229625
+  type: 'test'
+  ...
+# Subtest: selección de varios grupos combina alternativas y conserva filtros de equipo
+ok 40 - selección de varios grupos combina alternativas y conserva filtros de equipo
+  ---
+  duration_ms: 0.0945
+  type: 'test'
+  ...
+# Subtest: expanded catalogue contains ten new stable identifiers with no fabricated illustration
+ok 41 - expanded catalogue contains ten new stable identifiers with no fabricated illustration
+  ---
+  duration_ms: 0.295667
+  type: 'test'
+  ...
+# Subtest: la revisión editorial conserva identidad, agrupación y material de los ejercicios anteriores
+ok 42 - la revisión editorial conserva identidad, agrupación y material de los ejercicios anteriores
+  ---
+  duration_ms: 41.189209
+  type: 'test'
+  ...
+# Subtest: objetivo explícito acotado, sin reinterpretar cronómetros anteriores ni aceptar metadatos parciales
+ok 43 - objetivo explícito acotado, sin reinterpretar cronómetros anteriores ni aceptar metadatos parciales
+  ---
+  duration_ms: 466.992708
+  type: 'test'
+  ...
+# Subtest: llega a cero sin negativos, conserva valor manual y procesa una única vez el aviso durable
+ok 44 - llega a cero sin negativos, conserva valor manual y procesa una única vez el aviso durable
+  ---
+  duration_ms: 84.078333
+  type: 'test'
+  ...
+# Subtest: pausas y reanudación mantienen el objetivo fijo y no consumen el intervalo pausado
+ok 45 - pausas y reanudación mantienen el objetivo fijo y no consumen el intervalo pausado
+  ---
+  duration_ms: 137.0515
+  type: 'test'
+  ...
+# Subtest: reinicio genera nueva identidad de aviso; descartar deja el valor manual y no escribe historia
+ok 46 - reinicio genera nueva identidad de aviso; descartar deja el valor manual y no escribe historia
+  ---
+  duration_ms: 67.272166
+  type: 'test'
+  ...
+# Subtest: recargar o importar una medición terminada la conserva pausada sin reemitir el aviso
+ok 47 - recargar o importar una medición terminada la conserva pausada sin reemitir el aviso
+  ---
+  duration_ms: 250.552833
+  type: 'test'
+  ...
+# Subtest: lectora, instantánea antigua y cuota no pueden confirmar un segundo aviso ni pisar el disco
+ok 48 - lectora, instantánea antigua y cuota no pueden confirmar un segundo aviso ni pisar el disco
+  ---
+  duration_ms: 175.216375
+  type: 'test'
+  ...
+# Subtest: aplicar antes de cero usa solo el tiempo transcurrido y cancela el futuro aviso de ese objetivo
+ok 49 - aplicar antes de cero usa solo el tiempo transcurrido y cancela el futuro aviso de ese objetivo
+  ---
+  duration_ms: 126.998334
+  type: 'test'
+  ...
+# Subtest: todas las mutaciones de rutinas rechazan snapshots antiguos, incluido undo y arrastre entre grupos
+ok 50 - todas las mutaciones de rutinas rechazan snapshots antiguos, incluido undo y arrastre entre grupos
+  ---
+  duration_ms: 439.548542
+  type: 'test'
+  ...
+# Subtest: favoritos rechazados conservan memoria y disco; cuotas sucesivas permiten respaldo de visita
+ok 51 - favoritos rechazados conservan memoria y disco; cuotas sucesivas permiten respaldo de visita
+  ---
+  duration_ms: 148.659959
+  type: 'test'
+  ...
+# Subtest: una restauración se confirma completa, mantiene correcciones y se reimporta sin duplicar
+ok 52 - una restauración se confirma completa, mantiene correcciones y se reimporta sin duplicar
+  ---
+  duration_ms: 172.839041
+  type: 'test'
+  ...
+# Subtest: fallo al confirmar el journal no modifica ninguna colección ni memoria
+ok 53 - fallo al confirmar el journal no modifica ninguna colección ni memoria
+  ---
+  duration_ms: 160.780958
+  type: 'test'
+  ...
+# Subtest: recarga/reintento tras interrupción en fitfinder.favorites.v1 conserva la restauración completa
+ok 54 - recarga/reintento tras interrupción en fitfinder.favorites.v1 conserva la restauración completa
+  ---
+  duration_ms: 277.236625
+  type: 'test'
+  ...
+# Subtest: recarga/reintento tras interrupción en fitfinder.routines.v1 conserva la restauración completa
+ok 55 - recarga/reintento tras interrupción en fitfinder.routines.v1 conserva la restauración completa
+  ---
+  duration_ms: 147.647416
+  type: 'test'
+  ...
+# Subtest: recarga/reintento tras interrupción en fitfinder.training.v1 conserva la restauración completa
+ok 56 - recarga/reintento tras interrupción en fitfinder.training.v1 conserva la restauración completa
+  ---
+  duration_ms: 136.429583
+  type: 'test'
+  ...
+# Subtest: recarga/reintento tras interrupción en journal-cleanup conserva la restauración completa
+ok 57 - recarga/reintento tras interrupción en journal-cleanup conserva la restauración completa
+  ---
+  duration_ms: 59.205458
+  type: 'test'
+  ...
+# Subtest: corrupción o cambio ajeno durante recuperación bloquea escrituras sin borrar originales ni journal
+ok 58 - corrupción o cambio ajeno durante recuperación bloquea escrituras sin borrar originales ni journal
+  ---
+  duration_ms: 85.132542
+  type: 'test'
+  ...
+# Subtest: importación obsoleta en cualquier dominio no toca el resto del conjunto
+ok 59 - importación obsoleta en cualquier dominio no toca el resto del conjunto
+  ---
+  duration_ms: 251.94975
+  type: 'test'
+  ...
+# Subtest: 1000 sesiones detalladas superan 1 MB y restauran exactamente sin truncar
+ok 60 - 1000 sesiones detalladas superan 1 MB y restauran exactamente sin truncar
+  ---
+  duration_ms: 124.929333
+  type: 'test'
+  ...
+# Subtest: partes reordenadas se recomponen; incompletas/duplicadas/mezcladas/dañadas se rechazan antes de escribir
+ok 61 - partes reordenadas se recomponen; incompletas/duplicadas/mezcladas/dañadas se rechazan antes de escribir
+  ---
+  duration_ms: 115.481042
+  type: 'test'
+  ...
+# Subtest: portabilidad conserva vínculo de agenda: IDs libres, colisiones y planes idénticos con grupos distintos
+ok 62 - portabilidad conserva vínculo de agenda: IDs libres, colisiones y planes idénticos con grupos distintos
+  ---
+  duration_ms: 256.553125
+  type: 'test'
+  ...
+# Subtest: el límite del conjunto incluye las envolturas: no genera partes que el importador rechazaría por tamaño
+ok 63 - el límite del conjunto incluye las envolturas: no genera partes que el importador rechazaría por tamaño
+  ---
+  duration_ms: 125.229667
+  type: 'test'
+  ...
+# Subtest: pares de texto del sistema de diseño cumplen contraste AA
+ok 64 - pares de texto del sistema de diseño cumplen contraste AA
+  ---
+  duration_ms: 0.523333
+  type: 'test'
+  ...
+# Subtest: bordes interactivos y foco se distinguen del fondo
+ok 65 - bordes interactivos y foco se distinguen del fondo
+  ---
+  duration_ms: 0.07875
+  type: 'test'
+  ...
+# Subtest: material del catálogo es válido y sin duplicados; variante con banco no lo omite
+ok 66 - material del catálogo es válido y sin duplicados; variante con banco no lo omite
+  ---
+  duration_ms: 0.387541
+  type: 'test'
+  ...
+# Subtest: barra de pesas no implica barra fija, banco o soportes
+ok 67 - barra de pesas no implica barra fija, banco o soportes
+  ---
+  duration_ms: 0.063625
+  type: 'test'
+  ...
+# Subtest: búsqueda, alternativas y propuestas comprueban todo el material sin modificar perfiles
+ok 68 - búsqueda, alternativas y propuestas comprueban todo el material sin modificar perfiles
+  ---
+  duration_ms: 3.899208
+  type: 'test'
+  ...
+# Subtest: filtro descubre material secundario y Finder distingue la expresión más específica
+ok 69 - filtro descubre material secundario y Finder distingue la expresión más específica
+  ---
+  duration_ms: 0.964375
+  type: 'test'
+  ...
+# Subtest: historial por ejercicio ordena fechas sin perder series, repeticiones ni carga cero
+ok 70 - historial por ejercicio ordena fechas sin perder series, repeticiones ni carga cero
+  ---
+  duration_ms: 7.420083
+  type: 'test'
+  ...
+# Subtest: historial vacío o ejercicio sin registros no inventa resultados
+ok 71 - historial vacío o ejercicio sin registros no inventa resultados
+  ---
+  duration_ms: 0.1245
+  type: 'test'
+  ...
+# Subtest: el historial conserva el desglose individual sin compartir referencias
+ok 72 - el historial conserva el desglose individual sin compartir referencias
+  ---
+  duration_ms: 0.131
+  type: 'test'
+  ...
+# Subtest: metadata covers stable catalogue IDs without claiming sources or professional approval
+ok 73 - metadata covers stable catalogue IDs without claiming sources or professional approval
+  ---
+  duration_ms: 0.698542
+  type: 'test'
+  ...
+# Subtest: search finds English and aliases, pattern combines with existing filters
+ok 74 - search finds English and aliases, pattern combines with existing filters
+  ---
+  duration_ms: 0.820583
+  type: 'test'
+  ...
+# Subtest: guardado, recarga, eliminación e IDs desconocidos
+ok 75 - guardado, recarga, eliminación e IDs desconocidos
+  ---
+  duration_ms: 143.561292
+  type: 'test'
+  ...
+# Subtest: filtra duplicados, tipos incorrectos e IDs ausentes del catálogo
+ok 76 - filtra duplicados, tipos incorrectos e IDs ausentes del catálogo
+  ---
+  duration_ms: 30.277042
+  type: 'test'
+  ...
+# Subtest: datos dañados o estructura inválida: {broken
+ok 77 - datos dañados o estructura inválida: {broken
+  ---
+  duration_ms: 14.893958
+  type: 'test'
+  ...
+# Subtest: datos dañados o estructura inválida: {}
+ok 78 - datos dañados o estructura inválida: {}
+  ---
+  duration_ms: 33.886416
+  type: 'test'
+  ...
+# Subtest: datos dañados o estructura inválida: 42
+ok 79 - datos dañados o estructura inválida: 42
+  ---
+  duration_ms: 14.417833
+  type: 'test'
+  ...
+# Subtest: datos dañados o estructura inválida: "text"
+ok 80 - datos dañados o estructura inválida: "text"
+  ---
+  duration_ms: 9.381125
+  type: 'test'
+  ...
+# Subtest: almacenamiento no disponible: access
+ok 81 - almacenamiento no disponible: access
+  ---
+  duration_ms: 44.069292
+  type: 'test'
+  ...
+# Subtest: almacenamiento no disponible: read
+ok 82 - almacenamiento no disponible: read
+  ---
+  duration_ms: 27.235333
+  type: 'test'
+  ...
+# Subtest: almacenamiento no disponible: write
+ok 83 - almacenamiento no disponible: write
+  ---
+  duration_ms: 8.685917
+  type: 'test'
+  ...
+# Subtest: el gateway rechaza redirecciones del proveedor sin reenviar consultas ni credenciales
+ok 84 - el gateway rechaza redirecciones del proveedor sin reenviar consultas ni credenciales
+  ---
+  duration_ms: 73.836542
+  type: 'test'
+  ...
+# Subtest: sin credenciales el gateway se desactiva sin llamadas externas
+ok 85 - sin credenciales el gateway se desactiva sin llamadas externas
+  ---
+  duration_ms: 1.222875
+  type: 'test'
+  ...
+# Subtest: autorización y origen se verifican antes de llamar al proveedor
+ok 86 - autorización y origen se verifican antes de llamar al proveedor
+  ---
+  duration_ms: 0.39975
+  type: 'test'
+  ...
+# Subtest: contrato real del adaptador con transporte controlado, sin exponer secretos
+ok 87 - contrato real del adaptador con transporte controlado, sin exponer secretos
+  ---
+  duration_ms: 50.707166
+  type: 'test'
+  ...
+# Subtest: IDs inventados, rechazos del proveedor y solicitudes excesivas fallan de forma cerrada
+ok 88 - IDs inventados, rechazos del proveedor y solicitudes excesivas fallan de forma cerrada
+  ---
+  duration_ms: 1.999333
+  type: 'test'
+  ...
+# Subtest: el límite de llamadas evita consumo ilimitado dentro del proceso
+ok 89 - el límite de llamadas evita consumo ilimitado dentro del proceso
+  ---
+  duration_ms: 11.908125
+  type: 'test'
+  ...
+# Subtest: perfil inválido y método incorrecto no alcanzan el proveedor
+ok 90 - perfil inválido y método incorrecto no alcanzan el proveedor
+  ---
+  duration_ms: 1.048833
+  type: 'test'
+  ...
+# Subtest: gateway comprueba equipo secundario y conserva el perfil legado sin inferir un banco
+ok 91 - gateway comprueba equipo secundario y conserva el perfil legado sin inferir un banco
+  ---
+  duration_ms: 3.890958
+  type: 'test'
+  ...
+# Subtest: el contrato remoto no decide el conteo por lado sin selección explícita
+ok 92 - el contrato remoto no decide el conteo por lado sin selección explícita
+  ---
+  duration_ms: 0.049041
+  type: 'test'
+  ...
+# Subtest: respuesta excesiva se cancela durante lectura, no expone contenido y libera cupo para solicitudes posteriores
+ok 93 - respuesta excesiva se cancela durante lectura, no expone contenido y libera cupo para solicitudes posteriores
+  ---
+  duration_ms: 0.90475
+  type: 'test'
+  ...
+# Subtest: las variantes de todo el catálogo existen, son WebP con dimensiones proporcionales y pesan menos que los originales
+ok 94 - las variantes de todo el catálogo existen, son WebP con dimensiones proporcionales y pesan menos que los originales
+  ---
+  duration_ms: 13.345875
+  type: 'test'
+  ...
+# Subtest: los recursos ajenos a la colección conservan el fallback sin inventar variantes
+ok 95 - los recursos ajenos a la colección conservan el fallback sin inventar variantes
+  ---
+  duration_ms: 0.06825
+  type: 'test'
+  ...
+# Subtest: el piloto masculino resuelve variantes reales del mismo ejercicio y conserva el original cuando faltan
+ok 96 - el piloto masculino resuelve variantes reales del mismo ejercicio y conserva el original cuando faltan
+  ---
+  duration_ms: 3.032
+  type: 'test'
+  ...
+# Subtest: new unillustrated exercises never request fabricated responsive variants
+ok 97 - new unillustrated exercises never request fabricated responsive variants
+  ---
+  duration_ms: 0.080375
+  type: 'test'
+  ...
+# Subtest: búsqueda con Control o Comando y tecla K
+ok 98 - búsqueda con Control o Comando y tecla K
+  ---
+  duration_ms: 1.393292
+  type: 'test'
+  ...
+# Subtest: caracteres solos, composición y otras combinaciones no activan la búsqueda
+ok 99 - caracteres solos, composición y otras combinaciones no activan la búsqueda
+  ---
+  duration_ms: 0.113292
+  type: 'test'
+  ...
+# Subtest: respaldo cancelado conserva estado, ID, modalidades, notas y series sin modificar origen ni archivar
+ok 100 - respaldo cancelado conserva estado, ID, modalidades, notas y series sin modificar origen ni archivar
+  ---
+  duration_ms: 420.408708
+  type: 'test'
+  ...
+# Subtest: formatos v1 activos se conservan; copia detiene reloj y cronómetro sin convertir series
+ok 101 - formatos v1 activos se conservan; copia detiene reloj y cronómetro sin convertir series
+  ---
+  duration_ms: 114.391666
+  type: 'test'
+  ...
+# Subtest: respaldo rechaza completadas, estados corruptos, archivos futuros y límite real en bytes
+ok 102 - respaldo rechaza completadas, estados corruptos, archivos futuros y límite real en bytes
+  ---
+  duration_ms: 121.109959
+  type: 'test'
+  ...
+# Subtest: sesión válida mayor de 1 MiB conserva todas las notas Unicode y sus mil series
+ok 103 - sesión válida mayor de 1 MiB conserva todas las notas Unicode y sus mil series
+  ---
+  duration_ms: 229.615208
+  type: 'test'
+  ...
+# Subtest: live: prepared/running/paused/resumed timers use epoch time and immutable copies
+ok 104 - live: prepared/running/paused/resumed timers use epoch time and immutable copies
+  ---
+  duration_ms: 405.080958
+  type: 'test'
+  ...
+# Subtest: live: rest completion, pause, resume and adjustment remain accurate after background time
+ok 105 - live: rest completion, pause, resume and adjustment remain accurate after background time
+  ---
+  duration_ms: 95.199084
+  type: 'test'
+  ...
+# Subtest: live: reopening running sessions recovers as interrupted without timer intervals
+ok 106 - live: reopening running sessions recovers as interrupted without timer intervals
+  ---
+  duration_ms: 88.546583
+  type: 'test'
+  ...
+# Subtest: live: exercise and set editing is bounded, real catalog only, replacement protects completed data
+ok 107 - live: exercise and set editing is bounded, real catalog only, replacement protects completed data
+  ---
+  duration_ms: 162.045
+  type: 'test'
+  ...
+# Subtest: live: kg/lb conversion is reversible without rounding canonical kilograms
+ok 108 - live: kg/lb conversion is reversible without rounding canonical kilograms
+  ---
+  duration_ms: 97.539375
+  type: 'test'
+  ...
+# Subtest: live: finalization writes exact completed sets once, including warmups/notes/effort
+ok 109 - live: finalization writes exact completed sets once, including warmups/notes/effort
+  ---
+  duration_ms: 78.444083
+  type: 'test'
+  ...
+# Subtest: live: cannot finish empty or cancelled sessions and preserves active state on failed archive
+ok 110 - live: cannot finish empty or cancelled sessions and preserves active state on failed archive
+  ---
+  duration_ms: 88.894
+  type: 'test'
+  ...
+# Subtest: live: quota errors keep successive edits in memory and exportable until saving recovers
+ok 111 - live: quota errors keep successive edits in memory and exportable until saving recovers
+  ---
+  duration_ms: 37.863125
+  type: 'test'
+  ...
+# Subtest: live: archive succeeds but active persistence fails; reload retry never duplicates
+ok 112 - live: archive succeeds but active persistence fails; reload retry never duplicates
+  ---
+  duration_ms: 80.754833
+  type: 'test'
+  ...
+# Subtest: live: validates corrupted structures and protects unreadable original storage
+ok 113 - live: validates corrupted structures and protects unreadable original storage
+  ---
+  duration_ms: 83.630458
+  type: 'test'
+  ...
+# Subtest: live: import preserves active session, copies data and recovers imported running state
+ok 114 - live: import preserves active session, copies data and recovers imported running state
+  ---
+  duration_ms: 192.338167
+  type: 'test'
+  ...
+# Subtest: live: backward clock changes never produce negative durations and excessive sessions are recoverable
+ok 115 - live: backward clock changes never produce negative durations and excessive sessions are recoverable
+  ---
+  duration_ms: 48.579291
+  type: 'test'
+  ...
+# Subtest: live: archive-only write failure keeps session active and retries durably without duplicates
+ok 116 - live: archive-only write failure keeps session active and retries durably without duplicates
+  ---
+  duration_ms: 43.199333
+  type: 'test'
+  ...
+# Subtest: live: finalizing with stale history never overwrites another tab records
+ok 117 - live: finalizing with stale history never overwrites another tab records
+  ---
+  duration_ms: 48.868667
+  type: 'test'
+  ...
+# Subtest: live: restoration preview cannot overwrite a session created in another tab afterward
+ok 118 - live: restoration preview cannot overwrite a session created in another tab afterward
+  ---
+  duration_ms: 440.100292
+  type: 'test'
+  ...
+# Subtest: repeat copies exact variable sets but resets completion, effort, notes, clocks and plan attribution
+ok 119 - repeat copies exact variable sets but resets completion, effort, notes, clocks and plan attribution
+  ---
+  duration_ms: 110.068
+  type: 'test'
+  ...
+# Subtest: repeat expands legacy aggregates explicitly and requires a separate start and completion
+ok 120 - repeat expands legacy aggregates explicitly and requires a separate start and completion
+  ---
+  duration_ms: 102.944666
+  type: 'test'
+  ...
+# Subtest: repeat rejects active drafts, stale previews, invalid inputs and sequential cross-tab history changes
+ok 121 - repeat rejects active drafts, stale previews, invalid inputs and sequential cross-tab history changes
+  ---
+  duration_ms: 156.8595
+  type: 'test'
+  ...
+# Subtest: repeat keeps the prepared copy in memory when persistence fails and reports the warning
+ok 122 - repeat keeps the prepared copy in memory when persistence fails and reports the warning
+  ---
+  duration_ms: 56.452916
+  type: 'test'
+  ...
+# Subtest: repeat no interpreta un aviso previo de cuota como permiso para copiar historial obsoleto
+ok 123 - repeat no interpreta un aviso previo de cuota como permiso para copiar historial obsoleto
+  ---
+  duration_ms: 93.34925
+  type: 'test'
+  ...
+# Subtest: live: copiar valores pendientes usa una revisión y conserva completadas y metadatos
+ok 124 - live: copiar valores pendientes usa una revisión y conserva completadas y metadatos
+  ---
+  duration_ms: 147.444625
+  type: 'test'
+  ...
+# Subtest: live: copia con cuota mantiene todas las pendientes en memoria y ninguna parcialmente en disco; conflicto no copia
+ok 125 - live: copia con cuota mantiene todas las pendientes en memoria y ninguna parcialmente en disco; conflicto no copia
+  ---
+  duration_ms: 159.64375
+  type: 'test'
+  ...
+# Subtest: live: deshacer eliminación recupera series y orden exactos sin rebobinar reloj ni revisiones
+ok 126 - live: deshacer eliminación recupera series y orden exactos sin rebobinar reloj ni revisiones
+  ---
+  duration_ms: 62.1175
+  type: 'test'
+  ...
+# Subtest: live: solo última eliminación se deshace; edición, recarga y conflicto no se sobreescriben
+ok 127 - live: solo última eliminación se deshace; edición, recarga y conflicto no se sobreescriben
+  ---
+  duration_ms: 83.613375
+  type: 'test'
+  ...
+# Subtest: live: cuota mantiene recuperación completa en memoria y disco original sin duplicar sesiones
+ok 128 - live: cuota mantiene recuperación completa en memoria y disco original sin duplicar sesiones
+  ---
+  duration_ms: 68.465583
+  type: 'test'
+  ...
+# Subtest: live: corrige sesión larga pausada sin cambiar series, fecha, inicio ni descanso y permite finalizar
+ok 129 - live: corrige sesión larga pausada sin cambiar series, fecha, inicio ni descanso y permite finalizar
+  ---
+  duration_ms: 110.73725
+  type: 'test'
+  ...
+# Subtest: live: duración rechaza estado en marcha, valores fuera de rango y conflicto; cuota conserva corrección completa en memoria
+ok 130 - live: duración rechaza estado en marcha, valores fuera de rango y conflicto; cuota conserva corrección completa en memoria
+  ---
+  duration_ms: 135.882833
+  type: 'test'
+  ...
+# Subtest: live: sustitución limpia carga, esfuerzo y notas y deshacer recupera todos los valores originales
+ok 131 - live: sustitución limpia carga, esfuerzo y notas y deshacer recupera todos los valores originales
+  ---
+  duration_ms: 59.263916
+  type: 'test'
+  ...
+# Subtest: live: recuperación de sustitución caduca con edición, recarga y conflicto; cuota conserva memoria íntegra
+ok 132 - live: recuperación de sustitución caduca con edición, recarga y conflicto; cuota conserva memoria íntegra
+  ---
+  duration_ms: 99.885166
+  type: 'test'
+  ...
+# Subtest: live: recuperar cancelación sobrevive recarga, conserva series y reloj y guarda una sola vez
+ok 133 - live: recuperar cancelación sobrevive recarga, conserva series y reloj y guarda una sola vez
+  ---
+  duration_ms: 53.82025
+  type: 'test'
+  ...
+# Subtest: live: recuperar preparada no inicia; conflictos y cuota mantienen copias recuperables
+ok 134 - live: recuperar preparada no inicia; conflictos y cuota mantienen copias recuperables
+  ---
+  duration_ms: 126.553125
+  type: 'test'
+  ...
+# Subtest: live: reintento conserva cambios solo en memoria y guarda sin alterar series, reloj o historial
+ok 135 - live: reintento conserva cambios solo en memoria y guarda sin alterar series, reloj o historial
+  ---
+  duration_ms: 39.637416
+  type: 'test'
+  ...
+# Subtest: live: reintento obsoleto no sobrescribe otra edición y conserva el borrador exportable
+ok 136 - live: reintento obsoleto no sobrescribe otra edición y conserva el borrador exportable
+  ---
+  duration_ms: 30.14525
+  type: 'test'
+  ...
+# Subtest: live: preparación, cancelación y cierre pendientes pueden persistir sin volver a archivar
+ok 137 - live: preparación, cancelación y cierre pendientes pueden persistir sin volver a archivar
+  ---
+  duration_ms: 28.185583
+  type: 'test'
+  ...
+# Subtest: live: fallar al reintentar no consume deshacer; guardado exitoso lo cierra
+ok 138 - live: fallar al reintentar no consume deshacer; guardado exitoso lo cierra
+  ---
+  duration_ms: 29.982
+  type: 'test'
+  ...
+# Subtest: cada modalidad tiene gráfica y récords propios sin duplicar kg ni contaminarse con otros lados
+ok 139 - cada modalidad tiene gráfica y récords propios sin duplicar kg ni contaminarse con otros lados
+  ---
+  duration_ms: 8.169
+  type: 'test'
+  ...
+# Subtest: base anterior al período es independiente por modalidad; una bajada o empate no crea récord
+ok 140 - base anterior al período es independiente por modalidad; una bajada o empate no crea récord
+  ---
+  duration_ms: 0.620625
+  type: 'test'
+  ...
+# Subtest: datos agregados anteriores participan solo sin lado; cero kg, calentamientos y tiempo no crean récords de carga
+ok 141 - datos agregados anteriores participan solo sin lado; cero kg, calentamientos y tiempo no crean récords de carga
+  ---
+  duration_ms: 0.211375
+  type: 'test'
+  ...
+# Subtest: totales, volumen y actividad no cambian con el selector; filtrar no escribe ni migra datos
+ok 142 - totales, volumen y actividad no cambian con el selector; filtrar no escribe ni migra datos
+  ---
+  duration_ms: 0.992375
+  type: 'test'
+  ...
+# Subtest: editar, cambiar modalidad y deshacer recalculan curvas y marcas sin caché; el mismo día produce una máxima
+ok 143 - editar, cambiar modalidad y deshacer recalculan curvas y marcas sin caché; el mismo día produce una máxima
+  ---
+  duration_ms: 0.513334
+  type: 'test'
+  ...
+# Subtest: vacío y períodos 7/30/90/todo conservan límites civiles y excluyen fechas futuras
+ok 144 - vacío y períodos 7/30/90/todo conservan límites civiles y excluyen fechas futuras
+  ---
+  duration_ms: 12.109208
+  type: 'test'
+  ...
+# Subtest: fuentes locales íntegras con licencias y cobertura original, sin importación remota
+ok 145 - fuentes locales íntegras con licencias y cobertura original, sin importación remota
+  ---
+  duration_ms: 33.800292
+  type: 'test'
+  ...
+# Subtest: build rechaza binarios alterados, rutas ajenas y licencias ausentes
+ok 146 - build rechaza binarios alterados, rutas ajenas y licencias ausentes
+  ---
+  duration_ms: 68.855833
+  type: 'test'
+  ...
+# Subtest: mapa frontal y posterior cubren los siete grupos con regiones únicas por vista
+ok 147 - mapa frontal y posterior cubren los siete grupos con regiones únicas por vista
+  ---
+  duration_ms: 0.57275
+  type: 'test'
+  ...
+# Subtest: modelos originales mantienen grupos, límites y coordenadas finitas sin cambiar el neutro
+ok 148 - modelos originales mantienen grupos, límites y coordenadas finitas sin cambiar el neutro
+  ---
+  duration_ms: 6.83275
+  type: 'test'
+  ...
+# Subtest: offline worker caches only known static files with integrity and serves root navigation offline
+ok 149 - offline worker caches only known static files with integrity and serves root navigation offline
+  ---
+  duration_ms: 18.900334
+  type: 'test'
+  ...
+# Subtest: failed offline install removes its partial cache and preserves preceding releases
+ok 150 - failed offline install removes its partial cache and preserves preceding releases
+  ---
+  duration_ms: 3.974375
+  type: 'test'
+  ...
+# Subtest: offline cache eviction is detected and repair does not claim readiness prematurely
+ok 151 - offline cache eviction is detected and repair does not claim readiness prematurely
+  ---
+  duration_ms: 6.457958
+  type: 'test'
+  ...
+# Subtest: worker updates require explicit message and a single client; cleanup is limited to own releases
+ok 152 - worker updates require explicit message and a single client; cleanup is limited to own releases
+  ---
+  duration_ms: 1.554125
+  type: 'test'
+  ...
+# Subtest: maintenance guard blocks active, unreadable and unknown drafts, allowing only absent or terminal data
+ok 153 - maintenance guard blocks active, unreadable and unknown drafts, allowing only absent or terminal data
+  ---
+  duration_ms: 98.456208
+  type: 'test'
+  ...
+# Offline: 26 recursos, 141164 bytes, versión 660d7bc277a09a11
+# Offline: 26 recursos, 141164 bytes, versión 660d7bc277a09a11
+# Offline: 26 recursos, 141164 bytes, versión fbe9cd686e9a7da5
+# Offline: 26 recursos, 141167 bytes, versión 5f54591f5b9dbefe
+# Subtest: offline build follows static dependencies, excludes PDF and detects changes deterministically
+ok 154 - offline build follows static dependencies, excludes PDF and detects changes deterministically
+  ---
+  duration_ms: 123.002042
+  type: 'test'
+  ...
+# Subtest: maintenance guard protects memory-only changes even without a disk draft; resolving them restores existing rules
+ok 155 - maintenance guard protects memory-only changes even without a disk draft; resolving them restores existing rules
+  ---
+  duration_ms: 29.671583
+  type: 'test'
+  ...
+# Subtest: reintento favorites: cuota conserva memoria; éxito persiste y repetición no escribe
+ok 156 - reintento favorites: cuota conserva memoria; éxito persiste y repetición no escribe
+  ---
+  duration_ms: 100.589458
+  type: 'test'
+  ...
+# Subtest: reintento routines: cuota conserva memoria; éxito persiste y repetición no escribe
+ok 157 - reintento routines: cuota conserva memoria; éxito persiste y repetición no escribe
+  ---
+  duration_ms: 182.700459
+  type: 'test'
+  ...
+# Subtest: reintento training: cuota conserva memoria; éxito persiste y repetición no escribe
+ok 158 - reintento training: cuota conserva memoria; éxito persiste y repetición no escribe
+  ---
+  duration_ms: 103.958292
+  type: 'test'
+  ...
+# Subtest: colecciones pendientes se reintentan por separado, sin duplicar historial ni declarar guardado conjunto
+ok 159 - colecciones pendientes se reintentan por separado, sin duplicar historial ni declarar guardado conjunto
+  ---
+  duration_ms: 129.79775
+  type: 'test'
+  ...
+# Subtest: propiedad y conflicto se comprueban antes de escribir, conservando el borrador de cada colección
+ok 160 - propiedad y conflicto se comprueban antes de escribir, conservando el borrador de cada colección
+  ---
+  duration_ms: 85.94
+  type: 'test'
+  ...
+# Subtest: corrupción o borrado externo impiden reanimar una colección desde memoria obsoleta
+ok 161 - corrupción o borrado externo impiden reanimar una colección desde memoria obsoleta
+  ---
+  duration_ms: 115.845459
+  type: 'test'
+  ...
+# Subtest: aceptar restauración confirmada limpia pendiente y conserva formatos sin serializar indicadores
+ok 162 - aceptar restauración confirmada limpia pendiente y conserva formatos sin serializar indicadores
+  ---
+  duration_ms: 92.984958
+  type: 'test'
+  ...
+# Subtest: salida consulta el estado vigente, advierte solo ante pendientes y permite retirar el control
+ok 163 - salida consulta el estado vigente, advierte solo ante pendientes y permite retirar el control
+  ---
+  duration_ms: 0.363
+  type: 'test'
+  ...
+# Subtest: períodos de 7/30/90 días son inclusivos y las comparaciones no se solapan
+ok 164 - períodos de 7/30/90 días son inclusivos y las comparaciones no se solapan
+  ---
+  duration_ms: 15.71475
+  type: 'test'
+  ...
+# Subtest: series, repeticiones, carga introducida y grupos musculares no duplican datos
+ok 165 - series, repeticiones, carga introducida y grupos musculares no duplican datos
+  ---
+  duration_ms: 1.159
+  type: 'test'
+  ...
+# Subtest: récords tienen contexto anterior, consolidan el máximo diario y no cuentan empates
+ok 166 - récords tienen contexto anterior, consolidan el máximo diario y no cuentan empates
+  ---
+  duration_ms: 7.306209
+  type: 'test'
+  ...
+# Subtest: corregir y deshacer recalculan volumen, distribución y récords sin mutar las sesiones
+ok 167 - corregir y deshacer recalculan volumen, distribución y récords sin mutar las sesiones
+  ---
+  duration_ms: 0.908375
+  type: 'test'
+  ...
+# Subtest: datos vacíos e incompletos no inventan entrenamientos ni porcentajes de crecimiento
+ok 168 - datos vacíos e incompletos no inventan entrenamientos ni porcentajes de crecimiento
+  ---
+  duration_ms: 0.320042
+  type: 'test'
+  ...
+# Subtest: año bisiesto, cambio de año y rachas usan fechas civiles distintas de sesiones múltiples
+ok 169 - año bisiesto, cambio de año y rachas usan fechas civiles distintas de sesiones múltiples
+  ---
+  duration_ms: 0.3365
+  type: 'test'
+  ...
+# Subtest: todo el historial conserva agregados y limita solo el calendario a 365 días
+ok 170 - todo el historial conserva agregados y limita solo el calendario a 365 días
+  ---
+  duration_ms: 0.373959
+  type: 'test'
+  ...
+# Subtest: fechas mínimas válidas y cargas muy pequeñas no producen fechas ficticias ni ceros inventados
+ok 171 - fechas mínimas válidas y cargas muy pequeñas no producen fechas ficticias ni ceros inventados
+  ---
+  duration_ms: 0.117792
+  type: 'test'
+  ...
+# Subtest: las zonas horarias y DST no cambian filtros, semanas ni días de calendario
+ok 172 - las zonas horarias y DST no cambian filtros, semanas ni días de calendario
+  ---
+  duration_ms: 2073.351292
+  type: 'test'
+  ...
+# Subtest: series variables suman repeticiones y volumen reales; calentamiento no produce récords
+ok 173 - series variables suman repeticiones y volumen reales; calentamiento no produce récords
+  ---
+  duration_ms: 1.066125
+  type: 'test'
+  ...
+# Subtest: desglose corrupto se excluye sin inventar valores agregados
+ok 174 - desglose corrupto se excluye sin inventar valores agregados
+  ---
+  duration_ms: 0.223667
+  type: 'test'
+  ...
+# Subtest: solo calentamientos aportan actividad sin inventar puntos de carga efectiva cero
+ok 175 - solo calentamientos aportan actividad sin inventar puntos de carga efectiva cero
+  ---
+  duration_ms: 0.153458
+  type: 'test'
+  ...
+# Subtest: provider reader preserves UTF-8 across chunks and accepts exact byte limit
+ok 176 - provider reader preserves UTF-8 across chunks and accepts exact byte limit
+  ---
+  duration_ms: 16.064542
+  type: 'test'
+  ...
+# Subtest: missing or misleading length cannot bypass byte cap, including multibyte text
+ok 177 - missing or misleading length cannot bypass byte cap, including multibyte text
+  ---
+  duration_ms: 0.707459
+  type: 'test'
+  ...
+# Subtest: oversized declared length cancels without reading the body
+ok 178 - oversized declared length cancels without reading the body
+  ---
+  duration_ms: 0.11
+  type: 'test'
+  ...
+# Subtest: abort interrupts a pending read even if producer never settles cancellation
+ok 179 - abort interrupts a pending read even if producer never settles cancellation
+  ---
+  duration_ms: 0.134084
+  type: 'test'
+  ...
+# Subtest: already aborted signals do not read, and failures/malformed UTF-8 never return partial text
+ok 180 - already aborted signals do not read, and failures/malformed UTF-8 never return partial text
+  ---
+  duration_ms: 0.7665
+  type: 'test'
+  ...
+# Subtest: selecciona tres sesiones anteriores, ordena sin mutar y excluye el mismo día
+ok 181 - selecciona tres sesiones anteriores, ordena sin mutar y excluye el mismo día
+  ---
+  duration_ms: 9.921958
+  type: 'test'
+  ...
+# Subtest: resuelve empates por orden de registro, conserva cero y fracciones y refleja correcciones
+ok 182 - resuelve empates por orden de registro, conserva cero y fracciones y refleja correcciones
+  ---
+  duration_ms: 0.438125
+  type: 'test'
+  ...
+# Subtest: tolera historial vacío, fechas inválidas, sesiones corruptas y ejercicios ausentes
+ok 183 - tolera historial vacío, fechas inválidas, sesiones corruptas y ejercicios ausentes
+  ---
+  duration_ms: 0.218417
+  type: 'test'
+  ...
+# Subtest: fechas civiles respetan febrero bisiesto y cambio de año
+ok 184 - fechas civiles respetan febrero bisiesto y cambio de año
+  ---
+  duration_ms: 0.232208
+  type: 'test'
+  ...
+# Subtest: filtra compatibilidad antes de limitar tres referencias y conserva el orden de fechas civiles
+ok 185 - filtra compatibilidad antes de limitar tres referencias y conserva el orden de fechas civiles
+  ---
+  duration_ms: 0.176083
+  type: 'test'
+  ...
+# Subtest: originales incluyen Live y journal ilegibles exactamente, sin parsear ni normalizar
+ok 186 - originales incluyen Live y journal ilegibles exactamente, sin parsear ni normalizar
+  ---
+  duration_ms: 6.318041
+  type: 'test'
+  ...
+# Subtest: ausencia es null explícito y solo se consultan las cinco claves documentadas
+ok 187 - ausencia es null explícito y solo se consultan las cinco claves documentadas
+  ---
+  duration_ms: 0.312209
+  type: 'test'
+  ...
+# Subtest: lectura bloqueada o cambios durante captura rechazan todo, sin archivo parcial
+ok 188 - lectura bloqueada o cambios durante captura rechazan todo, sin archivo parcial
+  ---
+  duration_ms: 0.16575
+  type: 'test'
+  ...
+# Subtest: gate exige Node 22 y distingue build de release sin saltarse controles compartidos
+ok 189 - gate exige Node 22 y distingue build de release sin saltarse controles compartidos
+  ---
+  duration_ms: 1.121875
+  type: 'test'
+  ...
+# Subtest: un paso fallido detiene la puerta; no ejecuta fases posteriores
+ok 190 - un paso fallido detiene la puerta; no ejecuta fases posteriores
+  ---
+  duration_ms: 0.397
+  type: 'test'
+  ...
+# Subtest: artefactos íntegros tienen huella determinista y detectan archivos agregados
+ok 191 - artefactos íntegros tienen huella determinista y detectan archivos agregados
+  ---
+  duration_ms: 144.102167
+  type: 'test'
+  ...
+# Subtest: archivo ausente o alterado y política offline distinta bloquean la validación
+ok 192 - archivo ausente o alterado y política offline distinta bloquean la validación
+  ---
+  duration_ms: 25.644459
+  type: 'test'
+  ...
+# Subtest: manifiestos incompletos, rutas externas y enlaces simbólicos no se aprueban
+ok 193 - manifiestos incompletos, rutas externas y enlaces simbólicos no se aprueban
+  ---
+  duration_ms: 27.175542
+  type: 'test'
+  ...
+# Subtest: metadatos offline falsos o duplicados no pueden ocultar alteraciones
+ok 194 - metadatos offline falsos o duplicados no pueden ocultar alteraciones
+  ---
+  duration_ms: 7.423167
+  type: 'test'
+  ...
+# Subtest: validación rechaza lados desconocidos, tiempo y lado simultáneos, y ejercicios sin esta modalidad
+ok 195 - validación rechaza lados desconocidos, tiempo y lado simultáneos, y ejercicios sin esta modalidad
+  ---
+  duration_ms: 133.343416
+  type: 'test'
+  ...
+# Subtest: repeticiones y volumen suman solo los lados declarados; historia anterior y cargas no se duplican
+ok 196 - repeticiones y volumen suman solo los lados declarados; historia anterior y cargas no se duplican
+  ---
+  duration_ms: 20.0935
+  type: 'test'
+  ...
+# Subtest: corregir, cancelar sin escritura, deshacer a agregado anterior y recargar preservan cada formato
+ok 197 - corregir, cancelar sin escritura, deshacer a agregado anterior y recargar preservan cada formato
+  ---
+  duration_ms: 116.036583
+  type: 'test'
+  ...
+# Subtest: Live prepara modalidades explícitas, añade/copias/repite y no adivina lados de una serie anterior
+ok 198 - Live prepara modalidades explícitas, añade/copias/repite y no adivina lados de una serie anterior
+  ---
+  duration_ms: 145.890666
+  type: 'test'
+  ...
+# Subtest: rutina conserva modalidad al editar cifras; cambiar o borrar el lado es explícito
+ok 199 - rutina conserva modalidad al editar cifras; cambiar o borrar el lado es explícito
+  ---
+  duration_ms: 52.640333
+  type: 'test'
+  ...
+# Subtest: comparación separa modalidades; Progress y Body conservan series, actividad y volumen real
+ok 200 - comparación separa modalidades; Progress y Body conservan series, actividad y volumen real
+  ---
+  duration_ms: 38.11375
+  type: 'test'
+  ...
+# Subtest: referencias de medidas distintas no se mezclan y cuotas/lectoras no alteran el disco
+ok 201 - referencias de medidas distintas no se mezclan y cuotas/lectoras no alteran el disco
+  ---
+  duration_ms: 124.714541
+  type: 'test'
+  ...
+# Subtest: respaldo integral/partes y firmas conservan modalidades; cuota mantiene borrador sin alterar disco
+ok 202 - respaldo integral/partes y firmas conservan modalidades; cuota mantiene borrador sin alterar disco
+  ---
+  duration_ms: 102.424542
+  type: 'test'
+  ...
+# Subtest: copia pendiente conserva lados y rechaza modalidades mixtas, lectora y cronómetro activo sin cambios
+ok 203 - copia pendiente conserva lados y rechaza modalidades mixtas, lectora y cronómetro activo sin cambios
+  ---
+  duration_ms: 210.324833
+  type: 'test'
+  ...
+# Subtest: deshacer eliminación conserva conteo lateral y segundos; lectora no restaura ni pisa disco
+ok 204 - deshacer eliminación conserva conteo lateral y segundos; lectora no restaura ni pisa disco
+  ---
+  duration_ms: 72.293542
+  type: 'test'
+  ...
+# Subtest: corregir reloj no altera tiempos por serie o lados; bloquea cronómetro pendiente y lectoras
+ok 205 - corregir reloj no altera tiempos por serie o lados; bloquea cronómetro pendiente y lectoras
+  ---
+  duration_ms: 146.229542
+  type: 'test'
+  ...
+# Subtest: sustitución temporal o unilateral prepara valores explícitos y deshacer recupera medidas sin conversiones
+ok 206 - sustitución temporal o unilateral prepara valores explícitos y deshacer recupera medidas sin conversiones
+  ---
+  duration_ms: 107.867166
+  type: 'test'
+  ...
+# Subtest: resource budget counts static imports and rejects oversized images
+ok 207 - resource budget counts static imports and rejects oversized images
+  ---
+  duration_ms: 359.04225
+  type: 'test'
+  ...
+# Subtest: review kit escapes catalogue text and spreadsheet formulas
+ok 208 - review kit escapes catalogue text and spreadsheet formulas
+  ---
+  duration_ms: 0.506333
+  type: 'test'
+  ...
+# Subtest: review kit covers real catalogue, blank human gates and detects edited artifacts or sources
+ok 209 - review kit covers real catalogue, blank human gates and detects edited artifacts or sources
+  ---
+  duration_ms: 1369.471584
+  type: 'test'
+  ...
+# Subtest: flujo completo, persistencia y aislamiento de copias
+ok 210 - flujo completo, persistencia y aislamiento de copias
+  ---
+  duration_ms: 205.926667
+  type: 'test'
+  ...
+# Subtest: los grupos guardan prescripciones independientes y permiten mover ejercicios existentes
+ok 211 - los grupos guardan prescripciones independientes y permiten mover ejercicios existentes
+  ---
+  duration_ms: 147.805292
+  type: 'test'
+  ...
+# Subtest: validación de nombre, límites e identificadores
+ok 212 - validación de nombre, límites e identificadores
+  ---
+  duration_ms: 45.316875
+  type: 'test'
+  ...
+# Subtest: recupera rutinas válidas sin aceptar datos corruptos
+ok 213 - recupera rutinas válidas sin aceptar datos corruptos
+  ---
+  duration_ms: 316.448125
+  type: 'test'
+  ...
+# Subtest: fallo al guardar conserva las rutinas en memoria y avisa
+ok 214 - fallo al guardar conserva las rutinas en memoria y avisa
+  ---
+  duration_ms: 68.180291
+  type: 'test'
+  ...
+# Subtest: reordenar conserva la prescripción y persiste el orden al recargar
+ok 215 - reordenar conserva la prescripción y persiste el orden al recargar
+  ---
+  duration_ms: 42.774583
+  type: 'test'
+  ...
+# Subtest: límites, rutina vacía e IDs inválidos no cambian los datos guardados
+ok 216 - límites, rutina vacía e IDs inválidos no cambian los datos guardados
+  ---
+  duration_ms: 46.101417
+  type: 'test'
+  ...
+# Subtest: reordenar con almacenamiento bloqueado mantiene la sesión y el aviso
+ok 217 - reordenar con almacenamiento bloqueado mantiene la sesión y el aviso
+  ---
+  duration_ms: 52.179916
+  type: 'test'
+  ...
+# Subtest: duplicación independiente: conserva orden, prescripción y persistencia
+ok 218 - duplicación independiente: conserva orden, prescripción y persistencia
+  ---
+  duration_ms: 30.849791
+  type: 'test'
+  ...
+# Subtest: nombres de copia únicos, límites y rutina vacía
+ok 219 - nombres de copia únicos, límites y rutina vacía
+  ---
+  duration_ms: 108.125625
+  type: 'test'
+  ...
+# Subtest: duplicación con almacenamiento bloqueado conserva la copia y avisa
+ok 220 - duplicación con almacenamiento bloqueado conserva la copia y avisa
+  ---
+  duration_ms: 60.101708
+  type: 'test'
+  ...
+# Subtest: restaurar conserva ID, posición, orden y últimas prescripciones guardadas
+ok 221 - restaurar conserva ID, posición, orden y últimas prescripciones guardadas
+  ---
+  duration_ms: 70.584333
+  type: 'test'
+  ...
+# Subtest: restaurar no duplica IDs ni acepta posiciones o datos inválidos
+ok 222 - restaurar no duplica IDs ni acepta posiciones o datos inválidos
+  ---
+  duration_ms: 51.134875
+  type: 'test'
+  ...
+# Subtest: restaurar con almacenamiento bloqueado conserva la recuperación en memoria
+ok 223 - restaurar con almacenamiento bloqueado conserva la recuperación en memoria
+  ---
+  duration_ms: 61.1695
+  type: 'test'
+  ...
+# Subtest: fechas civiles de grupos: persistencia, años bisiestos, día y eliminación
+ok 224 - fechas civiles de grupos: persistencia, años bisiestos, día y eliminación
+  ---
+  duration_ms: 42.369125
+  type: 'test'
+  ...
+# Subtest: fechas dañadas permiten consulta sin perder ejercicios y bloquean sobrescritura; plantillas válidas no heredan citas
+ok 225 - fechas dañadas permiten consulta sin perder ejercicios y bloquean sobrescritura; plantillas válidas no heredan citas
+  ---
+  duration_ms: 68.39975
+  type: 'test'
+  ...
+# Subtest: preview usa exactamente las cabeceras generales preparadas para Vercel y conserva controles de workers
+ok 226 - preview usa exactamente las cabeceras generales preparadas para Vercel y conserva controles de workers
+  ---
+  duration_ms: 0.933167
+  type: 'test'
+  ...
+# Subtest: política restringe JavaScript y conexiones sin activar envío de reportes o permisos de sensores
+ok 227 - política restringe JavaScript y conexiones sin activar envío de reportes o permisos de sensores
+  ---
+  duration_ms: 0.39175
+  type: 'test'
+  ...
+# Subtest: sonido/vibración son opcionales por visita; activar/desactivar no emite un sonido de prueba
+ok 228 - sonido/vibración son opcionales por visita; activar/desactivar no emite un sonido de prueba
+  ---
+  duration_ms: 51.603625
+  type: 'test'
+  ...
+# Subtest: audio bloqueado, no disponible o resume rechazado no rompe el aviso visual del llamador
+ok 229 - audio bloqueado, no disponible o resume rechazado no rompe el aviso visual del llamador
+  ---
+  duration_ms: 70.453167
+  type: 'test'
+  ...
+# Subtest: comparación usa las series reales y B menos A para totales y ejercicios compartidos
+ok 230 - comparación usa las series reales y B menos A para totales y ejercicios compartidos
+  ---
+  duration_ms: 0.76875
+  type: 'test'
+  ...
+# Subtest: ausencia de ejercicio es null y no un cero ficticio, incluso con volumen cero real
+ok 231 - ausencia de ejercicio es null y no un cero ficticio, incluso con volumen cero real
+  ---
+  duration_ms: 0.085291
+  type: 'test'
+  ...
+# Subtest: permite misma fecha sin orden horario, rechaza misma identidad y no muta entradas
+ok 232 - permite misma fecha sin orden horario, rechaza misma identidad y no muta entradas
+  ---
+  duration_ms: 0.136833
+  type: 'test'
+  ...
+# Subtest: corregir y deshacer datos actualiza resultados sin conservar una copia antigua de la comparación
+ok 233 - corregir y deshacer datos actualiza resultados sin conservar una copia antigua de la comparación
+  ---
+  duration_ms: 0.157458
+  type: 'test'
+  ...
+# Subtest: carga máxima registrada incluye calentamientos y agregados sin atribuir un récord efectivo
+ok 234 - carga máxima registrada incluye calentamientos y agregados sin atribuir un récord efectivo
+  ---
+  duration_ms: 0.089834
+  type: 'test'
+  ...
+# Subtest: diario suma el desglose exacto, calentamientos y agregados sin sustituirlos por la carga máxima
+ok 235 - diario suma el desglose exacto, calentamientos y agregados sin sustituirlos por la carga máxima
+  ---
+  duration_ms: 2.742958
+  type: 'test'
+  ...
+# Subtest: diario filtra fechas civiles inclusivas, meses y años sin convertir a instantes UTC
+ok 236 - diario filtra fechas civiles inclusivas, meses y años sin convertir a instantes UTC
+  ---
+  duration_ms: 8.0725
+  type: 'test'
+  ...
+# Subtest: diario busca nombre, ejercicio y región sin distinguir acentos ni mayúsculas
+ok 237 - diario busca nombre, ejercicio y región sin distinguir acentos ni mayúsculas
+  ---
+  duration_ms: 0.22375
+  type: 'test'
+  ...
+# Subtest: diario ordena empates de fecha sin inventar orden horario y no reordena el historial original
+ok 238 - diario ordena empates de fecha sin inventar orden horario y no reordena el historial original
+  ---
+  duration_ms: 0.173417
+  type: 'test'
+  ...
+# Subtest: solo una plancha pendiente y una sesión en curso pueden iniciar un cronómetro
+ok 239 - solo una plancha pendiente y una sesión en curso pueden iniciar un cronómetro
+  ---
+  duration_ms: 471.379667
+  type: 'test'
+  ...
+# Subtest: pausa y continuación acumulan solo los tramos activos; aplicar trunca a segundos y no completa la serie
+ok 240 - pausa y continuación acumulan solo los tramos activos; aplicar trunca a segundos y no completa la serie
+  ---
+  duration_ms: 112.107667
+  type: 'test'
+  ...
+# Subtest: pausa global y recuperación detienen el cronómetro; reanudar sesión no lo arranca automáticamente
+ok 241 - pausa global y recuperación detienen el cronómetro; reanudar sesión no lo arranca automáticamente
+  ---
+  duration_ms: 138.528791
+  type: 'test'
+  ...
+# Subtest: un cronómetro no aplicado bloquea completar, finalizar, quitar o sustituir su serie, sin alterar datos
+ok 242 - un cronómetro no aplicado bloquea completar, finalizar, quitar o sustituir su serie, sin alterar datos
+  ---
+  duration_ms: 130.869666
+  type: 'test'
+  ...
+# Subtest: reiniciar, descartar y cancelar no reemplazan la duración manual ni crean historia
+ok 243 - reiniciar, descartar y cancelar no reemplazan la duración manual ni crean historia
+  ---
+  duration_ms: 141.897
+  type: 'test'
+  ...
+# Subtest: límites, reloj atrasado y recuperación de segundo plano no generan tiempos negativos ni superiores al formato
+ok 244 - límites, reloj atrasado y recuperación de segundo plano no generan tiempos negativos ni superiores al formato
+  ---
+  duration_ms: 94.590333
+  type: 'test'
+  ...
+# Subtest: segundos medidos finalizan y se repiten como duración; el cronómetro no se copia al historial
+ok 245 - segundos medidos finalizan y se repiten como duración; el cronómetro no se copia al historial
+  ---
+  duration_ms: 73.802166
+  type: 'test'
+  ...
+# Subtest: sesiones anteriores sin cronómetro se leen igual y metadatos inválidos conservan el original
+ok 246 - sesiones anteriores sin cronómetro se leen igual y metadatos inválidos conservan el original
+  ---
+  duration_ms: 124.000291
+  type: 'test'
+  ...
+# Subtest: cuota y pérdida de propiedad protegen el disco y conservan el borrador con medición sin publicar
+ok 247 - cuota y pérdida de propiedad protegen el disco y conservan el borrador con medición sin publicar
+  ---
+  duration_ms: 103.600292
+  type: 'test'
+  ...
+# Subtest: rutina: enlazar, actualizar rondas, mover bloque, separar y respaldar sin convertir datos antiguos
+ok 248 - rutina: enlazar, actualizar rondas, mover bloque, separar y respaldar sin convertir datos antiguos
+  ---
+  duration_ms: 302.820791
+  type: 'test'
+  ...
+# Subtest: biserie inválida, grupo distinto y escritura sin propiedad no alteran disco
+ok 249 - biserie inválida, grupo distinto y escritura sin propiedad no alteran disco
+  ---
+  duration_ms: 221.287875
+  type: 'test'
+  ...
+# Subtest: Live exige A1-B1-A2-B2, descansa solo tras ambos y registra series reales por ejercicio
+ok 250 - Live exige A1-B1-A2-B2, descansa solo tras ambos y registra series reales por ejercicio
+  ---
+  duration_ms: 159.425209
+  type: 'test'
+  ...
+# Subtest: Live parcial, recarga y cancelación mantienen pareja sin inventar la serie de B
+ok 251 - Live parcial, recarga y cancelación mantienen pareja sin inventar la serie de B
+  ---
+  duration_ms: 60.787958
+  type: 'test'
+  ...
+# Subtest: eliminar un miembro separa el otro; deshacer restaura ambos y metadata inválida se rechaza
+ok 252 - eliminar un miembro separa el otro; deshacer restaura ambos y metadata inválida se rechaza
+  ---
+  duration_ms: 112.389667
+  type: 'test'
+  ...
+# Subtest: biserie mixta mantiene segundos y cronómetro solo en el turno correcto; cero descanso es válido
+ok 253 - biserie mixta mantiene segundos y cronómetro solo en el turno correcto; cero descanso es válido
+  ---
+  duration_ms: 101.72725
+  type: 'test'
+  ...
+# Subtest: informe técnico proyecta solo campos permitidos, sin contenido ni identificadores privados
+ok 254 - informe técnico proyecta solo campos permitidos, sin contenido ni identificadores privados
+  ---
+  duration_ms: 2.211375
+  type: 'test'
+  ...
+# Subtest: informe no convierte desconocido en guardado ni acepta URLs, rutas o mensajes como versión
+ok 255 - informe no convierte desconocido en guardado ni acepta URLs, rutas o mensajes como versión
+  ---
+  duration_ms: 0.413958
+  type: 'test'
+  ...
+# Subtest: proyección no muta entradas y captura nuevamente estados actuales sin crear fechas o estadísticas
+ok 256 - proyección no muta entradas y captura nuevamente estados actuales sin crear fechas o estadísticas
+  ---
+  duration_ms: 0.193916
+  type: 'test'
+  ...
+# Subtest: duración es explícita, entera y acotada; no admite doble unidad ni ejercicio dinámico
+ok 257 - duración es explícita, entera y acotada; no admite doble unidad ni ejercicio dinámico
+  ---
+  duration_ms: 250.155042
+  type: 'test'
+  ...
+# Subtest: guardar, corregir, deshacer y recargar preserva segundos variables y los agregados anteriores
+ok 258 - guardar, corregir, deshacer y recargar preserva segundos variables y los agregados anteriores
+  ---
+  duration_ms: 140.690625
+  type: 'test'
+  ...
+# Subtest: Live prepara, añade, valida, guarda y repite segundos sin inferirlos de historia antigua
+ok 259 - Live prepara, añade, valida, guarda y repite segundos sin inferirlos de historia antigua
+  ---
+  duration_ms: 104.58875
+  type: 'test'
+  ...
+# Subtest: analítica separa segundos, repeticiones y volumen; no crea PR de carga para isométricos
+ok 260 - analítica separa segundos, repeticiones y volumen; no crea PR de carga para isométricos
+  ---
+  duration_ms: 95.121084
+  type: 'test'
+  ...
+# Subtest: respaldo integral y partes conservan tiempos, planes y registros antiguos sin truncarlos
+ok 261 - respaldo integral y partes conservan tiempos, planes y registros antiguos sin truncarlos
+  ---
+  duration_ms: 111.932417
+  type: 'test'
+  ...
+# Subtest: planes guardan segundos sin transformar los planes antiguos y un fallo de cuota conserva el borrador
+ok 262 - planes guardan segundos sin transformar los planes antiguos y un fallo de cuota conserva el borrador
+  ---
+  duration_ms: 56.509375
+  type: 'test'
+  ...
+# Subtest: comparación no resta repeticiones y segundos de un mismo ejercicio; diario suma solo tiempo explícito
+ok 263 - comparación no resta repeticiones y segundos de un mismo ejercicio; diario suma solo tiempo explícito
+  ---
+  duration_ms: 15.770625
+  type: 'test'
+  ...
+# Subtest: corrección temporal obsoleta y guardado sin cuota no pisan la historia más reciente
+ok 264 - corrección temporal obsoleta y guardado sin cuota no pisan la historia más reciente
+  ---
+  duration_ms: 85.46825
+  type: 'test'
+  ...
+# Subtest: la semana respeta fechas concretas, grupos recurrentes y exclusiones
+ok 265 - la semana respeta fechas concretas, grupos recurrentes y exclusiones
+  ---
+  duration_ms: 8.347667
+  type: 'test'
+  ...
+# Subtest: cambio de año y febrero bisiesto conservan las fechas civiles
+ok 266 - cambio de año y febrero bisiesto conservan las fechas civiles
+  ---
+  duration_ms: 3.108542
+  type: 'test'
+  ...
+# Subtest: metadatos de sesión conservan series, origen, identificador, otras sesiones y copias independientes
+ok 267 - metadatos de sesión conservan series, origen, identificador, otras sesiones y copias independientes
+  ---
+  duration_ms: 301.880542
+  type: 'test'
+  ...
+# Subtest: metadatos inválidos no escriben: fecha imposible/futura, nombre, duración y notas
+ok 268 - metadatos inválidos no escriben: fecha imposible/futura, nombre, duración y notas
+  ---
+  duration_ms: 81.645959
+  type: 'test'
+  ...
+# Subtest: deshacer metadatos rechaza series corregidas después de guardar y respeta otras pestañas
+ok 269 - deshacer metadatos rechaza series corregidas después de guardar y respeta otras pestañas
+  ---
+  duration_ms: 92.545916
+  type: 'test'
+  ...
+# Subtest: metadatos y deshacer funcionan en memoria con aviso ante cuota bloqueada
+ok 270 - metadatos y deshacer funcionan en memoria con aviso ante cuota bloqueada
+  ---
+  duration_ms: 93.274834
+  type: 'test'
+  ...
+# Subtest: metadatos preservan segundos exactos y permiten retirar notas opcionales sin inventar desglose
+ok 271 - metadatos preservan segundos exactos y permiten retirar notas opcionales sin inventar desglose
+  ---
+  duration_ms: 51.324583
+  type: 'test'
+  ...
+# Subtest: perfil optativo y sesiones persisten, validan, se exportan y se importan sin duplicar
+ok 272 - perfil optativo y sesiones persisten, validan, se exportan y se importan sin duplicar
+  ---
+  duration_ms: 42.574084
+  type: 'test'
+  ...
+# Subtest: sesiones rechazan fechas futuras, datos desconocidos y cargas inválidas
+ok 273 - sesiones rechazan fechas futuras, datos desconocidos y cargas inválidas
+  ---
+  duration_ms: 32.066458
+  type: 'test'
+  ...
+# Subtest: fallo de persistencia conserva sesión y avisa
+ok 274 - fallo de persistencia conserva sesión y avisa
+  ---
+  duration_ms: 33.773125
+  type: 'test'
+  ...
+# Subtest: búsqueda conceptual y alternativas respetan equipo y nivel
+ok 275 - búsqueda conceptual y alternativas respetan equipo y nivel
+  ---
+  duration_ms: 67.390084
+  type: 'test'
+  ...
+# Subtest: plan usa IDs reales, respeta tiempo y guarda todo con una operación validada
+ok 276 - plan usa IDs reales, respeta tiempo y guarda todo con una operación validada
+  ---
+  duration_ms: 31.930583
+  type: 'test'
+  ...
+# Subtest: descansos y sustitución se mantienen sin mutar la copia original
+ok 277 - descansos y sustitución se mantienen sin mutar la copia original
+  ---
+  duration_ms: 30.740084
+  type: 'test'
+  ...
+# Subtest: propuestas inventadas se rechazan y progreso vacío no inventa mejoras
+ok 278 - propuestas inventadas se rechazan y progreso vacío no inventa mejoras
+  ---
+  duration_ms: 32.298125
+  type: 'test'
+  ...
+# Subtest: orquestación híbrida recupera el modo local ante respuesta inválida y bloquea solicitudes de lesión
+ok 279 - orquestación híbrida recupera el modo local ante respuesta inválida y bloquea solicitudes de lesión
+  ---
+  duration_ms: 34.154708
+  type: 'test'
+  ...
+# Subtest: plantillas crean copias reutilizables y conservan su contenido
+ok 280 - plantillas crean copias reutilizables y conservan su contenido
+  ---
+  duration_ms: 28.665208
+  type: 'test'
+  ...
+# Subtest: el adaptador híbrido acepta propuestas válidas del proveedor
+ok 281 - el adaptador híbrido acepta propuestas válidas del proveedor
+  ---
+  duration_ms: 28.889459
+  type: 'test'
+  ...
+# Subtest: corregir un registro valida valores, conserva la sesión y persiste sin duplicar
+ok 282 - corregir un registro valida valores, conserva la sesión y persiste sin duplicar
+  ---
+  duration_ms: 68.733083
+  type: 'test'
+  ...
+# Subtest: corrección con almacenamiento bloqueado conserva el cambio en memoria y avisa
+ok 283 - corrección con almacenamiento bloqueado conserva el cambio en memoria y avisa
+  ---
+  duration_ms: 25.177042
+  type: 'test'
+  ...
+# Subtest: series individuales conservan notas y esfuerzo, sobreviven recarga y corrección/deshacer
+ok 284 - series individuales conservan notas y esfuerzo, sobreviven recarga y corrección/deshacer
+  ---
+  duration_ms: 27.854
+  type: 'test'
+  ...
+# Subtest: sesiones con desglose inválido no se degradan a agregados ni modifican el historial
+ok 285 - sesiones con desglose inválido no se degradan a agregados ni modifican el historial
+  ---
+  duration_ms: 29.452583
+  type: 'test'
+  ...
+# Subtest: corrección por serie deriva agregados y conserva metadatos y otros ejercicios sin referencias compartidas
+ok 286 - corrección por serie deriva agregados y conserva metadatos y otros ejercicios sin referencias compartidas
+  ---
+  duration_ms: 28.426584
+  type: 'test'
+  ...
+# Subtest: desglose corregido inválido se rechaza completo y conserva series y almacenamiento
+ok 287 - desglose corregido inválido se rechaza completo y conserva series y almacenamiento
+  ---
+  duration_ms: 25.543708
+  type: 'test'
+  ...
+# Subtest: corrección y deshacer rechazan una instantánea obsoleta sin reemplazar cambios recientes
+ok 288 - corrección y deshacer rechazan una instantánea obsoleta sin reemplazar cambios recientes
+  ---
+  duration_ms: 24.427
+  type: 'test'
+  ...
+# Subtest: otra pestaña puede corregir; el store antiguo no sobrescribe su historial
+ok 289 - otra pestaña puede corregir; el store antiguo no sobrescribe su historial
+  ---
+  duration_ms: 61.645667
+  type: 'test'
+  ...
+# Subtest: correcciones sucesivas con cuota bloqueada conservan el desglose en memoria para respaldarlo
+ok 290 - correcciones sucesivas con cuota bloqueada conservan el desglose en memoria para respaldarlo
+  ---
+  duration_ms: 21.396125
+  type: 'test'
+  ...
+# Subtest: perfil, registro, importación y borrado rechazan pestañas obsoletas sin perder datos ni borradores
+ok 291 - perfil, registro, importación y borrado rechazan pestañas obsoletas sin perder datos ni borradores
+  ---
+  duration_ms: 98.082
+  type: 'test'
+  ...
+# Subtest: cambio remoto tras fallo de cuota conserva el borrador en memoria y el disco remoto
+ok 292 - cambio remoto tras fallo de cuota conserva el borrador en memoria y el disco remoto
+  ---
+  duration_ms: 22.782958
+  type: 'test'
+  ...
+# Subtest: lectura inválida posterior bloquea todas las escrituras incluso el borrado
+ok 293 - lectura inválida posterior bloquea todas las escrituras incluso el borrado
+  ---
+  duration_ms: 23.195084
+  type: 'test'
+  ...
+# Subtest: borrado remoto no permite resucitar perfil ni sesiones desde una pestaña antigua
+ok 294 - borrado remoto no permite resucitar perfil ni sesiones desde una pestaña antigua
+  ---
+  duration_ms: 135.236584
+  type: 'test'
+  ...
+# Subtest: borrado explícito permite limpiar JSON corrupto original pero rechaza cambios posteriores
+ok 295 - borrado explícito permite limpiar JSON corrupto original pero rechaza cambios posteriores
+  ---
+  duration_ms: 24.295958
+  type: 'test'
+  ...
+# Subtest: preparación ya cancelada no llama al proveedor ni devuelve una alternativa local
+ok 296 - preparación ya cancelada no llama al proveedor ni devuelve una alternativa local
+  ---
+  duration_ms: 23.169333
+  type: 'test'
+  ...
+# Subtest: cancelar preparación aborta el transporte y rechaza sin generar fallback
+ok 297 - cancelar preparación aborta el transporte y rechaza sin generar fallback
+  ---
+  duration_ms: 23.111125
+  type: 'test'
+  ...
+# Subtest: respuesta tardía de un transporte que ignora aborto no se convierte en propuesta
+ok 298 - respuesta tardía de un transporte que ignora aborto no se convierte en propuesta
+  ---
+  duration_ms: 22.144125
+  type: 'test'
+  ...
+# Subtest: cancelación durante lectura de JSON también descarta resultado
+ok 299 - cancelación durante lectura de JSON también descarta resultado
+  ---
+  duration_ms: 22.299833
+  type: 'test'
+  ...
+# Subtest: plazo agotado sin cancelación explícita conserva fallback y limpia temporizador
+ok 300 - plazo agotado sin cancelación explícita conserva fallback y limpia temporizador
+  ---
+  duration_ms: 21.35225
+  type: 'test'
+  ...
+# Subtest: visual preference validates explicitly, preserves legacy absence, copies independently and persists without changing history
+ok 301 - visual preference validates explicitly, preserves legacy absence, copies independently and persists without changing history
+  ---
+  duration_ms: 176.585167
+  type: 'test'
+  ...
+# Subtest: visual preference respects ownership and quota while leaving persisted sessions intact
+ok 302 - visual preference respects ownership and quota while leaving persisted sessions intact
+  ---
+  duration_ms: 109.979709
+  type: 'test'
+  ...
+# Subtest: invalid stored visual preference blocks writes instead of replacing history
+ok 303 - invalid stored visual preference blocks writes instead of replacing history
+  ---
+  duration_ms: 30.221125
+  type: 'test'
+  ...
+# Subtest: split backups preserve visual preference only in metadata part and restore all sessions
+ok 304 - split backups preserve visual preference only in metadata part and restore all sessions
+  ---
+  duration_ms: 110.315875
+  type: 'test'
+  ...
+# Subtest: la persistencia falla cerrada antes de inicializar y fuera de propiedad; lectura sigue disponible
+ok 305 - la persistencia falla cerrada antes de inicializar y fuera de propiedad; lectura sigue disponible
+  ---
+  duration_ms: 61.8705
+  type: 'test'
+  ...
+# Subtest: la capacidad solo existe dentro del callback del lock y se revoca sin esperar al desbloqueo
+ok 306 - la capacidad solo existe dentro del callback del lock y se revoca sin esperar al desbloqueo
+  ---
+  duration_ms: 51.164166
+  type: 'test'
+  ...
+# Subtest: espera explícita usa AbortSignal; cancelar o pagehide rechaza concesiones tardías
+ok 307 - espera explícita usa AbortSignal; cancelar o pagehide rechaza concesiones tardías
+  ---
+  duration_ms: 14.061667
+  type: 'test'
+  ...
+# Subtest: API no disponible (unsupported) mantiene consulta sin escritura
+ok 308 - API no disponible (unsupported) mantiene consulta sin escritura
+  ---
+  duration_ms: 17.472875
+  type: 'test'
+  ...
+# Subtest: API no disponible (getter-error) mantiene consulta sin escritura
+ok 309 - API no disponible (getter-error) mantiene consulta sin escritura
+  ---
+  duration_ms: 14.571583
+  type: 'test'
+  ...
+# Subtest: rechazo del gestor después de conceder edición revoca la capacidad
+ok 310 - rechazo del gestor después de conceder edición revoca la capacidad
+  ---
+  duration_ms: 11.283916
+  type: 'test'
+  ...
+# Subtest: pagehide revoca el escritor y pageshow persistido vuelve a comprobar sin reutilizar permisos
+ok 311 - pagehide revoca el escritor y pageshow persistido vuelve a comprobar sin reutilizar permisos
+  ---
+  duration_ms: 7.059584
+  type: 'test'
+  ...
+# Subtest: los stores rechazan mutaciones antes de tocar memoria cuando se revoca la propiedad, incluido Live
+ok 312 - los stores rechazan mutaciones antes de tocar memoria cuando se revoca la propiedad, incluido Live
+  ---
+  duration_ms: 125.599333
+  type: 'test'
+  ...
+# Subtest: el plazo inicial cancela solo una solicitud no concedida; no deja permisos ni bloquea la lectura de Live
+ok 313 - el plazo inicial cancela solo una solicitud no concedida; no deja permisos ni bloquea la lectura de Live
+  ---
+  duration_ms: 43.275083
+  type: 'test'
+  ...
+# Subtest: recuperar Live cancelado no escribe sin propiedad ni sobre un original ilegible
+ok 314 - recuperar Live cancelado no escribe sin propiedad ni sobre un original ilegible
+  ---
+  duration_ms: 59.003541
+  type: 'test'
+  ...
+# Subtest: reintentar Live pendiente exige propiedad sin descartar la copia en memoria
+ok 315 - reintentar Live pendiente exige propiedad sin descartar la copia en memoria
+  ---
+  duration_ms: 48.073083
+  type: 'test'
+  ...
+1..315
+# tests 315
+# suites 0
+# pass 315
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6174.127458
