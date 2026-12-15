@@ -1,5 +1,8 @@
 # R4/R5 — Material preparado, revisiones y operación aún pendientes
 
+> **Decisión vigente de la propietaria — 15 de diciembre:** no se buscará ni contratará un profesional para revisar las fichas; no hay presupuesto definido. R4 queda **descartada como tarea de contratación, sin revisión profesional realizada**: las 140 áreas siguen sin dictamen acreditado. No presentar contenido, anatomía o propuestas como certificados. La propietaria atenderá el soporte inicial; canal, disponibilidad y suplencia siguen pendientes. Esto no autoriza publicación ni beta. R7 permanece como último paso. Los criterios anteriores de revisión profesional se conservan como referencia, no como encargo activo.
+
+
 14 de diciembre de 2026. No hay dictamen profesional, responsable contratado, canal activado, invitaciones ni evidencias personales recogidas. R7, la prueba personal con la propietaria, sigue como último paso de preparación; no se solicita ahora.
 
 ## Fuente única del contenido
@@ -176,7 +179,7 @@ Encargo propuesto para solicitar cotización más adelante, **sin enviar**: “R
 
 | Función | Responsabilidad | Asignación actual |
 | --- | --- | --- |
-| Atención inicial | Leer consultas, responder por canal privado, pedir solo información mínima y clasificar | Pendiente; la propietaria puede asumirla si confirma disponibilidad |
+| Atención inicial | Leer consultas, responder por canal privado, pedir solo información mínima y clasificar | La propietaria confirma que la asumirá; canal/disponibilidad pendientes |
 | Suplencia | Cubrir ausencia con acceso propio autorizado y reglas claras, sin compartir contraseñas | Pendiente |
 | Escalado técnico | Reproducir con datos sintéticos, revisar errores y proponer correcciones en trabajo autorizado | Sin persona/servicio de guardia contratado; este asistente ayuda durante sesiones, no atiende un buzón continuamente |
 | Contenido deportivo | Resolver dudas editoriales dentro del alcance acreditado | Profesional por seleccionar; no presumir que atenderá usuarios |
@@ -185,3 +188,9 @@ Encargo propuesto para solicitar cotización más adelante, **sin enviar**: “R
 Para una beta pequeña puede empezar una persona en atención inicial, con suplencia real o pausando nuevas incorporaciones durante ausencias. Antes de abrirla, confirmar capacidad y quién decide incidentes; no prometer atención 24/7 ni un plazo sin cobertura. Proponer un correo dedicado ya controlado, sin publicar dirección personal ni crear cuentas/servicios sin decisión de la propietaria. Elegir canal, horario y suplencia después de conocer su disponibilidad; aún no probar envíos.
 
 La salida de esta selección es una decisión de personas y alcance aceptados, no otra plantilla cumplimentada automáticamente. R4/R5 continúan abiertos; R7 sigue como último paso.
+
+## Siguiente paso operativo con la decisión actual
+
+Elegir un correo existente bajo control de la propietaria y acordar cuándo podrá revisarlo. Hasta que haya suplente, documentar ausencias y pausar nuevas incorporaciones si no hay cobertura; no simular una persona asignada. No compartir contraseñas ni dar acceso a adjuntos a terceros por defecto. Canal y política solo quedan operativos tras aprobación y prueba de recepción/respuesta con datos sintéticos y autorización de envío.
+
+No se contactará con profesionales ni se solicitarán cotizaciones. Puede continuarse la revisión editorial/técnica de errores concretos, claramente diferenciada de revisión deportiva profesional. No inventar aceptaciones en la matriz ni sustituirlas con IA. Antes de una beta futura, actualizar su alcance para reflejar contenido no acreditado y obtener la decisión correspondiente; no se declara aprobada por esta renuncia. No se cambia ahora código, datos de entrenamiento o textos públicos.

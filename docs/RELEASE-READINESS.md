@@ -1,5 +1,8 @@
 # FitFinder — revisión consolidada de lanzamiento
 
+> **Decisión vigente de la propietaria — 15 de diciembre:** no se buscará ni contratará un profesional para revisar las fichas; no hay presupuesto definido. R4 queda **descartada como tarea de contratación, sin revisión profesional realizada**: las 140 áreas siguen sin dictamen acreditado. No presentar contenido, anatomía o propuestas como certificados. La propietaria atenderá el soporte inicial; canal, disponibilidad y suplencia siguen pendientes. Esto no autoriza publicación ni beta. R7 permanece como último paso. Los criterios anteriores de revisión profesional se conservan como referencia, no como encargo activo.
+
+
 **Corte del 15 de diciembre de 2026, sobre `52ffaf0` (identidad completa en [evidencia](release-readiness/audit-2026-12-15.json)). Sin publicación.** Sustituye el diagnóstico operativo del corte `530c99d`; las evidencias históricas conservan su fecha. [MASTER-ROADMAP](MASTER-ROADMAP.md) gobierna las prioridades, no este informe como otra cola de funcionalidades.
 
 **Dictamen:** el alcance original de exploración, favoritos y rutinas está cubierto. FitFinder es hoy una web de entrenamiento de fuerza en español, con planificación, registro y progreso locales. Tiene más alcance que el encargo original, pero no acredita todavía preparación para beta abierta o venta. Su principal trabajo restante es verificar la entrega real y cerrar contenido/operación/validación humana; no construir otro dashboard.
@@ -175,10 +178,10 @@ Hipótesis diferencial: español claro, organización mes→grupos→series y co
 
 ## Diez próximas acciones y siguiente etapa lista para aprobación
 
-1. **Designar profesional y alcance R4**, sin contratar ni contactar desde esta auditoría; usar las fichas/hoja de entrega existentes.
-2. **Asignar responsable y suplencia R5** y elegir un correo ya controlado; no crear otro sistema de soporte.
+1. Registrar R4 como revisión profesional no realizada y contratación descartada por la propietaria; conservar límites sin atribuir validación deportiva.
+2. **Concretar R5:** la propietaria asume atención inicial; elegir correo controlado, disponibilidad y suplencia o protocolo de ausencia.
 3. Aprobar alcance, acceso y conservación propuestos antes de recoger adjuntos; ensayar canal con mensaje sintético solo con autorización de envío.
-4. Recibir revisión140 áreas, corregir hallazgos y obtener reevaluación versionada. Ingeniería puede resolver correcciones concretas, no firmar por el profesional.
+4. Revisar el alcance de una beta futura teniendo en cuenta que las 140 áreas no tendrán dictamen profesional en el plan actual; corregir errores editoriales concretos sin presentarlos como acreditación. No abrir beta por defecto.
 5. Acordar límitesR6 sin retomar VoiceOver ni pruebas físicas aplazadas; no anunciar accesibilidad integral.
 6. Fijar el candidato de publicación y ejecutar la puerta completaNode 22 de su SHA exacto. No agregar módulos para llenar la espera.
 7. Cuando se autorice publicar: preservar respaldo privado y buildanterior, verificar check/Actions/Node/alias y transiciónoffline/cabeceras con datos sintéticos aislados. Publicación no equivale a invitaciónbeta.
@@ -188,6 +191,6 @@ Hipótesis diferencial: español claro, organización mes→grupos→series y co
 
 El orden de publicación depende de su autorización específica; R7 continúa siendo el último paso personal antes de aprobar beta, nunca requisito para reabrir ahora pruebas ya aplazadas.
 
-**Siguiente etapa recomendada: decisión y asignación R4/R5**, ya preparada en [PROFESSIONAL-HANDOFF](PROFESSIONAL-HANDOFF.md). Entrada: revisor acreditado, responsable/suplencia y canal privado elegido por la propietaria. Salida: dictamen versionado de140 áreas y soporte/política realmente ensayados/aprobados; si se detectan problemas, corrección acotada y reevaluación. No nuevas pantallas, contratación automática ni más documentos duplicados. Se deja lista para aprobación, sin esperar esas decisiones para finalizar esta auditoría.
+**Siguiente etapa vigente: concretar soporte R5 y alcance de contenido no acreditado.** La propietaria ya asume atención inicial. Faltan correo existente, disponibilidad, suplencia o protocolo de ausencia, aprobación de tratamiento de evidencias y prueba privada autorizada del canal. Se descarta buscar revisor/cotizar; R4 no se convierte en revisión completada. No se publica, invita ni inicia R7 por esta decisión.
 
 **Qué puede darse por cerrado:** el alcance funcional original; las entregas acotadas publicadas de agenda,grupos,PDF,Live,historial,Progress/Body y comparación dentro de sus límites documentados; la implementación local de la puertaR1/R2 y la preparación documentalR4/R5. No declarar cerrados el producto comercial, las18áreas ampliadas, contenido acreditado, R3de extremo a extremo, accesibilidad integral o validaciónhumana. “Definitivamente” no elimina mantenimiento, cambios de dependencias o regresiones futuras.

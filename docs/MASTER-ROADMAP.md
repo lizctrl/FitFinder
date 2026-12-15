@@ -1,6 +1,9 @@
 # Roadmap maestro — preparación comercial
 
-> **Auditoría consolidada del 15 de diciembre:** [capacidades, R1–R8, versiones, bloqueadores, preparación por nivel y diez acciones](RELEASE-READINESS.md). Main/producción `817cd52`; corte local `52ffaf0`,36 commits posteriores. Sin nuevas funciones ni publicación. Próxima etapa: decisiones y asignación R4/R5, no más documentación de preparación.
+> **Decisión vigente de la propietaria — 15 de diciembre:** no se buscará ni contratará un profesional para revisar las fichas; no hay presupuesto definido. R4 queda **descartada como tarea de contratación, sin revisión profesional realizada**: las 140 áreas siguen sin dictamen acreditado. No presentar contenido, anatomía o propuestas como certificados. La propietaria atenderá el soporte inicial; canal, disponibilidad y suplencia siguen pendientes. Esto no autoriza publicación ni beta. R7 permanece como último paso. Los criterios anteriores de revisión profesional se conservan como referencia, no como encargo activo.
+
+
+> **Auditoría consolidada del 15 de diciembre:** [capacidades, R1–R8, versiones, bloqueadores, preparación por nivel y diez acciones](RELEASE-READINESS.md). Main/producción `817cd52`; corte local `52ffaf0`,36 commits posteriores. Sin nuevas funciones ni publicación. Próxima etapa vigente: concretar canal/disponibilidad de soporte y alcance sin revisión profesional; ver decisión superior.
 
 > **15 de diciembre — R4/R5:** [hoja de asignación, entrega al profesional, plantilla de incidencias y ejercicio de escritorio sintético](PROFESSIONAL-HANDOFF.md#hoja-operativa-r4r5--preparación-del-15-de-diciembre) preparados. Sin responsable/revisor/canal activados; las 140 áreas siguen pendientes. R7 permanece al final.
 > **Cierre técnico local R1/R2:** [Node 22, puerta consolidada y preparación R3](TECHNICAL-RELEASE-GATE.md). Sin publicación; R3 tiene Node 22.x y check GitHub `validate` bloqueante guardados en Vercel; falta demostrar el ciclo real en un despliegue autorizado; [material R4/R5](PROFESSIONAL-HANDOFF.md) preparado, sin aprobación humana. R7 sigue como último paso de preparación contigo.
