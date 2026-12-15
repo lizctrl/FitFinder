@@ -1,5 +1,8 @@
 # FitFinder — revisión consolidada de lanzamiento
 
+> **Mediciones locales de Live, Progress/Body y PDF:** [24 casos aprobados, método y resultados](TECHNICAL-RELEASE-GATE.md#rendimiento-de-módulos-diferidos--15-de-diciembre). Fuente 10957af; no app modificada. Hallazgo: primera exportación de tres ejercicios procesa 4,75 MB decodificados para un PDF de 92 KB. Próxima mejora técnica propuesta: imágenes adecuadas para PDF con validación de calidad, sin ampliar presupuestos. Correo/suplencia pendientes y R7 al final.
+
+
 > **Seguridad local, 15 de diciembre:** [revisión y evidencia](SECURITY-PRIVACY.md#revisión-local-de-seguridad--15-de-diciembre): redirección de proveedor reproducida con transporte local y bloqueada mediante corrección mínima; 17 pruebas específicas de lógica y 12 de navegador aprobadas. Sin activar IA, publicar o tocar datos personales. No pentest independiente; correo/suplencia pendientes, R7 al final.
 
 

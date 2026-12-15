@@ -144,3 +144,38 @@ El harness abre un servidor solo en `127.0.0.1` y un puerto asignado por el sist
 - El primer intento del harness exportó estado de memoria anterior a la siembra del fixture. Se corrigió el propio ensayo para recargar tras la siembra; no hubo defecto de producto demostrado ni cambio de app. La ejecución final tiene las ocho fases aprobadas por navegador.
 
 No se modifican `src`, `public`, dependencias, esquemas o datos personales. Esta etapa añade únicamente herramienta de QA y evidencia/documentación. No se repitió la puerta completa: su recibo para d8601dc sigue siendo evidencia histórica exacta, no aprobación del nuevo commit de QA/documentos. R3 avanza con un ensayo local adicional y **sigue pendiente de validación del despliegue real autorizado**. Correo y suplencia permanecen pendientes; R7 sigue al final.
+
+## Rendimiento de módulos diferidos — 15 de diciembre
+
+**24 casos aprobados con Node 22.24.0 y Chromium 159.0.8154.6:** los seis casos de carga inicial existentes y 18 casos nuevos (tres escenarios × dos perfiles × tres repeticiones). Los nuevos casos producen 30 mediciones de fases, porque filtro y segunda descarga se miden dentro del mismo test. No son 30 tests independientes.
+
+Fuente medida: `10957af8340e37dc6db8935e5744414f61de3713`, sin cambios de app/build respecto a ese candidato. [Muestras, rangos, versiones y resumen](technical-release/module-performance/report.json) · [log real](technical-release/module-performance/performance.log) · [presupuestos conservados](technical-release/module-performance/resources.log) · [pruebas reutilizables](../performance/modules.spec.ts).
+
+Medianas de tres muestras por celda; bytes decimales de los recursos incrementales de esa fase:
+
+| Flujo | Escritorio | Móvil emulado | Bytes decodificados | Transferencia local observada |
+| --- | --- | --- | --- | --- |
+| Live: apertura, 30 sesiones | 36.6 ms | 36.3 ms | 95,781 | 33,681 |
+| Progress + Body: apertura compartida, 1.000 sesiones almacenadas | 47.9 ms | 58.9 ms | 40,084 | 16,596 |
+| Progress: filtro Todo, 1.000 sesiones | 62.4 ms | 82.6 ms | 0 | 0 |
+| PDF: primera generación, tres ejercicios | 94.3 ms | 94.2 ms | 4,746,841 | 4,483,776 |
+| PDF: repetición en la misma página | 86.6 ms | 89.1 ms | 4,352,157 | 900 |
+
+### Qué se midió y qué no
+
+- Contextos Chromium nuevos por caso, servidor loopback 5193 sin reutilizar servidor, sin CPU o red ralentizada, sin perfil personal. Móvil es viewport/emulación Chromium, no iPhone físico ni WebKit. No equivale a medición de campo o red 4G.
+- Marca de navegador antes de navegación hash/click automatizado; fin al encontrar el DOM esperado y pasar dos frames. Incluye despacho/scroll de automatización y no mide INP, CPU exclusiva o tiempo puro de descarga. Recursos se recogen después de networkidle. No comparar pequeñas diferencias entre perfiles como ventaja real de móvil.
+- “Frío” significa módulo aún no importado en un contexto nuevo, después de cargar catálogo; no cache de SO vacía ni primera visita desde internet. PDF “repetido” es la segunda descarga dentro de la misma página.
+- Progress y Body se importan juntos al entrar en Mi espacio. Sus puntos de disponibilidad se registran por separado en los datos crudos, pero el resumen usa la disponibilidad del conjunto; no sumar tiempos ni atribuir a cada uno el costo total. Apertura usa el período inicial; después se mide el filtro Todo con las 1.000 sesiones.
+- Live se abre con 30 sesiones, sin iniciar entrenamiento. En Progress se comprueba el valor 1.000 y un máximo de 84 celdas de calendario; las colecciones se comparan byte a byte antes/después. El PDF usa Sentadilla, Plancha en segundos y Abducción por lado en un grupo; se verifica cabecera `%PDF-`, descarga y rutina sin cambios.
+- Una primera tanda con reloj simulado no permitía comparar la marca con Resource Timing nativo. Fue descartada, se retiró ese reloj del test nuevo y se repitió con reloj nativo. No se modificó la app para aprobar.
+
+### Hallazgo y próxima optimización recomendada
+
+El PDF final pesa **92.056 bytes**, pero su primera generación solicita el chunk PDF (394.684 bytes decodificados) y tres PNG originales (4.352.157 bytes). Total decodificado 4.746.841 bytes; transferencia medida 4.483.776 bytes con el preview local. La repetición vuelve a procesar las imágenes y registra los mismos4.352.157 bytes decodificados, pero solo 900 bytes transferidos por revalidaciones locales: **no se afirma que se descarguen de nuevo 4,35 MB por red**. Transferencia depende del servidor/cache y no predice Vercel.
+
+El servicio ya reduce las imágenes en canvas a 640 px antes de insertarlas, pero obtiene primero el PNG original. Próxima mejora candidata: usar una variante adecuada para PDF, con comparación de legibilidad/anatomía, contenido/paginación y fallback; o reutilizar imágenes procesadas durante la visita si hay beneficio demostrado. No se implementó ninguna optimización ni se sustituyeron imágenes en esta medición. El beneficio principal esperado está en transferencia/decodificación en conexiones y dispositivos más lentos, no acreditado con estas muestras loopback.
+
+Presupuestos existentes conservados: JS inicial 49.747/50.000 bytes gzip; CSS 21.942/22.000; chunks ≤160.000 bytes gzip. El límite de 1 MB es para **carga inicial**, no para exportar PDF; no se amplió ni se declara infringido por una descarga posterior. Estas mediciones añaden una línea base; no se inventa un umbral nuevo de latencia a partir de tres muestras. Las aserciones comprueban disponibilidad, carga diferida y conservación de datos, no una garantía de rapidez universal.
+
+La configuración de performance existente y `validate:release` descubren el archivo nuevo automáticamente; no hay otro workflow/sistema. No se reejecutaron unidad/E2E completos sin cambio de producto: el recibo completo anterior sigue identificado con 10957af, y el nuevo commit de medición/documentación no hereda su SHA. Antes de publicar, fijar y validar el candidato exacto. Sin publicación, IA externa, datos personales o pruebas físicas. Correo/suplencia pendientes; R7 al final.
