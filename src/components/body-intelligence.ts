@@ -1,5 +1,7 @@
+import { createVisualModelSelector } from './visual-model-selector';
+import { visualModel, VISUAL_MODEL_EVENT } from '../services/visual-model';
 import { equipmentLabel, equipmentSummary, usesEquipment, muscleGroups, equipmentOptions, type Exercise, type MuscleGroup, type Equipment } from '../types/exercise';
-import { bodyOutline, muscleViews, bodyDetails } from '../data/muscle-map';
+import { bodyOutline, muscleViews, bodyDetails, getBodyArtwork } from '../data/muscle-map';
 import { buildBodyAnalytics, type BodySelection, type BodyPeriod } from '../assistant/body-analytics';
 import { localDate } from '../state/training';
 import { routineDateLabel } from '../types/routine';
@@ -53,6 +55,18 @@ export function createBodyIntelligence(container: HTMLElement, catalogue: readon
       region.addEventListener('click', activate); region.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (!event.repeat) activate(); } });
     }); body.append(wrapper); return control;
   });
+  container.querySelector('.body-layout')!.before(createVisualModelSelector('Body Intelligence'));
+  function updateArtwork(): void {
+    const artwork=getBodyArtwork(visualModel());
+    container.querySelectorAll<SVGSVGElement>('.body-drawings svg').forEach((svg,index)=>{
+      const view=index===0?'front':'back';
+      svg.querySelector('.muscle-map-body')!.setAttribute('d',artwork.outline);
+      svg.querySelector('.muscle-map-details')!.setAttribute('d',artwork.details[view]);
+      svg.querySelectorAll('.muscle-region').forEach((region,i)=>region.querySelectorAll('path').forEach(path=>path.setAttribute('d',artwork.views[view][i].path)));
+      svg.dataset.visualModel=visualModel();
+    });
+  }
+  updateArtwork();window.addEventListener(VISUAL_MODEL_EVENT,updateArtwork);
   const groups = muscleGroups.map(value => {
     const control = button('', () => select(value), ''); control.append(node('span', value), node('strong')); control.dataset.group = value;
     container.querySelector('.body-region-list')!.append(control); return control;

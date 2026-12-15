@@ -27,7 +27,7 @@ export function restoreBackup(backup: Backup, favorites: FavoritesStore, routine
     original.groups?.forEach((group, index) => { const to = target.groups?.[index]; if (to) sources.set(`${original.id}/${group.id}`, `${target.id}/${to.id}`); });
   }
   const sessions = backup.training?.sessions.filter(session => !current.sessions.some(existing => existing.id === session.id)).map(session => ({ ...session, ...(session.source !== undefined && { source: session.source === 'manual' || session.source.startsWith('history:') ? session.source : sources.get(session.source) ?? session.source }) })) ?? [];
-  const next = createBackup([...new Set([...favorites.list, ...backup.favorites])], plans, copyTrainingData({ version: 1, preferences: current.preferences ?? backup.training?.preferences ?? null, sessions: [...current.sessions, ...sessions] }));
+  const next = createBackup([...new Set([...favorites.list, ...backup.favorites])], plans, copyTrainingData({ version: 1, ...((current.visualModel??backup.training?.visualModel)!==undefined&&{visualModel:current.visualModel??backup.training?.visualModel}), preferences: current.preferences ?? backup.training?.preferences ?? null, sessions: [...current.sessions, ...sessions] }));
   const favoriteCount = backup.favorites.filter(id => !favorites.has(id)).length;
   const count = backup.training ? previewTrainingImport(current, backup.training).added : 0;
   if (!commitStoredTransaction([

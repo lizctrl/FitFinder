@@ -1,3 +1,4 @@
+import { visualIllustration } from './visual-model';
 import { supersetLabel } from '../types/superset';
 import { setMeasurement } from '../types/training';
 import { jsPDF } from 'jspdf';
@@ -9,6 +10,7 @@ interface PdfRow extends RoutineItem {
   exercise: Exercise;
   image: string;
   imageRatio: number;
+  visualNote?: string;
 }
 
 interface PdfSection {
@@ -114,10 +116,12 @@ function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
         pdf.setFontSize(8);
         pdf.text(row.superset==='first'?`Sin descanso -> ${row.pairLabel}2`:row.superset==='second'?`Tras ambos: ${row.restSeconds??60} s`:`Pausa ${row.restSeconds ?? 60} s`, 22, y + rowHeight - 3);
 
-        const imageWidth = Math.min(61, (rowHeight - 3) * row.imageRatio);
+        const imageWidth = Math.min(61, (rowHeight - 7) * row.imageRatio);
         const imageHeight = imageWidth / row.imageRatio;
         pdf.addImage(row.image, 'JPEG', 99 - imageWidth / 2, center - imageHeight / 2,
           imageWidth, imageHeight, row.exerciseId);
+        pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(ink);
+        pdf.text(row.visualNote??'Femenina - IA sin revisión',99,y+rowHeight-1.5,{align:'center'});
 
         pdf.setFont('helvetica', 'bold');
         pdf.setFontSize(14);
@@ -140,6 +144,7 @@ function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
 }
 
 async function loadIllustration(path: string): Promise<Pick<PdfRow, 'image' | 'imageRatio'>> {
+  path=visualIllustration(path).source;
   // Existing 960px derivatives exceed the final 640px canvas resolution.
   // Only known catalog paths are rewritten; retain the original as a fallback.
   const match = path.match(/^\/images\/anatomia\/([a-z0-9-]+-v1)\.png$/);
@@ -186,7 +191,7 @@ export async function downloadRoutinePdf(routine: Routine, days: readonly string
       if (!exercise) throw new Error('No se encontró un ejercicio de la rutina.');
       const illustration = illustrations.get(exercise.id) ?? loadIllustration(exercise.image);
       illustrations.set(exercise.id, illustration);
-      return { ...item, pairLabel:supersetLabel(items,index)||undefined, exercise, ...await illustration };
+      return { ...item, pairLabel:supersetLabel(items,index)||undefined, exercise, visualNote:visualIllustration(exercise.image).male?'Masculina - piloto IA':visualIllustration(exercise.image).note.includes('pendiente')?'Femenina - alternativa':'Femenina - IA sin revisión', ...await illustration };
     }));
     return { heading, title, rows };
   }));

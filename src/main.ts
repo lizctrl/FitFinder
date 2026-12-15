@@ -1,3 +1,6 @@
+import { configureVisualModel, VISUAL_MODEL_EVENT } from './services/visual-model';
+import { createVisualModelSelector } from './components/visual-model-selector';
+import { movementPatterns } from './data/exercise-metadata';
 import { protectPendingExit } from './services/pending-exit';
 import type { LivePreparation } from './types/live-workout';
 import { createMuscleMap } from './components/muscle-map';
@@ -43,8 +46,8 @@ app.innerHTML = `
       <h1 id="hero-title">Tu siguiente<br><em>movimiento.</em></h1>
       <p>Entrena con intención.<br>Encuentra tu enfoque y hazlo tuyo.</p>
       <div class="hero-actions"><a href="#catalog" class="primary-button">Buscar un ejercicio <i data-lucide="arrow-right" aria-hidden="true"></i></a><a href="#home" class="hero-link">Mi entrenamiento <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
-      <div class="hero-footnote"><span>20</span><p>movimientos<br>ilustrados</p><span class="hero-footnote-divider"></span><span>07</span><p>grupos<br>musculares</p></div></div>
-      <figure class="hero-visual"><div class="hero-image-top"><span>LA FUERZA EMPIEZA AQUÍ</span><span class="hero-index">01 — 20</span></div><picture><img src="/images/brand/training-editorial.webp" alt="" width="1280" height="854" fetchpriority="high" /></picture><figcaption class="hero-image-caption"><span><small>CONOCE EL MOVIMIENTO</small><strong>Sentadilla</strong></span><button type="button" class="hero-exercise-open" aria-label="Ver ejercicio destacado: Sentadilla">Ver ejercicio <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></figcaption></figure>
+      <div class="hero-footnote"><span>${exercises.filter(exercise=>exercise.illustration).length}</span><p>movimientos<br>ilustrados</p><span class="hero-footnote-divider"></span><span>${String(new Set(exercises.map(exercise=>exercise.muscleGroup)).size).padStart(2,'0')}</span><p>grupos<br>musculares</p></div></div>
+      <figure class="hero-visual"><div class="hero-image-top"><span>LA FUERZA EMPIEZA AQUÍ</span><span class="hero-index">01 — ${exercises.length}</span></div><picture><img src="/images/brand/training-editorial.webp" alt="" width="1280" height="854" fetchpriority="high" /></picture><figcaption class="hero-image-caption"><span><small>CONOCE EL MOVIMIENTO</small><strong>Sentadilla</strong></span><button type="button" class="hero-exercise-open" aria-label="Ver ejercicio destacado: Sentadilla">Ver ejercicio <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></figcaption></figure>
     </section>
     <p id="save-warning" class="save-warning" role="status" aria-live="polite" hidden></p>
     <p id="favorite-feedback" class="sr-only" role="status" aria-live="polite"></p>
@@ -77,6 +80,7 @@ createWriteAccessPanel(() => hasPendingData());
 const favorites = createFavorites(exercises.map(exercise => exercise.id));
 const routines = createRoutines(exercises.map(exercise => exercise.id));
 const training = createTraining(exercises.map(exercise => exercise.id));
+configureVisualModel(()=>training.visualModel,value=>training.saveVisualModel(value));
 const viewFromHash = (): string => location.hash === '#live-workout' ? 'live' : location.hash === '#assistant' ? 'assistant' : location.hash === '#backups' ? 'home' : location.hash === '#home' ? 'home' : location.hash === '#routines' ? 'routines' : location.hash === '#favorites' ? 'favorites' : 'exercises';
 let currentView = viewFromHash();
 let detailChanged = false;
@@ -145,6 +149,8 @@ const routineView = { render: (...args: Parameters<NonNullable<typeof loadedRout
   if(loadedRoutines)loadedRoutines.render(...args);else void loadRoutines().then(view=>view.render(...args)).catch(()=>{});
 } };
 
+document.querySelector('.filter-panel')!.before(createVisualModelSelector('Biblioteca'));
+const pattern=document.createElement('select');pattern.id='movement-pattern';pattern.setAttribute('aria-label','Patrón de movimiento');pattern.add(new Option('Todos los patrones',''));for(const value of movementPatterns)pattern.add(new Option(value,value));const patternLabel=document.createElement('label');patternLabel.textContent='Patrón de movimiento';patternLabel.append(pattern);document.querySelector('.filter-selects')!.append(patternLabel);pattern.addEventListener('change',render);
 const search = document.querySelector<HTMLInputElement>('#search')!;
 const muscle = document.querySelector<HTMLSelectElement>('#muscle')!;
 const difficulty = document.querySelector<HTMLSelectElement>('#difficulty')!;
@@ -176,13 +182,14 @@ const openBackup = () => {
 };
 transfer.querySelector('details')!.addEventListener('toggle', openBackup);
 
+document.querySelector('#backups')!.append(createVisualModelSelector('Configuración'));
 const hub = createTrainingHub(document.querySelector<HTMLElement>('#home')!, exercises, training, routines, () => favorites.size, render, {
   detail: (exercise, opener) => detail.open(exercise, opener),
   navigate: (target, group, selectedEquipment, exerciseId) => {
     const apply = () => {
       if (target === 'catalog') {
         selectedMuscles.clear(); selectedMuscles.add(group); muscle.value = group;
-        search.value = difficulty.value = ''; equipment.value = selectedEquipment; render();
+        pattern.value=''; search.value = difficulty.value = ''; equipment.value = selectedEquipment; render();
         document.querySelector<HTMLElement>('#catalog-title')!.focus();
       } else if (target === 'assistant') {
         const request=++assistantRequest;
@@ -297,6 +304,7 @@ function render(): void {
   routineSection.hidden = !inRoutines;
   if (inRoutines) routineView.render();
   const filters: ExerciseFilters = {
+    movementPattern:pattern.value as ExerciseFilters['movementPattern'],
     query: search.value,
     muscleGroup: muscle.value as ExerciseFilters['muscleGroup'],
     difficulty: difficulty.value as ExerciseFilters['difficulty'],
@@ -327,7 +335,7 @@ function render(): void {
   showWarning();
   count.textContent = `${results.length} ${results.length === 1 ? 'ejercicio disponible' : 'ejercicios disponibles'}`;
   empty.hidden = results.length > 0;
-  const activeFilters = [filters.query, selectedMuscles.size > 0, filters.difficulty, filters.equipment].filter(Boolean).length;
+  const activeFilters = [filters.query, selectedMuscles.size > 0, filters.difficulty, filters.equipment, filters.movementPattern].filter(Boolean).length;
   reset.hidden = !activeFilters;
   document.querySelector('#active-filter-count')!.textContent = activeFilters ? `${activeFilters} ${activeFilters === 1 ? 'filtro activo' : 'filtros activos'}` : 'Catálogo completo';
   document.querySelector('#filter-toggle-label')!.textContent = activeFilters ? `Filtros · ${activeFilters}` : 'Filtros';
@@ -336,6 +344,7 @@ function render(): void {
     button.classList.toggle('active', active);
     button.setAttribute('aria-pressed', String(active));
   });
+  window.dispatchEvent(new Event(VISUAL_MODEL_EVENT));
   createIcons({ icons });
 }
 function setHeadingLevel(heading: HTMLHeadingElement, level: 1 | 2 | 3): void {
@@ -389,7 +398,7 @@ function syncView(): void {
 window.addEventListener('hashchange', syncView);
 function clearFilters(): void {
   selectedMuscles.clear();
-  search.value = muscle.value = difficulty.value = equipment.value = '';
+  pattern.value=''; search.value = muscle.value = difficulty.value = equipment.value = '';
   render();
   search.focus();
 }
@@ -418,7 +427,7 @@ reset.addEventListener('click', clearFilters);
 document.querySelector('#empty-reset')!.addEventListener('click', () => {
   if (currentView === 'favorites' && favorites.size === 0) {
     selectedMuscles.clear();
-    search.value = muscle.value = difficulty.value = equipment.value = '';
+    pattern.value=''; search.value = muscle.value = difficulty.value = equipment.value = '';
     location.hash = 'catalog';
   } else clearFilters();
 });

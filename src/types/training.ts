@@ -1,3 +1,5 @@
+import { measurementFor, metadataFor } from '../data/exercise-metadata';
+import type { VisualModel } from './visual-model';
 export type RepSide = 'each' | 'left' | 'right';
 import type { Difficulty, Equipment, MuscleGroup } from './exercise';
 import type { RoutineItem, Weekday } from './routine';
@@ -62,6 +64,7 @@ export interface Session {
 }
 export type SessionDetails = Pick<Session, 'name' | 'date' | 'minutes' | 'notes' | 'durationSeconds'>;
 export interface TrainingData {
+  visualModel?: VisualModel;
   version: 1;
   preferences: Preferences | null;
   sessions: Session[];
@@ -73,7 +76,7 @@ export interface WorkoutProposal {
 }
 
 /** Duration is entered explicitly, never inferred from exercise ID or old reps. */
-export const isTimedExercise = (id: string): boolean => id === 'ex-18' || id === 'ex-20';
+export const isTimedExercise = (id: string): boolean => measurementFor(id) === 'seconds';
 export function validMeasurement(reps: unknown, seconds: unknown): boolean {
   return seconds === undefined ? typeof reps === 'number' && Number.isInteger(reps) && reps >= 1 && reps <= 100
     : reps === 0 && typeof seconds === 'number' && Number.isInteger(seconds) && seconds >= 1 && seconds <= 3600;
@@ -89,7 +92,7 @@ export function validItemMeasurement(item: { exerciseId: string; reps: unknown; 
 export const itemDurationSeconds = (item: SessionItem): number => item.setDetails?.reduce((sum, set) => sum + (set.durationSeconds ?? 0), 0) ?? 0;
 export const setMeasurement = (set: { reps: number; durationSeconds?: number; repSide?: RepSide }): string => set.durationSeconds === undefined ? `${set.reps} rep${set.repSide==='each'?'/lado':set.repSide==='left'?' izq.':set.repSide==='right'?' der.':''}` : `${set.durationSeconds} s`;
 
-export const isUnilateralExercise = (id: string): boolean => ['ex-03','ex-07','ex-11','ex-19'].includes(id);
+export const isUnilateralExercise = (id: string): boolean => metadataFor(id)?.laterality === 'unilateral';
 export const validRepSide = (side: unknown, seconds?: unknown): boolean => side===undefined || (seconds===undefined && ['each','left','right'].includes(side as string));
 export const setRepCount = (set: {reps:number;repSide?:RepSide}): number => set.reps * (set.repSide==='each'?2:1);
 export const itemMeasurementKey = (item: SessionItem): string => item.setDetails ? [...new Set(item.setDetails.map(set=>set.durationSeconds!==undefined?'seconds':set.repSide??'unspecified'))].sort().join('/') : 'unspecified';

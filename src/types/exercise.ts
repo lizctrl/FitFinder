@@ -23,6 +23,7 @@ export interface ExerciseFilters {
   difficulty: Difficulty | '';
   equipment: Equipment | '';
   muscleGroups?: readonly MuscleGroup[];
+  movementPattern?: import('../data/exercise-metadata').MovementPattern | '';
 }
 
 /** Stored legacy value “Barra” remains a barbell; display labels may be clearer. */

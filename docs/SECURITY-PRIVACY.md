@@ -147,3 +147,7 @@ Esta ejecución no vuelve a consultar vulnerabilidades del registro en los tests
 | Contenido/accesibilidad | Sin revisión profesional por decisión de la propietaria y con exclusiones R6 | No sustituir validaciones humanas por estos tests; R7 permanece al final |
 
 Esta revisión no es un pentest independiente ni aprobación legal/comercial. No se usaron VoiceOver ni dispositivos físicos. La siguiente actividad técnica posible es medir módulos diferidos o ensayar cargas sintéticas prolongadas; no hay motivo para habilitar IA o publicar por haber cerrado esta corrección.
+
+### Preferencia visual opcional — Library/Anatomy piloto local
+
+`training.visualModel` es opcional (`neutral|male|female`), no declara sexo/género y no se usa en prescripción o filtros de acceso. Leer legado no escribe; seleccionar usa las guardas de propiedad/frescura/cuota del store existente. Se exporta con perfil/sesiones y respaldo multipartes; la restauración fusionada preserva la elección actual. No se introduce otra key, transacción o servicio remoto. No se envía este campo a un proveedor ni se activa IA externa. Los archivos siguen siendo privados; las versiones antiguas pueden descartar el campo al editar. [Alcance, pruebas y límites](EXERCISE-LIBRARY-PRO.md).

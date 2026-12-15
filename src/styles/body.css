@@ -70,7 +70,7 @@
 .body-links :is(a,button) { min-height: 44px; }
 .body-empty { padding: 20px 0; color: var(--color-secondary); line-height: 1.7; }
 .body-intelligence :is(button,a,input,select,summary):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
-@media(min-width:1100px) { .body-figure { position: sticky; top: 92px; } }
+@media(min-width:1100px) { .body-figure { align-self: start; } }
 .body-intelligence [hidden] { display: none !important; }
 @media(max-width:900px) { .body-intelligence :is(.body-equipment,.body-custom input) { font-size: 16px; } .body-layout { grid-template-columns: minmax(210px,.85fr) minmax(0,1.15fr); gap: 24px; } .body-drawings svg { max-height: 470px; } }
 @media(max-width:650px) { .body-layout { grid-template-columns: minmax(0,1fr); gap: 16px; } .body-heading { margin-bottom: 20px; } .body-figure { padding: 16px 10px 20px; } .body-drawings svg { max-width: 220px; max-height: 430px; } .body-region-list { margin-bottom: 20px; } .body-custom label { flex: 1 1 130px; } .body-modes { gap: 4px 14px; } .body-modes button { flex: 1 1 110px; } }

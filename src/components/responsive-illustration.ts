@@ -1,6 +1,7 @@
+import { visualIllustration, VISUAL_MODEL_EVENT } from '../services/visual-model';
 /** Responsive derivatives of the curated PNG collection; the catalogue retains original paths for fallbacks. */
 export function illustrationSrcSet(source: string): string {
-  const match = source.match(/^\/images\/anatomia\/([a-z0-9-]+-v1)\.png$/);
+  const match = visualIllustration(source).source.match(/^\/images\/anatomia\/([a-z0-9-]+-v1)\.png$/);
   if (!match) return '';
   return [160, 480, 960, 1536].map(width => `/images/anatomia/responsive/${match[1]}-${width}.webp ${width}w`).join(', ');
 }
@@ -21,8 +22,29 @@ export function responsiveIllustration(image: HTMLImageElement, source: string, 
     if (!variant) { variant = document.createElement('source'); picture.prepend(variant); }
     variant.type = 'image/webp'; variant.srcset = srcset; variant.sizes = sizes;
   } else variant?.remove();
+  picture.dataset.originalSource=source;
+  const visual=visualIllustration(source);
+  image.title=visual.note;
+  image.dataset.originalAlt=image.alt;
+  if(visual.male && image.alt)image.alt='Ilustración orientativa masculina del mismo ejercicio; músculos destacados en rojo. Pendiente de revisión profesional.';
   image.decoding = 'async';
   if (image.parentElement !== picture) picture.append(image);
-  image.src = source;
+  image.src = visual.source;
   return picture;
 }
+
+/** Refresh every mounted illustration without replacing forms or losing drafts/focus. */
+export function refreshVisualIllustrations(): void {
+ document.querySelectorAll<HTMLPictureElement>('picture.responsive-illustration').forEach(picture=>{
+  const image=picture.querySelector('img');if(!image)return;
+  const source=picture.dataset.originalSource??image.getAttribute('src')??'';
+  if(!source.startsWith('/images/anatomia/'))return;
+  picture.dataset.originalSource=source;
+  const visual=visualIllustration(source);image.src=visual.source;image.title=visual.note;
+  if(!image.dataset.originalAlt)image.dataset.originalAlt=image.alt;
+  image.alt=visual.male && image.dataset.originalAlt?'Ilustración orientativa masculina del mismo ejercicio; músculos destacados en rojo. Pendiente de revisión profesional.':image.dataset.originalAlt;
+  const variant=picture.querySelector('source');if(variant)variant.srcset=illustrationSrcSet(source);
+  const badge=picture.closest('.card-image')?.querySelector('.image-label');if(badge)badge.textContent=visual.male?'Masculina · piloto IA':visual.note.includes('pendiente')?'Femenina · alternativa':'Femenina · IA';
+ });
+}
+if(typeof window!=='undefined')window.addEventListener(VISUAL_MODEL_EVENT,refreshVisualIllustrations);

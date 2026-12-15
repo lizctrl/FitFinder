@@ -73,3 +73,79 @@ export const bodyDetails: Record<'front' | 'back', string> = {
   front: 'M109 76 L108 85 L99 91 M131 76 L132 85 L141 91 M108 90 L119 107 L132 90 M103 105 Q111 106 118 111 M122 111 Q129 106 137 105 M120 119 V152 M93 122 L113 128 M90 133 L113 137 M94 143 L112 146 M147 122 L127 128 M150 133 L127 137 M146 143 L128 146 M75 105 Q81 105 89 107 M72 112 L83 117 M165 105 Q159 105 151 107 M168 112 L157 117 M64 142 L70 151 M176 142 L170 151 M49 204 L53 199 M191 204 L187 199 M120 162 V234 M120 239 L116 249 M120 239 L124 249 M89 340 Q99 346 108 342 M132 342 Q141 346 151 340 M96 346 L99 350 M144 346 L141 350 M99 425 L99 435 M141 425 L141 435 M92 440 L106 440 M134 440 L148 440',
   back: 'M109 76 L109 85 L103 91 M131 76 L131 85 L137 91 M120 88 V219 M107 105 L114 119 M133 105 L126 119 M100 139 L111 149 M140 139 L129 149 M103 156 L113 164 M137 156 L127 164 M106 177 L113 182 M134 177 L127 182 M100 211 L106 215 M140 211 L134 215 M120 227 V249 M96 237 Q105 234 113 239 M144 237 Q135 234 127 239 M93 256 Q101 260 109 254 M147 256 Q139 260 131 254 M90 342 Q99 346 108 342 M132 342 Q141 346 150 342 M99 416 L99 433 M141 416 L141 433 M94 440 L106 440 M134 440 L146 440',
 };
+
+/** Visual presentation only. Never used to infer sex, ability or training needs. */
+export type AnatomyModel = 'neutral' | 'male' | 'female';
+export interface BodyArtwork {
+  outline: string;
+  views: typeof muscleViews;
+  details: typeof bodyDetails;
+}
+
+/**
+ * Original proportional variants of the shared schematic drawing. Surface regions
+ * keep the same semantic IDs and hit areas. These are illustrative silhouettes,
+ * not clinical anatomy or professionally reviewed representations.
+ */
+function modelPath(path: string, model: AnatomyModel): string {
+  if (model === 'neutral') return path;
+  const widthAt = (y: number): number => {
+    const anchors = model === 'male'
+      ? [[10,1.04],[80,1.04],[115,1.10],[180,1.02],[240,.96],[300,1],[447,1]]
+      : [[10,.98],[80,.98],[115,.94],[180,.90],[240,1.12],[300,1.04],[447,1]];
+    for (let i=1;i<anchors.length;i++) if(y<=anchors[i][0]) {
+      const [a,sa]=anchors[i-1], [b,sb]=anchors[i];
+      return sa+(sb-sa)*Math.max(0,(y-a)/(b-a));
+    }
+    return 1;
+  };
+  // M/L/C/Q use coordinate pairs. H/V landmarks retain their shared center axes.
+  return path.replace(/([MLCQ])([^MLCQZHV]*)/g, (_, command: string, values: string) => {
+    const numbers=values.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+    return command+numbers.map((n,i)=>i%2===0
+      ? String(Math.round((120+(n-120)*widthAt(numbers[i+1]))*100)/100)
+      : String(n)).join(' ');
+  });
+}
+/** Fine surface striations are original decorative landmarks, never hit targets.
+ * Bilateral fibers remain in the same functional regions as the shared map. */
+const surfaceFibers: typeof bodyDetails = {
+  front: [
+    'M74 104 Q78 110 81 117 M71 108 Q73 115 76 121',
+    'M95 122 Q104 126 114 127 M92 127 Q103 132 115 132 M91 133 Q102 138 114 138 M95 140 Q103 145 112 146',
+    'M66 142 Q69 148 67 157 M63 151 Q66 158 62 168 M49 208 L44 222 M52 207 L47 224',
+    'M110 165 L115 165 M110 170 L115 171 M110 184 L115 184 M109 188 L115 189 M110 202 L115 203 M111 219 L115 220',
+    'M96 165 L100 169 M96 176 L100 181 M97 189 L101 194 M99 203 L102 207',
+    'M92 254 Q88 274 93 295 M96 253 Q93 278 96 303 M100 255 Q98 277 99 286',
+    'M111 259 Q111 282 105 305 M112 278 Q110 301 104 320 M111 306 L108 323',
+    'M98 357 Q101 367 99 382 M101 356 Q104 364 102 379 M108 361 L107 382',
+  ].join(' '),
+  back: [
+    'M75 103 Q81 108 85 113 M71 109 Q77 115 81 120',
+    'M108 99 L114 108 M104 106 L113 117 M103 113 L113 125 M105 121 L114 132',
+    'M98 136 L113 150 M98 143 L113 158 M101 155 L113 166 M104 168 L113 176',
+    'M113 190 L116 197 M113 200 L116 207 M111 211 L116 216',
+    'M66 142 L68 156 M63 151 L64 165 M49 208 L44 222 M52 207 L47 224',
+    'M95 235 Q104 229 113 234 M93 243 Q104 236 114 240 M94 251 Q103 245 113 247 M98 256 Q104 252 110 251',
+    'M91 279 Q89 300 93 317 M95 278 Q94 300 95 320 M109 278 Q109 301 104 322',
+    'M97 358 Q94 370 98 381 M101 357 Q105 367 103 380 M109 358 Q110 369 106 383',
+  ].join(' '),
+};
+function bilateralFibers(path: string): string {
+  const opposite=path.replace(/([MLCQ])([^MLCQZHV]*)/g, (_, command: string, values: string) => {
+    const coordinates=values.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+    return command+coordinates.map((value,index)=>index%2===0?240-value:value).join(' ');
+  });
+  return path+' '+opposite;
+}
+const modelArtwork = new Map<AnatomyModel, BodyArtwork>();
+export function getBodyArtwork(model: AnatomyModel = 'neutral'): BodyArtwork {
+  const cached=modelArtwork.get(model); if(cached)return cached;
+  const mapView=(view: 'front' | 'back') => muscleViews[view].map(region=>({...region,path:modelPath(region.path,model)}));
+  const views: typeof muscleViews = {front:mapView('front'),back:mapView('back')};
+  const artwork={outline:modelPath(bodyOutline,model),views,details:{
+    front:modelPath(bodyDetails.front+(model==='neutral'?'':' '+bilateralFibers(surfaceFibers.front)),model),
+    back:modelPath(bodyDetails.back+(model==='neutral'?'':' '+bilateralFibers(surfaceFibers.back)),model),
+  }};
+  modelArtwork.set(model,artwork);return artwork;
+}

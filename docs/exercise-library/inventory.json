@@ -1,0 +1,1530 @@
+{
+  "format": 1,
+  "updatedAt": "2026-12-15",
+  "scope": "Local staged library architecture and two-exercise visual pilot; not professional approval",
+  "sourceHashes": {
+    "catalogue": "d2137229a588e2a5b2566bb3afaa8fc785f9cc3b2c197e9d2d7f01b30d971b69",
+    "metadata": "6b4a765e169f157b8757fdd4af8c986b06908ac04a36dce9a2a38ebf73070c76",
+    "visualResolver": "d8320ff1224dcd0137855d390b27e6add2fa0607ca17e898994f3a05089cc1c1"
+  },
+  "summary": {
+    "exerciseCount": 20,
+    "groups": {
+      "Brazos": 2,
+      "Core": 3,
+      "Espalda": 3,
+      "Glúteos": 3,
+      "Hombros": 2,
+      "Pecho": 3,
+      "Piernas": 4
+    },
+    "primaryEquipment": {
+      "Banda elástica": 1,
+      "Barra": 2,
+      "Barra fija": 1,
+      "Mancuernas": 7,
+      "Máquina": 1,
+      "Peso corporal": 8
+    },
+    "requiredEquipment": {
+      "Banco": 4,
+      "Banda elástica": 1,
+      "Barra": 2,
+      "Barra fija": 1,
+      "Mancuernas": 7,
+      "Máquina": 1,
+      "Peso corporal": 8,
+      "Soportes de seguridad": 1
+    },
+    "femaleIllustrations": 20,
+    "maleIllustrations": 2,
+    "maleVariantsPending": 18,
+    "professionalApprovals": 0
+  },
+  "anatomyModels": [
+    {
+      "model": "neutral",
+      "origin": "original-repository-svg-paths",
+      "source": "src/data/muscle-map.ts",
+      "sourceSha256": "9af22368e16e4bacde1172c0a4b39285cd89de129f4b13de7040fb0c04804877",
+      "geometrySha256": "093f95d5d567b0b401f54fae628fe31b51055d24c03530e7a5c39684359ea43b",
+      "thirdPartyAssets": false,
+      "licenseStatus": "original-project-vector; no external asset license imported",
+      "reviewStatus": "pending",
+      "professionallyValidated": false,
+      "scope": "schematic functional groups; not clinical atlas"
+    },
+    {
+      "model": "male",
+      "origin": "original-repository-svg-paths",
+      "source": "src/data/muscle-map.ts",
+      "sourceSha256": "9af22368e16e4bacde1172c0a4b39285cd89de129f4b13de7040fb0c04804877",
+      "geometrySha256": "374af71d21db1996ac4e5b40973b382b86be24386a436ca007a1e81c25e33486",
+      "thirdPartyAssets": false,
+      "licenseStatus": "original-project-vector; no external asset license imported",
+      "reviewStatus": "pending",
+      "professionallyValidated": false,
+      "scope": "schematic functional groups; not clinical atlas"
+    },
+    {
+      "model": "female",
+      "origin": "original-repository-svg-paths",
+      "source": "src/data/muscle-map.ts",
+      "sourceSha256": "9af22368e16e4bacde1172c0a4b39285cd89de129f4b13de7040fb0c04804877",
+      "geometrySha256": "f30950721dee68a49bf027123f7486da21d4b2278c667016496a80d0a6258af7",
+      "thirdPartyAssets": false,
+      "licenseStatus": "original-project-vector; no external asset license imported",
+      "reviewStatus": "pending",
+      "professionallyValidated": false,
+      "scope": "schematic functional groups; not clinical atlas"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-01",
+      "name": "Sentadilla",
+      "group": "Piernas",
+      "equipment": [
+        "Peso corporal"
+      ],
+      "metadata": {
+        "englishName": "Bodyweight squat",
+        "aliases": [
+          "Squat",
+          "Sentadilla con peso corporal"
+        ],
+        "movementPattern": "Sentadilla",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-01",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-01",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/sentadilla-v1.png",
+            "bytes": 1555648,
+            "sha256": "8322f8af5aad5e50a6416257b52e365b6e44671c99abe90ed368ed235ae38fa9"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/sentadilla-v1-160.webp",
+              "bytes": 2160,
+              "sha256": "834b3b1772e01ffa881b7c096baee499eca74675a6b5cf1e4d5fba12c8997e64"
+            },
+            {
+              "url": "/images/anatomia/responsive/sentadilla-v1-480.webp",
+              "bytes": 10106,
+              "sha256": "b6966aece8976ac294c71bec5f45c61b3822befe88434af50009a77e62639725"
+            },
+            {
+              "url": "/images/anatomia/responsive/sentadilla-v1-960.webp",
+              "bytes": 29796,
+              "sha256": "bd5a3cc6b62953f8533b13dd8df0607daae3a722c601e1b4119ea7f11793d7f9"
+            },
+            {
+              "url": "/images/anatomia/responsive/sentadilla-v1-1536.webp",
+              "bytes": 71130,
+              "sha256": "37b159f574df515c9c396367446a8f0e81729956a1815b4106d8b71c1c06e44f"
+            }
+          ]
+        },
+        {
+          "exerciseId": "ex-01",
+          "model": "male",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/sentadilla-masculina-v1.png",
+            "bytes": 1531071,
+            "sha256": "c2ecfd925392ebacd5b2e1f9614390a57a9803ab4ff4499b9fac2e4da8eafb90"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/sentadilla-masculina-v1-160.webp",
+              "bytes": 1588,
+              "sha256": "18148d81099bc2aa5d187018d7e444c251acade935e8de92ff4d8d5c17298185"
+            },
+            {
+              "url": "/images/anatomia/responsive/sentadilla-masculina-v1-480.webp",
+              "bytes": 6968,
+              "sha256": "903ebf8739c37b3de3d86111a6a1ad8968399f967e69086dc426d025052e9801"
+            },
+            {
+              "url": "/images/anatomia/responsive/sentadilla-masculina-v1-960.webp",
+              "bytes": 19994,
+              "sha256": "cf454e281c42f6a15b1db7903b414580592d6de2db1c6a669791f785ddca1a58"
+            },
+            {
+              "url": "/images/anatomia/responsive/sentadilla-masculina-v1-1536.webp",
+              "bytes": 48908,
+              "sha256": "97e741c9b0317b756a64b390f6e8e3c8580dcdabbcf4cfbb95df5fafa2ddc534"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": []
+    },
+    {
+      "id": "ex-02",
+      "name": "Peso muerto rumano",
+      "group": "Piernas",
+      "equipment": [
+        "Mancuernas"
+      ],
+      "metadata": {
+        "englishName": "Dumbbell Romanian deadlift",
+        "aliases": [
+          "Romanian deadlift",
+          "RDL"
+        ],
+        "movementPattern": "Bisagra de cadera",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-02",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-02",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/peso-muerto-rumano-v1.png",
+            "bytes": 1568721,
+            "sha256": "fcb0052dfdda3448e68271cb479f69965853168426711740a52995e2b047a0e9"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/peso-muerto-rumano-v1-160.webp",
+              "bytes": 2220,
+              "sha256": "7e33ecd716b9066b2ab8d3dc32cb58a14250757b8273f398f9f7741cf61e08fa"
+            },
+            {
+              "url": "/images/anatomia/responsive/peso-muerto-rumano-v1-480.webp",
+              "bytes": 10054,
+              "sha256": "d2ec6e4ce9b01abc6c5d969caae0cc2fc9c1c2a40bc5d4c1cc6705ea3098516a"
+            },
+            {
+              "url": "/images/anatomia/responsive/peso-muerto-rumano-v1-960.webp",
+              "bytes": 29854,
+              "sha256": "67890652fbf1fef7c083d3126c419d3a3ed5c260fcbdb6d28df91b42be546570"
+            },
+            {
+              "url": "/images/anatomia/responsive/peso-muerto-rumano-v1-1536.webp",
+              "bytes": 70136,
+              "sha256": "1019d3255d1a59c80501fb5948787ee770cefec50e523ffd607854d02b08dfe3"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": [
+        "male"
+      ]
+    },
+    {
+      "id": "ex-03",
+      "name": "Zancadas",
+      "group": "Piernas",
+      "equipment": [
+        "Peso corporal"
+      ],
+      "metadata": {
+        "englishName": "Forward lunge",
+        "aliases": [
+          "Lunge",
+          "Estocada"
+        ],
+        "movementPattern": "Zancada",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "unilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-03",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-03",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/zancadas-v1.png",
+            "bytes": 1473207,
+            "sha256": "6816253a867fe4a7a55e24860a3ba0a552a97560d314f61b950e1343bb45ddd8"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/zancadas-v1-160.webp",
+              "bytes": 1924,
+              "sha256": "1ad46cd2d8fd7c67f254e7c83759746806e48166736abe500c51691389f1add4"
+            },
+            {
+              "url": "/images/anatomia/responsive/zancadas-v1-480.webp",
+              "bytes": 8990,
+              "sha256": "f3af672bfbbb03781f34d5595f91bd6fe0693ef506f948372f16b226491c29d0"
+            },
+            {
+              "url": "/images/anatomia/responsive/zancadas-v1-960.webp",
+              "bytes": 24886,
+              "sha256": "625aa202907641f8fc6875dd8c833eb55d1786bbe2a4c3fc32c84b382d79f6c9"
+            },
+            {
+              "url": "/images/anatomia/responsive/zancadas-v1-1536.webp",
+              "bytes": 59068,
+              "sha256": "fa62c91463f932bd110dc646ff9967c56d4566dccf4dada6ddbb2abb5e5eed3c"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": [
+        "male"
+      ]
+    },
+    {
+      "id": "ex-04",
+      "name": "Elevación de talones",
+      "group": "Piernas",
+      "equipment": [
+        "Peso corporal"
+      ],
+      "metadata": {
+        "englishName": "Standing calf raise",
+        "aliases": [
+          "Calf raise",
+          "Elevación de pantorrillas"
+        ],
+        "movementPattern": "Flexión plantar",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-04",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-04",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/elevacion-talones-v1.png",
+            "bytes": 1590282,
+            "sha256": "67e5ce440f857a25b1c64fe4656eda83b8314c1cf83db27c8b96d43c16c9c59f"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/elevacion-talones-v1-160.webp",
+              "bytes": 2394,
+              "sha256": "c9d15faf00b51b504289364b6426f9560e5b0295e730123ef6d2c06e575e1515"
+            },
+            {
+              "url": "/images/anatomia/responsive/elevacion-talones-v1-480.webp",
+              "bytes": 10254,
+              "sha256": "5070840ebeff7a45686e8b060a480138cfa1b0f144196115c8f3d8868c9edd73"
+            },
+            {
+              "url": "/images/anatomia/responsive/elevacion-talones-v1-960.webp",
+              "bytes": 27688,
+              "sha256": "7cb7759e9b532aa91ef6a2fef41e9c9296da2c8c5c8f7e5e981ecae004e00fae"
+            },
+            {
+              "url": "/images/anatomia/responsive/elevacion-talones-v1-1536.webp",
+              "bytes": 69964,
+              "sha256": "7908aea77c7ba29b4f2459f22e552d7bdbb4035f935d2d3fd62207fc4c54b324"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": [
+        "male"
+      ]
+    },
+    {
+      "id": "ex-05",
+      "name": "Puente de glúteos",
+      "group": "Glúteos",
+      "equipment": [
+        "Peso corporal"
+      ],
+      "metadata": {
+        "englishName": "Glute bridge",
+        "aliases": [
+          "Puente de cadera"
+        ],
+        "movementPattern": "Extensión de cadera",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-05",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-05",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/puente-gluteos-v1.png",
+            "bytes": 1346499,
+            "sha256": "b821408c92453b4fdceedc52c7b6fabb955c9228caea7e53a822e68866b87549"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/puente-gluteos-v1-160.webp",
+              "bytes": 1568,
+              "sha256": "4a71e009b7aec360123f6a1bf8375e9015fd36370a7324af4d643879e3f4652b"
+            },
+            {
+              "url": "/images/anatomia/responsive/puente-gluteos-v1-480.webp",
+              "bytes": 6912,
+              "sha256": "416068fa1b31290be47007f54c143ea2c71626fd683ce37ee53df6593ba52cfd"
+            },
+            {
+              "url": "/images/anatomia/responsive/puente-gluteos-v1-960.webp",
+              "bytes": 19392,
+              "sha256": "def2d961dcb1bda450f5b8549a24eb4cedff46dc20e7bdbed37f3376abbf12b9"
+            },
+            {
+              "url": "/images/anatomia/responsive/puente-gluteos-v1-1536.webp",
+              "bytes": 46590,
+              "sha256": "defc70b42166eccff8ca778c161a8ae9b740dfc5ff3a6542b10a4c893453361f"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": [
+        "male"
+      ]
+    },
+    {
+      "id": "ex-06",
+      "name": "Hip thrust",
+      "group": "Glúteos",
+      "equipment": [
+        "Barra",
+        "Banco"
+      ],
+      "metadata": {
+        "englishName": "Barbell hip thrust",
+        "aliases": [
+          "Hip thrust con barra"
+        ],
+        "movementPattern": "Extensión de cadera",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-06",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-06",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/hip-thrust-v1.png",
+            "bytes": 1674216,
+            "sha256": "8e22443d28eb8f8ae3b7638f6501df9634136b27dbe306f41a0f58724cec420b"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/hip-thrust-v1-160.webp",
+              "bytes": 2520,
+              "sha256": "99c3fc2b67feb576cc7549d8e56d063f28597b09c657b860a22625eb8b9c1b9e"
+            },
+            {
+              "url": "/images/anatomia/responsive/hip-thrust-v1-480.webp",
+              "bytes": 11258,
+              "sha256": "0d39ad127e8a404f4e9f110d4c56a609c2365e9f9b1f47e62fcc1597232d313b"
+            },
+            {
+              "url": "/images/anatomia/responsive/hip-thrust-v1-960.webp",
+              "bytes": 33200,
+              "sha256": "0d1b4afc0dccad0e5aad8f815a121896b3bd37756a3e73f93deac2af71d2706e"
+            },
+            {
+              "url": "/images/anatomia/responsive/hip-thrust-v1-1536.webp",
+              "bytes": 87876,
+              "sha256": "47523b2ad072bc6ecd07158e8ba0a8f52dd08de4001d3581394c71a44c281845"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": [
+        "male"
+      ]
+    },
+    {
+      "id": "ex-07",
+      "name": "Abducción de cadera",
+      "group": "Glúteos",
+      "equipment": [
+        "Banda elástica"
+      ],
+      "metadata": {
+        "englishName": "Standing band hip abduction",
+        "aliases": [
+          "Abducción de cadera con banda"
+        ],
+        "movementPattern": "Abducción de cadera",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "unilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-07",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-07",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/abduccion-cadera-v1.png",
+            "bytes": 1543492,
+            "sha256": "f3f31004a868c2b0916cc03bfd01fa14ec97a9466c1c34eb753cb69371f60953"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/abduccion-cadera-v1-160.webp",
+              "bytes": 2166,
+              "sha256": "d19df1cbc5f26c0dd1884398409a27026aee6bed651e450da412721fe9cf85a8"
+            },
+            {
+              "url": "/images/anatomia/responsive/abduccion-cadera-v1-480.webp",
+              "bytes": 9684,
+              "sha256": "6d95075aa8da32a96403cea348398f50e2f4e31114f54e6d3de0272dc6c7f1bd"
+            },
+            {
+              "url": "/images/anatomia/responsive/abduccion-cadera-v1-960.webp",
+              "bytes": 26864,
+              "sha256": "f2f8c0a2ac6459fe52554ee6e7449297befa757af6a8a1bab0f1bdc273e5e8e3"
+            },
+            {
+              "url": "/images/anatomia/responsive/abduccion-cadera-v1-1536.webp",
+              "bytes": 62922,
+              "sha256": "dca019d5f6db10685c108b462da45a2e78010dda67a9bce45fbb68a686096944"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": [
+        "male"
+      ]
+    },
+    {
+      "id": "ex-08",
+      "name": "Flexiones",
+      "group": "Pecho",
+      "equipment": [
+        "Peso corporal"
+      ],
+      "metadata": {
+        "englishName": "Push-up",
+        "aliases": [
+          "Push up",
+          "Lagartija"
+        ],
+        "movementPattern": "Empuje horizontal",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-08",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-08",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/flexiones-v1.png",
+            "bytes": 1455905,
+            "sha256": "3bdea263e11b0a4df6cdcdce8373996775aa85d15f97a70d56c63cace88c1287"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/flexiones-v1-160.webp",
+              "bytes": 1796,
+              "sha256": "a13df1e50713a2cdc937d7d8d2efdf46ce41965dbfcc49b44cbe02a2351d760c"
+            },
+            {
+              "url": "/images/anatomia/responsive/flexiones-v1-480.webp",
+              "bytes": 8792,
+              "sha256": "022dbb82e320539255f127c1e03eb9c147e1d323c090224e99a90e3f44ef5352"
+            },
+            {
+              "url": "/images/anatomia/responsive/flexiones-v1-960.webp",
+              "bytes": 26280,
+              "sha256": "33cc4f626aef39f9dbd3d6aa70a0aed8e0d8312bb8ff474ce792383935894ac9"
+            },
+            {
+              "url": "/images/anatomia/responsive/flexiones-v1-1536.webp",
+              "bytes": 63772,
+              "sha256": "8a15288079c8a26594531373e3917de0790121f11ba5840670aefb85d7246021"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": [
+        "male"
+      ]
+    },
+    {
+      "id": "ex-09",
+      "name": "Press de banca",
+      "group": "Pecho",
+      "equipment": [
+        "Barra",
+        "Banco",
+        "Soportes de seguridad"
+      ],
+      "metadata": {
+        "englishName": "Barbell bench press",
+        "aliases": [
+          "Bench press",
+          "Press de pecho con barra"
+        ],
+        "movementPattern": "Empuje horizontal",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-09",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-09",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/press-banca-v1.png",
+            "bytes": 1732664,
+            "sha256": "567e5af65bbbee968a6e61c2dec34a00e46c8b2de806081e5afb07d8fad083a0"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/press-banca-v1-160.webp",
+              "bytes": 3184,
+              "sha256": "356cae81ac2f044eb1fe2bb759eaefe07e36aabc6045fc60597526e97a90c005"
+            },
+            {
+              "url": "/images/anatomia/responsive/press-banca-v1-480.webp",
+              "bytes": 14112,
+              "sha256": "4dae10450daa54cc42492530c7bfe2a34caadb08bdfe6a51fcd5e9a02e80ebca"
+            },
+            {
+              "url": "/images/anatomia/responsive/press-banca-v1-960.webp",
+              "bytes": 37312,
+              "sha256": "946d0a526513aab5e89643d861ccbfb2248987d2f8d6d5aeaba8f6f5a4cdbb1c"
+            },
+            {
+              "url": "/images/anatomia/responsive/press-banca-v1-1536.webp",
+              "bytes": 91068,
+              "sha256": "814da554668a11a31e32f244e5603813d2675ed094e801f05cb6087f2a5cba55"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": [
+        "male"
+      ]
+    },
+    {
+      "id": "ex-10",
+      "name": "Aperturas con mancuernas",
+      "group": "Pecho",
+      "equipment": [
+        "Mancuernas",
+        "Banco"
+      ],
+      "metadata": {
+        "englishName": "Incline dumbbell fly",
+        "aliases": [
+          "Dumbbell fly",
+          "Aperturas en banco inclinado"
+        ],
+        "movementPattern": "Aducción horizontal",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-10",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-10",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/aperturas-mancuernas-v1.png",
+            "bytes": 1611092,
+            "sha256": "98856621caca59375caf3fa65466ef14f74546e1b10192a40e017699d753f1df"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/aperturas-mancuernas-v1-160.webp",
+              "bytes": 2792,
+              "sha256": "3dba082189667571e37ddc6a98eb4f8dd8e671456f89ae00b9f24f64f525f6db"
+            },
+            {
+              "url": "/images/anatomia/responsive/aperturas-mancuernas-v1-480.webp",
+              "bytes": 12454,
+              "sha256": "f6edd3c312942c655e9a71d69e050068e3409e76404c2ffbc76707a92d630314"
+            },
+            {
+              "url": "/images/anatomia/responsive/aperturas-mancuernas-v1-960.webp",
+              "bytes": 34048,
+              "sha256": "f38c76e72e6dea69dbde2c302a601621f3607285ecb4e1eb92463d3a203ff500"
+            },
+            {
+              "url": "/images/anatomia/responsive/aperturas-mancuernas-v1-1536.webp",
+              "bytes": 78180,
+              "sha256": "5c733026ebba42c86cb3999c3f35b4998fa274df0268faa57f43bb8710f4b9f0"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": [
+        "male"
+      ]
+    },
+    {
+      "id": "ex-11",
+      "name": "Remo con mancuerna",
+      "group": "Espalda",
+      "equipment": [
+        "Mancuernas",
+        "Banco"
+      ],
+      "metadata": {
+        "englishName": "One-arm dumbbell row",
+        "aliases": [
+          "Dumbbell row",
+          "Remo unilateral"
+        ],
+        "movementPattern": "Tracción horizontal",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "unilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-11",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-11",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/remo-mancuerna-v1.png",
+            "bytes": 1782607,
+            "sha256": "c7badae06cad58f5b27f0ac1cb8063150ff2c943c760b108ec4cd118cd0cb2d2"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/remo-mancuerna-v1-160.webp",
+              "bytes": 3318,
+              "sha256": "b57db47bba0d30c83ad968f37e650b5275ecc2f1e24c836a36cfe063e3c94c4d"
+            },
+            {
+              "url": "/images/anatomia/responsive/remo-mancuerna-v1-480.webp",
+              "bytes": 13750,
+              "sha256": "fb00c0e9ba06858d2ab4abda6edf208ba30cc53d61008fce315f0b855eb878e5"
+            },
+            {
+              "url": "/images/anatomia/responsive/remo-mancuerna-v1-960.webp",
+              "bytes": 36722,
+              "sha256": "dabdb99b43a6b3c6adfc857aa87ed30d1cbb0f3334e8684014d1013188bce07c"
+            },
+            {
+              "url": "/images/anatomia/responsive/remo-mancuerna-v1-1536.webp",
+              "bytes": 95366,
+              "sha256": "0a1fea2fdd7c2a653d76338eda73b86d0c22ede46a0c41d4b311624d1e0ad181"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": [
+        "male"
+      ]
+    },
+    {
+      "id": "ex-12",
+      "name": "Dominadas",
+      "group": "Espalda",
+      "equipment": [
+        "Barra fija"
+      ],
+      "metadata": {
+        "englishName": "Pull-up",
+        "aliases": [
+          "Pull up"
+        ],
+        "movementPattern": "Tracción vertical",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-12",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-12",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/dominadas-v1.png",
+            "bytes": 1630212,
+            "sha256": "72b5d0e42c26e88755df3b724351bd0a8346eca846b311de9b409120153fdc2f"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/dominadas-v1-160.webp",
+              "bytes": 2716,
+              "sha256": "154e432e9765ee6eb13b9d920379fa326f416d32ec937f5cb683e07f7d9309c4"
+            },
+            {
+              "url": "/images/anatomia/responsive/dominadas-v1-480.webp",
+              "bytes": 11534,
+              "sha256": "e9f2a010480688a7876d44fc5bca37c53a16ccf6cf5121a4531fe036ba7d9649"
+            },
+            {
+              "url": "/images/anatomia/responsive/dominadas-v1-960.webp",
+              "bytes": 30722,
+              "sha256": "972ff49aeaddc783b68d32a5f3e7d2f73909b71e7a67b90f838c7b50e5266e92"
+            },
+            {
+              "url": "/images/anatomia/responsive/dominadas-v1-1536.webp",
+              "bytes": 78080,
+              "sha256": "cdbaa5b0a8da7340e3fd29cc90e99d8c679051c257598e76bd22c1363ba83cd1"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": [
+        "male"
+      ]
+    },
+    {
+      "id": "ex-13",
+      "name": "Jalón al pecho",
+      "group": "Espalda",
+      "equipment": [
+        "Máquina"
+      ],
+      "metadata": {
+        "englishName": "Lat pulldown",
+        "aliases": [
+          "Pulldown",
+          "Jalón en polea"
+        ],
+        "movementPattern": "Tracción vertical",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-13",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-13",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/jalon-pecho-v1.png",
+            "bytes": 1780579,
+            "sha256": "171c22a5568b94a6944f0cb07caa332ba786510a739a9bfa43d7c6e21610c243"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/jalon-pecho-v1-160.webp",
+              "bytes": 2924,
+              "sha256": "50752ceedd005d2eb5ae9fa3e185d136cb6e8a914be1afad2da3ffef4ff96f9a"
+            },
+            {
+              "url": "/images/anatomia/responsive/jalon-pecho-v1-480.webp",
+              "bytes": 13004,
+              "sha256": "1e8a9c5e40f5b3a02f37684a5d6e00eee5df249758e1473ffbb1beeaf17b6463"
+            },
+            {
+              "url": "/images/anatomia/responsive/jalon-pecho-v1-960.webp",
+              "bytes": 36306,
+              "sha256": "3ec5d8b5efb2ce373f1d348fa58362c003f84aca87683cb6d39be5b1d212ae81"
+            },
+            {
+              "url": "/images/anatomia/responsive/jalon-pecho-v1-1536.webp",
+              "bytes": 96728,
+              "sha256": "2194b25bdf8f2a2b74cb777f5fe851c02104de5ed42a5bec0a3651d3fcf29fc9"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": [
+        "male"
+      ]
+    },
+    {
+      "id": "ex-14",
+      "name": "Curl de bíceps",
+      "group": "Brazos",
+      "equipment": [
+        "Mancuernas"
+      ],
+      "metadata": {
+        "englishName": "Dumbbell biceps curl",
+        "aliases": [
+          "Biceps curl"
+        ],
+        "movementPattern": "Flexión de codo",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-14",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-14",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/curl-biceps-v1.png",
+            "bytes": 1587052,
+            "sha256": "54522d7bc9b4178b6e86451e4f13554facb5b24fbe78d308c4acc1aa56a30023"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/curl-biceps-v1-160.webp",
+              "bytes": 2200,
+              "sha256": "13d2f3b26587995e54a55b4b94745a4a4430385cfd23799fa7c63234d1811642"
+            },
+            {
+              "url": "/images/anatomia/responsive/curl-biceps-v1-480.webp",
+              "bytes": 10178,
+              "sha256": "bd6390d04256783be4241a5efbb6a4b47fde30205092dbbe553519d89a3dc0ac"
+            },
+            {
+              "url": "/images/anatomia/responsive/curl-biceps-v1-960.webp",
+              "bytes": 28398,
+              "sha256": "b5b47ca723cc7d6248a1821a82e54504740426663e6827c2c580e5b91067a533"
+            },
+            {
+              "url": "/images/anatomia/responsive/curl-biceps-v1-1536.webp",
+              "bytes": 68696,
+              "sha256": "5647703453b01bc919f984e2817dec0038b6f572ee8d4bf1b02ee81208f8b3b5"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": [
+        "male"
+      ]
+    },
+    {
+      "id": "ex-15",
+      "name": "Extensión de tríceps",
+      "group": "Brazos",
+      "equipment": [
+        "Mancuernas"
+      ],
+      "metadata": {
+        "englishName": "Overhead dumbbell triceps extension",
+        "aliases": [
+          "Triceps extension"
+        ],
+        "movementPattern": "Extensión de codo",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-15",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-15",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/extension-triceps-v1.png",
+            "bytes": 1368700,
+            "sha256": "f9e72817921439665c4a2e9d3f61c293045384d59b06ece1c43ce45db6aea276"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/extension-triceps-v1-160.webp",
+              "bytes": 1586,
+              "sha256": "04b17261f98c6c0d653c1005a56f4eeb73a92a38a9adf8771983a4e6d0b4cbf0"
+            },
+            {
+              "url": "/images/anatomia/responsive/extension-triceps-v1-480.webp",
+              "bytes": 6908,
+              "sha256": "ab6a6a9b8bf8b5727a69e8a6c348ac01f9aa722255de4cfc425e0f2dfc591a2a"
+            },
+            {
+              "url": "/images/anatomia/responsive/extension-triceps-v1-960.webp",
+              "bytes": 17946,
+              "sha256": "377e08f06f4d0f9972287dc6c72e77bd9f88aecf3b0de2a816f3f8ff0739f053"
+            },
+            {
+              "url": "/images/anatomia/responsive/extension-triceps-v1-1536.webp",
+              "bytes": 43796,
+              "sha256": "551c0473e60561903368b148aa10cc1c6a0b984425b8a242fdf4d584b5f6a451"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": [
+        "male"
+      ]
+    },
+    {
+      "id": "ex-16",
+      "name": "Press de hombros",
+      "group": "Hombros",
+      "equipment": [
+        "Mancuernas"
+      ],
+      "metadata": {
+        "englishName": "Dumbbell shoulder press",
+        "aliases": [
+          "Shoulder press",
+          "Press militar con mancuernas"
+        ],
+        "movementPattern": "Empuje vertical",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-16",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-16",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/press-hombros-v1.png",
+            "bytes": 1473510,
+            "sha256": "2c0ef5eb9ea83c049c6db37ef8398a82b6e1d48e259fe184db92b48b07332732"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/press-hombros-v1-160.webp",
+              "bytes": 2060,
+              "sha256": "8bfcca4741ea613d5933272eebda61fe89bb9e2de212c0dc346352f18a816089"
+            },
+            {
+              "url": "/images/anatomia/responsive/press-hombros-v1-480.webp",
+              "bytes": 9226,
+              "sha256": "04753615e5992644a8bb6131c8466b3eaebd510a24f2ac8212d691e0d2b9911b"
+            },
+            {
+              "url": "/images/anatomia/responsive/press-hombros-v1-960.webp",
+              "bytes": 24840,
+              "sha256": "57f6ffbca225dabf222b2a170a305efcd9076d01b63974ccb8d92e046244b620"
+            },
+            {
+              "url": "/images/anatomia/responsive/press-hombros-v1-1536.webp",
+              "bytes": 61298,
+              "sha256": "73215de6317019c505031b82447fa22b8f8aeffb15fdf9e0be029bb3ab8fda40"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": [
+        "male"
+      ]
+    },
+    {
+      "id": "ex-17",
+      "name": "Elevaciones laterales",
+      "group": "Hombros",
+      "equipment": [
+        "Mancuernas"
+      ],
+      "metadata": {
+        "englishName": "Dumbbell lateral raise",
+        "aliases": [
+          "Lateral raise"
+        ],
+        "movementPattern": "Abducción de hombro",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-17",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-17",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/elevaciones-laterales-v1.png",
+            "bytes": 1524581,
+            "sha256": "f7fd3b812c9db7e3da2be2ca3b9c748256fa079f2e337467ee0404d740294026"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/elevaciones-laterales-v1-160.webp",
+              "bytes": 2140,
+              "sha256": "d7ff1cb32b05b919fea98d3b7b1c80f675e2b3a91d06b4addd4e6a7f00f91d68"
+            },
+            {
+              "url": "/images/anatomia/responsive/elevaciones-laterales-v1-480.webp",
+              "bytes": 9524,
+              "sha256": "d5827b34800eba9727b35dfebb64220aebd1007eccbc884263173c9ff7a02e71"
+            },
+            {
+              "url": "/images/anatomia/responsive/elevaciones-laterales-v1-960.webp",
+              "bytes": 26926,
+              "sha256": "a3d490a1b67c3136f6e6463a61f475c4f49e7c5af7370d89dadf32a6007527f1"
+            },
+            {
+              "url": "/images/anatomia/responsive/elevaciones-laterales-v1-1536.webp",
+              "bytes": 64404,
+              "sha256": "be19a5849eff2fdeaff2927e8392eb138739a65611db29877a1efc82ffba53e0"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": [
+        "male"
+      ]
+    },
+    {
+      "id": "ex-18",
+      "name": "Plancha",
+      "group": "Core",
+      "equipment": [
+        "Peso corporal"
+      ],
+      "metadata": {
+        "englishName": "Forearm plank",
+        "aliases": [
+          "Plank",
+          "Plancha frontal"
+        ],
+        "movementPattern": "Estabilización",
+        "type": "isometric",
+        "measurement": "seconds",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-18",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-18",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/plancha-v1.png",
+            "bytes": 1253017,
+            "sha256": "76de9472770a661c3bb3e8064e54623fa461418de9732074f81aace48b631884"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/plancha-v1-160.webp",
+              "bytes": 1346,
+              "sha256": "e7f800afa5ebb9af685f7c5768dda58a59c5ec4c7fc93ffdfb30e758edfbdd10"
+            },
+            {
+              "url": "/images/anatomia/responsive/plancha-v1-480.webp",
+              "bytes": 5682,
+              "sha256": "cd83134775901fd1c37c7ac60a16bf6bd07b5fa9f11528edb7a16b841f628f88"
+            },
+            {
+              "url": "/images/anatomia/responsive/plancha-v1-960.webp",
+              "bytes": 15610,
+              "sha256": "f39fa9bec5d2cbd8f18df40c775b8269d226d2a0799431618600f0dae1ef735e"
+            },
+            {
+              "url": "/images/anatomia/responsive/plancha-v1-1536.webp",
+              "bytes": 36836,
+              "sha256": "a367d74412146a1407b925d6a7d52299c65107309250cda2f8de65c4bccffbe8"
+            }
+          ]
+        },
+        {
+          "exerciseId": "ex-18",
+          "model": "male",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/plancha-masculina-v1.png",
+            "bytes": 1300920,
+            "sha256": "dd4fea2e0ad22f77bc4930ba5a180dcc0c7d7f5b68aaebbc2fbda7d99b949902"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/plancha-masculina-v1-160.webp",
+              "bytes": 1060,
+              "sha256": "fde1f6a1707b92e992acb4a2e7e2d3528e0f1ab110cb54e95145a06c740b8366"
+            },
+            {
+              "url": "/images/anatomia/responsive/plancha-masculina-v1-480.webp",
+              "bytes": 4918,
+              "sha256": "230e16bb456a992688f502e6bb7e9a9970657a5002fc83e8d512773ae5f20546"
+            },
+            {
+              "url": "/images/anatomia/responsive/plancha-masculina-v1-960.webp",
+              "bytes": 14140,
+              "sha256": "d60dca45f367764013113d9d118cc84c80fba203dfda2fc23c04f10004db1c6e"
+            },
+            {
+              "url": "/images/anatomia/responsive/plancha-masculina-v1-1536.webp",
+              "bytes": 33568,
+              "sha256": "3a180e47eb07ee354bef1f1e8c94e096eb377a43f0757d7bc8fc0acc27d53b16"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": []
+    },
+    {
+      "id": "ex-19",
+      "name": "Dead bug",
+      "group": "Core",
+      "equipment": [
+        "Peso corporal"
+      ],
+      "metadata": {
+        "englishName": "Dead bug",
+        "aliases": [
+          "Bicho muerto"
+        ],
+        "movementPattern": "Estabilización",
+        "type": "strength",
+        "measurement": "repetitions",
+        "laterality": "unilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-19",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-19",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/dead-bug-v1.png",
+            "bytes": 1287823,
+            "sha256": "3d33dd796a9a13548931b57953107c2f9a309db1e2d597761007492b045579c5"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/dead-bug-v1-160.webp",
+              "bytes": 1452,
+              "sha256": "ad2bbe5be90ce8e3f1d7dfe0d9e53ab4b7cca9b137d2369115a7f15ac9c52407"
+            },
+            {
+              "url": "/images/anatomia/responsive/dead-bug-v1-480.webp",
+              "bytes": 6336,
+              "sha256": "bf424115e47eaad6448193b3da632146c3a5575309ea8755ffe26faf263e2943"
+            },
+            {
+              "url": "/images/anatomia/responsive/dead-bug-v1-960.webp",
+              "bytes": 17352,
+              "sha256": "34b67e67e680dc4342414179348072297bf36f3d2c93b60cc188f6ee95096987"
+            },
+            {
+              "url": "/images/anatomia/responsive/dead-bug-v1-1536.webp",
+              "bytes": 40658,
+              "sha256": "630d7ace4676687e71fd3bc1612c9baa09bf5aff250008cf06e496a73b4286e8"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": [
+        "male"
+      ]
+    },
+    {
+      "id": "ex-20",
+      "name": "Plancha lateral",
+      "group": "Core",
+      "equipment": [
+        "Peso corporal"
+      ],
+      "metadata": {
+        "englishName": "Side plank",
+        "aliases": [
+          "Plancha de costado"
+        ],
+        "movementPattern": "Estabilización",
+        "type": "isometric",
+        "measurement": "seconds",
+        "laterality": "bilateral",
+        "reviewStatus": "pending",
+        "updatedAt": "2026-12-15",
+        "secondaryMuscles": null,
+        "professionalSources": [],
+        "editorialSource": "src/data/exercises.ts#ex-20",
+        "sourceStatus": "pending-verification"
+      },
+      "illustrations": [
+        {
+          "exerciseId": "ex-20",
+          "model": "female",
+          "version": 1,
+          "origin": "original-ai-generated",
+          "generator": "OpenAI image generation",
+          "thirdPartyAssets": false,
+          "licenseStatus": "original-project-resource; no third-party license imported; no exclusivity or anatomical certification asserted",
+          "reviewStatus": "pending",
+          "professionallyValidated": false,
+          "original": {
+            "url": "/images/anatomia/plancha-lateral-v1.png",
+            "bytes": 1349335,
+            "sha256": "4a4ba7c19249c70bd559c7c45c19b2840881900e2065d41cba6a2af3df2499a8"
+          },
+          "responsive": [
+            {
+              "url": "/images/anatomia/responsive/plancha-lateral-v1-160.webp",
+              "bytes": 1514,
+              "sha256": "4cbd316a1fb42815643ba64108268d9dc6580576ef8ac4b08995f6c81c9f3528"
+            },
+            {
+              "url": "/images/anatomia/responsive/plancha-lateral-v1-480.webp",
+              "bytes": 6632,
+              "sha256": "a959257294a58c52b01308cd0446c80ddfe49abb148d54f96e857ec80e3fa9c1"
+            },
+            {
+              "url": "/images/anatomia/responsive/plancha-lateral-v1-960.webp",
+              "bytes": 18804,
+              "sha256": "871ceb5fe311b70d0ef1a281cf385e5bd372d3199239f8253769ec9fae3c7cf1"
+            },
+            {
+              "url": "/images/anatomia/responsive/plancha-lateral-v1-1536.webp",
+              "bytes": 44988,
+              "sha256": "79662c87d98ef7b05a637e72865199e4a17235208881ae13fbabbf2b20457aff"
+            }
+          ]
+        }
+      ],
+      "pendingVisualModels": [
+        "male"
+      ]
+    }
+  ],
+  "professionalObservationTemplate": {
+    "exerciseId": "",
+    "visualModel": "",
+    "reviewer": "",
+    "credentials": "",
+    "reviewDate": "",
+    "areas": {
+      "anatomy": "pending",
+      "technique": "pending",
+      "equipment": "pending",
+      "difficulty": "pending",
+      "illustrations": "pending",
+      "counting": "pending",
+      "instructionsAndPrescription": "pending"
+    },
+    "observations": "",
+    "decision": "pending"
+  }
+}

@@ -1,3 +1,4 @@
+import { createVisualModelSelector } from './visual-model-selector';
 import { isUnilateralExercise, setMeasurement } from '../types/training';
 import { goals, isTimedExercise, type Preferences, type Session, type WorkoutProposal } from '../types/training';
 import { equipmentLabel, equipmentSummary, hasEquipment, difficulties, equipmentOptions, muscleGroups, type Exercise } from '../types/exercise';
@@ -153,6 +154,7 @@ export function createTrainingHub(container: HTMLElement, catalogue: Exercise[],
     return { ok, message: training.warning || (ok ? 'Registro corregido.' : 'No pudimos corregir el registro. Revisa sus valores.'), persisted: ok && !training.warning };
   });
   const profile = container.querySelector<HTMLFormElement>('.hub-profile')!;
+  profile.before(createVisualModelSelector('Perfil'));
   const generate = container.querySelector<HTMLFormElement>('.hub-generate')!;
   const proposalForm = container.querySelector<HTMLFormElement>('.hub-proposal')!;
   const generationStatus = container.querySelector<HTMLElement>('.hub-generation-status')!;

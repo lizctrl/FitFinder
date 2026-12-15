@@ -14,7 +14,14 @@ function setup(raw = null, blocked = false) {
   const types = { exports: {} };
   vm.runInNewContext(compile('../src/types/routine.ts'), { exports: types.exports });
   const measurement = { exports: {} };
-  vm.runInNewContext(compile('../src/types/training.ts'), { exports: measurement.exports });
+  const modules = new Map();
+  function loadType(url) {
+    if (modules.has(url.href)) return modules.get(url.href);
+    const exports = {}; modules.set(url.href, exports);
+    vm.runInNewContext(ts.transpileModule(fs.readFileSync(url, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, { exports, require: path => loadType(new URL(path + '.ts', url)) });
+    return exports;
+  }
+  measurement.exports = loadType(new URL('../src/types/training.ts', import.meta.url));
   const supersets = { exports: {} };
   vm.runInNewContext(compile('../src/types/superset.ts'), { exports: supersets.exports });
   const state = { exports: {} };

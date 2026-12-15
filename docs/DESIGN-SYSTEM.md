@@ -76,3 +76,7 @@ Se sustituyó la composición anterior de portada y se quitaron declaraciones ex
 [Galería real de 27 pantallas/estados en cada perfil](signature/athletic-reference/) obtenida localmente con datos sintéticos: Chromium 1440×1000 y WebKit emulado 390×844. Navegador integrado usado para inspeccionar portada y rutinas vacías en origen separado 5198. Pruebas de navegación/reflujo en ocho anchos 320–1920 px. No equivale a revisión WCAG completa ni validación física; R6 conserva sus límites y R7 sigue al final.
 
 La petición posterior del 15 de diciembre extiende también la identidad al PDF: negro/lima, tipografía sans y texto claro, manteniendo ilustraciones sobre blanco y agrupación A1/A2. Sustituye la decisión previa de conservar la paleta de papel, sin cambios de contenido o datos. [Muestra y validación](BISERIES.md#pdf-verde-y-negro--actualización-local).
+
+## Biblioteca y modelos visuales — piloto local
+
+[Exercise Library Pro](EXERCISE-LIBRARY-PRO.md): preferencia visual neutral/masculina/femenina en selector nativo, independiente de identidad o prescripción. Mismos tokens/lima/grupos/cifras en ambos SVG originales. Ilustraciones piloto con fondo blanco, escala de grises y resaltado rojo; badges identifican modelo/alternativa. No se atribuye revisión profesional ni equivalencia clínica a las referencias. Mantener foco y campos al cambiar dibujos; no ocultar variantes pendientes ni inventar medios. Ver inventario y capturas en esa entrega.

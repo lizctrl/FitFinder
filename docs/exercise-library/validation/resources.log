@@ -1,0 +1,38 @@
+
+> fitfinder@0.1.0 check:resources
+> node scripts/check-resource-budget.mjs
+
+OK JS inicial gzip: 46,509 / 50,000 bytes
+OK CSS inicial gzip: 21,110 / 22,000 bytes
+OK Chunk JS gzip assistant-panel-CSXLCUoE.js: 3,441 / 160,000 bytes
+OK Chunk JS gzip backup-BL7ZOjly.js: 1,438 / 160,000 bytes
+OK Chunk JS gzip backup-conflicts-BKK_qn2d.js: 1,037 / 160,000 bytes
+OK Chunk JS gzip backup-panel-1s3Vmxbw.js: 6,750 / 160,000 bytes
+OK Chunk JS gzip body-intelligence-rCAhUhQU.js: 4,856 / 160,000 bytes
+OK Chunk JS gzip exercise-detail-vdSE1GNe.js: 3,232 / 160,000 bytes
+OK Chunk JS gzip html2canvas.esm-QH1iLAAe.js: 48,044 / 160,000 bytes
+OK Chunk JS gzip hybrid-DeQw3oTD.js: 875 / 160,000 bytes
+OK Chunk JS gzip index-CoK_pKl6.js: 46,509 / 160,000 bytes
+OK Chunk JS gzip index.es-By2Q1e0r.js: 53,621 / 160,000 bytes
+OK Chunk JS gzip live-workout-BwqzIUGY.js: 5,858 / 160,000 bytes
+OK Chunk JS gzip live-workout-DFbDLoFl.js: 21,779 / 160,000 bytes
+OK Chunk JS gzip offline-panel-CDeQ2K0U.js: 3,156 / 160,000 bytes
+OK Chunk JS gzip progress-analytics-PheDH23q.js: 2,556 / 160,000 bytes
+OK Chunk JS gzip progress-center-BXRdrYFD.js: 8,454 / 160,000 bytes
+OK Chunk JS gzip proposal-undo-DAQAIEyY.js: 679 / 160,000 bytes
+OK Chunk JS gzip purify.es-C5sFdLyp.js: 12,425 / 160,000 bytes
+OK Chunk JS gzip record-context-2dw63BYT.js: 538 / 160,000 bytes
+OK Chunk JS gzip record-reference-CAL4lJr6.js: 1,086 / 160,000 bytes
+OK Chunk JS gzip rep-side-control-CMJtnb1y.js: 343 / 160,000 bytes
+OK Chunk JS gzip routine-pdf-RLkbFco7.js: 130,811 / 160,000 bytes
+OK Chunk JS gzip routines-view-BExGeWIA.js: 8,858 / 160,000 bytes
+OK Chunk JS gzip series-record-editor-D6IwIt8w.js: 2,580 / 160,000 bytes
+OK Chunk JS gzip session-diary-BBN72oAc.js: 6,167 / 160,000 bytes
+OK Chunk JS gzip support-diagnostics-CkChSs2z.js: 1,638 / 160,000 bytes
+OK Chunk JS gzip training-delete-review-DDKwkvLU.js: 1,465 / 160,000 bytes
+OK Chunk JS gzip training-export-BnlSa6jH.js: 280 / 160,000 bytes
+OK Chunk JS gzip training-import-review-wsbcgI7u.js: 1,574 / 160,000 bytes
+OK Chunk JS gzip write-access-dialog-DWG95i5c.js: 1,305 / 160,000 bytes
+OK Colección WebP completa: 2,245,016 / 2,500,000 bytes
+OK Ilustración WebP más pesada: 96,728 / 120,000 bytes
+OK Fuentes WOFF2 locales: 129,436 / 150,000 bytes

@@ -1,5 +1,7 @@
 # FitFinder — revisión consolidada de lanzamiento
 
+> **Exercise Library Pro / Anatomy2.0 — piloto local:** [alcance, evidencia y fases](EXERCISE-LIBRARY-PRO.md).20 ejercicios preservados, búsqueda por alias/patrón, modelos visuales compartidos y dos ejercicios con ambas ilustraciones.18 variantes masculinas y ampliación150 pendientes; sin acreditación profesional. Preferencia respaldable sin cambiar historia. No publicación/datos personales; R7 sigue al final. La última puerta completa histórica no acredita este candidato: consultar el recibo posterior al commit.
+
 > **PDF negro/lima actualizado localmente:** [muestra, conservación de biseries y 18 pruebas dirigidas](BISERIES.md#pdf-verde-y-negro--actualización-local). Sin publicar ni tocar datos personales; R7 al final. La puerta completa anterior corresponde a `50357ed`, no a este ajuste posterior.
 
 > **Actualización local — biseries y dirección visual deportiva:** [funcionamiento, integridad y límites](BISERIES.md) · [diseño y galería real](DESIGN-SYSTEM.md#dirección-fotográfica-deportiva--15-de-diciembre-de-2026). Sin publicar ni modificar datos personales. Rutinas/Live/PDF conservan valores por ejercicio; historial no almacena agrupación de biserie. Correo y suplencia pendientes; R7 sigue al final. Esta entrega no cierra validaciones humanas de R4/R6/R7 ni promoción real R3.

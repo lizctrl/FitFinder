@@ -1,3 +1,4 @@
+import { exerciseSearchTerms } from '../data/exercise-metadata';
 import { validRepSide, isUnilateralExercise, setRepCount, isTimedExercise, validMeasurement } from '../types/training';
 import { hasEquipment, difficulties, type Exercise } from '../types/exercise';
 import { weekdays, routineDateLabel, type RoutineItem, type Weekday } from '../types/routine';
@@ -21,7 +22,7 @@ export function semanticSearch(query: string, catalogue: readonly Exercise[], pr
   return catalogue.filter(exercise => (!preferences || (hasEquipment(exercise, preferences.equipment) && difficulties.indexOf(exercise.difficulty) <= level)) &&
     (!noEquipment || exercise.equipment === 'Peso corporal'))
     .map(exercise => {
-      const text = normalize([exercise.name, exercise.muscleGroup, ...exercise.primaryMuscles].join(' '));
+      const text = normalize([exercise.name, ...exerciseSearchTerms(exercise.id), exercise.muscleGroup, ...exercise.primaryMuscles].join(' '));
       const score = words.filter(word => text.includes(word)).length +
         targets.filter(target => text.includes(target)).length * 3 +
         (preferences?.focus && text.includes(normalize(preferences.focus)) ? 1 : 0);

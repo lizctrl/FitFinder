@@ -1,5 +1,7 @@
+import { createVisualModelSelector } from './visual-model-selector';
+import { visualModel, VISUAL_MODEL_EVENT } from '../services/visual-model';
 import { muscleGroups, type Exercise, type MuscleGroup } from '../types/exercise';
-import { bodyOutline, muscleViews, bodyDetails } from '../data/muscle-map';
+import { bodyOutline, muscleViews, bodyDetails, getBodyArtwork } from '../data/muscle-map';
 
 export function createMuscleMap(exercises: readonly Exercise[], onToggle: (group: MuscleGroup) => void) {
   const panel = document.createElement('details');
@@ -35,6 +37,18 @@ export function createMuscleMap(exercises: readonly Exercise[], onToggle: (group
     </svg>`;
     drawings.append(wrapper);
   }
+  panel.querySelector('.muscle-map-layout')!.before(createVisualModelSelector('Mapa de biblioteca'));
+  function updateArtwork(): void {
+    const artwork=getBodyArtwork(visualModel());
+    panel.querySelectorAll<SVGSVGElement>('.muscle-map-drawings svg').forEach((svg,index)=>{
+      const view=index===0?'front':'back';
+      svg.querySelector('.muscle-map-body')!.setAttribute('d',artwork.outline);
+      svg.querySelector('.muscle-map-details')!.setAttribute('d',artwork.details[view]);
+      svg.querySelectorAll('.muscle-region').forEach((region,i)=>region.querySelectorAll('path').forEach(path=>path.setAttribute('d',artwork.views[view][i].path)));
+      svg.dataset.visualModel=visualModel();
+    });
+  }
+  updateArtwork();window.addEventListener(VISUAL_MODEL_EVENT,updateArtwork);
   const fieldset = panel.querySelector('fieldset')!;
   const checks = muscleGroups.map(group => {
     const label = document.createElement('label');

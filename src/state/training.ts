@@ -1,3 +1,4 @@
+import { isVisualModel, type VisualModel } from '../types/visual-model';
 import { difficulties, equipmentOptions, muscleGroups } from '../types/exercise';
 import { weekdays } from '../types/routine';
 import { goals, validItemMeasurement, validSetDetails, copySessionItem, copyCompletedSet, type CompletedSet, type SessionItem, type Preferences, type Session, type SessionDetails, type TrainingData } from '../types/training';
@@ -31,11 +32,11 @@ export function validSession(value: unknown, allowed: ReadonlySet<string>): valu
   });
 }
 export function validTrainingData(value: unknown, allowed: ReadonlySet<string>): value is TrainingData {
-  return record(value) && value.version === 1 && (value.preferences === null || validPreferences(value.preferences)) &&
+  return record(value) && value.version === 1 && (value.visualModel === undefined || isVisualModel(value.visualModel)) && (value.preferences === null || validPreferences(value.preferences)) &&
     Array.isArray(value.sessions) && value.sessions.length <= 1000 && value.sessions.every(session => validSession(session, allowed)) &&
     new Set(value.sessions.map(session => (session as Session).id)).size === value.sessions.length;
 }
-export const copyTrainingData = (value: TrainingData): TrainingData => ({ version: 1, preferences: value.preferences ? copyPreferences(value.preferences) : null, sessions: value.sessions.map(copySession) });
+export const copyTrainingData = (value: TrainingData): TrainingData => ({ version: 1, ...(value.visualModel !== undefined && {visualModel:value.visualModel}), preferences: value.preferences ? copyPreferences(value.preferences) : null, sessions: value.sessions.map(copySession) });
 export function localDate(date = new Date()): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
@@ -100,10 +101,15 @@ export function createTraining(allowedIds: readonly string[]) {
     },
     get readable(): boolean { return !unreadable; },
     canImportData: canImport,
+    get visualModel(): VisualModel { return data.visualModel??'neutral'; },
     get data(): TrainingData { return structuredClone(data); },
     get warning(): string { return warning; },
     get hasUnsavedChanges(): boolean { return unsaved; },
     retrySave(): boolean { if (!unsaved || unreadable || !fresh()) return false; persist(); return !unsaved; },
+    saveVisualModel(value: VisualModel): boolean {
+      if(unreadable || !isVisualModel(value) || !fresh())return false;
+      data.visualModel=value; persist(); return !unsaved;
+    },
     savePreferences(value: unknown): boolean {
       if (unreadable || !validPreferences(value) || !fresh()) return false;
       data.preferences = copyPreferences(value);
@@ -152,7 +158,7 @@ export function createTraining(allowedIds: readonly string[]) {
     importData(value: unknown): boolean {
       if (!canImport(value) || !fresh()) return false;
       const missing = value.sessions.filter(session => !data.sessions.some(existing => existing.id === session.id));
-      data = { version: 1, preferences: data.preferences ?? (value.preferences ? copyPreferences(value.preferences) : null), sessions: [...data.sessions, ...missing.map(copySession)] };
+      data = { version: 1, ...((data.visualModel ?? value.visualModel) !== undefined && {visualModel:data.visualModel ?? value.visualModel}), preferences: data.preferences ?? (value.preferences ? copyPreferences(value.preferences) : null), sessions: [...data.sessions, ...missing.map(copySession)] };
       persist();
       return true;
     },

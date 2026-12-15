@@ -77,6 +77,8 @@ export function createBackupPanel(container: HTMLElement, favorites: FavoritesSt
     if (!data.training) trainingNote.textContent = 'Respaldo anterior: contiene favoritos y rutinas, sin perfil ni sesiones.';
     else {
       const result = previewTrainingImport(training.data, data.training);
+      const model=data.training.visualModel;
+      let modelNote=container.querySelector<HTMLElement>('.backup-visual-model');if(!modelNote){modelNote=document.createElement('p');modelNote.className='backup-visual-model';trainingNote.after(modelNote);}modelNote.textContent=model?`Modelo visual en el archivo: ${model==='male'?'masculino':model==='female'?'femenino':'sin preferencia'}. Se conserva tu elección actual si ya existe.`:'El archivo no contiene preferencia visual.';
       conflicts.update(result.conflictDetails);
       trainingNote.textContent = `Entrenamiento: ${quantity(data.training.sessions.length, 'sesión', 'sesiones')} en el archivo. Nuevas: ${result.added} · Idénticas: ${result.repeated} · Con diferencias: ${result.conflicts}. Los registros actuales con el mismo identificador se conservarán. ${result.profile === 'added' ? 'Se añadirá el perfil del archivo, incluidas sus preferencias y su marca de precaución si existe.' : result.profile === 'preserved' ? 'Tu perfil actual se conservará.' : 'El archivo no incluye un perfil.'}`;
     }

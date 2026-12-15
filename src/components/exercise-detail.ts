@@ -1,3 +1,5 @@
+import { visualIllustration } from '../services/visual-model';
+import { metadataFor } from '../data/exercise-metadata';
 import { responsiveIllustration } from './responsive-illustration';
 import { createAddToRoutine } from './add-to-routine';
 import type { RoutinesStore } from '../state/routines';
@@ -105,12 +107,14 @@ export function createExerciseDetail(container: HTMLElement, favorites: {
       text('#detail-difficulty', exercise.difficulty);
       text('#detail-equipment', equipmentSummary(exercise));
       const image = dialog.querySelector<HTMLImageElement>('img')!;
-      responsiveIllustration(image, exercise.image, '(max-width: 600px) 100vw, 540px');
       image.alt = exercise.illustration?.alt ?? '';
+      responsiveIllustration(image, exercise.image, '(max-width: 600px) 100vw, 540px');
       image.decoding = 'async';
+      const metadata=metadataFor(exercise.id);
+      if(metadata){const note=dialog.querySelector<HTMLElement>('.detail-metadata');if(note)note.remove();const line=document.createElement('p');line.className='detail-metadata';line.textContent=`${metadata.englishName} · ${metadata.movementPattern} · Contenido provisional, sin revisión profesional acreditada.`;dialog.querySelector('figcaption')!.after(line);}
       const anatomical = exercise.illustration?.kind === 'anatomical';
       dialog.querySelector('.detail-figure')!.classList.toggle('anatomy-figure', anatomical);
-      text('figcaption', (anatomical ? `Ilustración anatómica orientativa de ${exercise.name.toLowerCase()} · Músculos destacados en rojo.` : 'Ilustración del grupo muscular · No representa la técnica del ejercicio.') + (exercise.illustration?.note ? ` ${exercise.illustration.note}` : ''));
+      text('figcaption', visualIllustration(exercise.image).note + '. ' + (anatomical ? `Ilustración anatómica orientativa de ${exercise.name.toLowerCase()} · Músculos destacados en rojo.` : 'Ilustración del grupo muscular · No representa la técnica del ejercicio.') + (exercise.illustration?.note ? ` ${exercise.illustration.note}` : ''));
       const populate = (selector: string, values: string[]): void => {
         dialog.querySelector(selector)!.replaceChildren(...values.map(value => {
           const item = document.createElement('li');

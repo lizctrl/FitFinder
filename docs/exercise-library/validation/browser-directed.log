@@ -1,0 +1,29 @@
+[WebServer] (node:38603) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 2 workers
+
+(node:38606) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38605) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium-desktop] › e2e/library-models.spec.ts:7:1 › modelo visual conserva historia, persiste y restaura respaldo sin perfil obligatorio (1.3s)
+  ✓   2 [chromium-desktop] › e2e/library-models.spec.ts:15:1 › patrón filtra sin duplicar catálogo y ambos modelos comparten atlas y actividad (1.4s)
+  ✓   3 [chromium-desktop] › e2e/library-models.spec.ts:21:1 › Live y PDF usan recursos del modelo masculino del mismo ejercicio (516ms)
+  ✓   5 [chromium-desktop] › e2e/library-models.spec.ts:30:1 › preferencia y dibujos sobreviven offline con teclado, colores forzados y 320 px (876ms)
+  ✓   4 [chromium-desktop] › e2e/library-models.spec.ts:25:1 › pestaña lectora y navegador sin Web Locks no escriben preferencia (1.8s)
+  ✓   6 [chromium-desktop] › e2e/signature.spec.ts:15:1 › galería de pantallas y estados de Signature (1.4s)
+(node:38694) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [chromium-desktop] › e2e/signature.spec.ts:52:1 › composiciones de las vistas principales respetan ocho anchos y navegación (2.6s)
+(node:38719) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [webkit-mobile] › e2e/library-models.spec.ts:7:1 › modelo visual conserva historia, persiste y restaura respaldo sin perfil obligatorio (2.3s)
+  ✓   9 [webkit-mobile] › e2e/library-models.spec.ts:15:1 › patrón filtra sin duplicar catálogo y ambos modelos comparten atlas y actividad (1.4s)
+  ✓  10 [webkit-mobile] › e2e/library-models.spec.ts:21:1 › Live y PDF usan recursos del modelo masculino del mismo ejercicio (655ms)
+  ✓  12 [webkit-mobile] › e2e/library-models.spec.ts:30:1 › preferencia y dibujos sobreviven offline con teclado, colores forzados y 320 px (793ms)
+  ✓  11 [webkit-mobile] › e2e/library-models.spec.ts:25:1 › pestaña lectora y navegador sin Web Locks no escriben preferencia (2.2s)
+  ✓  13 [webkit-mobile] › e2e/signature.spec.ts:15:1 › galería de pantallas y estados de Signature (1.7s)
+  ✓  14 [webkit-mobile] › e2e/signature.spec.ts:52:1 › composiciones de las vistas principales respetan ocho anchos y navegación (3.1s)
+
+  14 passed (14.0s)

@@ -10,7 +10,7 @@ export function backupFiles(data: Backup, limit = MAX_BACKUP_BYTES): BackupFile[
   if (bytes(single) > MAX_BACKUP_SET_BYTES) throw Error('El conjunto supera 64 MB. Conserva esta visita y los originales.');
   if (bytes(single) <= limit) return [{ name: 'fitfinder-respaldo.json', text: single }];
   const chunks: Backup[] = [];
-  let current = createBackup(data.favorites, [], data.training ? { version: 1, preferences: data.training.preferences, sessions: [] } : undefined);
+  let current = createBackup(data.favorites, [], data.training ? { version: 1, ...(data.training.visualModel!==undefined&&{visualModel:data.training.visualModel}), preferences: data.training.preferences, sessions: [] } : undefined);
   current.exportedAt = data.exportedAt;
   const empty = () => ({ ...createBackup([], [], data.training ? { version: 1 as const, preferences: null, sessions: [] } : undefined), exportedAt: data.exportedAt });
   let used = bytes(JSON.stringify(current)) + 512;
@@ -54,10 +54,10 @@ export function parseBackupFiles(texts: string[], ids: readonly string[]): Backu
   for (const part of ordered) {
     const result = parseBackup(JSON.stringify(part.data), ids);
     if (!result.ok) return result;
-    if (chunks.length && (part.data.version !== chunks[0].version || part.data.exportedAt !== chunks[0].exportedAt || part.data.favorites.length || part.data.training?.preferences)) return fail('Las partes no tienen metadatos consistentes.');
+    if (chunks.length && (part.data.version !== chunks[0].version || part.data.exportedAt !== chunks[0].exportedAt || part.data.favorites.length || part.data.training?.preferences || part.data.training?.visualModel !== undefined)) return fail('Las partes no tienen metadatos consistentes.');
     chunks.push(result.data);
   }
-  const merged = createBackup(chunks[0].favorites, chunks.flatMap(chunk => chunk.routines), chunks[0].training ? { version: 1, preferences: chunks[0].training.preferences, sessions: chunks.flatMap(chunk => chunk.training?.sessions ?? []) } : undefined);
+  const merged = createBackup(chunks[0].favorites, chunks.flatMap(chunk => chunk.routines), chunks[0].training ? { version: 1, ...(chunks[0].training.visualModel!==undefined&&{visualModel:chunks[0].training.visualModel}), preferences: chunks[0].training.preferences, sessions: chunks.flatMap(chunk => chunk.training?.sessions ?? []) } : undefined);
   merged.exportedAt = chunks[0].exportedAt;
   // The complete set can exceed a per-file limit. Structural validation stays identical.
   return parseBackup(JSON.stringify(merged), ids, false);
