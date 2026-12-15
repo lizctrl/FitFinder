@@ -1,0 +1,29 @@
+[WebServer] (node:27501) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 2 workers
+
+(node:27503) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [chromium-desktop] › e2e/signature.spec.ts:15:1 › galería de pantallas y estados de Signature (2.3s)
+  ✓   1 [chromium-desktop] › e2e/signature.spec.ts:52:1 › composiciones de las vistas principales respetan ocho anchos y navegación (3.0s)
+  ✓   3 [chromium-desktop] › e2e/supersets.spec.ts:10:1 › rutina crea biserie, conserva ambos al recargar y exporta PDF y respaldo con su estructura (1.0s)
+  ✓   5 [chromium-desktop] › e2e/supersets.spec.ts:34:1 › crear y separar biserie funciona offline con teclado y reflujo a 320 px (691ms)
+  ✓   4 [chromium-desktop] › e2e/supersets.spec.ts:19:1 › Live alterna A1 y A2, pausa/recarga, descansa tras ambos y guarda cuatro series reales (1.1s)
+  ✓   7 [chromium-desktop] › e2e/supersets.spec.ts:47:1 › PDF mantiene juntos los dos miembros cuando la biserie cae al borde de página (411ms)
+  ✓   6 [chromium-desktop] › e2e/supersets.spec.ts:43:1 › una biserie incompleta guarda solo la serie realizada del primer ejercicio (532ms)
+(node:27534) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27535) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [webkit-mobile] › e2e/signature.spec.ts:15:1 › galería de pantallas y estados de Signature (3.0s)
+  ✓   9 [webkit-mobile] › e2e/signature.spec.ts:52:1 › composiciones de las vistas principales respetan ocho anchos y navegación (3.6s)
+  ✓  10 [webkit-mobile] › e2e/supersets.spec.ts:10:1 › rutina crea biserie, conserva ambos al recargar y exporta PDF y respaldo con su estructura (1.3s)
+  ✓  11 [webkit-mobile] › e2e/supersets.spec.ts:19:1 › Live alterna A1 y A2, pausa/recarga, descansa tras ambos y guarda cuatro series reales (1.2s)
+  ✓  12 [webkit-mobile] › e2e/supersets.spec.ts:34:1 › crear y separar biserie funciona offline con teclado y reflujo a 320 px (767ms)
+  ✓  13 [webkit-mobile] › e2e/supersets.spec.ts:43:1 › una biserie incompleta guarda solo la serie realizada del primer ejercicio (654ms)
+  ✓  14 [webkit-mobile] › e2e/supersets.spec.ts:47:1 › PDF mantiene juntos los dos miembros cuando la biserie cae al borde de página (525ms)
+
+  14 passed (11.5s)

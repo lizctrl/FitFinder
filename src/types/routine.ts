@@ -1,5 +1,6 @@
 import type { RepSide } from './training';
 export interface RoutineItem {
+  superset?: import('./superset').SupersetPosition;
   repSide?: RepSide;
   durationSeconds?: number;
   exerciseId: string;

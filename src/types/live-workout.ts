@@ -16,6 +16,7 @@ export interface LiveSet {
   notes: string;
 }
 export interface LiveExercise {
+  superset?: import('./superset').SupersetPosition;
   exerciseId: string;
   restSeconds: number;
   notes: string;

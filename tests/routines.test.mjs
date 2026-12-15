@@ -15,8 +15,10 @@ function setup(raw = null, blocked = false) {
   vm.runInNewContext(compile('../src/types/routine.ts'), { exports: types.exports });
   const measurement = { exports: {} };
   vm.runInNewContext(compile('../src/types/training.ts'), { exports: measurement.exports });
+  const supersets = { exports: {} };
+  vm.runInNewContext(compile('../src/types/superset.ts'), { exports: supersets.exports });
   const state = { exports: {} };
-  vm.runInNewContext(compile('../src/state/routines.ts'), { exports: state.exports, require: path => path === '../types/routine' ? types.exports : path === '../types/training' ? measurement.exports : service.exports, crypto: { randomUUID } });
+  vm.runInNewContext(compile('../src/state/routines.ts'), { exports: state.exports, require: path => path === '../types/superset' ? supersets.exports : path === '../types/routine' ? types.exports : path === '../types/training' ? measurement.exports : service.exports, crypto: { randomUUID } });
   return { create: () => state.exports.createRoutines(['ex-01', 'ex-02']), raw: () => value };
 }
 test('flujo completo, persistencia y aislamiento de copias', () => {

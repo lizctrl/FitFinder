@@ -1,0 +1,25 @@
+[WebServer] (node:28257) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 2 workers
+
+(node:28260) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28261) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [chromium-desktop] › e2e/supersets.spec.ts:10:1 › rutina crea biserie, conserva ambos al recargar y exporta PDF y respaldo con su estructura (1.4s)
+  ✓   1 [chromium-desktop] › e2e/supersets.spec.ts:19:1 › Live alterna A1 y A2, pausa/recarga, descansa tras ambos y guarda cuatro series reales (1.5s)
+  ✓   4 [chromium-desktop] › e2e/supersets.spec.ts:44:1 › una biserie incompleta guarda solo la serie realizada del primer ejercicio (567ms)
+  ✓   3 [chromium-desktop] › e2e/supersets.spec.ts:35:1 › crear y separar biserie funciona offline con teclado y reflujo a 320 px (764ms)
+(node:28285) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   5 [chromium-desktop] › e2e/supersets.spec.ts:48:1 › PDF mantiene juntos los dos miembros cuando la biserie cae al borde de página (459ms)
+(node:28293) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [webkit-mobile] › e2e/supersets.spec.ts:19:1 › Live alterna A1 y A2, pausa/recarga, descansa tras ambos y guarda cuatro series reales (2.5s)
+  ✓   6 [webkit-mobile] › e2e/supersets.spec.ts:10:1 › rutina crea biserie, conserva ambos al recargar y exporta PDF y respaldo con su estructura (2.5s)
+  ✓   9 [webkit-mobile] › e2e/supersets.spec.ts:44:1 › una biserie incompleta guarda solo la serie realizada del primer ejercicio (682ms)
+  ✓   8 [webkit-mobile] › e2e/supersets.spec.ts:35:1 › crear y separar biserie funciona offline con teclado y reflujo a 320 px (827ms)
+  ✓  10 [webkit-mobile] › e2e/supersets.spec.ts:48:1 › PDF mantiene juntos los dos miembros cuando la biserie cae al borde de página (533ms)
+
+  10 passed (7.6s)

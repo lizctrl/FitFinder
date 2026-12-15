@@ -64,3 +64,13 @@ P0: comunicación y protección de datos locales, consistencia de confirmaciones
 ### Tipografía local — MR-S3
 
 DM Sans y Manrope se distribuyen con la app, con pesos variables y fallback de sistema. Fuentes y licencias incluidas en preparación offline; sin importación automática de Google Fonts. [Alcance y validación local](LOCAL-TYPOGRAPHY.md). Sin publicar.
+
+## Dirección fotográfica deportiva — 15 de diciembre de 2026
+
+Aplicación local de la referencia elegida por la propietaria a toda la app, incluidas rutinas y Live: negro `#090b0a`, superficies verdes grafito `#151816`, secundario `#afb8b0`, acento lima existente, botones primarios de radio completo y tarjetas de 20–28 px. La portada editorial original usa una fotografía generada con la herramienta de imágenes de OpenAI: `public/images/brand/training-editorial.webp` (1280×854, 19.300 bytes). No representa una persona avalando FitFinder ni una ejecución técnica: es decorativa (`alt=""`). Las fichas, rutinas, Live y PDF conservan sus ilustraciones instructivas.
+
+Mi espacio prioriza la siguiente acción en una tarjeta destacada; rutinas separa la cabecera del plan y agrupa visualmente las biseries; Live distingue reloj, ejercicio activo y ronda. Asistente, Favoritos, Body, Progress y respaldos heredan tokens y controles compartidos. No se inventan calorías, objetivos cumplidos o estadísticas para llenar tarjetas. El PDF conserva la identidad de papel pedida anteriormente.
+
+Se sustituyó la composición anterior de portada y se quitaron declaraciones exactamente sobrescritas. Los estilos exclusivos de rutinas se cargan con su vista; no se elevan presupuestos. Fotografía incluida en recursos offline e integridad SHA-256. Foco, movimiento reducido y colores forzados conservados; en colores forzados la fotografía queda cubierta por Canvas para priorizar lectura.
+
+[Galería real de 27 pantallas/estados en cada perfil](signature/athletic-reference/) obtenida localmente con datos sintéticos: Chromium 1440×1000 y WebKit emulado 390×844. Navegador integrado usado para inspeccionar portada y rutinas vacías en origen separado 5198. Pruebas de navegación/reflujo en ocho anchos 320–1920 px. No equivale a revisión WCAG completa ni validación física; R6 conserva sus límites y R7 sigue al final.

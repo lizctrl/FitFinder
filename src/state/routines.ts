@@ -1,3 +1,4 @@
+import { validSupersets, supersetStart, moveSupersetBlock, unlinkSuperset } from '../types/superset';
 import { validRepSide, isUnilateralExercise, type RepSide, validMeasurement, isTimedExercise } from '../types/training';
 import { canWriteData, writeAccessMessage, readStoredValue, writeStoredValue } from '../services/storage';
 import { weekdays, isRoutineDate, routineDateDay, type Routine, type RoutineGroup, type RoutineItem, type RoutineResult, type Weekday } from '../types/routine';
@@ -25,8 +26,9 @@ export function readRoutineItems(value: unknown, allowed: ReadonlySet<string>, o
     if (!record(item) || typeof item.exerciseId !== 'string' || !allowed.has(item.exerciseId) || ids.has(item.exerciseId) || typeof item.sets !== 'number' || !validSets(item.sets) || !validMeasurement(item.reps, item.durationSeconds) || !validRepSide(item.repSide,item.durationSeconds) || (item.repSide!==undefined&&!isUnilateralExercise(item.exerciseId as string)) || (item.durationSeconds !== undefined && !isTimedExercise(item.exerciseId as string))) { onInvalid(); continue; }
     ids.add(item.exerciseId);
     if (item.restSeconds !== undefined && (typeof item.restSeconds !== 'number' || !validRest(item.restSeconds))) { onInvalid(); continue; }
-    items.push({ ...(item.repSide!==undefined&&{repSide:item.repSide as RepSide}), exerciseId: item.exerciseId, sets: item.sets, reps: item.reps as number, ...(item.durationSeconds !== undefined && { durationSeconds: item.durationSeconds as number }), ...(item.restSeconds !== undefined && { restSeconds: item.restSeconds as number }) });
+    items.push({ ...(item.superset !== undefined && {superset: item.superset as 'first' | 'second'}), ...(item.repSide!==undefined&&{repSide:item.repSide as RepSide}), exerciseId: item.exerciseId, sets: item.sets, reps: item.reps as number, ...(item.durationSeconds !== undefined && { durationSeconds: item.durationSeconds as number }), ...(item.restSeconds !== undefined && { restSeconds: item.restSeconds as number }) });
   }
+  if (!validSupersets(items)) { onInvalid(); for(const item of items)delete item.superset; }
   return items;
 }
 
@@ -189,6 +191,20 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       persist();
       return { ok: true, message: 'Plan guardado.', routineId: routine.id };
     },
+    linkSuperset(id: string, first: string, second: string, rounds: number, rest: number, groupId?: string): RoutineResult {
+      if (!fresh()) return fail(warning);
+      const items = findItems(id, groupId), a = items?.find(item => item.exerciseId === first), b = items?.find(item => item.exerciseId === second);
+      if (!items || !a || !b || a === b || a.superset || b.superset || !validSets(rounds) || !validRest(rest)) return fail('Elige dos ejercicios independientes, de 1 a 50 rondas y descanso de 0 a 300 segundos.');
+      items.splice(items.indexOf(b), 1); items.splice(items.indexOf(a) + 1, 0, b);
+      a.superset = 'first'; b.superset = 'second'; a.sets = b.sets = rounds; a.restSeconds = b.restSeconds = rest;
+      persist(); return {ok:true,message:'Biserie creada: dos ejercicios seguidos y descanso al terminar cada ronda.'};
+    },
+    unlinkSuperset(id: string, exerciseId: string, groupId?: string): RoutineResult {
+      if (!fresh()) return fail(warning);
+      const items = findItems(id, groupId), index = items?.findIndex(item => item.exerciseId === exerciseId) ?? -1;
+      if (!items || index < 0 || !items[index].superset) return fail('No encontramos esa biserie.');
+      unlinkSuperset(items, index); persist(); return {ok:true,message:'Biserie separada. Se conservan ejercicios y valores.'};
+    },
     replaceExercise(id: string, exerciseId: string, replacementId: string, groupId?: string): RoutineResult {
       if (!fresh()) return fail(warning);
       const items = findItems(id, groupId);
@@ -245,12 +261,13 @@ export function createRoutines(validExerciseIds: readonly string[]) {
     },
     update(id: string, exerciseId: string, sets: number, reps: number, groupId?: string, restSeconds?: number, durationSeconds?: number, repSide?: RepSide|null): RoutineResult {
       if (!fresh()) return fail(warning);
-      const item = findItems(id, groupId)?.find(item => item.exerciseId === exerciseId);
+      const items = findItems(id, groupId); const item = items?.find(item => item.exerciseId === exerciseId);
       if (!item) return fail('No encontramos ese ejercicio en la rutina.');
       if (!validSets(sets) || !validMeasurement(reps, durationSeconds) || (durationSeconds !== undefined && !isTimedExercise(exerciseId))) return fail('Usa enteros: de 1 a 50 series y de 1 a 100 repeticiones.');
       const side=repSide===undefined?item.repSide:repSide??undefined; if(!validRepSide(side,durationSeconds)||(side!==undefined&&!isUnilateralExercise(exerciseId)))return fail('Revisa el conteo por lado.');
       if (restSeconds !== undefined && !validRest(restSeconds)) return fail('El descanso debe estar entre 0 y 300 segundos.');
       if (restSeconds !== undefined) item.restSeconds = restSeconds;
+      if (item.superset && items) { const start = supersetStart(items, items.indexOf(item)); for (const peer of items.slice(start, start + 2)) { peer.sets = sets; if (restSeconds !== undefined) peer.restSeconds = restSeconds; } }
       item.sets = sets;
       item.reps = reps;
       delete item.repSide;if(side!==undefined)item.repSide=side;
@@ -265,11 +282,9 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       if (direction !== -1 && direction !== 1) return fail('La dirección de movimiento no es válida.');
       const index = items.findIndex(item => item.exerciseId === exerciseId);
       if (index < 0) return fail('No encontramos ese ejercicio en la rutina.');
-      const target = index + direction;
-      if (target < 0 || target >= items.length) return fail('El ejercicio ya está en el límite de la rutina.');
-      [items[index], items[target]] = [items[target], items[index]];
+      if (!moveSupersetBlock(items, index, direction)) return fail('El ejercicio o la biserie ya está en el límite.');
       persist();
-      return { ok: true, message: `Orden actualizado. Posición ${target + 1} de ${items.length}.` };
+      return { ok: true, message: `Orden actualizado. Las biseries se mueven completas.` };
     },
     moveBetweenGroups(id: string, exerciseId: string, fromGroupId?: string, toGroupId?: string): RoutineResult {
       if (!fresh()) return fail(warning);
@@ -277,6 +292,7 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       const target = findItems(id, toGroupId);
       const index = source?.findIndex(item => item.exerciseId === exerciseId) ?? -1;
       if (!source || !target || index < 0) return fail('No encontramos el ejercicio o el grupo.');
+      if (source[index].superset) return fail('Separa la biserie antes de mover un ejercicio a otro grupo.');
       if (target.some(item => item.exerciseId === exerciseId)) return fail('El ejercicio ya está en ese grupo.');
       target.push(source[index]);
       source.splice(index, 1);
@@ -288,7 +304,7 @@ export function createRoutines(validExerciseIds: readonly string[]) {
       const items = findItems(id, groupId);
       const index = items?.findIndex(item => item.exerciseId === exerciseId) ?? -1;
       if (!items || index < 0) return fail('No encontramos ese ejercicio en la rutina.');
-      items.splice(index, 1);
+      unlinkSuperset(items, index); items.splice(index, 1);
       persist();
       return { ok: true, message: 'Ejercicio quitado de la rutina.' };
     },

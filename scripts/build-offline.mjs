@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 export async function buildOffline(root, responseHeaders) {
   const headers = responseHeaders ?? JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8')).headers;
   const manifest = JSON.parse(await readFile(join(root, '.vite/manifest.json'), 'utf8'));
-  const files = new Set(['index.html', 'favicon.svg', 'app-icon.svg', 'app.webmanifest']);
+  const files = new Set(['index.html', 'favicon.svg', 'app-icon.svg', 'app.webmanifest', 'images/brand/training-editorial.webp']);
   for (const file of await fontAssets(root)) files.add(file);
   const visited = new Set();
   function visit(key) {
@@ -20,7 +20,7 @@ export async function buildOffline(root, responseHeaders) {
     for (const css of entry.css ?? []) files.add(css);
     for (const dependency of entry.imports ?? []) visit(dependency);
   }
-  for (const key of ['index.html', 'src/components/assistant-panel.ts', 'src/assistant/hybrid.ts', 'src/components/live-workout.ts', 'src/components/rep-side-control.ts', 'src/components/record-reference.ts', 'src/components/exercise-detail.ts', 'src/components/body-intelligence.ts', 'src/components/progress-center.ts', 'src/components/offline-panel.ts', 'src/components/series-record-editor.ts', 'src/components/session-diary.ts', 'src/components/backup-panel.ts', 'src/components/support-diagnostics.ts', 'src/components/proposal-undo.ts', 'src/components/training-import-review.ts', 'src/components/training-delete-review.ts', 'src/services/training-export.ts', 'src/components/write-access-dialog.ts']) visit(key);
+  for (const key of ['index.html', 'src/components/routines-view.ts', 'src/components/assistant-panel.ts', 'src/assistant/hybrid.ts', 'src/components/live-workout.ts', 'src/components/rep-side-control.ts', 'src/components/record-reference.ts', 'src/components/exercise-detail.ts', 'src/components/body-intelligence.ts', 'src/components/progress-center.ts', 'src/components/offline-panel.ts', 'src/components/series-record-editor.ts', 'src/components/session-diary.ts', 'src/components/backup-panel.ts', 'src/components/support-diagnostics.ts', 'src/components/proposal-undo.ts', 'src/components/training-import-review.ts', 'src/components/training-delete-review.ts', 'src/services/training-export.ts', 'src/components/write-access-dialog.ts']) visit(key);
   for (const file of await readdir(join(root, 'images/anatomia/responsive'))) if (/^[a-z0-9-]+\.webp$/.test(file)) files.add(`images/anatomia/responsive/${file}`);
   const entries = [];
   for (const file of [...files].sort()) {

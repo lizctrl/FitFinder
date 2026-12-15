@@ -1,0 +1,117 @@
+
+.routine-kicker { color: var(--color-secondary); font-size: 10px; }
+.routine-create { background: transparent; border: 0; border-bottom: 1px solid var(--color-line); border-radius: 0; padding: 0 0 24px; gap: 16px; }
+.routine-create .primary-button { margin: 0; }
+.routine-status { margin: 14px 0; min-height: 0; }
+.routine-status:empty { margin: 10px 0; }
+.routine-builder { grid-template-columns: minmax(200px, 238px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.routine-palette { top: 20px; padding: 0 16px 16px 0; background: transparent; border: 0; border-right: 1px solid var(--color-line); border-radius: 0; }
+.routine-palette p { font-size: 12px; line-height: 1.7; color: var(--color-secondary); }
+.routine-palette-list { max-height: min(520px, 57dvh); padding: 4px; margin-inline: -4px; }
+.routine-palette-list button { padding: 8px; gap: 8px; background: var(--color-field); border-color: var(--color-line); min-height: 56px; font-size: 12px; border-radius: var(--radius-small); }
+.routine-palette-list button:hover { background: var(--color-surface-raised); border-color: #626f80; }
+.routine-palette-list button[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent-soft); }
+.routine-palette-list img { width: 35px; height: 35px; border-radius: 4px; }
+.routine-palette-list small, .routine-palette-grip { color: var(--color-secondary); }
+.routine-card { padding: 28px; background: var(--color-surface); border-color: var(--color-line); border-radius: var(--radius-large); box-shadow: none; }
+.routine-card > h3 { font-size: 25px; letter-spacing: -.8px; font-weight: 750; }
+.routine-meta { margin-bottom: 18px; font-size: 12px; color: var(--color-secondary); }
+.routine-rename { margin-bottom: 20px; }
+.routine-group { margin: 24px 0; padding: 20px 0 0; background: transparent; border: 0; border-top: 1px solid var(--color-line); border-radius: 0; }
+.routine-group-title { color: var(--color-text); font-size: 15px; margin: 0 0 12px; padding-left: 10px; border-left: 3px solid var(--color-accent); }
+.routine-group details, .routine-group-move { color: var(--color-secondary); font-size: 12px; }
+.routine-group summary, .routine-group-move summary { min-height: 44px; line-height: 1.6; }
+.routine-group-form { gap: 10px; }
+.routine-group-form label { flex-basis: 130px; }
+.routine-exercise { padding: 16px 0; gap: 12px; border-color: var(--color-line); }
+.routine-exercise-title { color: var(--color-text); font-size: 14px; font-family: var(--font-body); }
+.routine-exercise-heading { flex: 1 1 100%; min-width: 0; }
+.routine-position { color: var(--color-accent); border: 0; border-radius: 0; width: 26px; height: 30px; font-variant-numeric: tabular-nums; }
+.routine-order-controls { gap: 4px; }
+.routine-prescription { flex: 1 1 300px; flex-wrap: wrap; gap: 8px; }
+.routine-prescription label { width: 72px; min-width: 60px; flex: 1 1 60px; max-width: 95px; gap: 6px; font-size: 10px; }
+.routine-prescription input { min-height: 44px; padding: 9px; font-size: 13px; }
+.routine-prescription .secondary-button { min-height: 44px; font-size: 11px; padding: 10px; }
+.routine-exercise > .danger-button { font-size: 12px; }
+.routine-drop-zone { min-height: 58px; background: var(--color-surface); color: var(--color-secondary); border: 1px dashed #53643b; border-radius: 6px; font-size: 11px; padding: 7px 10px; }
+.routine-drop-zone.routine-drop-active { background: var(--color-accent-soft); color: var(--color-accent); border-color: var(--color-accent); }
+.routine-drop-add { font-size: 11px; padding: 8px 12px; }
+.routine-card-footer { gap: 14px; border-color: var(--color-line); }
+.routine-card-actions { gap: 8px; }
+.routine-card-actions .secondary-button, .routine-card-footer > .secondary-button { font-size: 11px; padding: 10px 12px; }
+.routine-delete-confirm { border-color: #744b4a; background: var(--color-warning-bg); border-radius: var(--radius-small); }
+.routine-delete-confirm p { font-size: 13px; color: var(--color-text); }
+.routine-undo { background: var(--color-accent-soft); border-color: #536b32; border-radius: var(--radius-medium); }
+.routine-undo-message { color: var(--color-text); }
+.routine-undo-hint { color: var(--color-secondary); }
+.routine-pdf-export form { background: var(--color-field); border-color: var(--color-line); border-radius: var(--radius-small); }
+.routine-pdf-days label { border-color: var(--color-line); border-radius: var(--radius-small); }
+@media (max-width: 1200px) and (min-width: 901px) {
+  .routine-builder { grid-template-columns: minmax(170px, 205px) minmax(0, 1fr); gap: 16px; }
+  .routine-card { padding: 18px; }
+}
+@media (max-width: 900px) {
+  .routine-builder { grid-template-columns: minmax(175px,220px) minmax(0,1fr); gap: 16px; }
+  .routine-card { padding: 18px; }
+  .routine-palette { top: 16px; }
+}
+@media (max-width: 700px) {
+  .routine-builder { grid-template-columns: minmax(0,1fr); }
+  .routine-palette { position: static; padding: 0 0 20px; border-right: 0; border-bottom: 1px solid var(--color-line); }
+  .routine-palette-list { max-height: 210px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .routine-palette-list button { font-size: 11px; }
+  .routine-card { padding: 20px; }
+  .routine-create { flex-direction: column; align-items: stretch; }
+  .routine-create > div { width: 100%; }
+  .routine-create .primary-button { justify-content: center; }
+  .routine-rename { align-items: stretch; flex-direction: column; }
+  .routine-name-label { width: 100%; }
+  .routine-prescription { flex-basis: 100%; }
+  .routine-prescription label { max-width: none; }
+  .routine-card-footer { align-items: stretch; flex-direction: column; }
+  .routine-card-actions { justify-content: start; }
+  .routine-card-actions .secondary-button { flex: 1; }
+  .routine-group { padding: 16px 0 0; }
+  .routine-palette-grip { display: none; }
+}
+@media (max-width: 480px) {
+  .routine-kicker { display: none; }
+  .routine-card { padding: 16px; }
+  .routine-card > h3 { font-size: 23px; }
+  .routine-palette { padding: 0 0 20px; }
+  .routine-palette-list { grid-template-columns: minmax(0,1fr); max-height: 215px; }
+  .routine-palette-list button { grid-template-columns: 35px minmax(0,1fr) auto; font-size: 12px; }
+  .routine-order-controls { flex-basis: auto; }
+  .routine-prescription { gap: 8px; }
+  .routine-prescription label { font-size: 10px; flex-basis: 55px; }
+  .routine-prescription input { font-size: 16px; }
+  .routine-prescription .secondary-button { padding: 9px; }
+  .routine-drop-zone { font-size: 11px; }
+  .routine-drop-add { padding-inline: 10px; }
+  .routine-group-form label { flex-basis: 100%; }
+  .routine-group-form .secondary-button { width: 100%; }
+  .routine-group { padding: 14px 0 0; }
+  .routine-card-actions { width: 100%; }
+}
+@media (forced-colors: active) {
+  .routine-drop-zone { border-color: CanvasText; }
+}
+.routine-card-header > .eyebrow { font-size: 8px; letter-spacing: 1.2px; }
+.routine-name-options { margin-bottom: 18px; }
+.routine-name-options > summary { display: flex; align-items: center; min-height: 44px; font-size: 11px; color: var(--color-secondary); cursor: pointer; }
+.routine-name-options > summary::before { content: '+'; margin-right: 7px; color: var(--color-accent); font-size: 17px; }
+.routine-name-options[open] > summary::before { content: '−'; }
+.routine-name-options .routine-rename { margin-top: 10px; }
+.routine-exercise-thumbnail { width: 60px; height: 48px; flex-shrink: 0; object-fit: contain; border-radius: 4px; background: var(--color-illustration); padding: 3px; }
+.routine-group-meta { color: var(--color-secondary); font-size: 11px; margin: 0 0 12px; line-height: 1.6; }
+@media(max-width:480px) {
+  .routine-exercise-thumbnail { width: 48px; height: 42px; }
+  .routine-exercise-heading { gap: 9px; }
+  .routine-exercise-title { font-size: 13px; }
+}
+.routine-ungrouped > summary { min-height: 44px; cursor: pointer; padding-top: 10px; margin-bottom: 12px; }
+.routine-prescription label { overflow-wrap: anywhere; }
+.routine-palette > h2 { font-size: 16px; line-height: 1.4; letter-spacing: -.3px; margin: 0 0 8px; }
+.routine-card-header { border-bottom: 1px solid var(--color-line); padding-bottom: 18px; margin-bottom: 20px; }
+.routine-group { border-radius: var(--radius-medium); }
+.routine-group[aria-label^="Biserie"] { border: 1px solid var(--color-accent); padding: 20px; background: linear-gradient(140deg,var(--color-accent-soft),var(--color-surface)); }

@@ -1,3 +1,5 @@
+import './routines-view.css';
+import { supersetLabel } from '../types/superset';
 import { isUnilateralExercise, setMeasurement, isTimedExercise } from '../types/training';
 import type { Session } from '../types/training';
 import type { LivePreparation } from '../types/live-workout';
@@ -179,7 +181,14 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
         if (result.ok) render(routine.id, group?.id);
       }
       function renderItems(target: HTMLElement, items: Routine['items'], group: RoutineGroup | undefined): void {
+        let pair: HTMLElement | undefined;
         for (const [index, item] of items.entries()) {
+          if (item.superset === 'first') {
+            pair = document.createElement('section'); pair.className = 'routine-group'; pair.setAttribute('role','group'); pair.setAttribute('aria-label',`Biserie ${supersetLabel(items,index)}`);
+            const heading=document.createElement('h4'); heading.className='routine-group-title'; heading.textContent=`Biserie ${supersetLabel(items,index)} · ${item.sets} rondas`;
+            const note=document.createElement('p'); note.textContent=`Dos ejercicios seguidos sin descanso entre ellos. Descansa ${item.restSeconds ?? 60} s al terminar cada ronda. Las series se registran por ejercicio.`;
+            pair.append(heading,note,action('Separar biserie',()=>{report(store.unlinkSuperset(routine.id,item.exerciseId,group?.id));render(routine.id,group?.id);}));target.append(pair);
+          }
           const exercise = exercises.find(exercise => exercise.id === item.exerciseId)!;
           const row = document.createElement('div'); row.className = 'routine-exercise'; row.dataset.exerciseId = exercise.id;
           const title = action(exercise.name, () => onOpen(exercise, title), 'routine-exercise-title');
@@ -188,8 +197,8 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
           title.setAttribute('aria-controls', 'exercise-detail');
           const identity = document.createElement('div'); identity.className = 'routine-exercise-heading';
           const position = document.createElement('span'); position.className = 'routine-position';
-          position.textContent = String(index + 1).padStart(2, '0');
-          position.setAttribute('aria-label', `Posición ${index + 1} de ${items.length}`);
+          position.textContent = item.superset ? `${supersetLabel(items,index)}${item.superset==='first'?1:2}` : String(index + 1).padStart(2, '0');
+          position.setAttribute('aria-label', item.superset?`Biserie ${supersetLabel(items,index)}, ejercicio ${item.superset==='first'?1:2} de 2`:`Posición ${index + 1} de ${items.length}`);
           const thumbnail = document.createElement('img');
           thumbnail.className = 'routine-exercise-thumbnail';
           thumbnail.alt = '';
@@ -214,7 +223,7 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
             }, 'order-button secondary-button');
             move.dataset.move = String(direction);
             move.setAttribute('aria-label', label); move.title = label;
-            move.disabled = direction === -1 ? index === 0 : index === items.length - 1;
+            const start=item.superset==='second'?index-1:index;move.disabled = direction === -1 ? start === 0 : start+(item.superset?1:0) === items.length - 1;
             order.append(move);
           }
           const form = document.createElement('form'); form.className = 'routine-prescription'; form.setAttribute('aria-label', `Series y ${item.durationSeconds!==undefined?'segundos':'repeticiones'} de ${exercise.name} en ${routine.name}`);
@@ -223,13 +232,13 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
             const number = document.createElement('input'); number.type = 'number'; number.required = true; number.min = String(min); number.max = String(max); number.step = '1'; number.defaultValue = String(value); number.dataset.draftKey = `${title.dataset.routineExerciseId}:${label}`;
             number.setAttribute('aria-label', `${label} de ${exercise.name}`); field.append(number); form.append(field); return number;
           };
-          const sets = numberField('Series', item.sets, 50); const reps = numberField(item.durationSeconds!==undefined?'Duración por serie (segundos)':'Repeticiones', item.durationSeconds??item.reps, item.durationSeconds!==undefined?3600:100);
+          const sets = numberField(item.superset?'Rondas':'Series', item.sets, 50); const reps = numberField(item.durationSeconds!==undefined?'Duración por serie (segundos)':'Repeticiones', item.durationSeconds??item.reps, item.durationSeconds!==undefined?3600:100);
           let repSide=item.repSide;
-          const rest = numberField('Descanso (seg)', item.restSeconds ?? 60, 300, 0);
+          const rest = numberField(item.superset?'Descanso tras ronda (seg)':'Descanso (seg)', item.restSeconds ?? 60, 300, 0);
           const save = document.createElement('button'); save.type = 'submit'; save.className = 'secondary-button'; save.textContent = 'Guardar'; save.setAttribute('aria-label', `Guardar series y ${item.durationSeconds!==undefined?'segundos':'repeticiones'} de ${exercise.name}`); form.append(save);
           form.addEventListener('submit', event => {
             event.preventDefault(); const result = store.update(routine.id, exercise.id, sets.valueAsNumber, item.durationSeconds!==undefined?0:reps.valueAsNumber, group?.id, rest.valueAsNumber, item.durationSeconds!==undefined?reps.valueAsNumber:undefined,repSide??null); report(result, localStatus);
-            if (result.ok) { sets.defaultValue = sets.value; reps.defaultValue = reps.value; rest.defaultValue = rest.value; setMeta(store.list.find(item => item.id === routine.id)!); }
+            if (result.ok) { sets.defaultValue = sets.value; reps.defaultValue = reps.value; rest.defaultValue = rest.value; setMeta(store.list.find(item => item.id === routine.id)!); if(item.superset)render(routine.id,group?.id); }
           });
           if(isUnilateralExercise(exercise.id)){const mode=action(`Conteo: ${setMeasurement(item)} · Cambiar lado`,()=>{mode.disabled=true;void import('./rep-side-control').then(({createRepSideControl})=>{const field=createRepSideControl(repSide,value=>{repSide=value;});form.insertBefore(field,save);field.querySelector('select')!.focus();}).catch(()=>{mode.disabled=false;localStatus.textContent='No se pudo abrir el conteo. Reintenta con conexión o prepara la app sin conexión.';});},'secondary-button');form.append(mode);}
           if(isTimedExercise(exercise.id)&&item.durationSeconds===undefined){const convert=action('Preparar en segundos (30 s editables)',()=>{report(store.update(routine.id,exercise.id,item.sets,0,group?.id,item.restSeconds,30),localStatus);render(routine.id,group?.id);},'secondary-button');form.append(convert);}
@@ -266,7 +275,19 @@ export function createRoutinesView(container: HTMLElement, store: RoutinesStore,
             movePanel.append(summary, moveForm);
             row.append(movePanel);
           }
-          target.append(row);
+          (item.superset ? pair! : target).append(row);
+          if(item.superset==='second')pair=undefined;
+        }
+        const free=items.filter(item=>!item.superset);
+        if(free.length>1){
+          const editor=document.createElement('details');editor.className='superset-editor';const summary=document.createElement('summary');summary.textContent='Crear biserie';summary.className='secondary-button';const form=document.createElement('form');form.className='routine-group-form';
+          const select=(title:string,initial:number)=>{const label=document.createElement('label');label.textContent=title;const input=document.createElement('select');input.append(...free.map(item=>new Option(exercises.find(ex=>ex.id===item.exerciseId)!.name,item.exerciseId)));input.selectedIndex=initial;label.append(input);form.append(label);return input;};
+          const first=select('Primer ejercicio',0),second=select('Segundo ejercicio',1);
+          const number=(title:string,value:number,min:number,max:number)=>{const label=document.createElement('label');label.textContent=title;const input=document.createElement('input');input.type='number';input.required=true;input.min=String(min);input.max=String(max);input.step='1';input.value=String(value);label.append(input);form.append(label);return input;};
+          const rounds=number('Rondas de la biserie',free[0].sets,1,50),rest=number('Descanso al terminar ambos (segundos)',free[0].restSeconds??60,0,300);
+          const note=document.createElement('p');note.textContent='Los dos ejercicios usarán estas rondas y este descanso final. Sus repeticiones o segundos se conservan.';
+          const save=document.createElement('button');save.type='submit';save.className='secondary-button';save.textContent='Guardar biserie';
+          form.append(save);form.addEventListener('submit',event=>{event.preventDefault();const result=store.linkSuperset(routine.id,first.value,second.value,rounds.valueAsNumber,rest.valueAsNumber,group?.id);report(result);if(result.ok)render(routine.id,group?.id);});editor.append(summary,note,form);target.append(editor);
         }
       }
       const ungrouped = document.createElement(groups.length ? 'details' : 'section');

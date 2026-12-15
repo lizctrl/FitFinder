@@ -1,6 +1,5 @@
 import { protectPendingExit } from './services/pending-exit';
 import type { LivePreparation } from './types/live-workout';
-import { illustrationSource } from './components/responsive-illustration';
 import { createMuscleMap } from './components/muscle-map';
 import { createTrainingHub } from './components/training-hub';
 import { createTraining } from './state/training';
@@ -9,7 +8,6 @@ import { isSearchShortcut } from './keyboard';
 import { initializeWriteAccess, writeAccessReady } from './services/write-access';
 import { createWriteAccessPanel } from './components/write-access-panel';
 import { createRoutines } from './state/routines';
-import { createRoutinesView } from './components/routines-view';
 import { createFavorites } from './state/favorites';
 import { exercises } from './data/exercises';
 import { exerciseCard } from './components/exercise-card';
@@ -46,7 +44,7 @@ app.innerHTML = `
       <p>Entrena con intención.<br>Encuentra tu enfoque y hazlo tuyo.</p>
       <div class="hero-actions"><a href="#catalog" class="primary-button">Buscar un ejercicio <i data-lucide="arrow-right" aria-hidden="true"></i></a><a href="#home" class="hero-link">Mi entrenamiento <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
       <div class="hero-footnote"><span>20</span><p>movimientos<br>ilustrados</p><span class="hero-footnote-divider"></span><span>07</span><p>grupos<br>musculares</p></div></div>
-      <figure class="hero-visual"><div class="hero-image-top"><span>LA FUERZA EMPIEZA AQUÍ</span><span class="hero-index">01 — 20</span></div><picture class="responsive-illustration">${illustrationSource('/images/anatomia/sentadilla-v1.png', '(max-width: 700px) 300px, 50vw')}<img src="/images/anatomia/sentadilla-v1.png" alt="Sentadilla en posición de pie y de descenso, con músculos de piernas destacados." width="1536" height="1024" fetchpriority="high" /></picture><figcaption class="hero-image-caption"><span><small>CONOCE EL MOVIMIENTO</small><strong>Sentadilla</strong></span><button type="button" class="hero-exercise-open" aria-label="Ver ejercicio destacado: Sentadilla">Ver ejercicio <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></figcaption></figure>
+      <figure class="hero-visual"><div class="hero-image-top"><span>LA FUERZA EMPIEZA AQUÍ</span><span class="hero-index">01 — 20</span></div><picture><img src="/images/brand/training-editorial.webp" alt="" width="1280" height="854" fetchpriority="high" /></picture><figcaption class="hero-image-caption"><span><small>CONOCE EL MOVIMIENTO</small><strong>Sentadilla</strong></span><button type="button" class="hero-exercise-open" aria-label="Ver ejercicio destacado: Sentadilla">Ver ejercicio <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></figcaption></figure>
     </section>
     <p id="save-warning" class="save-warning" role="status" aria-live="polite" hidden></p>
     <p id="favorite-feedback" class="sr-only" role="status" aria-live="polite"></p>
@@ -136,7 +134,16 @@ return detailPanel!;
 const highlightedExercise = document.querySelector<HTMLButtonElement>('.hero-exercise-open')!;
 highlightedExercise.addEventListener('click', () => detail.open(exercises[0], highlightedExercise));
 const routineSection = document.querySelector<HTMLElement>('#routines')!;
-const routineView = createRoutinesView(routineSection, routines, exercises, showWarning, detail.open, prepareLive, () => training.data.sessions);
+let loadedRoutines: ReturnType<typeof import('./components/routines-view')['createRoutinesView']> | undefined;
+let routinesLoading: Promise<NonNullable<typeof loadedRoutines>> | undefined;
+function loadRoutines() {
+  return routinesLoading ??= import('./components/routines-view').then(({createRoutinesView}) => {
+    loadedRoutines = createRoutinesView(routineSection,routines,exercises,showWarning,detail.open,prepareLive,()=>training.data.sessions); return loadedRoutines;
+  }).catch(error=>{routinesLoading=undefined;routineSection.textContent='No pudimos abrir tus rutinas. Vuelve a entrar para reintentar.';throw error;});
+}
+const routineView = { render: (...args: Parameters<NonNullable<typeof loadedRoutines>['render']>) => {
+  if(loadedRoutines)loadedRoutines.render(...args);else void loadRoutines().then(view=>view.render(...args)).catch(()=>{});
+} };
 
 const search = document.querySelector<HTMLInputElement>('#search')!;
 const muscle = document.querySelector<HTMLSelectElement>('#muscle')!;
@@ -188,12 +195,14 @@ const hub = createTrainingHub(document.querySelector<HTMLElement>('#home')!, exe
         form.requestSubmit(); form.querySelector<HTMLInputElement>('input')!.focus();
         });
       } else {
-        const exercise = exercises.find(value => value.id === exerciseId);
+        void loadRoutines().then(()=>{if(currentView!=='routines')return;loadedRoutines!.render();
+          const exercise = exercises.find(value => value.id === exerciseId);
         const palette = document.querySelector<HTMLInputElement>('#routine-exercise-search')!;
         palette.value = exercise?.name ?? ''; palette.dispatchEvent(new Event('input'));
         const control = [...document.querySelectorAll<HTMLButtonElement>('.routine-palette button[data-exercise]')].find(button => button.dataset.exercise === exerciseId);
         if (control) { if (control.getAttribute('aria-pressed') !== 'true') control.click(); control.focus(); }
         else palette.focus();
+        }).catch(()=>{});
       }
     };
     const hash = '#' + target;
@@ -366,6 +375,7 @@ function syncView(): void {
   currentView = viewFromHash();
   render();
   if (location.hash === '#live-workout') { void loadLive().then(() => { document.querySelector<HTMLElement>('#live-title')?.focus(); document.querySelector('#live-workout')!.scrollIntoView({block:'start'}); }); return; }
+  if(currentView==='routines'){void loadRoutines().then(()=>{if(currentView==='routines')document.querySelector<HTMLElement>('#routines-title')?.focus({preventScroll:true});}).catch(()=>{});routineSection.scrollIntoView({block:'start'});return;}
   if (location.hash === '#assistant') {
     document.querySelector<HTMLElement>('#assistant')!.scrollIntoView({ block: 'start' });
     const heading = document.querySelector<HTMLElement>('#assistant-page-title')!; heading.focus({preventScroll:true});

@@ -1,9 +1,11 @@
+import { supersetLabel } from '../types/superset';
 import { setMeasurement } from '../types/training';
 import { jsPDF } from 'jspdf';
 import type { Exercise } from '../types/exercise';
 import { weekdays, type Routine, type RoutineItem } from '../types/routine';
 
 interface PdfRow extends RoutineItem {
+  pairLabel?: string;
   exercise: Exercise;
   image: string;
   imageRatio: number;
@@ -23,15 +25,24 @@ const tableTop = 51;
 const rowHeight = 31.5;
 const rowsPerPage = 7;
 
+function pages(rows: readonly PdfRow[]): PdfRow[][] {
+  const result: PdfRow[][] = []; let page: PdfRow[] = [];
+  for (const row of rows) {
+    if (page.length === rowsPerPage || (row.superset === 'first' && page.length === rowsPerPage - 1)) { result.push(page); page = []; }
+    page.push(row);
+  }
+  if(page.length)result.push(page); return result;
+}
+
 function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
   const pdf = new jsPDF({ format: 'a4', unit: 'mm', compress: true });
   pdf.setProperties({ title: name, author: 'FitFinder', subject: 'Rutina de entrenamiento' });
-  const totalPages = sections.reduce((sum, section) => sum + Math.ceil(section.rows.length / rowsPerPage), 0);
+  const totalPages = sections.reduce((sum, section) => sum + pages(section.rows).length, 0);
 
   for (const [sectionIndex, { heading, title, rows }] of sections.entries()) {
-    for (let offset = 0; offset < rows.length; offset += rowsPerPage) {
+    let offset = 0;
+    for (const pageRows of pages(rows)) {
       if (sectionIndex > 0 || offset > 0) pdf.addPage();
-      const pageRows = rows.slice(offset, offset + rowsPerPage);
 
       pdf.setFillColor('#FFFEFB');
       pdf.rect(0, 0, 210, 297, 'F');
@@ -70,7 +81,7 @@ function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
       pdf.setTextColor(ink);
       pdf.text('Ejercicio', 15, tableTop + 5.2);
       pdf.text('Ilustración', 99, tableTop + 5.2, { align: 'center' });
-      pdf.text('Series', 147, tableTop + 5.2, { align: 'center' });
+      pdf.text(rows.some(row=>row.superset)?'Rondas / series':'Series', 147, tableTop + 5.2, { align: 'center' });
       pdf.text('Reps / segundos', 180, tableTop + 5.2, { align: 'center' });
 
       pageRows.forEach((row, index) => {
@@ -86,8 +97,13 @@ function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
         pdf.setFont('helvetica', 'bold');
         pdf.setFontSize(8.5);
         pdf.setTextColor(pink);
-        pdf.text(String(offset + index + 1), 16, center + 1, { align: 'center' });
+        pdf.text(row.pairLabel ? `${row.pairLabel}${row.superset==='first'?1:2}` : String(offset + index + 1), 16, center + 1, { align: 'center' });
 
+        if(row.superset){
+          pdf.setDrawColor(pink);pdf.line(left,y,left,y+rowHeight);
+          if(row.superset==='first'){pdf.line(left,y,right,y);pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text(`Biserie ${row.pairLabel} - ${row.sets} rondas`,22,y+4);}
+          else pdf.line(left,y+rowHeight,right,y+rowHeight);
+        }
         pdf.setFont('times', 'bolditalic');
         pdf.setFontSize(12);
         pdf.setTextColor(ink);
@@ -96,7 +112,7 @@ function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
         pdf.text(label, 22, labelTop, { lineHeightFactor: 1.12 });
         pdf.setFont('helvetica', 'normal');
         pdf.setFontSize(8);
-        pdf.text(`Pausa ${row.restSeconds ?? 60} s`, 22, y + rowHeight - 3);
+        pdf.text(row.superset==='first'?`Sin descanso -> ${row.pairLabel}2`:row.superset==='second'?`Tras ambos: ${row.restSeconds??60} s`:`Pausa ${row.restSeconds ?? 60} s`, 22, y + rowHeight - 3);
 
         const imageWidth = Math.min(61, (rowHeight - 3) * row.imageRatio);
         const imageHeight = imageWidth / row.imageRatio;
@@ -117,6 +133,7 @@ function buildRoutinePdf(name: string, sections: readonly PdfSection[]): jsPDF {
       pdf.setTextColor(ink);
       pdf.text(`FitFinder  /  ${title === name ? 'Plan de entrenamiento' : name}`, left, 288);
       pdf.text(`${pdf.getNumberOfPages()} / ${totalPages}`, right, 288, { align: 'right' });
+      offset += pageRows.length;
     }
   }
   return pdf;
@@ -164,12 +181,12 @@ export async function downloadRoutinePdf(routine: Routine, days: readonly string
 
   const illustrations = new Map<string, Promise<Pick<PdfRow, 'image' | 'imageRatio'>>>();
   const pdfSections = await Promise.all(sections.map(async ({ heading, title, items }) => {
-    const rows = await Promise.all(items.map(async item => {
+    const rows = await Promise.all(items.map(async (item,index) => {
       const exercise = exercises.find(entry => entry.id === item.exerciseId);
       if (!exercise) throw new Error('No se encontró un ejercicio de la rutina.');
       const illustration = illustrations.get(exercise.id) ?? loadIllustration(exercise.image);
       illustrations.set(exercise.id, illustration);
-      return { ...item, exercise, ...await illustration };
+      return { ...item, pairLabel:supersetLabel(items,index)||undefined, exercise, ...await illustration };
     }));
     return { heading, title, rows };
   }));

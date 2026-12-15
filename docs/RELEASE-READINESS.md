@@ -1,5 +1,7 @@
 # FitFinder — revisión consolidada de lanzamiento
 
+> **Actualización local — biseries y dirección visual deportiva:** [funcionamiento, integridad y límites](BISERIES.md) · [diseño y galería real](DESIGN-SYSTEM.md#dirección-fotográfica-deportiva--15-de-diciembre-de-2026). Sin publicar ni modificar datos personales. Rutinas/Live/PDF conservan valores por ejercicio; historial no almacena agrupación de biserie. Correo y suplencia pendientes; R7 sigue al final. Esta entrega no cierra validaciones humanas de R4/R6/R7 ni promoción real R3.
+
 > **PDF optimizado localmente:** [WebP existentes con fallback PNG y comparación visual/textual](TECHNICAL-RELEASE-GATE.md#optimización-de-imágenes-del-pdf--15-de-diciembre). Caso de tres ejercicios: recursos 4,75 MB→467 KB y PDF 92 KB→77 KB. Ocho pruebas dirigidas y 24 casos de rendimiento aprobados; sin publicación/datos personales, correo/suplencia pendientes y R7 al final.
 
 
